@@ -38,22 +38,256 @@ The control signals are grouped into fields to form a **Control Word**.
 
 ## 6. Visual Learning
 
-**TABLE: Sample Control Word Encoding (3-bit Select)**
-| Binary Code | Selected Register |
-| :--- | :--- |
-| 000 | Input Input (External) |
-| 001 | R1 |
-| 010 | R2 |
-| ... | ... |
-| 111 | R7 |
+## 6. Visual Learning 🎨
 
-**DIAGRAM DESCRIPTION: Block Diagram**
-Imagine a "V" shape.
-*   **Top:** Register Bank (R1-R7).
-*   **Middle:** Two lines coming down from Registers into two MUXes (MUX A and MUX B).
-*   **Bottom Point:** MUX outputs go into ALU.
-*   **Return:** ALU output goes back up to the Registers (via a Decoder).
-*   **Control:** The "Control Word" box sends lines to MUX A, MUX B, ALU, and Decoder [web:56].
+### 📊 Diagram: General Register Organization with Control Word
+
+> **Complete Datapath with Control Word Specification**
+> 
+> ```
+>   ┌─────────────────────────────────────────────────────────┐
+>   │               CONTROL WORD (13-bit Example)             │
+>   │  ┌────────┬────────┬────────┬──────────────────────┐   │
+>   │  │  SELA  │  SELB  │  SELD  │        OPR           │   │
+>   │  │ [3bit] │ [3bit] │ [3bit] │      [4 bits]        │   │
+>   │  └───┬────┴───┬────┴───┬────┴───────┬──────────────┘   │
+>   └──────┼────────┼────────┼────────────┼──────────────────┘
+>          │        │        │            │
+>          │        │        │            │
+>   ┌──────▼────────▼────────▼────────────▼──────────────────┐
+>   │                 REGISTER FILE                           │
+>   │  ┌────┬────┬────┬────┬────┬────┬────┬────┐            │
+>   │  │ R1 │ R2 │ R3 │ R4 │ R5 │ R6 │ R7 │ AC │            │
+>   │  │ 8  │ 16 │ 32 │ 64 │ 00 │ FF │ 12 │ AB │  (Values)  │
+>   │  └─┬──┴─┬──┴─┬──┴─┬──┴─┬──┴─┬──┴─┬──┴─┬──┘            │
+>   └────┼────┼────┼────┼────┼────┼────┼────┼────────────────┘
+>        │    │    │    │    │    │    │    │
+>        └────┴────┴────┴────┴────┴────┴────┴────────┐
+>                                                     │
+>                            ┌────────────────────────┘
+>                            │
+>             ┌──────────────▼──────────────┐
+>             │         BUS A               │
+>             └──────────────┬──────────────┘
+>                            │
+>                      ┌─────▼──────┐
+>                      │   MUX A    │
+>                      │  (8×1)     │◄───── SELA [3 bits]
+>                      │  Select    │
+>                      │  Source A  │
+>                      └─────┬──────┘
+>                            │
+>             ┌──────────────▼──────────────┐
+>             │         BUS B               │
+>             └──────────────┬──────────────┘
+>                            │
+>                      ┌─────▼──────┐
+>                      │   MUX B    │
+>                      │  (8×1)     │◄───── SELB [3 bits]
+>                      │  Select    │
+>                      │  Source B  │
+>                      └──────┬─────┘
+>                             │
+>                   ┌─────────┴─────────┐
+>                   │                   │
+>             Input A               Input B
+>                   │                   │
+>                   └─────────┬─────────┘
+>                             │
+>                      ┌──────▼──────┐
+>                      │     ALU     │◄───── OPR [4 bits]
+>                      │  ┌────────┐ │
+>                      │  │  ADD   │ │      Operations:
+>                      │  │  SUB   │ │      0000: Transfer
+>                      │  │  AND   │ │      0001: ADD
+>                      │  │  OR    │ │      0010: SUB
+>                      │  │  XOR   │ │      0011: AND
+>                      │  │  ...   │ │      0100: OR
+>                      │  └────────┘ │      ...
+>                      └──────┬──────┘
+>                             │
+>                         Result
+>                             │
+>                      ┌──────▼──────┐
+>                      │   DECODER   │
+>                      │   (3-to-8)  │◄───── SELD [3 bits]
+>                      │  Enables    │
+>                      │  Load Line  │
+>                      └──────┬──────┘
+>                             │
+>             ┌───────────────┴───────────────┐
+>             │      Write Enable Lines       │
+>             └───┬───┬───┬───┬───┬───┬───┬───┘
+>                 │   │   │   │   │   │   │
+>        ┌────────▼───▼───▼───▼───▼───▼───▼────────┐
+>        │  R1   R2   R3   R4   R5   R6   R7   AC  │
+>        │       (Updated with ALU Result)          │
+>        └──────────────────────────────────────────┘
+> ```
+
+---
+
+### 🗂️ Control Word Encoding Table
+
+**Sample 3-bit Select Code (for 8 registers):**
+
+| Binary Code | Decimal | Selected Register | Description |
+|:-----------:|:-------:|:-----------------:|:------------|
+| `000` | 0 | **Input** | External input port |
+| `001` | 1 | **R1** | General Purpose Register 1 |
+| `010` | 2 | **R2** | General Purpose Register 2 |
+| `011` | 3 | **R3** | General Purpose Register 3 |
+| `100` | 4 | **R4** | General Purpose Register 4 |
+| `101` | 5 | **R5** | General Purpose Register 5 |
+| `110` | 6 | **R6** | General Purpose Register 6 |
+| `111` | 7 | **R7/AC** | Register 7 or Accumulator |
+
+---
+
+### 🎛️ ALU Operation Codes (OPR Field)
+
+**Sample 4-bit Operation Encoding:**
+
+| OPR Code | Operation | Symbol | Function | Example |
+|:--------:|:----------|:------:|:---------|:--------|
+| `0000` | Transfer A | `A` | Pass input A unchanged | `R1 ← R2` |
+| `0001` | Increment A | `A+1` | Add 1 to input A | `R1 ← R2 + 1` |
+| `0010` | ADD | `A+B` | Addition | `R1 ← R2 + R3` |
+| `0011` | SUB | `A-B` | Subtraction (A + 2's comp B) | `R1 ← R2 - R3` |
+| `0100` | Decrement A | `A-1` | Subtract 1 from A | `R1 ← R2 - 1` |
+| `0101` | AND | `A∧B` | Bitwise AND | `R1 ← R2 AND R3` |
+| `0110` | OR | `A∨B` | Bitwise OR | `R1 ← R2 OR R3` |
+| `0111` | XOR | `A⊕B` | Bitwise XOR | `R1 ← R2 XOR R3` |
+| `1000` | NOT A | `Ā` | Complement A | `R1 ← NOT R2` |
+| `1001` | SHL | `A<<1` | Shift left | `R1 ← R2 << 1` |
+| `1010` | SHR | `A>>1` | Shift right | `R1 ← R2 >> 1` |
+
+---
+
+### 🔄 Complete Operation Example: `R1 ← R2 - R3`
+
+> **Control Word Breakdown**
+
+```
+┌─────────────────────────────────────────────────────┐
+│ Instruction: R1 ← R2 - R3  (Subtract R3 from R2)   │
+└─────────────────────────────────────────────────────┘
+
+STEP 1: Encode Control Word
+┌──────────┬──────────┬──────────┬──────────┐
+│   SELA   │   SELB   │   SELD   │   OPR    │
+├──────────┼──────────┼──────────┼──────────┤
+│   010    │   011    │   001    │   0011   │
+│   (R2)   │   (R3)   │   (R1)   │   (SUB)  │
+└──────────┴──────────┴──────────┴──────────┘
+         13-bit Control Word: 010 011 001 0011
+```
+
+**Execution Timeline:**
+
+| Clock Phase | Activity | Details |
+|:-----------:|:---------|:--------|
+| **φ1** | **Select Sources** | MUX A selects R2 (value: 20)<br>MUX B selects R3 (value: 5) |
+| **φ2** | **ALU Compute** | ALU receives A=20, B=5<br>Performs: 20 - 5 = 15 |
+| **φ3** | **Write Result** | Decoder enables R1's load line<br>Result 15 written to R1 |
+
+```
+Before:                        After:
+┌────┬────┬────┐              ┌────┬────┬────┐
+│ R1 │ R2 │ R3 │              │ R1 │ R2 │ R3 │
+├────┼────┼────┤              ├────┼────┼────┤
+│ XX │ 20 │ 05 │     ──►      │ 15 │ 20 │ 05 │
+└────┴────┴────┘              └────┴────┴────┘
+   Don't care                    Updated!
+```
+
+---
+
+### 📐 Control Word Size Calculation
+
+**Formula:**
+```
+Control Word Size = SELA bits + SELB bits + SELD bits + OPR bits
+```
+
+**Examples:**
+
+| Registers | ALU Ops | SELA | SELB | SELD | OPR | Total Bits |
+|:---------:|:-------:|:----:|:----:|:----:|:---:|:----------:|
+| 8 (2³) | 16 (2⁴) | 3 | 3 | 3 | 4 | **13 bits** |
+| 16 (2⁴) | 32 (2⁵) | 4 | 4 | 4 | 5 | **17 bits** |
+| 32 (2⁵) | 64 (2⁶) | 5 | 5 | 5 | 6 | **21 bits** |
+
+**💡 Bit Width Rules:**
+- Registers: `⌈log₂(n)⌉` bits where n = number of registers
+- Operations: `⌈log₂(m)⌉` bits where m = number of ALU operations
+
+---
+
+### 🔄 Flowchart: Single Instruction Execution
+
+```
+        START
+          │
+          ▼
+┌─────────────────────┐
+│ Fetch Control Word  │
+│ from Instruction    │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ Decode Fields:      │
+│ • SELA → MUX A      │
+│ • SELB → MUX B      │
+│ • SELD → Decoder    │
+│ • OPR  → ALU        │
+└──────────┬──────────┘
+           │
+    ┌──────┴──────┐
+    ▼             ▼
+┌────────┐    ┌────────┐
+│ MUX A  │    │ MUX B  │
+│ Selects│    │ Selects│
+│ Source │    │ Source │
+└───┬────┘    └────┬───┘
+    │              │
+    └──────┬───────┘
+           ▼
+    ┌──────────────┐
+    │  ALU Process │
+    │  Operation   │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────┐
+    │ Decoder      │
+    │ Enables      │
+    │ Destination  │
+    └──────┬───────┘
+           │
+           ▼
+    ┌──────────────┐
+    │ Write Result │
+    │ to Register  │
+    └──────┬───────┘
+           │
+           ▼
+         END
+   (One Clock Cycle)
+```
+
+---
+
+### 💡 Advantages of Control Word Approach
+
+| Benefit | Description |
+|:--------|:------------|
+| **⚡ Speed** | All control signals generated in parallel |
+| **🎯 Precision** | Exact specification of micro-operation |
+| **🔄 Flexibility** | Easy to add new operations |
+| **📊 Predictability** | Fixed timing, one cycle per operation |
+| **🛠️ Simplicity** | No complex state machines needed |
 
 ## 7. Working / Operation
 **Example:** Execute `R1 ← R2 - R3`
