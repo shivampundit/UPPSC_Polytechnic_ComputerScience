@@ -32,6 +32,32 @@ A comprehensive guide covering all aspects of Computer Organization and Architec
 
 ---
 
+### [Data Structures](Data_Structures/README.md)
+
+**Status:** ✅ Complete with Navigation System
+
+A comprehensive guide covering all aspects of Data Structures, specifically designed for:
+- UPSC/UPPSC Technical Services
+- GATE Computer Science
+- ISRO/BARC Technical Examinations
+- Polytechnic and Engineering Programs
+
+**Features:**
+- ✅ **17 Theory Chapters** with detailed explanations
+- ✅ **400+ MCQs** with detailed explanations
+- ✅ **Revision Notes** for quick review
+- ✅ **Numerical Problems** with solutions
+- ✅ **Navigation System** - Easy chapter-to-chapter navigation
+- ✅ **100% Syllabus Coverage**
+
+**Quick Links:**
+- 📖 [Theory Notes](Data_Structures/01_Theory/)
+- 📝 [MCQs](Data_Structures/02_MCQs/)
+- 📋 [Revision Notes](Data_Structures/03_Revision/)
+- 🔢 [Numerical Problems](Data_Structures/04_Numericals/)
+
+---
+
 ## 🎯 How to Use This Repository
 
 ### For Students:
@@ -68,11 +94,18 @@ A comprehensive guide covering all aspects of Computer Organization and Architec
 - **Numerical Resources:** 4 files with formulas and solved problems
 - **Total Pages:** 50+ navigable sections
 
+### Data Structures:
+- **Theory Chapters:** 17 chapters + 2 overview chapters
+- **MCQs:** 17 chapter-wise sets (400+ questions)
+- **Revision Files:** 4 comprehensive summaries
+- **Numerical Resources:** 4 files with formulas and solved problems
+- **Total Pages:** 40+ navigable sections
+
 ---
 
 ## 🚀 Getting Started
 
-1. **Choose Your Subject**: Currently featuring Computer Organization and Architecture
+1. **Choose Your Subject**: Computer Organization and Architecture or Data Structures
 2. **Start with Overview**: Read the course overview to understand the scope
 3. **Follow Module by Module**: Don't skip ahead - concepts build on each other
 4. **Practice Regularly**: Use MCQs and numerical problems for reinforcement
@@ -147,6 +180,22 @@ This material is specifically designed for:
 
 **Quick Review:**
 - ⚡ [Quick Revision Notes](Computer_Organization_and_Architecture/03_Revision/Quick_Revision_Notes.md)
+
+---
+
+### Data Structures
+
+**Start Learning:**
+- 🎯 [Course Overview](Data_Structures/01_Theory/01_Course_Overview.md)
+- 🗺️ [Syllabus Mapping](Data_Structures/01_Theory/02_Syllabus_Mapping.md)
+- 📖 [Chapter 1: Elementary Data Organization](Data_Structures/01_Theory/Module_01_Elementary_Data_Organization/Chapter_01_Elementary_Data_Organization.md)
+
+**Practice:**
+- 📝 [MCQs Overview](Data_Structures/02_MCQs/README.md)
+- 🔢 [Formula Sheet](Data_Structures/04_Numericals/Formula_Sheet.md)
+
+**Quick Review:**
+- ⚡ [Quick Revision Notes](Data_Structures/03_Revision/Quick_Revision_Notes.md)
 
 ---
 
