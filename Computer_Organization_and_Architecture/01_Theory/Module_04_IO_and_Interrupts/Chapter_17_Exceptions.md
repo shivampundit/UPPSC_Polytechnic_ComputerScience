@@ -43,14 +43,39 @@ Similar to interrupts, but synchronous to the instruction clock.
 
 ## 6. Visual Learning
 
-**TABLE: Interrupts vs. Exceptions**
-| Feature | Interrupt | Exception |
-| :--- | :--- | :--- |
-| **Source** | External Hardware (Disk, Network) | Internal CPU (ALU, MMU) |
-| **Timing** | Asynchronous (Random) | Synchronous (Tied to instruction) |
-| **Cause** | Event (IO ready) | Error or Software Request |
-| **Maskable?** | Often Yes | Generally No (Cannot ignore div by 0) |
-| **Example** | Mouse Click | Divide by Zero, Page Fault |
+### 📊 Comparison Table: Interrupts vs Exceptions
+
+| Feature | 🔵 Interrupt | 🔴 Exception |
+|:--------|:-------------|:-------------|
+| **Source** | External Hardware (Disk, Network, Timer) | Internal CPU (ALU, MMU, FPU) |
+| **Timing** | ⏰ Asynchronous (Random, unpredictable) | ⏱️ Synchronous (Tied to instruction) |
+| **Cause** | 📡 Event (IO ready, timer tick) | ❌ Error or Software Request (INT n) |
+| **Maskable?** | ✅ Often Yes (can be disabled) | ❌ Generally No (Cannot ignore div by 0) |
+| **Predictability** | Unpredictable | Reproducible |
+| **Example** | Mouse click, Network packet | Divide by zero, Page fault, Overflow |
+| **Recovery** | Continue normally | May terminate program |
+
+---
+
+### 🎯 Exception Categories
+
+**Faults** (Recoverable):
+```
+• Page Fault → Load page from disk → Retry instruction ✅
+• Alignment Fault → Fix address → Retry ✅
+```
+
+**Traps** (Intentional):
+```
+• System Call (INT 0x80) → Execute kernel service → Continue ✅
+• Breakpoint (INT 3) → Debugger stops → Inspect state 🔍
+```
+
+**Aborts** (Fatal):
+```
+• Double Fault → Cannot recover → System crash 💥
+• Machine Check → Hardware error → Shutdown ⚠️
+```
 
 **DIAGRAM DESCRIPTION: Exception Flow**
 *   **User Mode:** Program executing.

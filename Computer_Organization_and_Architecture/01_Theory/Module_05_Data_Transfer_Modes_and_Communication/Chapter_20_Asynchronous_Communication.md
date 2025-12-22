@@ -34,7 +34,27 @@ Since there is no clock wire, the data line must carry synchronization info.
 | **Start Bit** | Always 0 (Space). Signals the beginning of a byte. |
 | **Stop Bit** | Always 1 (Mark). Signals the end of a byte. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
+
+### 📊 Asynchronous Data Frame Structure
+
+> **UART Frame Format (8N1: 8 data bits, No parity, 1 stop bit)**
+> 
+> ```
+> Idle    Start  D0   D1   D2   D3   D4   D5   D6   D7  Stop  Idle
+> ════╗   ╔════╗ ╔═╗ ╔═╗ ╔══╗ ╔══╗ ╔═╗ ╔══╗ ╔══╗ ╔══╗ ╔════╗ ════
+>     ╚═══╝    ╚═╝ ╚═╝ ╚══╝  ╚══╝ ╚═╝ ╚══╝ ╚══╝ ╚══╝ ╚════╝
+>  
+> Bit timing determined by Baud Rate (e.g., 9600 bps)
+> ```
+
+**📝 Frame Overhead:**
+- Data: 8 bits
+- Start: 1 bit
+- Stop: 1 bit  
+- Total: 10 bits → 20% overhead ⚠️
+
+---
 
 **DIAGRAM DESCRIPTION: Asynchronous Frame**
 *   **Timeline:** Idle (High) $\rightarrow$ Drop to Low (Start) $\rightarrow$ D0 $\rightarrow$ D1 ... $\rightarrow$ D7 $\rightarrow$ Parity $\rightarrow$ Rise to High (Stop).

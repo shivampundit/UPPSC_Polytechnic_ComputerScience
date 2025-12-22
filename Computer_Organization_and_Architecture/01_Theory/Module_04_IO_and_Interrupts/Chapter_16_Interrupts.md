@@ -41,16 +41,292 @@ What if 3 devices interrupt at once? Who goes first?
 | **Non-Vectored Interrupt** | The CPU jumps to a fixed default address and polls to find the source. |
 | **Maskable Interrupt** | Can be disabled (ignored) by the CPU. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**DIAGRAM DESCRIPTION: Daisy Chain Priority**
-*   **Components:** CPU, Device 1, Device 2, Device 3.
-*   **Line:** "Interrupt Request" line is common (wired-OR) to CPU.
-*   **Chain:** "Interrupt Acknowledge" (Grant) goes CPU $\rightarrow$ Dev 1 $\rightarrow$ Dev 2 $\rightarrow$ Dev 3.
-*   **Logic:** If Dev 1 is requesting, it breaks the chain. If not, it passes the signal to Dev 2.
+### 📊 Diagram 1: Daisy Chain Priority System
 
-**FLOWCHART: Interrupt Handling**
-Instruction Finish? (Yes) → Interrupt Pending? (Yes) → Push PC to Stack → Load Vector to PC → Execute ISR → Pop PC from Stack → Resume Main Program.
+> **Serial Priority Chain**
+> 
+> ```
+>                    ┌──────────────┐
+>                    │     CPU      │
+>                    └───┬──────┬───┘
+>                        │      │
+>         Interrupt  ────┘      └──── Interrupt
+>         Request Line            Acknowledge
+>         (Common - OR)          (Grant Signal)
+>              ║                      │
+>     ════════╩═════════              │
+>              ║                      │
+>   Priority 1 (Highest)              │
+>   ┌──────────────────┐              │
+>   │    Device 1      │◄─────────────┘
+>   │  (e.g., Timer)   │              │
+>   └──────────┬───────┘              │
+>              │Pass Grant?           │
+>              │(If not requesting)   │
+>              └──────────────────────┘
+>              
+>   Priority 2
+>   ┌──────────────────┐              │
+>   │    Device 2      │◄─────────────┘
+>   │  (e.g., Disk)    │              │
+>   └──────────┬───────┘              │
+>              │Pass Grant?           │
+>              │                      │
+>              └──────────────────────┘
+>              
+>   Priority 3 (Lowest)
+>   ┌──────────────────┐              │
+>   │    Device 3      │◄─────────────┘
+>   │  (e.g., Mouse)   │
+>   └──────────────────┘
+>   
+>   Chain Logic:
+>   • Device checks: Am I requesting interrupt?
+>   • If YES: Capture grant, block propagation
+>   • If NO: Pass grant to next device
+> ```
+
+**⚠️ Limitations:**
+- 🔴 **Failure Propagation**: If Device 1 fails, Devices 2 & 3 can't get grant
+- 🔴 **Fixed Priority**: Closest to CPU = Highest priority (inflexible)
+- 🔴 **Starvation**: Low-priority devices may never get serviced
+
+---
+
+### 📊 Diagram 2: Parallel Priority (Priority Encoder)
+
+> **Simultaneous Request Handling**
+> 
+> ```
+>                    ┌──────────────────┐
+>                    │  Priority        │
+>                    │  Encoder         │
+>                    │  (Interrupt      │
+>                    │   Controller)    │
+>                    └─────┬────────────┘
+>                          │
+>              ┌───────────┴────────────┐
+>              │     Priority Logic     │
+>              │   Selects Highest      │
+>              └───────────┬────────────┘
+>                          │
+>              Interrupt Vector Address
+>                          │
+>                          ▼
+>                    ┌──────────┐
+>                    │   CPU    │
+>                    └──────────┘
+>   
+>   Individual Request Lines:
+>   
+>   IRQ0 ──────►  Priority 0 (Highest - NMI)
+>   IRQ1 ──────►  Priority 1 (Timer)
+>   IRQ2 ──────►  Priority 2 (Keyboard)
+>   IRQ3 ──────►  Priority 3 (Serial)
+>   IRQ4 ──────►  Priority 4 (Disk)
+>   IRQ5 ──────►  Priority 5 (Network)
+>   IRQ6 ──────►  Priority 6 (Audio)
+>   IRQ7 ──────►  Priority 7 (Mouse - Lowest)
+>   
+>   Encoder Output: 3-bit vector (000-111)
+>   CPU uses vector to lookup ISR address
+> ```
+
+**✅ Advantages:**
+- 🟢 **Fast**: Parallel comparison, immediate decision
+- 🟢 **Flexible**: Programmable priorities
+- 🟢 **Reliable**: No chain breakage issue
+- 🟢 **Fair**: Can implement round-robin
+
+---
+
+### 🔄 Flowchart: Complete Interrupt Handling Cycle
+
+```
+┌─────────────────────────────────────┐
+│ START: CPU Executing Program        │
+│ PC = 2000, PSW = 0x03               │
+└──────────────┬──────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 1: Execute Current Instruction  │
+│ (e.g., ADD R1, R2)                   │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+        ┌──────────────┐
+        │  Interrupt   │
+        │   Pending?   │
+        └──┬───────┬───┘
+      NO   │       │   YES
+           │       │
+           │       ▼
+           │ ┌─────────────────────────┐
+           │ │ Step 2: Check Maskable? │
+           │ └──┬──────────────────┬───┘
+           │    │ Masked           │ Enabled
+           │    ▼                  ▼
+           │ [Ignore]     ┌─────────────────┐
+           │              │ Step 3: Finish  │
+           │              │ Current Instr   │
+           │              └────────┬────────┘
+           │                       │
+           │                       ▼
+           │              ┌─────────────────┐
+           │              │ Step 4: SAVE    │
+           │              │ STATE           │
+           │              │ • Push PC       │
+           │              │ • Push PSW      │
+           │              │ Stack: [2001,03]│
+           │              └────────┬────────┘
+           │                       │
+           │                       ▼
+           │              ┌─────────────────┐
+           │              │ Step 5: Disable │
+           │              │ Interrupts (IF=0)│
+           │              └────────┬────────┘
+           │                       │
+           │                       ▼
+           │              ┌─────────────────┐
+           │              │ Step 6: Get     │
+           │              │ Vector Address  │
+           │              │ (e.g., 0x0040)  │
+           │              └────────┬────────┘
+           │                       │
+           │                       ▼
+           │              ┌─────────────────┐
+           │              │ Step 7: Load ISR│
+           │              │ PC ← M[Vector]  │
+           │              │ PC = 0x5000     │
+           │              └────────┬────────┘
+           │                       │
+           │                       ▼
+           │              ┌─────────────────┐
+           │              │ Step 8: Execute │
+           │              │ ISR Code        │
+           │              │ (Handle device) │
+           │              └────────┬────────┘
+           │                       │
+           │                       ▼
+           │              ┌─────────────────┐
+           │              │ Step 9: IRET    │
+           │              │ (Return from    │
+           │              │  Interrupt)     │
+           │              └────────┬────────┘
+           │                       │
+           │                       ▼
+           │              ┌─────────────────┐
+           │              │ Step 10: RESTORE│
+           │              │ STATE           │
+           │              │ • Pop PSW (0x03)│
+           │              │ • Pop PC (2001) │
+           │              │ • Enable IF     │
+           │              └────────┬────────┘
+           │                       │
+           └───────────────────────┘
+                          │
+                          ▼
+           ┌──────────────────────────┐
+           │ Resume Original Program  │
+           │ at PC = 2001             │
+           └──────────────────────────┘
+```
+
+---
+
+### 📊 Priority Resolution Example
+
+**Scenario**: Multiple Simultaneous Interrupts
+
+| Time | Device | IRQ Line | Action | Winner |
+|:----:|:-------|:--------:|:-------|:-------|
+| T₀ | - | - | CPU executing normal code | - |
+| T₁ | Mouse | IRQ7 | Requests interrupt | - |
+| T₁ | Keyboard | IRQ2 | Requests interrupt | - |
+| T₁ | Disk | IRQ4 | Requests interrupt | - |
+| T₂ | Priority Encoder | - | Evaluates: IRQ2 < IRQ4 < IRQ7 | **Keyboard** (IRQ2) |
+| T₃ | CPU | - | Services Keyboard ISR | Keyboard served |
+| T₄ | Priority Encoder | - | Evaluates remaining: IRQ4 < IRQ7 | **Disk** (IRQ4) |
+| T₅ | CPU | - | Services Disk ISR | Disk served |
+| T₆ | Priority Encoder | - | Only IRQ7 left | **Mouse** (IRQ7) |
+| T₇ | CPU | - | Services Mouse ISR | Mouse served |
+
+---
+
+### 🎯 Interrupt Types Table
+
+| Type | Maskable? | Priority | Source | Example |
+|:-----|:---------:|:--------:|:-------|:--------|
+| **NMI** | ❌ No | ⚡ Highest | Hardware | Power failure, Parity error |
+| **Hardware** | ✅ Yes | High | External | Timer, Keyboard, Disk |
+| **Software** | ✅ Yes | Medium | `INT n` | System call, Debug breakpoint |
+| **Exception** | ❌ No | High | CPU | Divide by zero, Page fault |
+
+---
+
+### 💡 Nested Interrupts
+
+> **Higher Priority Can Interrupt Lower Priority ISR**
+> 
+> ```
+> Main Program:
+> ──────────────────────────────────────────────
+>               ▲                      ▲
+>               │                      │
+>         ┌─────┴────┐           ┌────┴─────┐
+>         │ Low-Pri  │           │ Resume   │
+>         │ ISR      │◄──────────┤          │
+>         │ (Mouse)  │     ▲     │          │
+>         └──────────┘     │     └──────────┘
+>                    ┌─────┴────┐
+>                    │ High-Pri │
+>                    │ ISR      │
+>                    │ (Disk)   │
+>                    └──────────┘
+>                    Preempts Mouse ISR!
+> 
+> Timeline:
+> 1. Main program running
+> 2. Mouse interrupt (low priority) → Enter Mouse ISR
+> 3. Disk interrupt (high priority) → Preempt Mouse ISR
+> 4. Execute Disk ISR
+> 5. Return to Mouse ISR
+> 6. Complete Mouse ISR
+> 7. Return to main program
+> ```
+
+---
+
+### 🔍 Vectored vs Non-Vectored Interrupts
+
+**Vectored Interrupt:**
+```
+Device ──► Sends Vector (0x40) ──► CPU
+                                    │
+                                    ▼
+                     CPU: PC ← M[0x40] (ISR address)
+                     Direct jump to ISR! ✅
+```
+
+**Non-Vectored Interrupt:**
+```
+Device ──► Asserts IRQ line ──► CPU
+                                 │
+                                 ▼
+                   CPU: PC ← Fixed Address (e.g., 0x0008)
+                        │
+                        ▼
+                   Polling routine:
+                   Check Device 1? No
+                   Check Device 2? No
+                   Check Device 3? Yes! ✅
+                   
+                   Jump to Device 3 ISR
+                   (Slower - requires polling)
+```
 
 ## 7. Working / Operation
 **Scenario:** Disk Drive Interrupt

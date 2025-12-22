@@ -47,16 +47,108 @@ How does the CPU send data to a specific printer? It uses an address. There are 
 | **Control Register** | A register in the I/O interface where the CPU writes commands (e.g., "Start Printing"). |
 | **Status Register** | A register where the CPU reads the device state (e.g., "Paper Jam", "Ready"). |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**TABLE: Memory-Mapped vs. Isolated I/O**
-| Feature | Memory-Mapped I/O | Isolated I/O |
-| :--- | :--- | :--- |
-| **Address Space** | Shared (RAM + I/O) | Separate (RAM space & I/O space) |
-| **Instructions** | `MOV`, `ADD`, `LOAD` | `IN`, `OUT` |
-| **Control Lines** | One set (Read/Write) | Two sets (Mem Read/Write + IO Read/Write) |
-| **Hardware** | Simpler decoding | Complex decoding |
-| **Efficiency** | Flexible but burns addresses | Efficient use of address space |
+### 📊 Comparison Table: Memory-Mapped vs Isolated I/O
+
+| Feature | 🔵 Memory-Mapped I/O | 🟢 Isolated I/O |
+|:--------|:---------------------|:----------------|
+| **Address Space** | Shared (RAM + I/O unified) | Separate (Distinct spaces) |
+| **Instructions** | Standard (`MOV`, `LOAD`, `STORE`) | Special (`IN`, `OUT`) |
+| **Control Lines** | Single set (Memory R/W) | Dual set (Mem R/W + IO R/W) |
+| **Hardware Complexity** | ⭐ Simpler decoding | ⭐⭐ Complex decoding |
+| **Memory Address Usage** | ⚠️ Uses address space | ✅ Preserves memory space |
+| **Flexibility** | ✅ All memory instructions work | ❌ Limited to IO instructions |
+| **Speed** | Same as memory access | May be optimized |
+| **Protection** | Standard memory protection | Separate IO protection |
+| **Example CPUs** | ARM, PowerPC, MIPS | Intel x86, 8051 |
+
+---
+
+### 📊 Diagram: Memory-Mapped I/O Architecture
+
+> **Unified Address Space**
+> 
+> ```
+>   Address Space (16-bit):
+>   
+>   0x0000  ┌────────────────┐
+>           │                │
+>           │   RAM          │
+>           │   (Main        │
+>           │   Memory)      │
+>           │                │
+>   0xF000  ├────────────────┤ ◄── I/O starts here
+>           │ UART (Serial)  │  0xF000-0xF00F
+>           ├────────────────┤
+>           │ Timer          │  0xF010-0xF01F
+>           ├────────────────┤
+>           │ GPIO (Pins)    │  0xF020-0xF02F
+>           ├────────────────┤
+>           │ ADC            │  0xF030-0xF03F
+>   0xFFFF  └────────────────┘
+>   
+>   CPU sees single address space!
+>   Writing to 0xF000 = Writing to UART
+>   
+>   Example Code:
+>   MOV 0xF000, #'A'   ; Send 'A' to UART
+>   LOAD R1, 0xF010    ; Read Timer value
+> ```
+
+---
+
+### 📊 Diagram: Isolated I/O Architecture
+
+> **Separate Address Spaces**
+> 
+> ```
+>   Memory Address Space:        I/O Address Space:
+>   
+>   0x0000  ┌───────────┐       0x00  ┌────────────┐
+>           │           │             │ UART       │
+>           │   RAM     │             ├────────────┤
+>           │   64KB    │       0x01  │ Timer      │
+>           │           │             ├────────────┤
+>           │           │       0x02  │ GPIO       │
+>   0xFFFF  └───────────┘             ├────────────┤
+>                               0x03  │ ADC        │
+>                                     └────────────┘
+>   
+>   Same address can exist in BOTH spaces!
+>   Address 0x10 in Memory ≠ Port 0x10 in I/O
+>   
+>   Example Code:
+>   IN AL, 0x10     ; Read from I/O port 0x10
+>   MOV [0x10], AL  ; Write to memory address 0x10
+>   OUT 0x10, AL    ; Write to I/O port 0x10
+> ```
+
+---
+
+### 🔄 Device Categories Diagram
+
+> **Classification by Function**
+> 
+> ```
+>   ┌────────────────── I/O DEVICES ──────────────────┐
+>   │                                                  │
+>   ├──────────────┬──────────────┬──────────────────┤
+>   │              │              │                  │
+>   ▼              ▼              ▼                  ▼
+> INPUT         OUTPUT          STORAGE         COMMUNICATION
+> 
+> ⌨️ Keyboard     🖥️ Monitor      💾 HDD           🌐 Network Card
+> 🖱️ Mouse        🖨️ Printer      💿 SSD           📡 Wi-Fi Module
+> 🎤 Microphone   🔊 Speaker      💽 USB Flash     🔌 Serial Port
+> 📷 Camera       💡 LED          📀 Optical       📶 Bluetooth
+> 🕹️ Joystick     🖼️ Display      ☁️ Cloud          🔗 Ethernet
+> 
+>   Characteristics:
+>   • Speed varies (KB/s to GB/s)
+>   • Data format varies (bit, byte, block)
+>   • Operating mode (synchronous/asynchronous)
+> ```
 
 **DIAGRAM DESCRIPTION: Connection Structure**
 *   **Bus:** Draw Address, Data, and Control buses horizontally.
