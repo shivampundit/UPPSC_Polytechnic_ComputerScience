@@ -140,3 +140,12 @@ D. A is false, but R is true.
 **Explanation:**  
 Standard paging requires an extra memory access to read the Page Table before accessing the actual data (doubling access time). The **TLB** caches these translations. If the page is in the TLB (Hit), the translation is instant, restoring performance (R explains A) [web:298].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 12 MCQs](Chapter_12_Control_Unit.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 14 MCQs ➡️](Chapter_14_IO_Devices.md)
+
+</div>

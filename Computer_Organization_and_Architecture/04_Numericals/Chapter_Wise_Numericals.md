@@ -60,3 +60,12 @@
 
 **Level: Exam-Style**
 4. A processor has 50 instructions. The micro-operation sequence length varies from 5 to 20 micro-instructions. What is the minimum size of the Control Memory (in words) to accommodate all instructions?
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Formula Sheet](Formula_Sheet.md) | [🏠 Table of Contents](../README.md) | [Next: Solved Numerical Problems ➡️](Solved_Numerical_Problems.md)
+
+</div>

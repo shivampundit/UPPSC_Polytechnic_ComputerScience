@@ -175,3 +175,12 @@ Modern Serial (PCIe 5.0 x16):
 
 ## 11. Summary
 Data travels either in a group (**Parallel**) for short internal speed or one-by-one (**Serial**) for external reliability. The flow can be one-way (**Simplex**), taking turns (**Half-Duplex**), or two-way simultaneous (**Full-Duplex**).
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 17: Exceptions](../Module_04_IO_and_Interrupts/Chapter_17_Exceptions.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 19: Synchronous Communication ➡️](Chapter_19_Synchronous_Communication.md)
+
+</div>

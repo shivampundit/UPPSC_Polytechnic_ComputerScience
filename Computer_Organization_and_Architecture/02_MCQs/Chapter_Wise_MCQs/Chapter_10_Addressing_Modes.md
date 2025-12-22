@@ -145,3 +145,12 @@ D. A is false, but R is true.
 **Explanation:**  
 Since the operand is embedded within the instruction bytes, when the CPU fetches the instruction, it gets the operand "for free" in the same cycle (or fetch block). There is no need to initiate a separate read cycle to the data memory segment, making it the fastest method (R explains A).  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 09 MCQs](Chapter_09_Stack_Organization.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 11 MCQs ➡️](Chapter_11_ALU.md)
+
+</div>

@@ -409,3 +409,12 @@ LOOP:
 
 ## 11. Summary
 Addressing modes determine how the CPU locates data. Simple modes (**Immediate**, **Direct**) are easy but rigid. Advanced modes (**Indirect**, **Indexed**, **Relative**) allow complex data structures (arrays, pointers) and relocatable code but require **Effective Address** calculation.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 09: Stack Organization](Chapter_09_Stack_Organization.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 11: ALU ➡️](../Module_03_CPU_Internal_Units/Chapter_11_ALU.md)
+
+</div>

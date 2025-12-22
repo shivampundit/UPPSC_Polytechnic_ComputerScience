@@ -90,3 +90,12 @@ Since there is no clock wire, the data line must carry synchronization info.
 
 ## 11. Summary
 Asynchronous communication uses **Start and Stop bits** to frame data bytes, allowing devices with independent clocks to communicate. It is simple and requires fewer wires (only Transmit, Receive, Ground) but is less efficient than synchronous methods due to overhead.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 19: Synchronous Communication](Chapter_19_Synchronous_Communication.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 21: Standard Communication Interfaces ➡️](Chapter_21_Standard_Communication_Interfaces.md)
+
+</div>

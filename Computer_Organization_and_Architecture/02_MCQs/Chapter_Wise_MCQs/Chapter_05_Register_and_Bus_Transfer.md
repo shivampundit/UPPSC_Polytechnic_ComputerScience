@@ -158,3 +158,12 @@ D. 1-R, 2-Q, 3-P
 *   `R2 ← R2 + 1` is an Increment (R).
 *   `R1 ← R2, R2 ← R1` (simultaneous) denotes a Swap/Exchange (P).
 **Difficulty Level:** Medium
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 04 MCQs](Chapter_04_Bus_Arbitration.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 06 MCQs ➡️](Chapter_06_Memory_Transfer.md)
+
+</div>

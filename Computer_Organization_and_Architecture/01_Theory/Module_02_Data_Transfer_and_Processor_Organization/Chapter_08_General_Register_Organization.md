@@ -311,3 +311,12 @@ Control Word Size = SELA bits + SELB bits + SELD bits + OPR bits
 
 ## 11. Summary
 General Register Organization is managed by a **Control Word** that simultaneously configures the source MUXes, the ALU function, and the destination Decoder, allowing complex arithmetic operations in a single clock cycle.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 07: Processor Organization](Chapter_07_Processor_Organization.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 09: Stack Organization ➡️](Chapter_09_Stack_Organization.md)
+
+</div>

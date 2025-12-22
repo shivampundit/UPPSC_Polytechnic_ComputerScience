@@ -31,3 +31,12 @@ The following table correlates the **Official Syllabus** items to the **Reposito
 *   **Status:** 100% Coverage.
 *   **Additional Context:** The "Memory" topic in the syllabus is broad. In this course, we cover it primarily from the perspective of organization (Hierarchy, Cache, Virtual Memory) in Chapter 13, aligning with standard competitive exam patterns [web:4][web:8].
 *   **Flow:** The syllabus follows a bottom-up approach (Basic Units → Data Flow → Processor Design → I/O), which is preserved in the module structure.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Course Overview](01_Course_Overview.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 01: Functional Units ➡️](Module_01_Functional_Units_and_Buses/Chapter_01_Functional_Units.md)
+
+</div>

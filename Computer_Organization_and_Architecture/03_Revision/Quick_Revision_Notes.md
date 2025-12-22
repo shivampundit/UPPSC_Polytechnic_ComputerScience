@@ -72,3 +72,12 @@
     *   *RS-232:* Serial, voltage levels (Logic 0 = +V, Logic 1 = -V). Point-to-point.
     *   *USB:* Serial, Tiered Star, Polled by Host, Differential signaling.
     *   *IEEE 1394 (FireWire):* Isochronous (Real-time video), Peer-to-peer.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Tables Summary ➡️](Tables_Summary.md)
+
+</div>

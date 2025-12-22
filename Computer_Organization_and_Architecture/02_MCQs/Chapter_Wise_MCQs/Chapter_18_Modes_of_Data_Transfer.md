@@ -141,3 +141,12 @@ D. A is false, but R is true.
 **Explanation:**  
 USB is a **host-controlled** bus. The host controller polls each device (asks if it has data) according to a schedule. This strict control prevents collisions and allows the host to reserve specific time slots (bandwidth) for isochronous transfers (audio/video), guaranteeing quality of service (R explains A) [web:378][web:384].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 17 MCQs](Chapter_17_Exceptions.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 19 MCQs ➡️](Chapter_19_Synchronous_Communication.md)
+
+</div>

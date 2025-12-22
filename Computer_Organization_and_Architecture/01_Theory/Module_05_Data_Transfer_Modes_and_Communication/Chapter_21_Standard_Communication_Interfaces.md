@@ -79,3 +79,12 @@ Standards ensure that a mouse from Company A works with a computer from Company 
 
 ## 11. Summary
 **RS-232** is the legacy standard for simple serial links. **USB** dominates external peripherals with high speed and power. **I2C** and **SPI** are essential for internal chip-to-chip communication in embedded systems.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 20: Asynchronous Communication](Chapter_20_Asynchronous_Communication.md) | [🏠 Table of Contents](../../README.md) | Next: *None* ➡️
+
+</div>

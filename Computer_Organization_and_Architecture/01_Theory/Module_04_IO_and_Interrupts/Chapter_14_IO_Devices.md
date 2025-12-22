@@ -181,3 +181,12 @@ How does the CPU send data to a specific printer? It uses an address. There are 
 
 ## 11. Summary
 I/O devices connect via **Interfaces** to bridge the speed/format gap. **Memory-Mapped I/O** unifies communication under standard memory instructions, while **Isolated I/O** keeps them separate using specialized `IN`/`OUT` commands.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 13: Memory Organization](../Module_03_CPU_Internal_Units/Chapter_13_Memory_Organization.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 15: Interfaces and Ports ➡️](Chapter_15_Interfaces_and_Ports.md)
+
+</div>

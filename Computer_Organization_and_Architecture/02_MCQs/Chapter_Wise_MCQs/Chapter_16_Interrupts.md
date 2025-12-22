@@ -139,3 +139,12 @@ D. A is false, but R is true.
 **Explanation:**  
 When an interrupt occurs, the hardware automatically pushes flags (PSW) to preserve the processor status (Zero, Carry, etc.) because the ISR might change them. A standard function call (`CALL`) assumes the software will manage flags if needed. Therefore, `RTI` must restore the full hardware context (R explains A) [web:347][web:351].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 15 MCQs](Chapter_15_Interfaces_and_Ports.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 17 MCQs ➡️](Chapter_17_Exceptions.md)
+
+</div>

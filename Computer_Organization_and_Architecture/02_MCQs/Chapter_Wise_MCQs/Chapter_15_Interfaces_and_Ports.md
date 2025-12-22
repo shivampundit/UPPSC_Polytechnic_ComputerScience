@@ -142,3 +142,12 @@ D. A is false, but R is true.
 **Explanation:**  
 The essence of the handshake is confirmation. The Sequence is: Source puts Data $\rightarrow$ Asserts Valid $\rightarrow$ Destination reads $\rightarrow$ Asserts Ack $\rightarrow$ Source removes Data. If the Source removed data *before* the Ack, the Destination might latch garbage (R explains A) [web:329][web:333].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 14 MCQs](Chapter_14_IO_Devices.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 16 MCQs ➡️](Chapter_16_Interrupts.md)
+
+</div>

@@ -192,3 +192,12 @@ For a Read operation:
 2. The CPU issues a Read control signal.
 3. The Memory responds by placing the data found at that address onto the data bus, which is then latched into the MDR.
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Chapter 02 MCQs ➡️](Chapter_02_System_Interconnections.md)
+
+</div>

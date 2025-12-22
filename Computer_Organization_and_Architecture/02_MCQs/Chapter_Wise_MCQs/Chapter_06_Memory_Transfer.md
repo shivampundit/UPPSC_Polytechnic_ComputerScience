@@ -149,3 +149,12 @@ D. A is false, but R is true.
 **Explanation:**  
 The internal clock of the CPU is much faster than the Memory. If the CPU placed an address on the bus directly from an internal dynamic register, it might change before the memory has time to latch it. MAR and MDR act as **buffers/latches** that hold the signals stable for the duration of the memory cycle (R explains A).  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 05 MCQs](Chapter_05_Register_and_Bus_Transfer.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 07 MCQs ➡️](Chapter_07_Processor_Organization.md)
+
+</div>

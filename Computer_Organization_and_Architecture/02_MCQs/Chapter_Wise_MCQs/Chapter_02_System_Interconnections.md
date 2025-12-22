@@ -153,3 +153,12 @@ D. A is false, but R is true.
 **Explanation:**  
 Both statements are false. Daisy Chaining is the *least* reliable method because the grant signal is passed serially. If Device 1 fails (breaks the circuit), Device 2 and Device 3 will never receive the grant signal, causing a partial system failure.  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 01 MCQs](Chapter_01_Functional_Units.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 03 MCQs ➡️](Chapter_03_Buses_and_Bus_Architecture.md)
+
+</div>

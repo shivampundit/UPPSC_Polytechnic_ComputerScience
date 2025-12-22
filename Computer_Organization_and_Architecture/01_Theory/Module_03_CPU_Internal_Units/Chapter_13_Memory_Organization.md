@@ -375,3 +375,12 @@ Miss Penalty = RAM_Access_Time + Cache_Update_Time
 
 ## 11. Summary
 Memory is organized in a hierarchy to optimize speed and cost. **Cache Memory** bridges the gap between CPU and RAM. **Set-Associative Mapping** is the standard industry approach, offering an optimal trade-off between hardware complexity and hit rate.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 12: Control Unit](Chapter_12_Control_Unit.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 14: IO Devices ➡️](../Module_04_IO_and_Interrupts/Chapter_14_IO_Devices.md)
+
+</div>

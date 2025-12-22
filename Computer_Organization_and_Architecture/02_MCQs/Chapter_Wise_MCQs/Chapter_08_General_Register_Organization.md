@@ -138,3 +138,12 @@ D. A is false, but R is true.
 **Explanation:**  
 The result on the output bus is physically connected to the inputs of *all* registers. However, we want to update only *one*. The Decoder takes the `SELD` bits and activates the `Load` signal for only the selected register, enabling it to latch the data while others ignore it.  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 07 MCQs](Chapter_07_Processor_Organization.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 09 MCQs ➡️](Chapter_09_Stack_Organization.md)
+
+</div>

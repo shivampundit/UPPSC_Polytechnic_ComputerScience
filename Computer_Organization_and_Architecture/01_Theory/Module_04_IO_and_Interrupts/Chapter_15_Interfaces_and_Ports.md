@@ -282,3 +282,12 @@ Network Ports:
 
 ## 11. Summary
 Data transfer evolves from **Polling** (CPU waits), to **Interrupts** (CPU notified), to **DMA** (CPU bypassed). Protocols like **Handshaking** ensure these transfers are reliable by confirming receipt of data.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 14: IO Devices](Chapter_14_IO_Devices.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 16: Interrupts ➡️](Chapter_16_Interrupts.md)
+
+</div>

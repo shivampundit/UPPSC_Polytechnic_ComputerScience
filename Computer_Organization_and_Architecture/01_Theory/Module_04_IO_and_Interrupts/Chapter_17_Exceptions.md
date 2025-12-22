@@ -106,3 +106,12 @@ Similar to interrupts, but synchronous to the instruction clock.
 
 ## 11. Summary
 **Exceptions** are synchronous internal events handling errors (Faults) or system calls (Traps). Unlike hardware interrupts, they often require the CPU to either kill the process or fix the condition (like loading memory) and retry the instruction.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 16: Interrupts](Chapter_16_Interrupts.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 18: Modes of Data Transfer ➡️](../Module_05_Data_Transfer_Modes_and_Communication/Chapter_18_Modes_of_Data_Transfer.md)
+
+</div>

@@ -139,3 +139,12 @@ D. A is false, but R is true.
 **Explanation:**  
 The defining characteristic of a **Fault** is that the system state is restored to *before* the instruction executed so it can be retried (since the instruction failed to fetch data). A **Trap** (like a debugger breakpoint) implies the instruction finished successfully (or was intended to stop), so execution continues forward (R explains A) [web:358][web:360].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 16 MCQs](Chapter_16_Interrupts.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 18 MCQs ➡️](Chapter_18_Modes_of_Data_Transfer.md)
+
+</div>
