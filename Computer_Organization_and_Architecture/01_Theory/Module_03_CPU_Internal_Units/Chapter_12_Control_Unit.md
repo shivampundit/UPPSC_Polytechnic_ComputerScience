@@ -347,3 +347,12 @@ Width: ~11 bits (decoded internally)
 
 ## 11. Summary
 The Control Unit decodes instructions to drive the hardware. **Hardwired** units use fast, fixed logic (RISC). **Microprogrammed** units use flexible, stored micro-code (CISC), trading speed for ease of design and complex instruction support.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 11: ALU](Chapter_11_ALU.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 13: Memory Organization ➡️](Chapter_13_Memory_Organization.md)
+
+</div>

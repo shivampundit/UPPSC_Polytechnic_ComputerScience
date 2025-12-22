@@ -293,3 +293,12 @@ Control_Signal: Destination ← Source
 
 ## 11. Summary
 Data moves between registers using a **Common Bus**. The bus source is selected using **Multiplexers** (logical selection) or **Three-State Buffers** (electrical isolation). RTL notation (`Dest ← Src`) precisely describes these movements.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 04: Bus Arbitration](../Module_01_Functional_Units_and_Buses/Chapter_04_Bus_Arbitration.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 06: Memory Transfer ➡️](Chapter_06_Memory_Transfer.md)
+
+</div>

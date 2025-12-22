@@ -64,3 +64,12 @@ For deep diving into specific topics, the following standard texts are reference
 
 ## 9. Summary
 This course guides the learner from the basic interconnections of wires (buses) to the complex orchestration of interrupts and data transfer modes. By the end, a student should be able to visualize exactly what happens inside a chip when they write `int a = b + c;`.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+⬅️ Previous: *None* | [🏠 Table of Contents](../../README.md) | [Next: Syllabus Mapping ➡️](02_Syllabus_Mapping.md)
+
+</div>

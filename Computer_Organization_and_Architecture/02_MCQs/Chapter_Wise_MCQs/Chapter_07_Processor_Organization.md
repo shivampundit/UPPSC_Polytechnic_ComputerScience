@@ -139,3 +139,12 @@ D. A is false, but R is true.
 **Explanation:**  
 In a 3-bus organization (for example), Bus A and Bus B can feed the ALU from registers, while the Instruction Fetch unit uses a separate path (or a previous cycle's buffer) to interact with memory. This parallelism reduces the number of cycles per instruction (CPI) compared to single-bus execution (R explains A) [web:207].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 06 MCQs](Chapter_06_Memory_Transfer.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 08 MCQs ➡️](Chapter_08_General_Register_Organization.md)
+
+</div>

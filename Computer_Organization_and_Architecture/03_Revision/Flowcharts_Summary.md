@@ -56,3 +56,12 @@
 [Enable Interrupts]
    ↓
 [Return to Main Program]
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Tables Summary](Tables_Summary.md) | [🏠 Table of Contents](../README.md) | [Next: Diagram Descriptions Summary ➡️](Diagram_Descriptions_Summary.md)
+
+</div>

@@ -179,3 +179,12 @@ Construct a 4K $\times$ 16 memory using 1K $\times$ 8 RAM chips. How many chips 
 *   **Total Chips:** 8.
 *   **Arrangement:** 4 rows (banks) of 2 chips each.
 *   **Decoder:** A 2-to-4 decoder is needed to select one of the 4 rows (using the top 2 address bits).
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter-Wise Numericals](Chapter_Wise_Numericals.md) | [🏠 Table of Contents](../README.md) | [Next: Tricks, Tips and Common Mistakes ➡️](Tricks_Tips_and_Common_Mistakes.md)
+
+</div>

@@ -139,3 +139,12 @@ D. A is false, but R is true.
 **Explanation:**  
 Without a shared clock wire, the receiver restarts its timing on the Start Bit edge. It must blindly estimate where the subsequent bits are based on its own baud rate setting. If the sender is slightly faster/slower, the error accumulates with each bit. By the 8th or 10th bit (Stop bit), the drift must remain less than half a bit width to avoid a Framing Error (R explains A) [web:407][web:414].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 19 MCQs](Chapter_19_Synchronous_Communication.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 21 MCQs ➡️](Chapter_21_Standard_Communication_Interfaces.md)
+
+</div>

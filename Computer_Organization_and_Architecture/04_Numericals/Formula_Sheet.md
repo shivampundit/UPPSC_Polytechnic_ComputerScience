@@ -142,3 +142,12 @@ $\text{Bits Needed} = \lceil \log_2(\text{Number of Micro-operations}) \rceil$
 ### Control Memory Size
 **Formula:**  
 $\text{Size} = 2^{\text{Address Bits}} \times \text{Control Word Width}$
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Chapter-Wise Numericals ➡️](Chapter_Wise_Numericals.md)
+
+</div>

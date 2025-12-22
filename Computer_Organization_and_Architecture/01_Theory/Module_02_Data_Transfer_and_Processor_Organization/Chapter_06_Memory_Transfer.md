@@ -329,3 +329,12 @@ State    [IDLE][ADDR][WAIT][READ][IDLE]
 
 ## 11. Summary
 Memory transfer relies on the **Address Register (AR)** to point to the location and the **Data Register (DR)** to hold the value. The two fundamental operations are **Read** (`DR ← M[AR]`) and **Write** (`M[AR] ← DR`).
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 05: Register and Bus Transfer](Chapter_05_Register_and_Bus_Transfer.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 07: Processor Organization ➡️](Chapter_07_Processor_Organization.md)
+
+</div>

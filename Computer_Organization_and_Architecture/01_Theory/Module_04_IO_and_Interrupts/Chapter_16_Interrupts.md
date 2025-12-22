@@ -352,3 +352,12 @@ Device ──► Asserts IRQ line ──► CPU
 
 ## 11. Summary
 Interrupts allow asynchronous hardware events to pause the synchronous CPU. Handling involves **Saving State**, executing the **ISR**, and **Restoring State**. Priority mechanisms like **Daisy Chaining** ensure the most critical events are handled first.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 15: Interfaces and Ports](Chapter_15_Interfaces_and_Ports.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 17: Exceptions ➡️](Chapter_17_Exceptions.md)
+
+</div>

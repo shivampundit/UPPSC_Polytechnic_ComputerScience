@@ -85,3 +85,12 @@ In synchronous communication, the Sender and Receiver move to the same beat.
 
 ## 11. Summary
 Synchronous communication relies on a **Common Clock** to synchronize data transfer. It is efficient for large blocks of data and is the standard for high-speed internal communication (SPI, I2C, RAM).
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 18: Modes of Data Transfer](Chapter_18_Modes_of_Data_Transfer.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 20: Asynchronous Communication ➡️](Chapter_20_Asynchronous_Communication.md)
+
+</div>

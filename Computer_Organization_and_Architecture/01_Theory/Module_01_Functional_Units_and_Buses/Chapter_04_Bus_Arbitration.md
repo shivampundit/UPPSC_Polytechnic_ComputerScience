@@ -296,3 +296,12 @@ graph TD
 
 ## 11. Summary
 Bus Arbitration prevents data collisions. **Daisy Chaining** is cheap but fragile and unfair. **Polling** is flexible but slow. **Independent Request** is fast but expensive. The choice depends on the system's cost/performance constraints.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 03: Buses and Bus Architecture](Chapter_03_Buses_and_Bus_Architecture.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 05: Register and Bus Transfer ➡️](../Module_02_Data_Transfer_and_Processor_Organization/Chapter_05_Register_and_Bus_Transfer.md)
+
+</div>

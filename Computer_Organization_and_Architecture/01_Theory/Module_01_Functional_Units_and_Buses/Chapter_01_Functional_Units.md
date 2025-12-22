@@ -141,3 +141,12 @@ graph LR
 
 ## 11. Summary
 The computer consists of Input, Output, Memory, ALU, and Control Unit. The CPU (ALU + CU) processes data retrieved from Memory, while I/O units handle external communication.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Syllabus Mapping](../02_Syllabus_Mapping.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 02: System Interconnections ➡️](Chapter_02_System_Interconnections.md)
+
+</div>

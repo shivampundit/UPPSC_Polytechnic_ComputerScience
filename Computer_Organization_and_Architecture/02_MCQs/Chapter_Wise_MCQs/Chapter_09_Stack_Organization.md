@@ -141,3 +141,12 @@ D. A is false, but R is true.
 **Explanation:**  
 Standard infix notation `(A + B) * C` requires complex parsing logic to handle precedence and brackets. RPN `A B + C *` represents the execution order linearly. A computer can evaluate it in a single pass using a simple stack, making it highly efficient for compilers (R explains A) [web:224][web:236].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 08 MCQs](Chapter_08_General_Register_Organization.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 10 MCQs ➡️](Chapter_10_Addressing_Modes.md)
+
+</div>

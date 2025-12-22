@@ -113,3 +113,12 @@ When the CPU needs to read from Memory:
 
 ## 11. Summary
 System interconnections are the physical wiring schemes that link functional units. The **Bus Structure** is the most common method, providing a shared highway for data, reducing complexity but introducing the need for management (arbitration).
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 01: Functional Units](Chapter_01_Functional_Units.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 03: Buses and Bus Architecture ➡️](Chapter_03_Buses_and_Bus_Architecture.md)
+
+</div>

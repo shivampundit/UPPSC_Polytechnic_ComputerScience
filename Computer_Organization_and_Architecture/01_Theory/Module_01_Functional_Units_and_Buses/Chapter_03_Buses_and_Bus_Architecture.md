@@ -195,3 +195,12 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 
 ## 11. Summary
 A Bus is composed of Data, Address, and Control lines. Modern computers use **Multiple Bus Architectures** to isolate fast memory traffic from slow I/O traffic, solving the bottleneck of the Single Bus design.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 02: System Interconnections](Chapter_02_System_Interconnections.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 04: Bus Arbitration ➡️](Chapter_04_Bus_Arbitration.md)
+
+</div>

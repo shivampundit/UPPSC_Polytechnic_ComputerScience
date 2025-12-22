@@ -230,3 +230,12 @@ For `R1 ← R2 + R3`:
 
 ## 11. Summary
 Processor Organization determines how the CPU handles data. While early systems used a single **Accumulator**, modern systems rely on **General Register Organization** for speed, using a Register File, MUXes for reading, and a Decoder for writing.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 06: Memory Transfer](Chapter_06_Memory_Transfer.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 08: General Register Organization ➡️](Chapter_08_General_Register_Organization.md)
+
+</div>

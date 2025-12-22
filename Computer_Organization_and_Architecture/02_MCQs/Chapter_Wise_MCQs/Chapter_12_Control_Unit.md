@@ -143,3 +143,12 @@ D. A is false, but R is true.
 **Explanation:**  
 Horizontal words are very wide (e.g., 100+ bits) because they don't use encoding. Even though they might use fewer *lines* of code (due to parallelism), the sheer width ($Width \times Depth$) often results in a larger total ROM size in bits compared to the compact Vertical format (R explains A) [web:282][web:289].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 11 MCQs](Chapter_11_ALU.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 13 MCQs ➡️](Chapter_13_Memory_Organization.md)
+
+</div>

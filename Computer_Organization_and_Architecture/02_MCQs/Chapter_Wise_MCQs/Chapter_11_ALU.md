@@ -145,3 +145,12 @@ D. A is false, but R is true.
 **Explanation:**  
 Software multiplication involves a loop executing `ADD` and `SHIFT` instructions repeatedly, taking many clock cycles. A hardware multiplier (combinational or array multiplier) implements this logic in silicon gates, allowing the product to be calculated in just one or a few clock cycles (R explains A) [web:265].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 10 MCQs](Chapter_10_Addressing_Modes.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 12 MCQs ➡️](Chapter_12_Control_Unit.md)
+
+</div>

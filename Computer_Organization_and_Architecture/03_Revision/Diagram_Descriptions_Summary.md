@@ -27,3 +27,12 @@
 *   **Key Register (K):** Mask to select specific bits for comparison.
 *   **Match Logic:** Hardware comparison logic in *every* memory cell.
 *   **Output:** Returns "Match" signal if data is found, often identifying the address.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Flowcharts Summary](Flowcharts_Summary.md) | [🏠 Table of Contents](../README.md) | Next: *None* ➡️
+
+</div>

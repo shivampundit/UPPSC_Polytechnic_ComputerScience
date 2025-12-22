@@ -341,3 +341,12 @@ Memory Stack:    SP > Stack_Limit_Address
 
 ## 11. Summary
 Stacks (LIFO) are critical for nested subroutine calls and expression evaluation. They can be built using fast dedicated **registers** or flexible **memory** regions. The **SP** (Stack Pointer) is the key register managing access.
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 08: General Register Organization](Chapter_08_General_Register_Organization.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 10: Addressing Modes ➡️](Chapter_10_Addressing_Modes.md)
+
+</div>

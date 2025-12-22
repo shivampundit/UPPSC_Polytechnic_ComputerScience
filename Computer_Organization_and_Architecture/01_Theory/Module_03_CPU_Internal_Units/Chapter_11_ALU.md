@@ -388,3 +388,12 @@ Carry Select:    ██████                (6-8 gate delays)
 
 ## 11. Summary
 The ALU combines arithmetic circuits (Adders) and logic gates behind a Multiplexer. Driven by control signals, it processes binary data and updates status flags used for decision-making (branching).
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 10: Addressing Modes](../Module_02_Data_Transfer_and_Processor_Organization/Chapter_10_Addressing_Modes.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 12: Control Unit ➡️](Chapter_12_Control_Unit.md)
+
+</div>

@@ -142,3 +142,12 @@ D. A is false, but R is true.
 **Explanation:**  
 In synchronous links, the bit stream is continuous. If the line goes quiet (no transitions), the receiver's recovered clock might drift out of phase. By sending continuous "Idle" patterns (like `01111110` flags or SYN characters) during gaps, the link maintains active transitions, keeping the clocks synchronized (R explains A) [web:391][web:402].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 18 MCQs](Chapter_18_Modes_of_Data_Transfer.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 20 MCQs ➡️](Chapter_20_Asynchronous_Communication.md)
+
+</div>

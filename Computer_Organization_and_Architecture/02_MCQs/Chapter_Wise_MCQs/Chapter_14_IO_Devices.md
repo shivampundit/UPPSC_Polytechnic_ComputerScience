@@ -142,3 +142,12 @@ D. A is false, but R is true.
 *   **Assertion is False:** Isolated I/O is not inherently faster; in fact, the specialized instructions might take longer than simple memory moves.
 *   **Reason is False:** Isolated I/O typically shares the *same* physical data and address buses as memory; it just uses a different *control signal* (IO/M) to distinguish the address space. It rarely has a physically separate bus [web:323][web:80].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 13 MCQs](Chapter_13_Memory_Organization.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 15 MCQs ➡️](Chapter_15_Interfaces_and_Ports.md)
+
+</div>

@@ -141,3 +141,12 @@ D. A is false, but R is true.
 **Explanation:**  
 A typical system might have 4GB ($2^{32}$) locations, requiring a 32-bit Address Bus. However, each location holds only 1 byte (8 bits) or 1 word (32/64 bits). Since $N$ (Address bits) scales logarithmically with Capacity, while Data width is fixed by architecture, Address buses are often sufficient to cover the huge capacity (R explains A).  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 02 MCQs](Chapter_02_System_Interconnections.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 04 MCQs ➡️](Chapter_04_Bus_Arbitration.md)
+
+</div>

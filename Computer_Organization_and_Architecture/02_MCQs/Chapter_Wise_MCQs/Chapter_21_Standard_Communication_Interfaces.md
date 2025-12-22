@@ -139,3 +139,12 @@ D. A is false, but R is true.
 *   **Assertion (A) is True:** PCIe is the standard expansion bus.
 *   **Reason (R) is False:** PCIe uses a **Serial** point-to-point topology (lanes), not parallel. It achieves higher speed by using differential signaling at very high frequencies (GHz), avoiding the clock skew problems of the parallel PCI bus [web:429].  
 **Difficulty Level:** Hard
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter 20 MCQs](Chapter_20_Asynchronous_Communication.md) | [🏠 Table of Contents](../README.md) | Next: *None* ➡️
+
+</div>
