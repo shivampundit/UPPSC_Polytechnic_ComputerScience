@@ -49,18 +49,76 @@ The five independent functional units are:
 | **Word** | The number of bits the CPU can process in one go (e.g., 32-bit, 64-bit). |
 | **I/O Subsystem** | The collective term for Input and Output units and their interface logic. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**DIAGRAM DESCRIPTION: Von Neumann Architecture**
-*   **Center Block:** **CPU**. Inside it, draw two smaller blocks: **Control Unit** and **ALU**.
-*   **Right Block:** **Memory Unit**.
-*   **Left Blocks:** **Input Unit** (feeding into CPU) and **Output Unit** (receiving from CPU).
-*   **Arrows:**
-    *   Data flows: Input → CPU ↔ Memory → Output.
-    *   Control signals (Dashed lines): Control Unit → All other units.
+### 📊 Diagram 1: Von Neumann Architecture
 
-**FLOWCHART: Instruction Execution Loop**
-Fetch Instruction from Memory → Decode in Control Unit → Execute in ALU → Store Result in Memory/Register
+> **System Architecture Overview**
+> 
+> ```
+> ┌─────────────┐          ┌─────────────────┐          ┌─────────────┐
+> │   INPUT     │          │      CPU        │          │   MEMORY    │
+> │    UNIT     │─────────▶│  ┌──────────┐   │◀────────▶│    UNIT     │
+> │             │          │  │ Control  │   │          │             │
+> │  (Keyboard, │          │  │   Unit   │   │          │  (RAM/ROM)  │
+> │   Mouse)    │          │  └──────────┘   │          │             │
+> └─────────────┘          │  ┌──────────┐   │          └─────────────┘
+>                          │  │   ALU    │   │                 │
+> ┌─────────────┐          │  └──────────┘   │                 │
+> │   OUTPUT    │          └─────────────────┘                 │
+> │    UNIT     │◀─────────────────┘                           │
+> │             │                                               │
+> │  (Monitor,  │◀──────────────────────────────────────────────┘
+> │  Printer)   │
+> └─────────────┘
+> ```
+
+**🔑 Key Components:**
+
+1. **🎯 CPU (Central Processing Unit)**
+   - **Control Unit**: Coordinates and manages all operations
+   - **ALU**: Performs arithmetic and logical operations
+
+2. **💾 Memory Unit**
+   - Stores both instructions and data (Stored Program Concept)
+   - Directly accessible by CPU
+
+3. **⌨️ Input Unit**
+   - Accepts external information
+   - Converts to binary format
+
+4. **🖥️ Output Unit**
+   - Converts processed data
+   - Presents results in human-readable form
+
+**🔄 Data Flow:**
+- **Solid Lines (━━━)**: Data transfer paths (bidirectional between CPU ↔ Memory)
+- **Dashed Lines (┄┄┄)**: Control signals (from Control Unit to all components)
+
+---
+
+### 🔄 Flowchart: Instruction Execution Cycle
+
+```mermaid
+graph LR
+    A[📥 Fetch Instruction<br/>from Memory] --> B[🔍 Decode in<br/>Control Unit]
+    B --> C[⚙️ Execute<br/>in ALU]
+    C --> D[💾 Store Result<br/>in Memory/Register]
+    D --> A
+    style A fill:#e1f5ff
+    style B fill:#fff3e1
+    style C fill:#f3e1ff
+    style D fill:#e1ffe1
+```
+
+**Step-by-Step Process:**
+
+| Step | Component | Action | Description |
+|:----:|:---------:|:------:|:------------|
+| **1** | 📥 **Fetch** | Memory → CU | Control Unit retrieves next instruction |
+| **2** | 🔍 **Decode** | Control Unit | Interprets the instruction opcode |
+| **3** | ⚙️ **Execute** | ALU | Performs the required operation |
+| **4** | 💾 **Store** | ALU → Memory | Saves the result back to memory/register |
 
 ## 7. Working / Operation
 1.  **Input:** User types '5 + 3' via keyboard.

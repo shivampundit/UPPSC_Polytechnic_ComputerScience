@@ -47,21 +47,115 @@ Data transfer is the digital conversation between two points.
 | **Skew** | The time difference in arrival between parallel bits sent at the same time. |
 | **Bandwidth** | The data carrying capacity of the channel (Bits per second). |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**TABLE: Parallel vs. Serial**
-| Feature | Parallel Transmission | Serial Transmission |
-| :--- | :--- | :--- |
-| **Wires** | Multiple ($n$ lines) | Single (1 line) |
-| **Speed** | Fast (multiple bits/cycle) | Slow (1 bit/cycle) |
-| **Distance** | Short (Meters) | Long (Kilometers) |
-| **Cost** | High (More copper) | Low (Less copper) |
-| **Example** | Internal Data Bus, Old Printers | USB, SATA, Ethernet |
+### 📊 Comparison Table: Parallel vs Serial Transmission
 
-**DIAGRAM DESCRIPTION: Transmission Modes**
-*   **Simplex:** Box A $\rightarrow$ Box B. (One arrow).
-*   **Half-Duplex:** Box A $\leftrightarrow$ Box B. (Two-way arrow, label "One at a time").
-*   **Full-Duplex:** Box A $\rightarrow$ Box B AND Box B $\rightarrow$ Box A. (Two separate paths active at once).
+| Feature | 📦 Parallel Transmission | 🔗 Serial Transmission |
+|:--------|:-------------------------|:-----------------------|
+| **Wires** | Multiple (n lines, 8-64) | Single (1 data line + ground) |
+| **Speed per Cycle** | ⚡⚡⚡ Fast (n bits/cycle) | ⚡ Slow (1 bit/cycle) |
+| **Max Frequency** | 🐌 Limited (skew issues) | 🚀 Very High (GHz possible) |
+| **Distance** | 📏 Short (< 5 meters) | 🌍 Long (kilometers) |
+| **Cost** | 💰💰💰 High (more copper/PCB) | 💰 Low (minimal wiring) |
+| **Complexity** | ⭐⭐⭐ Complex (timing) | ⭐ Simple |
+| **Interference** | ⚠️ Crosstalk, EMI | ✅ Less susceptible |
+| **Modern Use** | Internal buses (DDR) | USB, SATA, PCIe, Ethernet |
+| **Example** | Old printer cables, RAM bus | HDMI, DisplayPort, USB-C |
+
+---
+
+### 📊 Diagram: Serial vs Parallel Transmission
+
+> **Parallel (8-bit)**
+> ```
+> Sender                                 Receiver
+> ┌──────┐   D7 ──────────────────────►  ┌──────┐
+> │      │   D6 ──────────────────────►  │      │
+> │ Data │   D5 ──────────────────────►  │ Data │
+> │ Source   D4 ──────────────────────►  │ Dest │
+> │ 1011 │   D3 ──────────────────────►  │ 1011 │
+> │ 0011 │   D2 ──────────────────────►  │ 0011 │
+> │      │   D1 ──────────────────────►  │      │
+> │      │   D0 ──────────────────────►  │      │
+> └──────┘        All bits sent          └──────┘
+>                 SIMULTANEOUSLY!
+>                 (8 wires needed)
+> ```
+>
+> **Serial (8-bit)**
+> ```
+> Sender                                 Receiver
+> ┌──────┐                               ┌──────┐
+> │ Data │   1→0→1→1→0→0→1→1  (Sequential)│ Data │
+> │Source│ ═══════════════════════════►  │ Dest │
+> │10110011  Single wire (Data line)     │10110011
+> └──────┘                               └──────┘
+>         Time ──────────────►
+>         8 clock cycles needed
+>         But can run at MUCH higher frequency!
+> ```
+
+**⚡ Modern Reality:**
+- Parallel: 8 bits × 100 MHz = 800 Mbps
+- Serial: 1 bit × 10 GHz = 10,000 Mbps ✅ (Winner!)
+
+---
+
+### 🔄 Diagram: Communication Directionality Modes
+
+**1. Simplex (Unidirectional)**
+```
+┌─────────┐                    ┌─────────┐
+│ Sender  │ ═══════════════►   │Receiver │
+│(Keyboard│    One-way Only    │  (CPU)  │
+└─────────┘                    └─────────┘
+
+Examples: 🎤 Radio broadcast, 🖱️ Mouse, ⌨️ Keyboard
+```
+
+**2. Half-Duplex (Bidirectional, Not Simultaneous)**
+```
+┌─────────┐                    ┌─────────┐
+│Device A │ ══════════════►    │Device B │
+│         │    A transmits     │         │
+└─────────┘                    └─────────┘
+
+┌─────────┐                    ┌─────────┐
+│Device A │    ◄══════════════ │Device B │
+│         │    B transmits     │         │
+└─────────┘                    └─────────┘
+
+Examples: 📻 Walkie-talkie, 🌐 HTTP (request→response)
+⚠️ Cannot send AND receive simultaneously!
+```
+
+**3. Full-Duplex (Bidirectional, Simultaneous)**
+```
+┌─────────┐    Tx ═══════════► ┌─────────┐
+│Device A │                    │Device B │
+│         │    ◄═══════════Rx  │         │
+└─────────┘  Both directions   └─────────┘
+             active at once!
+
+Examples: ☎️ Phone call, 🔌 Ethernet, 💬 Video chat
+✅ Can send AND receive simultaneously!
+```
+
+---
+
+### 📈 Bandwidth Comparison
+
+```
+Parallel Bus (Historical):
+32-bit @ 133 MHz = 4.26 Gbps
+
+Modern Serial (USB 3.2 Gen 2×2):
+2 lanes @ 10 Gbps each = 20 Gbps ✅
+
+Modern Serial (PCIe 5.0 x16):
+16 lanes @ 32 GT/s = 512 Gbps! 🚀
+```
 
 ## 7. Working / Operation
 *   **Parallel Transfer:** To send byte `10110011`, 8 wires are activated. Wire 1 carries '1', Wire 2 carries '0', etc., all at the exact same nanosecond.

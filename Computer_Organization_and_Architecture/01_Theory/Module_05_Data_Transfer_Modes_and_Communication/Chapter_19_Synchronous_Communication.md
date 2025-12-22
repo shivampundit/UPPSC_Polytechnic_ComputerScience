@@ -32,7 +32,29 @@ In synchronous communication, the Sender and Receiver move to the same beat.
 | **Rising Edge** | The instant a signal changes from 0 to 1. |
 | **Overhead** | Extra bits (Start/Stop/Parity) that are not part of the actual message. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
+
+### ⏱️ Synchronous Communication Timing Diagram
+
+> **Clock-Driven Data Transfer**
+> 
+> ```
+> Clock     ___┌─┐_┌─┐_┌─┐_┌─┐_┌─┐_┌─┐_┌─┐_┌─┐___
+>            
+> Data      ─────X═══X═══X═══X═══X═══X═══X═══X─────
+> (Valid)        D0  D1  D2  D3  D4  D5  D6  D7
+>                ▲   ▲   ▲   ▲   ▲   ▲   ▲   ▲
+>                │   │   │   │   │   │   │   │
+>           Sampling points (Clock edges)
+> ```
+
+**🔑 Key Points:**
+- ✅ Data changes ONLY when clock is low
+- ✅ Data sampled on clock rising edge
+- ✅ Both devices share same clock signal
+- ✅ Predictable, deterministic timing
+
+---
 
 **DIAGRAM DESCRIPTION: Synchronous Timing**
 *   **Signal 1 (Clock):** A regular square wave (Up, Down, Up, Down).

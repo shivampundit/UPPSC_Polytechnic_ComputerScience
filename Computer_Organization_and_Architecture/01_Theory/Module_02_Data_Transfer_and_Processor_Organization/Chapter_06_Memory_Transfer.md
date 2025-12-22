@@ -43,16 +43,267 @@ Two main registers facilitate memory access:
 | **Volatile** | Data is lost when power is cut (RAM). |
 | **Access Time** | Time taken to complete a Read/Write operation. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**FLOWCHART: Memory Read Cycle**
-Start → CPU puts Address on Address Bus → CPU activates READ signal → Memory puts Data on Data Bus → CPU reads Data into DR → End
+### 🔄 Flowchart 1: Memory Read Cycle
 
-**DIAGRAM DESCRIPTION: Memory Interface**
-*   **Block:** Memory Unit (Rectangular box).
-*   **Inputs:** Address Lines (from AR), Data Input Lines (from Bus/DR), Control Inputs (Read, Write).
-*   **Output:** Data Output Lines (to Bus/DR).
-*   **Connection:** AR connects to Address input; Data bus connects bi-directionally to Data pins.
+```
+    ┌─────────────────────────────────────┐
+    │  START: Read from Memory            │
+    └──────────────┬──────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ① CPU loads Address into AR          │
+    │    AR ← 0x1A4F (Example address)     │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ② CPU places Address on Address Bus  │
+    │    Address Bus ← AR                  │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ③ CPU asserts READ control signal    │
+    │    Control Line: READ = 1            │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ④ Wait for Memory Access Time        │
+    │    (Typically 10-100 ns for RAM)     │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ⑤ Memory places Data on Data Bus     │
+    │    Data Bus ← M[0x1A4F]              │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ⑥ CPU reads Data into DR             │
+    │    DR ← Data Bus                     │
+    │    RTL: DR ← M[AR] ✅                │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │  END: Data successfully read         │
+    └──────────────────────────────────────┘
+```
+
+---
+
+### 🔄 Flowchart 2: Memory Write Cycle
+
+```
+    ┌─────────────────────────────────────┐
+    │  START: Write to Memory             │
+    └──────────────┬──────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ① CPU loads Address into AR          │
+    │    AR ← 0x2B8C (Target address)      │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ② CPU loads Data into DR             │
+    │    DR ← 0xABCD (Data to write)       │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ③ CPU places Address on Address Bus  │
+    │    Address Bus ← AR                  │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ④ CPU places Data on Data Bus        │
+    │    Data Bus ← DR                     │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ⑤ CPU asserts WRITE control signal   │
+    │    Control Line: WRITE = 1           │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ⑥ Wait for Memory Write Time         │
+    │    (Memory stores the data)          │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │ ⑦ Memory stores Data at Address      │
+    │    M[0x2B8C] ← 0xABCD                │
+    │    RTL: M[AR] ← DR ✅                │
+    └──────────────┬───────────────────────┘
+                   │
+                   ▼
+    ┌──────────────────────────────────────┐
+    │  END: Data successfully written      │
+    └──────────────────────────────────────┘
+```
+
+---
+
+### 📊 Diagram: Memory Interface Architecture
+
+> **CPU-Memory Communication System**
+> 
+> ```
+>                     ┌──────────────────────┐
+>                     │         CPU          │
+>                     │                      │
+>                     │  ┌────┐    ┌────┐   │
+>                     │  │ AR │    │ DR │   │
+>                     │  └─┬──┘    └─┬──┘   │
+>                     └────┼─────────┼───────┘
+>                          │         │
+>          ┌───────────────┼─────────┼──────────────┐
+>          │               │         │              │
+>          │    Address    │         │   Data       │
+>          │      Bus      │         │    Bus       │
+>          │   (n lines)   │         │ (m lines)    │
+>          │               │         │              │
+>          │               ▼         ▼              │
+>          │         ┌─────────────────┐            │
+>          │         │     Address     │            │
+>          │         │     Decoder     │            │
+>          │         └────────┬────────┘            │
+>          │                  │                     │
+>          │         ┌────────▼────────┐            │
+>          │         │  Memory Array   │            │
+>          │         │  ┌───┬───┬───┐  │            │
+>          │         │  │000│001│002│  │            │
+>          │         │  ├───┼───┼───┤  │            │
+>          │         │  │003│004│005│  │            │
+>          │         │  ├───┼───┼───┤  │            │
+>          │         │  │ . │ . │ . │  │            │
+>          │         │  └───┴───┴───┘  │            │
+>          │         │   2ⁿ locations  │            │
+>          │         │   m bits each   │            │
+>          │         └─────────────────┘            │
+>          │                  ▲                     │
+>          │       Control    │                     │
+>          │       Signals    │                     │
+>          └──────────────────┼─────────────────────┘
+>                             │
+>                    ┌────────┴────────┐
+>                    │  READ / WRITE   │
+>                    │  (Control Bus)  │
+>                    └─────────────────┘
+> ```
+
+**🔑 Interface Components:**
+
+| Component | Lines/Bits | Direction | Function |
+|:----------|:----------:|:---------:|:---------|
+| **📍 Address Bus** | n lines | CPU → Memory | Specifies memory location |
+| **📦 Data Bus** | m lines | CPU ↔ Memory | Transfers data bidirectionally |
+| **🎛️ Control Signals** | 2-3 lines | CPU → Memory | READ, WRITE, Enable |
+| **🗂️ AR (Address Reg)** | n bits | CPU Internal | Holds target address |
+| **💾 DR (Data Reg)** | m bits | CPU Internal | Holds data being transferred |
+
+**📐 Memory Capacity Formula:**
+```
+Total Memory = 2ⁿ locations × m bits per location
+             = 2ⁿ words (where each word = m bits)
+```
+
+**Example**: 
+- Address Bus: 16 lines (n=16)
+- Data Bus: 8 lines (m=8)
+- Capacity: 2¹⁶ × 8 bits = 65,536 bytes = 64 KB
+
+---
+
+### 📝 RTL Operations Summary
+
+| Operation | RTL Notation | Meaning | Data Flow |
+|:----------|:-------------|:--------|:----------|
+| **Memory Read** | `DR ← M[AR]` | Copy memory content to DR | Memory → CPU |
+| **Memory Write** | `M[AR] ← DR` | Copy DR content to memory | CPU → Memory |
+| **Indirect Read** | `DR ← M[M[AR]]` | Read from address stored at AR | Memory → Memory → CPU |
+| **Indexed Read** | `DR ← M[AR + IX]` | Read from (base + index) | Memory → CPU |
+
+---
+
+### ⏱️ Timing Diagram: Memory Read Operation
+
+```
+Clock    ___┌──┐___┌──┐___┌──┐___┌──┐___
+
+Address  ────────X==VALID ADDRESS==X────
+Bus              
+
+READ     ________┌────────────────┐_____
+Signal           
+
+Data     ────────────────X==VALID==X────
+Bus                  (Wait Time)
+
+State    [IDLE][ADDR][WAIT][READ][IDLE]
+         
+         T0    T1    T2    T3    T4
+```
+
+**Timeline Explanation:**
+
+| Time | State | Action |
+|:----:|:-----:|:-------|
+| **T0** | Idle | System waiting |
+| **T1** | Address | AR → Address Bus |
+| **T2** | Wait | READ signal HIGH, Memory access delay |
+| **T3** | Read | Data Bus ← Memory, DR ← Data Bus |
+| **T4** | Idle | Operation complete |
+
+---
+
+### 💡 Memory Access Examples
+
+> **Example 1: Instruction Fetch**
+> ```
+> RTL: IR ← M[PC]
+> 
+> Translation:
+> - Read memory at address stored in Program Counter
+> - Load instruction into Instruction Register
+> ```
+
+> **Example 2: Data Load**
+> ```
+> RTL: R1 ← M[100]
+> 
+> Translation:
+> - AR ← 100
+> - DR ← M[AR]
+> - R1 ← DR
+> ```
+
+> **Example 3: Data Store**
+> ```
+> RTL: M[250] ← R2
+> 
+> Translation:
+> - AR ← 250
+> - DR ← R2
+> - M[AR] ← DR
+> ```
+
+**🎯 Memory Array Notation:**
+- `M` = Memory array (entire memory)
+- `[AR]` = Index/subscript (specific address)
+- `M[AR]` = Content at address AR
+- ⚠️ **Never** write just `M ← R1` (must specify address!)
 
 ## 7. Working / Operation
 *   **Scenario:** Reading instruction at address 200.

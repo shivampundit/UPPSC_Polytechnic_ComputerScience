@@ -36,12 +36,63 @@ The interconnection must support three types of transfers:
 | **Source** | The unit sending data (e.g., CPU writing to memory). |
 | **Destination** | The unit receiving data (e.g., Memory reading from CPU). |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**DIAGRAM DESCRIPTION: Single Bus Structure**
-*   Draw a long horizontal rectangle labeled **"System Bus"**.
-*   Draw vertical lines dropping down from the bus to connect: **Processor**, **Memory**, **Input**, and **Output**.
-*   **Label:** Indicate that data travels bi-directionally for Processor and Memory, but typically uni-directionally for specific I/O (e.g., Input only sends, Output only receives).
+### 📊 Diagram: Single Bus Structure
+
+> **Shared Communication Pathway Architecture**
+> 
+> ```
+>                    SYSTEM BUS (Shared Highway)
+>     ╔═══════════════════════════════════════════════════════════╗
+>     ║                                                           ║
+>     ╚═══════════════════════════════════════════════════════════╝
+>        ↕                 ↕                 ↕                ↕
+>   ┌────────┐        ┌────────┐       ┌────────┐      ┌────────┐
+>   │  CPU   │        │ Memory │       │ Input  │      │ Output │
+>   │(Master)│        │ Unit   │       │ Device │      │ Device │
+>   └────────┘        └────────┘       └────────┘      └────────┘
+>   
+>   Bidirectional     Bidirectional    Unidirectional  Unidirectional
+>   (Read/Write)      (Read/Write)     (Send only)     (Receive only)
+> ```
+
+**🔑 Key Characteristics:**
+
+| Component | Connection Type | Direction | Role |
+|:---------:|:---------------:|:---------:|:-----|
+| **🖥️ Processor** | Bidirectional | ↕ ↔ | Master controller - initiates all transfers |
+| **💾 Memory** | Bidirectional | ↕ ↔ | Data & instruction storage |
+| **⌨️ Input** | Unidirectional | → | Sends data to system only |
+| **🖨️ Output** | Unidirectional | ← | Receives data from system only |
+
+---
+
+### 🔄 Information Flow Types
+
+**Three Essential Transfer Patterns:**
+
+> **Pattern 1: Memory ↔ Processor**
+> ```
+> Memory ══════════▶ Processor    (Read: Fetch instruction/data)
+> Memory ◀══════════ Processor    (Write: Store results)
+> ```
+
+> **Pattern 2: Processor ↔ I/O**
+> ```
+> I/O Device ══════▶ Processor    (Input: Keyboard, mouse data)
+> I/O Device ◀══════ Processor    (Output: Display, print commands)
+> ```
+
+> **Pattern 3: I/O ↔ Memory (DMA)**
+> ```
+> I/O Device ══════▶ Memory       (Direct transfer without CPU)
+> ```
+> *DMA = Direct Memory Access (reduces CPU overhead)*
+
+**⚡ Performance Consideration:**
+- ⚠️ **Bottleneck**: Only **ONE** transfer can occur at a time on shared bus
+- 🎯 **Solution**: Multiple bus architectures or bus arbitration mechanisms
 
 ## 7. Working / Operation
 When the CPU needs to read from Memory:

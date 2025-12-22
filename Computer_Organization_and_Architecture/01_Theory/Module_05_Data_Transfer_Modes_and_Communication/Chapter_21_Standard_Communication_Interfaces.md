@@ -44,7 +44,11 @@ Standards ensure that a mouse from Company A works with a computer from Company 
 | **Hot-Swappable** | Ability to connect/disconnect devices without turning off the computer. |
 | **Master/Slave** | Control hierarchy. Master initiates; Slave responds. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
+
+### 📊 Standard Interface Comparison Matrix
+
+**Quick Reference Guide:**
 
 **TABLE: Interface Comparison**
 | Feature | RS-232 | USB | I2C | SPI |

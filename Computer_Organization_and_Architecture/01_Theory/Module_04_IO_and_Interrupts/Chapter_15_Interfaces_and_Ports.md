@@ -43,16 +43,220 @@ Once connected, how is data actually moved? Does the CPU stare at the printer wa
 | **Handshake** | A 2-way protocol: Request $\rightarrow$ Acknowledge. |
 | **Cycle Stealing** | DMA "steals" a bus cycle from the CPU to transfer one word of data. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**FLOWCHART: Programmed I/O vs. DMA**
-*   **Programmed:** Read Status → Is Ready? (No: Loop back) → (Yes: Read Data) → Write to Memory → Next Byte.
-*   **DMA:** CPU programs DMA → CPU does other work ... (DMA transfers Block) ... → DMA Interrupts CPU ("Done").
+### 🔄 Flowchart: Programmed I/O vs DMA
 
-**DIAGRAM DESCRIPTION: Handshaking Timing**
-*   **Line 1 (Data Bus):** Shows valid data.
-*   **Line 2 (Strobe/Valid):** Goes High after data is stable.
-*   **Line 3 (Ack/Ready):** Goes High after Receiver accepts data.
+**Programmed I/O (Polling):**
+```
+┌─────────────────┐
+│ START: Transfer │
+└────────┬────────┘
+         │
+         ▼
+┌───────────────────┐
+│ Read Status Reg   │
+└────────┬──────────┘
+         │
+         ▼
+    ┌────────────┐
+    │ Device     │
+    │ Ready?     │
+    └──┬─────┬───┘
+   NO  │     │  YES
+       │     │
+       │     ▼
+       │ ┌────────────┐
+       │ │ Read Data  │
+       │ │ from Device│
+       │ └─────┬──────┘
+       │       │
+       │       ▼
+       │ ┌────────────┐
+       │ │ Write Data │
+       │ │ to Memory  │
+       │ └─────┬──────┘
+       │       │
+       │       ▼
+       │ ┌────────────┐
+       │ │ More Data? │
+       │ └──┬─────┬───┘
+       │ YES│     │NO
+       │    │     │
+       └────┘     ▼
+              ┌────────┐
+              │  END   │
+              └────────┘
+
+CPU is BUSY throughout! 🔴
+Wastes CPU cycles polling
+```
+
+**DMA (Direct Memory Access):**
+```
+┌─────────────────┐
+│ START: Transfer │
+└────────┬────────┘
+         │
+         ▼
+┌──────────────────────┐
+│ CPU Programs DMA:    │
+│ • Source Address     │
+│ • Dest Address       │
+│ • Count              │
+│ • Control            │
+└────────┬─────────────┘
+         │
+         ▼
+┌──────────────────────┐
+│ CPU Continues        │
+│ OTHER WORK ⚡        │
+└────────┬─────────────┘
+         │
+         │  (Meanwhile...)
+         │
+         ▼
+┌──────────────────────┐
+│ DMA Controller:      │
+│ • Requests Bus       │
+│ • Transfers Data     │
+│ • Updates Counters   │
+│ (CPU paused briefly) │
+└────────┬─────────────┘
+         │
+         ▼
+┌──────────────────────┐
+│ DMA Sends Interrupt  │
+│ "Transfer Complete!" │
+└────────┬─────────────┘
+         │
+         ▼
+┌──────────────────────┐
+│ CPU Resumes          │
+│ Data Ready in Memory │
+└──────────────────────┘
+
+CPU is FREE! ✅
+Efficient for large transfers
+```
+
+---
+
+### ⏱️ Timing Diagram: Handshaking Protocol
+
+> **Reliable Data Transfer**
+> 
+> ```
+> Clock      ___┌─┐_┌─┐_┌─┐_┌─┐_┌─┐_┌─┐___
+> 
+> Data Bus   ─────X══VALID DATA══X─────────
+>                 │              │
+>                 
+> Strobe/    ─────────┌─────────┐──────────
+> Data Valid         │         │
+>                    │         │
+>                    ▼         ▼
+>               Data Stable  Data Held
+>                    
+> Acknowledge ────────────┌──────┐─────────
+> (Ready)                 │      │
+>                         ▼      ▼
+>                    Received  Processed
+> 
+> Timeline:
+> 1. Sender places data on bus
+> 2. Sender asserts Strobe ("Data is valid")
+> 3. Receiver reads data
+> 4. Receiver asserts Ack ("Got it")
+> 5. Sender removes data
+> 6. Both signals return to idle
+> ```
+
+**Benefits:**
+- ✅ No clock required (asynchronous)
+- ✅ Works with different speed devices
+- ✅ Reliable acknowledgment
+- ✅ Prevents data loss
+
+---
+
+### 📊 Diagram: DMA Controller Architecture
+
+> **DMA System Organization**
+> 
+> ```
+>              ┌──────────────────────────┐
+>              │         CPU              │
+>              └────┬────────────┬────────┘
+>                   │            │
+>                   │ Control    │ Data
+>                   ▼            ▼
+>   ┌───────────────────────────────────────┐
+>   │          SYSTEM BUS                   │
+>   └──┬────────────┬─────────────┬────────┬┘
+>      │            │             │        │
+>      ▼            ▼             ▼        ▼
+> ┌────────┐  ┌──────────┐  ┌────────┐  ┌────────┐
+> │ Memory │  │   DMA    │  │  I/O   │  │  I/O   │
+> │        │  │Controller│  │Device 1│  │Device 2│
+> └────────┘  └────┬─────┘  └────────┘  └────────┘
+>                  │
+>        ┌─────────┴─────────┐
+>        │   DMA Registers:  │
+>        │ • Source Address  │
+>        │ • Dest Address    │
+>        │ • Byte Count      │
+>        │ • Control/Status  │
+>        └───────────────────┘
+> 
+> Operation:
+> 1. CPU writes DMA registers (setup)
+> 2. DMA requests bus from CPU
+> 3. CPU grants bus (HoldAcknowledge)
+> 4. DMA transfers data (cycle stealing)
+> 5. DMA releases bus
+> 6. CPU resumes
+> ```
+
+---
+
+### 🎯 Comparison: Data Transfer Methods
+
+| Method | 🔵 Programmed I/O | 🟡 Interrupt-Driven I/O | 🟢 DMA |
+|:-------|:------------------|:------------------------|:-------|
+| **CPU Involvement** | ⚠️ Continuous (polling) | ⚡ On interrupt only | ✅ Minimal (setup only) |
+| **Transfer Speed** | 🐌 Slow | 🐢 Moderate | 🚀 Fast |
+| **CPU Utilization** | ❌ Poor (wasteful) | ✅ Good | ✅✅ Excellent |
+| **Suitable For** | Low-speed, simple devices | Moderate-speed devices | High-speed, bulk data |
+| **Overhead** | High (constant polling) | Moderate (context switch) | Low (setup only) |
+| **Examples** | Simple sensors, switches | Keyboard, mouse | Disk drives, network cards |
+| **Complexity** | ⭐ Simple | ⭐⭐ Moderate | ⭐⭐⭐ Complex |
+
+---
+
+### 💡 Port Types
+
+> **Physical vs Logical Ports**
+
+**Physical Ports:**
+```
+Computer Back Panel:
+┌─────────────────────────────────────┐
+│ ⚡ Power   🖥️ VGA   🔌 Ethernet    │
+│ 🎧 Audio  🔲 USB   📺 HDMI         │
+│ 📡 Wi-Fi  🖨️ Serial ⌨️ PS/2        │
+└─────────────────────────────────────┘
+```
+
+**Logical Ports (Software):**
+```
+Network Ports:
+• Port 80:  HTTP (Web)
+• Port 443: HTTPS (Secure Web)
+• Port 21:  FTP (File Transfer)
+• Port 22:  SSH (Secure Shell)
+• Port 3306: MySQL Database
+```
 *   **Sequence:** Strobe High $\rightarrow$ Ack High $\rightarrow$ Strobe Low $\rightarrow$ Ack Low.
 
 ## 7. Working / Operation

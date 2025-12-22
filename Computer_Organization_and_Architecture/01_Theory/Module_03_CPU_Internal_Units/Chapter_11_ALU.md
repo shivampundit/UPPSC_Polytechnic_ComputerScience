@@ -41,25 +41,329 @@ The ALU is typically a **Combinational Circuit** (outputs depend only on current
 | **Status Register (PSW)** | A register that stores "flags" indicating the outcome of the last ALU operation (e.g., did the result equal zero?). |
 | **Ripple Carry Adder** | A simple adder where the carry "ripples" from LSB to MSB (slow). |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**DIAGRAM DESCRIPTION: 1-Bit ALU Slice**
-*   **Inputs:** Bits $A_i$ and $B_i$.
-*   **Components:**
-    *   One **Full Adder** (for Arithmetic).
-    *   Logic Gates: **AND, OR, XOR, NOT**.
-    *   **4x1 MUX**.
-*   **Connections:** All logic gate outputs and the Adder sum connect to the MUX inputs.
-*   **Control:** Select lines connect to MUX to pick one output.
-*   **Output:** $F_i$ (Result bit).
+### 📊 Diagram 1: 1-Bit ALU Slice Architecture
 
-**TABLE: ALU Operation Truth Table (Sample)**
-| Mode (M) | Select (S1 S0) | Operation | Function |
-| :--- | :---: | :--- | :--- |
-| 0 (Logic) | 00 | AND | $F = A \land B$ |
-| 0 (Logic) | 01 | OR | $F = A \lor B$ |
-| 1 (Arith) | 00 | ADD | $F = A + B$ |
-| 1 (Arith) | 01 | SUB | $F = A + \bar{B} + 1$ |
+> **Building Block for n-bit ALU**
+> 
+> ```
+>   Inputs from Registers:
+>   
+>   Aᵢ (Bit i of operand A)    Bᵢ (Bit i of operand B)
+>        │                            │
+>        ├──────────┬─────────────────┤
+>        │          │                 │
+>        ▼          ▼                 ▼
+>   ┌─────────┐  ┌─────────┐    ┌─────────┐
+>   │   AND   │  │   OR    │    │   XOR   │
+>   │  Gate   │  │  Gate   │    │  Gate   │
+>   └────┬────┘  └────┬────┘    └────┬────┘
+>        │            │              │
+>        │            │              │  Cᵢₙ (Carry In)
+>        │            │              │    │
+>        │            │          ┌───▼────▼───┐
+>        │            │          │    Full    │
+>        │            │          │   Adder    │
+>        │            │          │  (A+B+Cᵢₙ) │
+>        │            │          └───┬────┬───┘
+>        │            │              │    │
+>        └────┬───────┴──────────┬───┘    │
+>             │                  │     Cₒᵤₜ (Carry Out)
+>             │    ┌─────────────┘        │
+>             │    │                      ▼
+>             ▼    ▼                    (To next slice)
+>        ┌─────────────┐
+>        │   4×1 MUX   │
+>        │             │◄──── S₁S₀ (Select Lines)
+>        │  00: AND    │      From Control
+>        │  01: OR     │
+>        │  10: ADD    │
+>        │  11: XOR    │
+>        └──────┬──────┘
+>               │
+>               ▼
+>              Fᵢ (Result Bit i)
+> 
+>   Control Signals:
+>   • Mode (M): 0=Logic, 1=Arithmetic
+>   • Select (S₁S₀): Choose operation
+> ```
+
+---
+
+### 🗂️ ALU Operation Truth Table (4-bit Example)
+
+| Mode (M) | Select (S₁S₀) | Operation | Function | Formula | Example |
+|:--------:|:-------------:|:----------|:---------|:--------|:--------|
+| 0 | 00 | **AND** | Bitwise AND | F = A ∧ B | 1010 ∧ 1100 = 1000 |
+| 0 | 01 | **OR** | Bitwise OR | F = A ∨ B | 1010 ∨ 1100 = 1110 |
+| 0 | 10 | **XOR** | Bitwise XOR | F = A ⊕ B | 1010 ⊕ 1100 = 0110 |
+| 0 | 11 | **NOT** | Complement | F = Ā | NOT 1010 = 0101 |
+| 1 | 00 | **ADD** | Addition | F = A + B | 1010 + 0011 = 1101 |
+| 1 | 01 | **SUB** | Subtraction | F = A + B̄ + 1 | 1010 - 0011 = 0111 |
+| 1 | 10 | **INC** | Increment | F = A + 1 | 1010 + 1 = 1011 |
+| 1 | 11 | **DEC** | Decrement | F = A - 1 | 1010 - 1 = 1001 |
+
+---
+
+### 📊 Diagram 2: Complete n-bit ALU Block Diagram
+
+> **32-bit ALU Example**
+> 
+> ```
+>   A[31:0] (32-bit Operand A)    B[31:0] (32-bit Operand B)
+>        │                              │
+>        └────────────┬─────────────────┘
+>                     │
+>          ┌──────────▼──────────┐
+>          │                     │
+>          │  ┌───────────────┐  │
+>          │  │ Bit 31 (MSB)  │  │  ◄── Sign bit
+>          │  ├───────────────┤  │
+>          │  │ Bit 30        │  │
+>          │  ├───────────────┤  │
+>          │  │     ...       │  │
+>          │  ├───────────────┤  │
+>          │  │ Bit 1         │  │
+>          │  ├───────────────┤  │
+>          │  │ Bit 0 (LSB)   │  │
+>          │  └───────────────┘  │
+>          │                     │
+>          │   ALU LOGIC ARRAY   │
+>          │   (32 slices chained)│
+>          │                     │
+>          └──────────┬──────────┘
+>                     │
+>              ┌──────┴──────┐
+>              │             │
+>         Result[31:0]   Status Flags
+>              │             │
+>              │        ┌────┴────┐
+>              │        │ Z: Zero │
+>              │        │ C: Carry│
+>              │        │ S: Sign │
+>              │        │ V: Ovrfl│
+>              ▼        └─────────┘
+>        To Register
+> 
+>   Control Inputs:
+>   • Mode Select (M): Logic/Arithmetic
+>   • Function Select (S₁S₀): Specific operation
+>   • Carry In (Cᵢₙ): For multi-precision
+> ```
+
+---
+
+### 🎯 Status Flags Explanation
+
+| Flag | Name | Condition | Meaning | Use Case |
+|:----:|:-----|:----------|:--------|:---------|
+| **Z** | Zero | Result == 0 | All bits are 0 | Test for equality (A-B=0?) |
+| **C** | Carry | Carry out of MSB | Unsigned overflow | Detect unsigned overflow |
+| **S** | Sign | MSB of result | Result is negative | Check sign of result |
+| **V** | Overflow | Cᵢₙ(MSB) ⊕ Cₒᵤₜ(MSB) | Signed overflow | Detect signed overflow |
+| **P** | Parity | XOR of all bits | Even/Odd parity | Error detection |
+
+**Example: 8-bit Addition**
+```
+  0110 1010  (106)
++ 0001 0101  (+21)
+───────────
+  1000 0000  (128 unsigned, -128 signed)
+
+Flags Set:
+• Z = 0  (Result ≠ 0)
+• C = 0  (No carry from bit 7)
+• S = 1  (MSB = 1, negative if signed)
+• V = 1  (Overflow: 106+21 > 127 max for signed)
+```
+
+---
+
+### 🔄 Flowchart: ALU Operation Execution
+
+```
+┌─────────────────────────────────────┐
+│  START: Execute ALU Operation       │
+└──────────────┬──────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 1: Load Operands                │
+│ • A ← Source Register 1              │
+│ • B ← Source Register 2              │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 2: Decode Control Signals       │
+│ • Mode (M): Arithmetic vs Logic      │
+│ • Select (S): Specific operation     │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+        ┌──────┴──────┐
+        │  Mode = 0?  │
+        └──┬────────┬──┘
+      YES  │        │  NO
+   (Logic) │        │  (Arithmetic)
+           ▼        ▼
+   ┌───────────┐  ┌───────────────┐
+   │ Logic     │  │ Arithmetic    │
+   │ Circuit   │  │ Circuit       │
+   │ (Gates)   │  │ (Adders)      │
+   └─────┬─────┘  └───────┬───────┘
+         │                │
+         └────────┬───────┘
+                  ▼
+      ┌──────────────────────┐
+      │ Step 3: MUX Select   │
+      │ Choose result based  │
+      │ on S₁S₀ control      │
+      └──────────┬───────────┘
+                 │
+                 ▼
+      ┌──────────────────────┐
+      │ Step 4: Update Flags │
+      │ • Calculate Z, C, S  │
+      │ • Calculate V, P     │
+      └──────────┬───────────┘
+                 │
+                 ▼
+      ┌──────────────────────┐
+      │ Step 5: Store Result │
+      │ F ← ALU Output       │
+      │ PSW ← Status Flags   │
+      └──────────────────────┘
+```
+
+---
+
+### 💡 Example: Subtraction Using 2's Complement
+
+**Problem**: Calculate `8 - 5` using 4-bit ALU
+
+```
+Step 1: Convert to binary
+  A = 8  = 0100₂
+  B = 5  = 0101₂
+
+Step 2: Get 2's complement of B
+  B̄ = NOT(0101) = 1010
+  B̄ + 1 = 1010 + 1 = 1011
+
+Step 3: Add A + (2's complement of B)
+    0100  (A = 8)
+  + 1011  (2's comp of B)
+  ──────
+  Cₒᵤₜ → 1 0011  (Result = 3)
+         │   └── F = 0011 = 3 ✅
+         └────── Carry out (discarded)
+
+Step 4: Set Flags
+  • Z = 0  (Result ≠ 0)
+  • C = 1  (Carry out = 1, indicates NO borrow)
+  • S = 0  (MSB = 0, positive)
+  • V = 0  (No overflow: both inputs positive, result positive)
+
+Final: 8 - 5 = 3 ✅
+```
+
+---
+
+### 🔍 Diagram 3: Arithmetic Shift vs Logical Shift
+
+> **Bit Manipulation Operations**
+> 
+> ```
+> Original: 1011 0110
+> 
+> LOGICAL SHIFT LEFT (LSL):
+>   1011 0110  << 1
+>   ───────────────
+>   0110 1100
+>   └─► 0 filled
+> 
+> LOGICAL SHIFT RIGHT (LSR):
+>   1011 0110  >> 1
+>   ───────────────
+>   0101 1011
+>   0 ◄─┘ filled
+> 
+> ARITHMETIC SHIFT LEFT (ASL):
+>   1011 0110  << 1  (Same as LSL)
+>   ───────────────
+>   0110 1100
+>   
+> ARITHMETIC SHIFT RIGHT (ASR):
+>   1011 0110  >> 1  (Sign extend)
+>   ───────────────
+>   1101 1011
+>   1 ◄─┘ Sign bit preserved!
+> 
+> ROTATE LEFT (ROL):
+>   1011 0110
+>   ───────────────
+>   0110 1101
+>   └──────────┘ MSB wraps to LSB
+> 
+> ROTATE RIGHT (ROR):
+>   1011 0110
+>   ───────────────
+>   0101 1011
+>   ┌──────────┘ LSB wraps to MSB
+> ```
+
+**Use Cases:**
+
+| Operation | Use Case | Effect |
+|:----------|:---------|:-------|
+| **LSL** | Multiply by 2ⁿ | Each shift = ×2 |
+| **LSR** | Divide by 2ⁿ (unsigned) | Each shift = ÷2 |
+| **ASR** | Divide by 2ⁿ (signed) | Preserves sign |
+| **ROL/ROR** | Bit manipulation, crypto | No data loss |
+
+---
+
+### 📈 ALU Performance Considerations
+
+**Adder Architectures:**
+
+| Type | Speed | Complexity | Description |
+|:-----|:-----:|:----------:|:------------|
+| **Ripple Carry** | 🐌 Slow | ⭐ Simple | Carry ripples through all bits |
+| **Carry Lookahead** | 🚀 Fast | ⭐⭐⭐ Complex | Predicts carries in parallel |
+| **Carry Select** | ⚡ Medium | ⭐⭐ Moderate | Precomputes both cases |
+| **Carry Save** | ⚡⚡ Fast | ⭐⭐ Moderate | For multiple operands |
+
+**Speed Comparison** (32-bit):
+```
+Ripple Carry:    ████████████████████  (32 gate delays)
+Carry Lookahead: ████                  (4-5 gate delays) ✅
+Carry Select:    ██████                (6-8 gate delays)
+```
+
+---
+
+### 🎯 Common ALU Design: 74181
+
+> **Classic 4-bit ALU IC**
+
+**Features:**
+- ✅ Performs 16 logical operations
+- ✅ Performs 16 arithmetic operations
+- ✅ Cascadable for larger widths
+- ✅ Generates carry lookahead signals
+
+**Pin Configuration:**
+```
+   A[3:0] ──┐            ┌── F[3:0]
+   B[3:0] ──┤   74181    ├── Carry Out
+ Select[3:0]─┤   4-bit    ├── A=B
+      Mode ──┤    ALU     ├── Status
+ Carry In ──┘            └── Flags
+```
 
 ## 7. Working / Operation
 **Scenario:** Subtract 5 from 8 (`8 - 5`).
