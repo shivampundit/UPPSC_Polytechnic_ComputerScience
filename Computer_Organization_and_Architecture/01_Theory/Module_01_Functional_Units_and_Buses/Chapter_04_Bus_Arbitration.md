@@ -48,18 +48,229 @@ A single hardware circuit (Bus Arbiter) determines priority.
 | **Bus Grant (BG)** | The signal telling a device "You can use the bus now." |
 | **Starvation** | When a low-priority device never gets the bus because high-priority devices keep hogging it. |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**TABLE: Arbitration Methods Comparison**
-| Feature | Daisy Chaining | Polling | Independent Request |
-| :--- | :--- | :--- | :--- |
-| **Speed** | Slow (Serial propagation) | Medium (Polling delay) | Fast (Parallel check) |
-| **Wiring Cost** | Low (Shared line) | Medium (Address lines) | High (2 lines per device) |
-| **Reliability** | Low (Chain sensitive) | High | High |
-| **Priority** | Fixed (Hardwired) | Flexible (Prog. logic) | Flexible (Prog. logic) |
+### 📊 Comparison Table: Bus Arbitration Methods
 
-**FLOWCHART: Daisy Chain Arbitration**
-Device Requests Bus → Arbiter sends Grant → Dev 1 checks? (No) → Dev 2 checks? (Yes) → Dev 2 blocks Grant & becomes Master
+| Feature | 🔗 Daisy Chaining | 📞 Polling | ⚡ Independent Request |
+|:--------|:------------------|:-----------|:----------------------|
+| **Speed** | 🐌 Slow (Serial propagation) | 🐢 Medium (Polling delay) | 🚀 Fast (Parallel check) |
+| **Wiring Cost** | 💰 Low (Shared line) | 💰💰 Medium (Address lines) | 💰💰💰 High (2 lines per device) |
+| **Reliability** | ❌ Low (Chain sensitive) | ✅ High | ✅ High |
+| **Priority** | 🔒 Fixed (Hardwired) | 🔄 Flexible (Programmable) | 🔄 Flexible (Programmable) |
+| **Fairness** | ⚠️ Poor (Position-based) | ✅ Good | ✅ Excellent |
+| **Complexity** | ⭐ Simple | ⭐⭐ Moderate | ⭐⭐⭐ Complex |
+| **Best For** | Small, cost-sensitive systems | Medium-sized systems | High-performance systems |
+
+---
+
+### 🔗 Method 1: Daisy Chain Arbitration
+
+> **Serial Priority Mechanism**
+> 
+> ```
+>                     ┌──────────────┐
+>                     │ Bus Arbiter  │
+>                     │  (Central)   │
+>                     └───┬──────┬───┘
+>                         │      │
+>         Bus Request ────┘      └──── Bus Grant Signal
+>         (All Devices)                  (Serial Chain)
+>                   ║                          │
+>         ══════════╩════════════              │
+>                                              │
+>         Priority 1              Priority 2   │        Priority 3
+>         (Highest)                            │        (Lowest)
+>       ┌─────────────┐         ┌─────────────▼┐      ┌─────────────┐
+>       │  Device 1   │  Grant  │  Device 2    │Grant │  Device 3   │
+>       │             ├────────►│              ├─────►│             │
+>       │ (Closest to │   IN    │              │  IN  │ (Farthest)  │
+>       │  Arbiter)   │         │              │      │             │
+>       └─────────────┘         └──────────────┘      └─────────────┘
+>           │                          │                     │
+>           └──────────────┬───────────┴─────────────────────┘
+>                          │
+>                    Common Data Bus
+> ```
+
+**🔄 Operation Flow:**
+
+```
+Step 1: Device Requests
+   └─► Any device raises Bus Request line
+
+Step 2: Arbiter Responds
+   └─► Arbiter asserts Bus Grant signal
+
+Step 3: Grant Propagation
+   └─► Device 1 checks: Need bus? 
+       ├─► YES → Intercepts grant, blocks propagation
+       └─► NO  → Passes grant to Device 2
+
+Step 4: Winner Selected
+   └─► First device that needs it becomes Bus Master
+```
+
+**⚠️ Limitations:**
+- 🔴 **Chain Failure**: If Device 1 fails, Devices 2 & 3 cannot get grant
+- 🔴 **Starvation**: Device 3 may never get access if Device 1 is busy
+- 🔴 **Fixed Priority**: Cannot adapt to changing requirements
+
+---
+
+### 📞 Method 2: Polling Arbitration
+
+> **Sequential Query Mechanism**
+> 
+> ```
+>                     ┌──────────────────┐
+>                     │   Bus Arbiter    │
+>                     │  (Polling Unit)  │
+>                     └─────────┬────────┘
+>                               │
+>                  ┌────────────┴────────────┐
+>                  │                         │
+>           Address/Count Lines         Bus Grant
+>           (Log₂N bits)                   │
+>                  │                        │
+>         ┌────────┴────────┬───────────────┴─────────┐
+>         │                 │                         │
+>   ┌─────▼─────┐    ┌──────▼──────┐         ┌───────▼──────┐
+>   │ Device 0  │    │  Device 1   │         │  Device N    │
+>   │ Priority: │    │ Priority:   │   ...   │ Priority:    │
+>   │ Software  │    │ Software    │         │ Software     │
+>   │ Defined   │    │ Defined     │         │ Defined      │
+>   └───────────┘    └─────────────┘         └──────────────┘
+> ```
+
+**🔄 Polling Cycle:**
+
+```mermaid
+graph TD
+    A[🎯 Arbiter starts polling cycle] --> B[📤 Send address 0 on poll lines]
+    B --> C{Device 0 needs bus?}
+    C -->|Yes| D[✅ Grant bus to Device 0]
+    C -->|No| E[📤 Send address 1]
+    E --> F{Device 1 needs bus?}
+    F -->|Yes| G[✅ Grant bus to Device 1]
+    F -->|No| H[Continue to next device...]
+    H --> A
+```
+
+**✅ Advantages:**
+- 🟢 **Flexible Priority**: Can change polling order in software
+- 🟢 **Reliability**: One device failure doesn't affect others
+- 🟢 **Fair Scheduling**: Can implement round-robin
+
+**⚠️ Disadvantages:**
+- 🔴 **Latency**: Must poll all higher-priority devices first
+- 🔴 **Overhead**: Polling cycle adds delay
+
+---
+
+### ⚡ Method 3: Independent Request
+
+> **Parallel Priority Mechanism**
+> 
+> ```
+>       ┌───────────────────────────────────────┐
+>       │         Bus Arbiter                   │
+>       │   (Priority Resolution Logic)         │
+>       └───┬───────────┬───────────┬───────────┘
+>           │           │           │
+>       ┌───▼───┐   ┌───▼───┐   ┌───▼───┐
+>       │ Req 1 │   │ Req 2 │   │ Req N │  ◄── Individual Request Lines
+>       └───┬───┘   └───┬───┘   └───┬───┘
+>       ┌───▼───┐   ┌───▼───┐   ┌───▼───┐
+>       │Grant 1│   │Grant 2│   │Grant N│  ◄── Individual Grant Lines
+>       └───┬───┘   └───┬───┘   └───┬───┘
+>           │           │           │
+>     ┌─────▼─────┬─────▼─────┬─────▼─────┐
+>     │ Device 1  │ Device 2  │ Device N  │
+>     └───────────┴───────────┴───────────┘
+>                      │
+>              Common Data Bus
+> ```
+
+**🎯 Priority Resolution Examples:**
+
+| Scenario | Request Pattern | Arbiter Decision | Granted To |
+|:---------|:----------------|:-----------------|:-----------|
+| 1 | Dev1=1, Dev2=0, Dev3=0 | Only one request | Device 1 |
+| 2 | Dev1=1, Dev2=1, Dev3=0 | Apply priority logic | Highest priority device |
+| 3 | Dev1=0, Dev2=1, Dev3=1 | Apply priority logic | Higher of Dev2 & Dev3 |
+| 4 | Dev1=1, Dev2=1, Dev3=1 | Apply priority logic | Device 1 (if highest) |
+
+**✅ Advantages:**
+- 🟢 **Instant Response**: No propagation or polling delay
+- 🟢 **Scalability**: Add devices without affecting others
+- 🟢 **Sophisticated Algorithms**: Can implement complex fairness schemes
+
+**⚠️ Disadvantages:**
+- 🔴 **Cost**: Requires 2N wires (N devices × 2 lines each)
+- 🔴 **Arbiter Complexity**: More complex decision logic
+
+---
+
+### 🔄 Flowchart: Daisy Chain Operation (Detailed)
+
+```
+┌─────────────────────────────────────────┐
+│ START: Multiple devices need bus        │
+└───────────────┬─────────────────────────┘
+                │
+                ▼
+┌───────────────────────────────────────────┐
+│ Device 3 raises BUS REQUEST line         │
+└───────────────┬───────────────────────────┘
+                │
+                ▼
+┌───────────────────────────────────────────┐
+│ Arbiter detects request                   │
+│ Arbiter asserts BUS GRANT signal          │
+└───────────────┬───────────────────────────┘
+                │
+                ▼
+┌───────────────────────────────────────────┐
+│ Grant arrives at Device 1                 │
+└───────────────┬───────────────────────────┘
+                │
+                ▼
+         ┌──────┴──────┐
+         │ Device 1    │
+         │ needs bus?  │
+         └──┬───────┬──┘
+       YES  │       │  NO
+            │       │
+            ▼       ▼
+    ┌───────────┐  ┌─────────────────────┐
+    │ Device 1  │  │ Pass grant to       │
+    │ becomes   │  │ Device 2            │
+    │ Master    │  └─────────┬───────────┘
+    │ END       │            │
+    └───────────┘            ▼
+                      ┌──────┴──────┐
+                      │ Device 2    │
+                      │ needs bus?  │
+                      └──┬───────┬──┘
+                    YES  │       │  NO
+                         │       │
+                         ▼       ▼
+                 ┌───────────┐  ┌─────────────────┐
+                 │ Device 2  │  │ Pass grant to   │
+                 │ becomes   │  │ Device 3        │
+                 │ Master    │  └─────────┬───────┘
+                 │ END       │            │
+                 └───────────┘            ▼
+                                   ┌─────────────┐
+                                   │ Device 3    │
+                                   │ intercepts  │
+                                   │ grant and   │
+                                   │ becomes     │
+                                   │ Master      │
+                                   │ END         │
+                                   └─────────────┘
+```
 
 ## 7. Working / Operation (Daisy Chain Example)
 1.  Device 3 raises `Bus Request`.

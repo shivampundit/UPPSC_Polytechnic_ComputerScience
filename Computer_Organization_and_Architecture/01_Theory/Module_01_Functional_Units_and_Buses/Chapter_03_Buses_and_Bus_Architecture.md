@@ -47,21 +47,133 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 | **Bandwidth** | The data transfer rate of the bus (Bytes/second). |
 | **Multiplexed Bus** | Using the same lines for Address and Data at different times (saves space, slower speed). |
 
-## 6. Visual Learning
+## 6. Visual Learning 🎨
 
-**TABLE: Single Bus vs. Multiple Bus**
-| Feature | Single Bus Architecture | Multiple Bus Architecture |
-| :--- | :--- | :--- |
-| **Complexity** | Low | High |
-| **Cost** | Low | Higher |
-| **Speed** | Slow (Bottleneck) | Fast (Parallelism) |
-| **Concurrency** | No (Serial transfers) | Yes (CPU-Memory & I/O can work simultaneously) |
+### 📊 Comparison Table: Single Bus vs. Multiple Bus Architecture
 
-**DIAGRAM DESCRIPTION: Bus Lines**
-*   Draw a CPU connected to Memory.
-*   **Address Bus:** Arrow points FROM CPU TO Memory (1-way).
-*   **Data Bus:** Double-headed arrow between CPU and Memory (2-way).
-*   **Control Bus:** Double-headed arrow (mostly OUT from CPU).
+| Feature | 🔵 Single Bus Architecture | 🟢 Multiple Bus Architecture |
+|:--------|:---------------------------|:-----------------------------|
+| **Complexity** | ⭐ Low - Simple design | ⭐⭐⭐ High - Complex routing |
+| **Cost** | 💰 Low | 💰💰💰 Higher |
+| **Speed** | 🐌 Slow (Bottleneck) | 🚀 Fast (Parallel operations) |
+| **Concurrency** | ❌ No (Serial transfers only) | ✅ Yes (Simultaneous operations) |
+| **Expandability** | ✅ Easy to add devices | ⚠️ Limited by bus hierarchy |
+| **Best For** | Budget systems, Simple applications | High-performance computing |
+
+---
+
+### 🗂️ Diagram 1: Bus Line Organization
+
+> **Three Functional Groups of System Bus**
+> 
+> ```
+>                          ┌─────────────┐
+>                          │     CPU     │
+>                          │  (Master)   │
+>                          └──────┬──────┘
+>                                 │
+>          ┌──────────────────────┼──────────────────────┐
+>          │                      │                      │
+>     ┌────▼────┐           ┌─────▼─────┐        ┌──────▼──────┐
+>     │ Address │           │   Data    │        │  Control    │
+>     │  Bus    │           │    Bus    │        │    Bus      │
+>     │(16-32   │           │ (8-64     │        │  (Various   │
+>     │ bits)   │           │  bits)    │        │  signals)   │
+>     └────┬────┘           └─────┬─────┘        └──────┬──────┘
+>          │                      │                      │
+>          │   Unidirectional     │   Bidirectional      │   Mixed
+>          │        (→)           │       (↔)            │   (→←)
+>          │                      │                      │
+>     ┌────▼──────────────────────▼──────────────────────▼────┐
+>     │                  MEMORY / I/O DEVICES                  │
+>     │                      (Slaves)                          │
+>     └───────────────────────────────────────────────────────┘
+> ```
+
+**🎯 Bus Line Details:**
+
+1. **📍 Address Bus (Unidirectional: CPU → Memory/IO)**
+   - **Purpose**: Specifies location (memory address or I/O port)
+   - **Width**: Determines addressable space
+   - **Formula**: `Memory Space = 2^(Address_Bus_Width)`
+   - **Example**: 20-bit address bus → 2²⁰ = 1,048,576 locations (1 MB)
+
+2. **📦 Data Bus (Bidirectional: CPU ↔ Memory/IO)**
+   - **Purpose**: Transfers actual information
+   - **Width**: Determines data throughput per cycle
+   - **Example**: 32-bit data bus → 4 bytes per transfer
+   - **Impact**: Wider bus = faster data transfer
+
+3. **🎛️ Control Bus (Mixed Direction)**
+   - **Purpose**: Coordinates operations with timing signals
+   - **Key Signals**:
+     - `Memory Read` (CPU → Memory)
+     - `Memory Write` (CPU → Memory)
+     - `Interrupt Request` (Device → CPU)
+     - `Bus Grant` (CPU → Device)
+     - `Clock` (System-wide timing)
+
+---
+
+### 🏗️ Diagram 2: Multiple Bus Architecture
+
+> **Hierarchical Bus System for Performance**
+> 
+> ```
+>     ┌─────────────────────────────────────────────────┐
+>     │                  FAST ZONE                      │
+>     │                                                 │
+>     │    ┌──────┐    ╔═════════════╗    ┌─────────┐  │
+>     │    │ CPU  │◄═══╣ System Bus  ╠═══►│  Cache  │  │
+>     │    └──────┘    ╚═════════════╝    │  Memory │  │
+>     │                      ║             └─────────┘  │
+>     │                      ║                          │
+>     │                      ║             ┌─────────┐  │
+>     │                      ╠════════════►│  Main   │  │
+>     │                      ║             │ Memory  │  │
+>     │                      ║             │ (RAM)   │  │
+>     └──────────────────────╫─────────────┴─────────┴──┘
+>                            ║
+>                       ┌────▼────┐
+>                       │ Bridge  │
+>                       └────┬────┘
+>     ┌──────────────────────┴─────────────────────────┐
+>     │                  SLOW ZONE                     │
+>     │                                                │
+>     │           ╔═════════════════╗                  │
+>     │    ┌──────╢   I/O Bus       ║                  │
+>     │    │      ║ (Expansion Bus) ║                  │
+>     │    │      ╚═════════════════╝                  │
+>     │    │             │      │      │               │
+>     │    ▼             ▼      ▼      ▼               │
+>     │  ┌───┐        ┌───┐  ┌───┐  ┌───┐             │
+>     │  │USB│        │HDD│  │NET│  │PRT│             │
+>     │  └───┘        └───┘  └───┘  └───┘             │
+>     │  Keyboard     Disk   Network Printer          │
+>     └────────────────────────────────────────────────┘
+> ```
+
+**⚡ Benefits of Multiple Bus Design:**
+
+| Advantage | Description |
+|:----------|:------------|
+| 🚀 **Parallelism** | CPU can access memory while I/O devices transfer data |
+| 🎯 **Speed Matching** | Fast devices use fast bus; slow devices don't delay CPU |
+| 🔒 **Isolation** | I/O errors don't corrupt main system bus |
+| 📈 **Scalability** | Easy to add new I/O buses without redesigning CPU-Memory bus |
+
+---
+
+### 💡 Memory Calculation Examples
+
+> **Example 1: Address Space**
+> - Address Bus Width: **16 bits**
+> - Calculation: 2¹⁶ = **65,536 locations** (64 KB)
+
+> **Example 2: Data Throughput**
+> - Data Bus Width: **64 bits** (8 bytes)
+> - Bus Speed: **100 MHz**
+> - Throughput: 8 bytes × 100M = **800 MB/s**
 
 ## 7. Working / Operation
 *   **Write Operation:** CPU puts `Address` on Address Bus → Puts `Data` on Data Bus → Asserts `Write` signal on Control Bus.
