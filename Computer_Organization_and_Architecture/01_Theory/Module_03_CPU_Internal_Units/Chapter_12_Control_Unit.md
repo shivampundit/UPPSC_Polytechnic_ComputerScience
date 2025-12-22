@@ -36,16 +36,292 @@ There are two design philosophies:
 
 ## 6. Visual Learning
 
-**TABLE: Hardwired vs. Microprogrammed**
-| Feature | Hardwired Control | Microprogrammed Control |
-| :--- | :--- | :--- |
-| **Speed** | Fast | Slow |
-| **Flexibility** | Rigid (Fixed Logic) | Flexible (Software/Firmware) |
-| **Complexity** | Complex Wiring | Systematic / Structured |
-| **Application** | RISC Processors | CISC Processors (e.g., Intel x86) |
+## 6. Visual Learning 🎨
 
-**FLOWCHART: Microprogrammed Execution**
-Fetch Machine Instruction → Map Opcode to Address in Control Store → Fetch Micro-instruction 1 → Execute Control Signals → Fetch Micro-instruction 2 ... → End
+### 📊 Comparison Table: Hardwired vs Microprogrammed Control
+
+| Feature | ⚡ Hardwired Control | 🔧 Microprogrammed Control |
+|:--------|:---------------------|:---------------------------|
+| **Speed** | 🚀 Very Fast (Direct logic) | 🐢 Slower (Memory access) |
+| **Flexibility** | 🔒 Rigid (Fixed hardware) | 🔄 Flexible (Reprogrammable) |
+| **Complexity** | ⭐⭐⭐ Complex wiring | ⭐ Systematic design |
+| **Design Time** | ⏰⏰⏰ Long | ⏰ Short |
+| **Cost** | 💰💰💰 Expensive | 💰💰 Moderate |
+| **Debugging** | ❌ Difficult (Hardware fix) | ✅ Easy (Firmware update) |
+| **Instruction Set** | Small (RISC-style) | Large (CISC-style) |
+| **Application** | RISC (ARM, MIPS) | CISC (Intel x86, Motorola 68k) |
+| **Modification** | Requires redesign | Change microcode |
+
+---
+
+### 🔄 Flowchart 1: Hardwired Control Unit Operation
+
+```
+┌─────────────────────────────────────┐
+│  START: Instruction Execution       │
+└──────────────┬──────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 1: Fetch Instruction            │
+│ IR ← M[PC]                           │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 2: Decode Opcode                │
+│ Extract opcode bits from IR          │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 3: COMBINATIONAL LOGIC          │
+│ ┌──────────────────────────────────┐ │
+│ │  Decoder + Logic Gates           │ │
+│ │  (Fixed Hardware Circuit)        │ │
+│ │                                  │ │
+│ │  Opcode ──┬─► AND ──┬─► Control │ │
+│ │  Flags  ──┤─► OR  ──┤─► Signals │ │
+│ │  Clock  ──┴─► NOT ──┘            │ │
+│ └──────────────────────────────────┘ │
+│ Generates ALL control signals        │
+│ SIMULTANEOUSLY in ONE clock cycle    │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 4: Execute Micro-operations     │
+│ • Enable register reads              │
+│ • Configure ALU                      │
+│ • Enable register writes             │
+│ ALL IN PARALLEL ⚡                  │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│  END: Instruction Complete           │
+│  (Fast execution - 1-2 cycles)       │
+└──────────────────────────────────────┘
+```
+
+---
+
+### 🔄 Flowchart 2: Microprogrammed Control Unit Operation
+
+```
+┌─────────────────────────────────────┐
+│  START: Instruction Execution       │
+└──────────────┬──────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 1: Fetch Machine Instruction    │
+│ IR ← M[PC]                           │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 2: Map Opcode to μ-Address     │
+│ CAR ← Mapping_Logic(Opcode)         │
+│ (CAR = Control Address Register)    │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+    ┌──────────┴──────────┐
+    │   CONTROL MEMORY     │
+    │   (Microprogram)     │
+    │  ┌────────────────┐  │
+    │  │ 0x50: μInst-1  │◄─┤── CAR points here
+    │  │ 0x51: μInst-2  │  │
+    │  │ 0x52: μInst-3  │  │
+    │  │  ...           │  │
+    │  └────────────────┘  │
+    └──────────┬───────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 3: Fetch Micro-Instruction      │
+│ μIR ← Control_Memory[CAR]            │
+│ (μIR = Micro Instruction Register)   │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 4: Decode μ-Instruction         │
+│ Extract control bits:                │
+│ • ALU operation                      │
+│ • Register enables                   │
+│ • Memory read/write                  │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────┐
+│ Step 5: Execute Micro-operation      │
+│ Perform ONE micro-step               │
+└──────────────┬───────────────────────┘
+               │
+               ▼
+        ┌──────┴──────┐
+        │   More       │
+        │ μ-Instructions│
+        │   to do?     │
+        └──┬────────┬──┘
+      YES  │        │  NO
+           │        │
+           ▼        ▼
+    ┌──────────┐   ┌──────────────────┐
+    │ CAR++    │   │  END: Complete   │
+    │ (Next μ) │   │  (Multiple cycles)│
+    └────┬─────┘   └──────────────────┘
+         │
+         └─────► Loop back to Step 3
+```
+
+---
+
+### 📊 Diagram: Microprogrammed Control Unit Architecture
+
+> **Complete Microprogram-Based Controller**
+> 
+> ```
+>   ┌─────────────────────────────────────────────────┐
+>   │         MAIN PROCESSOR                          │
+>   │  ┌──────────────┐                               │
+>   │  │  Instruction │                               │
+>   │  │   Register   │                               │
+>   │  │     (IR)     │                               │
+>   │  └───────┬──────┘                               │
+>   │          │ Opcode                               │
+>   └──────────┼──────────────────────────────────────┘
+>              │
+>              ▼
+>   ┌──────────────────────────────────────────────────┐
+>   │        CONTROL UNIT (Microprogrammed)            │
+>   │                                                  │
+>   │  ┌───────────────┐                              │
+>   │  │ Mapping Logic │                              │
+>   │  │ (Opcode →    │                              │
+>   │  │  μ-Address)  │                              │
+>   │  └───────┬───────┘                              │
+>   │          │                                      │
+>   │          ▼                                      │
+>   │  ┌───────────────┐      ┌─────────────────┐   │
+>   │  │   Control     │◄─────┤ Control Address │   │
+>   │  │   Memory      │      │  Register (CAR) │   │
+>   │  │ (Microcode    │      └─────────┬───────┘   │
+>   │  │  ROM/RAM)     │                │           │
+>   │  └───────┬───────┘                │           │
+>   │          │ μ-Instruction           │           │
+>   │          ▼                         │           │
+>   │  ┌───────────────┐                │           │
+>   │  │ Micro-Instr.  │                │           │
+>   │  │   Register    │                │           │
+>   │  │    (μIR)      │                │           │
+>   │  └───────┬───────┘                │           │
+>   │          │                         │           │
+>   │          ├──────────┬──────────────┼───────┐   │
+>   │          │          │              │       │   │
+>   └──────────┼──────────┼──────────────┼───────┼───┘
+>              │          │              │       │
+>         ┌────▼────┐ ┌───▼───┐   ┌─────▼─────┐ │
+>         │ ALU Ctrl│ │Reg Ctrl│  │ Memory Ctrl│ │
+>         └────┬────┘ └───┬───┘   └─────┬─────┘ │
+>              │          │              │       │
+>              ▼          ▼              ▼       ▼
+>         To ALU      To Regs      To Memory  Next μAddr
+> 
+>   Sequencing Logic:
+>   • Next μ-Address = CAR + 1 (Sequential)
+>   • OR: Branch to new μ-Address (Conditional)
+> ```
+
+---
+
+### 💡 Example: ADD Instruction Microprogram
+
+**Machine Instruction**: `ADD R1, R2`  (R1 ← R1 + R2)
+
+**Microprogram Sequence:**
+
+| μ-Address | Micro-Instruction | Control Signals | Action |
+|:---------:|:------------------|:----------------|:-------|
+| **0x50** | Fetch Operand A | `R1_out, ALU_A_in` | Route R1 to ALU input A |
+| **0x51** | Fetch Operand B | `R2_out, ALU_B_in` | Route R2 to ALU input B |
+| **0x52** | Perform ADD | `ALU_op=ADD` | ALU computes A+B |
+| **0x53** | Write Result | `ALU_out, R1_in, R1_load` | Store result in R1 |
+| **0x54** | Update PC | `PC_inc` | Move to next instruction |
+| **0x55** | Fetch Next | Jump to fetch cycle | Return to instruction fetch |
+
+**Timing:**
+```
+Clock Cycle:  1    2    3    4    5    6
+μ-Step:      0x50 0x51 0x52 0x53 0x54 0x55
+             ────────────────────────────
+             One Machine Instruction = 6 μ-cycles
+```
+
+---
+
+### 🔍 Control Word Format
+
+**Horizontal Microinstruction** (Wide, Parallel Control):
+```
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────────┐
+│ ALU │ R1  │ R2  │ R3  │ Mem │ PC  │ IR  │ NextAddr│
+│ Op  │Load │Load │Load │R/W  │Inc  │Load │         │
+│(4b) │(1b) │(1b) │(1b) │(2b) │(1b) │(1b) │ (8 bits)│
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────────┘
+   ↑                                             ↑
+ Direct control                           Sequencing
+
+Width: ~20-30 bits (many parallel operations)
+```
+
+**Vertical Microinstruction** (Narrow, Encoded):
+```
+┌──────────┬──────────┬─────────────┐
+│  Opcode  │  Source  │ Destination │
+│  (5 bits)│  (3 bits)│  (3 bits)   │
+└──────────┴──────────┴─────────────┘
+
+Width: ~11 bits (decoded internally)
+```
+
+---
+
+### 🎯 Advantages & Disadvantages Summary
+
+**Hardwired Control** ⚡:
+- ✅ **Pros**:
+  - Fastest execution
+  - Smaller chip area
+  - Lower power consumption
+- ❌ **Cons**:
+  - Design complexity
+  - No flexibility
+  - Expensive to modify
+
+**Microprogrammed Control** 🔧:
+- ✅ **Pros**:
+  - Easy to design and debug
+  - Flexible (firmware updates)
+  - Complex instructions supported
+  - Shorter development time
+- ❌ **Cons**:
+  - Slower (extra memory access)
+  - Larger chip area (control memory)
+  - Higher power consumption
+
+---
+
+### 🏆 Real-World Examples
+
+| Processor | Type | Reason |
+|:----------|:-----|:-------|
+| **Intel 8086** | Microprogrammed | Complex CISC instructions |
+| **ARM Cortex** | Hardwired | RISC simplicity, speed |
+| **AMD Ryzen** | Hybrid | Microcode for complex ops, hardwired for common ops |
+| **MIPS R2000** | Hardwired | Pure RISC design |
 
 ## 7. Working / Operation
 **Microprogrammed Example:**
