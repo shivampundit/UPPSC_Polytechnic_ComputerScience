@@ -58,6 +58,32 @@ A comprehensive guide covering all aspects of Data Structures, specifically desi
 
 ---
 
+### [Discrete Structures & Theory of Logic](Discrete_Structures_and_Theory_of_Logic/README.md)
+
+**Status:** ✅ Complete with Navigation System
+
+A comprehensive guide covering all aspects of Discrete Structures & Theory of Logic, specifically designed for:
+- UPSC/UPPSC Technical Services
+- GATE Computer Science
+- ISRO/BARC Technical Examinations
+- Polytechnic and Engineering Programs
+
+**Features:**
+- ✅ **13 Theory Chapters** with detailed explanations
+- ✅ **300+ MCQs** with detailed explanations
+- ✅ **Revision Notes** for quick review
+- ✅ **Numerical Problems** with solutions
+- ✅ **Navigation System** - Easy chapter-to-chapter navigation
+- ✅ **100% Syllabus Coverage**
+
+**Quick Links:**
+- 📖 [Theory Notes](Discrete_Structures_and_Theory_of_Logic/01_Theory/)
+- 📝 [MCQs](Discrete_Structures_and_Theory_of_Logic/02_MCQs/)
+- 📋 [Revision Notes](Discrete_Structures_and_Theory_of_Logic/03_Revision/)
+- 🔢 [Numerical Problems](Discrete_Structures_and_Theory_of_Logic/04_Numericals/)
+
+---
+
 ## 🎯 How to Use This Repository
 
 ### For Students:
@@ -101,11 +127,18 @@ A comprehensive guide covering all aspects of Data Structures, specifically desi
 - **Numerical Resources:** 4 files with formulas and solved problems
 - **Total Pages:** 40+ navigable sections
 
+### Discrete Structures & Theory of Logic:
+- **Theory Chapters:** 13 chapters + 2 overview chapters
+- **MCQs:** 13 chapter-wise sets (300+ questions)
+- **Revision Files:** 4 comprehensive summaries
+- **Numerical Resources:** 4 files with formulas and solved problems
+- **Total Pages:** 30+ navigable sections
+
 ---
 
 ## 🚀 Getting Started
 
-1. **Choose Your Subject**: Computer Organization and Architecture or Data Structures
+1. **Choose Your Subject**: Computer Organization and Architecture, Data Structures, or Discrete Structures & Theory of Logic
 2. **Start with Overview**: Read the course overview to understand the scope
 3. **Follow Module by Module**: Don't skip ahead - concepts build on each other
 4. **Practice Regularly**: Use MCQs and numerical problems for reinforcement
@@ -199,6 +232,22 @@ This material is specifically designed for:
 
 ---
 
+### Discrete Structures & Theory of Logic
+
+**Start Learning:**
+- 🎯 [Course Overview](Discrete_Structures_and_Theory_of_Logic/01_Theory/01_Course_Overview.md)
+- 🗺️ [Syllabus Mapping](Discrete_Structures_and_Theory_of_Logic/01_Theory/02_Syllabus_Mapping.md)
+- 📖 [Chapter 1: Set Theory](Discrete_Structures_and_Theory_of_Logic/01_Theory/Module_01_Set_Theory_and_Relations/Chapter_01_Set_Theory.md)
+
+**Practice:**
+- 📝 [MCQs Overview](Discrete_Structures_and_Theory_of_Logic/02_MCQs/README.md)
+- 🔢 [Formula Sheet](Discrete_Structures_and_Theory_of_Logic/04_Numericals/Formula_Sheet.md)
+
+**Quick Review:**
+- ⚡ [Quick Revision Notes](Discrete_Structures_and_Theory_of_Logic/03_Revision/Quick_Revision_Notes.md)
+
+---
+
 ## 💡 Tips for Success
 
 1. **Consistency is Key**: Study a little every day rather than cramming
@@ -214,12 +263,30 @@ This material is specifically designed for:
 
 After completing this material, you will be able to:
 
+### Computer Organization and Architecture:
 - ✅ Understand computer system architecture and organization
 - ✅ Explain functional units and their interconnections
 - ✅ Design and analyze processor organizations
 - ✅ Understand memory hierarchies and I/O systems
-- ✅ Solve numerical problems related to COA
+
+### Data Structures:
+- ✅ Master fundamental and advanced data structures
+- ✅ Analyze time and space complexity of algorithms
+- ✅ Implement efficient searching and sorting techniques
+- ✅ Apply appropriate data structures to solve problems
+
+### Discrete Structures & Theory of Logic:
+- ✅ Perform set operations and analyze relations/functions
+- ✅ Construct rigorous mathematical proofs
+- ✅ Understand algebraic structures and their applications
+- ✅ Apply logic to reasoning and problem-solving
+- ✅ Analyze trees and graphs effectively
+- ✅ Solve combinatorial counting problems
+
+### General:
 - ✅ Answer competitive exam questions with confidence
+- ✅ Apply theoretical concepts to practical problems
+- ✅ Think logically and reason rigorously
 
 ---
 
