@@ -19,25 +19,25 @@ This section contains comprehensive multiple-choice questions for each chapter o
 ## 📚 Chapter-Wise MCQs
 
 ### Module 1: Set Theory and Relations
-- Chapter 01: Set Theory - 25 questions
-- Chapter 02: Relations - 25 questions
-- Chapter 03: Functions - 25 questions
-- Chapter 04: Natural Numbers - 25 questions
+- [Chapter 01: Set Theory](Chapter_Wise_MCQs/Chapter_01_Set_Theory.md) - 25 questions
+- [Chapter 02: Relations](Chapter_Wise_MCQs/Chapter_02_Relations.md) - 25 questions
+- [Chapter 03: Functions](Chapter_Wise_MCQs/Chapter_03_Functions.md) - 25 questions
+- [Chapter 04: Natural Numbers](Chapter_Wise_MCQs/Chapter_04_Natural_Numbers.md) - 25 questions
 
 ### Module 2: Proof Methods
-- Chapter 05: Proof Methods - 25 questions
-- Chapter 06: Proof by Counter-example - 20 questions
-- Chapter 07: Proof by Contradiction - 20 questions
+- [Chapter 05: Proof Methods](Chapter_Wise_MCQs/Chapter_05_Proof_Methods.md) - 25 questions
+- [Chapter 06: Proof by Counter-example](Chapter_Wise_MCQs/Chapter_06_Proof_by_Counter_Example.md) - 20 questions
+- [Chapter 07: Proof by Contradiction](Chapter_Wise_MCQs/Chapter_07_Proof_by_Contradiction.md) - 20 questions
 
 ### Module 3: Algebraic Structures
-- Chapter 08: Algebraic Structures - 30 questions
-- Chapter 09: Lattices - 25 questions
+- [Chapter 08: Algebraic Structures](Chapter_Wise_MCQs/Chapter_08_Algebraic_Structures.md) - 30 questions
+- [Chapter 09: Lattices](Chapter_Wise_MCQs/Chapter_09_Lattices.md) - 25 questions
 
 ### Module 4: Logic and Discrete Structures
-- Chapter 10: Propositional Logic - 30 questions
-- Chapter 11: Trees - 30 questions
-- Chapter 12: Graphs - 30 questions
-- Chapter 13: Combinatorics - 30 questions
+- [Chapter 10: Propositional Logic](Chapter_Wise_MCQs/Chapter_10_Propositional_Logic.md) - 30 questions
+- [Chapter 11: Trees](Chapter_Wise_MCQs/Chapter_11_Trees.md) - 30 questions
+- [Chapter 12: Graphs](Chapter_Wise_MCQs/Chapter_12_Graphs.md) - 30 questions
+- [Chapter 13: Combinatorics](Chapter_Wise_MCQs/Chapter_13_Combinatorics.md) - 30 questions
 
 ## 📊 Question Distribution
 
