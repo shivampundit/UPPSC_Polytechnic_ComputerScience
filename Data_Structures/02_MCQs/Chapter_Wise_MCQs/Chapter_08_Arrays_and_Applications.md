@@ -2,426 +2,426 @@
 
 ## Level 1: Basic / Conceptual
 
-**Q1. What is a key concept in Arrays and Applications?**
+**Q1. An array is a collection of:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Different data types  
+B. Elements of the same type stored in contiguous memory  
+C. Random memory locations  
+D. Pointers only
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+Arrays store elements of the same data type in contiguous (adjacent) memory locations. This allows constant-time O(1) access using index calculation: Address = Base + (index × size).  
 **Difficulty Level:** Easy
 
 ---
 
-**Q2. What is a key concept in Arrays and Applications?**
+**Q2. The time complexity to access an element in an array by index is:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. O(1)  
+B. O(n)  
+C. O(log n)  
+D. O(n²)
 
-**Correct Answer:** B  
+**Correct Answer:** A  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+Array elements can be accessed directly using their index through address calculation. This is a constant-time O(1) operation regardless of array size.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q3. What is a key concept in Arrays and Applications?**
+**Q3. The main disadvantage of arrays is:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Slow access time  
+B. Fixed size (in static arrays)  
+C. Cannot store numbers  
+D. Complex implementation
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+Static arrays have fixed size determined at creation time. Once created, they cannot grow or shrink, potentially wasting memory or running out of space. Dynamic arrays address this limitation.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q4. What is a key concept in Arrays and Applications?**
+**Q4. In a 0-indexed array of size n, the valid indices are:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. 1 to n  
+B. 0 to n  
+C. 0 to n-1  
+D. 1 to n-1
 
-**Correct Answer:** B  
+**Correct Answer:** C  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+In 0-indexed arrays (used in C, Java, Python), indices start at 0 and go up to n-1, where n is the array size. For example, array of size 5 has valid indices 0, 1, 2, 3, 4.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q5. What is a key concept in Arrays and Applications?**
+**Q5. Which operation is most efficient in an array?**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Inserting at the beginning  
+B. Accessing element by index  
+C. Inserting in the middle  
+D. Searching for an element
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+Accessing an element by index is O(1) - most efficient. Insertion/deletion requires shifting elements O(n). Searching unsorted array requires O(n) linear scan.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q6. What is a key concept in Arrays and Applications?**
+**Q6. A two-dimensional array is stored as:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Separate arrays  
+B. One-dimensional array in row-major or column-major order  
+C. Linked structure  
+D. Tree structure
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+2D arrays are stored as 1D arrays in memory. Row-major order stores rows consecutively; column-major order stores columns consecutively. The 2D structure is a logical view.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q7. What is a key concept in Arrays and Applications?**
+**Q7. Dynamic arrays (like ArrayList, vector) grow by:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Adding one element at a time  
+B. Allocating new larger array and copying elements  
+C. Using linked lists  
+D. Never growing
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+When a dynamic array reaches capacity, it allocates a new larger array (typically double the size), copies all elements to the new array, and deallocates the old one. This amortizes to O(1) per insertion.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q8. What is a key concept in Arrays and Applications?**
+**Q8. The time complexity to insert an element at the END of a dynamic array (with available space) is:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. O(1)  
+B. O(n)  
+C. O(log n)  
+D. O(n²)
 
-**Correct Answer:** B  
+**Correct Answer:** A  
 **Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q9. What is a key concept in Arrays and Applications?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q10. What is a key concept in Arrays and Applications?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q11. What is a key concept in Arrays and Applications?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q12. What is a key concept in Arrays and Applications?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Arrays and Applications. The correct answer demonstrates fundamental knowledge of the topic.  
+When space is available, inserting at the end just requires placing the element at the next index and incrementing size - O(1). If resizing is needed, amortized cost is still O(1).  
 **Difficulty Level:** Easy
 
 ---
 
 ## Level 2: Moderate / Application-based
 
-**Q13. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q9. For an array A with base address 1000, element size 4 bytes, what is address of A[5]?**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. 1005  
+B. 1020  
+C. 1024  
+D. 2000
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Address(A[5]) = Base + (index × size) = 1000 + (5 × 4) = 1000 + 20 = 1020. This formula works for 0-indexed arrays.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q14. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q10. The time complexity to delete an element from the middle of an array is:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. O(1)  
+B. O(n)  
+C. O(log n)  
+D. O(n log n)
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Deleting from middle requires shifting all subsequent elements left by one position to fill the gap. This requires O(n) operations in worst case.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q15. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q11. Rotating an array [1,2,3,4,5] by 2 positions to the right gives:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. [1,2,3,4,5]  
+B. [3,4,5,1,2]  
+C. [4,5,1,2,3]  
+D. [2,3,4,5,1]
 
 **Correct Answer:** C  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Right rotation by 2 moves last 2 elements to front: [1,2,3,4,5] → [4,5,1,2,3]. Can be done efficiently using reversal algorithm in O(n) time, O(1) space.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q16. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q12. Finding the maximum element in an unsorted array requires:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. O(1) time  
+B. O(log n) time  
+C. O(n) time  
+D. O(n²) time
 
 **Correct Answer:** C  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+To find maximum in unsorted array, you must examine all n elements at least once. Best algorithm: single pass tracking maximum seen so far - O(n) time, O(1) space.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q17. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q13. The two-pointer technique is commonly used for:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Sorting only  
+B. Finding pairs with given sum, reversing array  
+C. Matrix operations  
+D. Tree traversal
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Two-pointer technique uses two indices moving toward each other or in same direction. Common for: finding pairs summing to target, removing duplicates, reversing array, merging sorted arrays.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q18. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q14. Kadane's algorithm is used to find:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Maximum element  
+B. Maximum subarray sum  
+C. Minimum element  
+D. Array median
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Kadane's algorithm finds the contiguous subarray with maximum sum in O(n) time. It maintains running sum, resetting to 0 when sum becomes negative.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q19. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q15. In a circular array implementation of queue:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Front and rear can wrap around  
+B. Only front wraps  
+C. Only rear wraps  
+D. No wrapping occurs
 
-**Correct Answer:** C  
+**Correct Answer:** A  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Circular array uses modulo arithmetic: rear = (rear + 1) % size and front = (front + 1) % size. Both indices wrap around to beginning when reaching end, maximizing space utilization.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q20. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q16. The Boyer-Moore majority vote algorithm finds:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Maximum element  
+B. Element appearing more than n/2 times  
+C. Minimum element  
+D. Median
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Boyer-Moore majority vote algorithm finds the majority element (appearing > n/2 times) in O(n) time, O(1) space. Uses candidate selection with counter.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q21. Apply your knowledge of Arrays and Applications to solve this problem:**
+**Q17. Array partitioning in QuickSort:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Sorts entire array  
+B. Places pivot in correct position with smaller elements left, larger right  
+C. Finds median  
+D. Reverses array
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
-**Difficulty Level:** Medium
-
----
-
-**Q22. Apply your knowledge of Arrays and Applications to solve this problem:**
-
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
-
-**Correct Answer:** C  
-**Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
-**Difficulty Level:** Medium
-
----
-
-**Q23. Apply your knowledge of Arrays and Applications to solve this problem:**
-
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
-
-**Correct Answer:** C  
-**Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
-**Difficulty Level:** Medium
-
----
-
-**Q24. Apply your knowledge of Arrays and Applications to solve this problem:**
-
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
-
-**Correct Answer:** C  
-**Explanation:**  
-This question requires application of Arrays and Applications concepts to practical scenarios. Understanding the underlying principles is essential.  
+Partitioning rearranges array so all elements ≤ pivot are on left, all elements > pivot are on right, with pivot in its final sorted position. This is done in O(n) time.  
 **Difficulty Level:** Medium
 
 ---
 
 ## Level 3: Advanced / Complex
 
-**Q25. Advanced problem involving Arrays and Applications:**
+**Q18. The time complexity of the Dutch National Flag problem (sorting 0s, 1s, 2s) using optimal algorithm is:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. O(n²)  
+B. O(n log n)  
+C. O(n)  
+D. O(1)
 
-**Correct Answer:** D  
+**Correct Answer:** C  
 **Explanation:**  
-This advanced question tests deep understanding of Arrays and Applications, requiring synthesis of multiple concepts and analytical thinking.  
+Dutch National Flag algorithm uses three pointers (low, mid, high) to sort 0s, 1s, 2s in a single pass - O(n) time, O(1) space. No need for comparison-based sorting.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q26. Advanced problem involving Arrays and Applications:**
+**Q19. For a 2D array A[m][n] in row-major order, address of A[i][j] is:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. Base + (i + j) × size  
+B. Base + (i × n + j) × size  
+C. Base + (j × m + i) × size  
+D. Base + (i × j) × size
 
-**Correct Answer:** D  
+**Correct Answer:** B  
 **Explanation:**  
-This advanced question tests deep understanding of Arrays and Applications, requiring synthesis of multiple concepts and analytical thinking.  
+Row-major: elements of each row stored consecutively. Linear index = i × n + j (row i has n elements before row start, then j more). Address = Base + linear_index × size.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q27. Advanced problem involving Arrays and Applications:**
+**Q20. The sliding window technique reduces complexity from O(nk) to:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. O(n²)  
+B. O(n)  
+C. O(k)  
+D. O(n log k)
 
-**Correct Answer:** D  
+**Correct Answer:** B  
 **Explanation:**  
-This advanced question tests deep understanding of Arrays and Applications, requiring synthesis of multiple concepts and analytical thinking.  
+Sliding window maintains a window of size k, sliding one element at a time. Instead of recalculating from scratch (O(k) per position, total O(nk)), it updates incrementally - O(n) total.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q28. Advanced problem involving Arrays and Applications:**
+**Q21. In-place array rotation by d positions (reversal algorithm) has:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. O(n) time, O(n) space  
+B. O(n) time, O(1) space  
+C. O(n²) time, O(1) space  
+D. O(log n) time, O(1) space
 
-**Correct Answer:** D  
+**Correct Answer:** B  
 **Explanation:**  
-This advanced question tests deep understanding of Arrays and Applications, requiring synthesis of multiple concepts and analytical thinking.  
+Reversal algorithm: reverse first d elements, reverse remaining n-d elements, reverse entire array. Three reversals, each O(n/2), total O(n) time with O(1) extra space.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q29. Advanced problem involving Arrays and Applications:**
+**Q22. The median of medians algorithm finds kth smallest element in:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. O(n²) worst case  
+B. O(n log n) worst case  
+C. O(n) worst case  
+D. O(n) average, O(n²) worst case
 
-**Correct Answer:** D  
+**Correct Answer:** C  
 **Explanation:**  
-This advanced question tests deep understanding of Arrays and Applications, requiring synthesis of multiple concepts and analytical thinking.  
+Median of medians guarantees O(n) worst-case time for selection by carefully choosing pivot. Unlike quickselect (O(n) average, O(n²) worst), it ensures good pivots.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q30. Advanced problem involving Arrays and Applications:**
+**Q23. Matrix multiplication C = A × B where A is m×n and B is n×p has complexity:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. O(mnp)  
+B. O(mn + np)  
+C. O(max(m,n,p))  
+D. O(m + n + p)
+
+**Correct Answer:** A  
+**Explanation:**  
+Standard matrix multiplication has three nested loops: for each of m rows of A, for each of p columns of B, sum over n elements. Total: O(m × n × p) operations.  
+**Difficulty Level:** Hard
+
+---
+
+**Q24. Moore's voting algorithm for majority element has:**
+
+A. O(n²) time  
+B. O(n log n) time  
+C. O(n) time, O(n) space  
+D. O(n) time, O(1) space
 
 **Correct Answer:** D  
 **Explanation:**  
-This advanced question tests deep understanding of Arrays and Applications, requiring synthesis of multiple concepts and analytical thinking.  
+Boyer-Moore voting uses one candidate variable and one counter, making single pass through array. O(n) time, O(1) space. Note: requires verification pass if majority might not exist.  
+**Difficulty Level:** Hard
+
+---
+
+**Q25. For sparse arrays (mostly zeros), which representation saves space?**
+
+A. Standard 2D array  
+B. Triplet form (row, column, value)  
+C. Jagged array  
+D. Linked array
+
+**Correct Answer:** B  
+**Explanation:**  
+Sparse matrix represented as list of triplets (row, col, value) for non-zero elements only. If array has n² elements but only k non-zeros, space reduces from O(n²) to O(k).  
+**Difficulty Level:** Hard
+
+---
+
+**Q26. The prefix sum (cumulative sum) array technique reduces range sum query from O(n) to:**
+
+A. O(1)  
+B. O(log n)  
+C. O(√n)  
+D. O(n)
+
+**Correct Answer:** A  
+**Explanation:**  
+After O(n) preprocessing to build prefix sum array, any range sum [i,j] can be computed as prefix[j] - prefix[i-1] in O(1) time. Trades O(n) space for O(1) queries.  
+**Difficulty Level:** Hard
+
+---
+
+**Q27. In column-major order, A[i][j] address formula for m×n array is:**
+
+A. Base + (i × n + j) × size  
+B. Base + (j × m + i) × size  
+C. Base + (i + j) × size  
+D. Base + (i × j) × size
+
+**Correct Answer:** B  
+**Explanation:**  
+Column-major: elements of each column stored consecutively. Linear index = j × m + i (column j has m elements before column start, then i more). Used in Fortran, MATLAB.  
+**Difficulty Level:** Hard
+
+---
+
+**Q28. The time complexity to merge k sorted arrays of total n elements is:**
+
+A. O(n)  
+B. O(n log k)  
+C. O(n log n)  
+D. O(nk)
+
+**Correct Answer:** B  
+**Explanation:**  
+Using min-heap of size k: extract min takes O(log k), done n times total. Total: O(n log k). Without heap, naive approach would be O(nk).  
+**Difficulty Level:** Hard
+
+---
+
+**Q29. Trapping rainwater problem in array represents:**
+
+A. Sorting problem  
+B. Finding trapped water between bars  
+C. Matrix problem  
+D. String matching
+
+**Correct Answer:** B  
+**Explanation:**  
+Given array representing bar heights, find total water trapped between bars. Optimal solution uses two pointers or precomputed max arrays - O(n) time, O(1) or O(n) space depending on approach.  
+**Difficulty Level:** Hard
+
+---
+
+**Q30. Stock buy-sell problem (one transaction) can be solved in:**
+
+A. O(n²) brute force only  
+B. O(n) single pass  
+C. O(n log n) sorting  
+D. O(2ⁿ) trying all combinations
+
+**Correct Answer:** B  
+**Explanation:**  
+Track minimum price seen so far and maximum profit. Single pass through array: O(n) time, O(1) space. At each price, calculate profit if selling today after buying at minimum.  
 **Difficulty Level:** Hard
 
 ---
@@ -430,6 +430,6 @@ This advanced question tests deep understanding of Arrays and Applications, requ
 
 <div align="center">
 
-[⬅️ Previous: Chapter_07_Abstract_Data_Types.md](Chapter_07_Abstract_Data_Types.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter_09_Sparse_Matrices.md ➡️](Chapter_09_Sparse_Matrices.md)
+[⬅️ Previous: Chapter 07 MCQs](Chapter_07_Abstract_Data_Types.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 09 MCQs ➡️](Chapter_09_Sparse_Matrices.md)
 
 </div>
