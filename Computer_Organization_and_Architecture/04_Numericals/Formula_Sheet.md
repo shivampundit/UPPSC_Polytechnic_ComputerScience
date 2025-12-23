@@ -142,6 +142,166 @@ $\text{Bits Needed} = \lceil \log_2(\text{Number of Micro-operations}) \rceil$
 ### Control Memory Size
 **Formula:**  
 $\text{Size} = 2^{\text{Address Bits}} \times \text{Control Word Width}$
+
+---
+
+## 6. Performance Metrics
+
+### CPU Performance
+**Formula:**  
+$\text{CPU Time} = \text{Instruction Count} \times \text{CPI} \times \text{Clock Cycle Time}$
+
+**CPI (Cycles Per Instruction):**  
+$\text{CPI} = \frac{\text{Total Cycles}}{\text{Instruction Count}}$
+
+**MIPS (Million Instructions Per Second):**  
+$\text{MIPS} = \frac{\text{Clock Rate}}{\text{CPI} \times 10^6}$
+
+**Speedup:**  
+$S = \frac{\text{Execution Time}_{\text{old}}}{\text{Execution Time}_{\text{new}}}$
+
+### Amdahl's Law
+**Formula:**  
+$S_{\text{overall}} = \frac{1}{(1-f) + \frac{f}{S_f}}$
+
+**Variables:**
+*   $f$: Fraction of code that is enhanced/parallelized
+*   $S_f$: Speedup of the enhanced portion
+*   Maximum speedup is limited by the unenhanced portion
+
+---
+
+## 7. Pipeline Performance
+
+### Pipeline Speedup
+**Formula (Ideal):**  
+$S = \frac{k \times n}{k + (n-1)}$
+
+**For large n:**  
+$S \approx k$ (number of stages)
+
+**Variables:**
+*   $k$: Number of pipeline stages
+*   $n$: Number of instructions
+
+### Pipeline Throughput
+**Formula:**  
+$\text{Throughput} = \frac{1}{\text{Clock Cycle Time}}$ instructions/time
+
+### Pipeline Efficiency
+**Formula:**  
+$\eta = \frac{\text{Actual Throughput}}{\text{Ideal Throughput}} \times 100$
+
+---
+
+## 8. Instruction Format
+
+### Opcode and Address Bits
+**Formula:**  
+$\text{Instruction Width} = \text{Opcode Bits} + (\text{Address Bits} \times \text{Number of Addresses})$
+
+### Maximum Instructions
+**Formula:**  
+$\text{Max Instructions} = 2^{\text{Opcode Bits}}$
+
+### Memory Addressability
+**Formula:**  
+$\text{Max Locations} = 2^{\text{Address Field Bits}}$
+
+---
+
+## 9. Number Representation
+
+### Sign-Magnitude Range
+**Formula:**  
+$\text{Range} = -(2^{n-1} - 1) \text{ to } +(2^{n-1} - 1)$
+
+### 2's Complement Range
+**Formula:**  
+$\text{Range} = -2^{n-1} \text{ to } +(2^{n-1} - 1)$
+
+### Overflow Detection
+**Signed Overflow:**  
+Carry into sign bit $\neq$ Carry out of sign bit
+
+---
+
+## 10. Virtual Memory
+
+### Page Table Size
+**Formula:**  
+$\text{Page Table Size} = \text{Number of Pages} \times \text{Entry Size}$
+
+**Number of Pages:**  
+$= \frac{\text{Virtual Address Space}}{\text{Page Size}}$
+
+### Effective Access Time with TLB
+**Formula:**  
+$EAT = H_{TLB} \times (T_{TLB} + T_{mem}) + (1-H_{TLB}) \times (T_{TLB} + T_{PT} + T_{mem})$
+
+**Variables:**
+*   $H_{TLB}$: TLB hit ratio
+*   $T_{TLB}$: TLB access time
+*   $T_{PT}$: Page table access time  
+*   $T_{mem}$: Memory access time
+
+### Multi-Level Paging
+**Formula (Two-Level):**  
+$EAT = T_{TLB} + T_{L1} + T_{L2} + T_{mem}$ (worst case)
+
+---
+
+## 11. Hard Disk Performance
+
+### Average Access Time
+**Formula:**  
+$T_{access} = T_{seek} + T_{rotation} + T_{transfer}$
+
+**Average Rotational Latency:**  
+$T_{rotation} = \frac{1}{2 \times \text{RPM}/60}$ seconds
+
+**Transfer Time:**  
+$T_{transfer} = \frac{\text{Data Size}}{\text{Transfer Rate}}$
+
+### Disk Capacity
+**Formula:**  
+$\text{Capacity} = \text{Tracks} \times \text{Sectors per Track} \times \text{Bytes per Sector} \times \text{Surfaces}$
+
+---
+
+## 12. Additional Important Formulas
+
+### Hamming Code
+**Minimum Parity Bits:**  
+$2^r \geq m + r + 1$
+*   $r$: parity bits, $m$: data bits
+
+### RAID Performance
+**RAID 0 (Striping):**  
+$\text{Speed} = n \times \text{Single Disk Speed}$
+
+**RAID 1 (Mirroring):**  
+$\text{Read Speed} = 2 \times \text{Single Disk}$  
+$\text{Write Speed} = \text{Single Disk Speed}$
+
+### Interrupt Overhead
+**CPU Utilization with Interrupts:**  
+$\text{Utilization} = 1 - \frac{\text{Interrupt Rate} \times \text{ISR Time}}{\text{Total Time}}$
+
+---
+
+## Quick Reference Table
+
+| **Formula Type** | **Key Formula** | **Usage** |
+|:-----------------|:----------------|:----------|
+| Memory Address | $2^n$ bytes | Max addressable with n-bit address |
+| Cache AMAT | $T_c + (1-H) \times T_m$ | Average memory access time |
+| DMA Blocking | $(Rate_{DMA} / Rate_{Bus}) \times 100$ | CPU blocking percentage |
+| Serial Efficiency | $(Data / Total) \times 100$ | Useful data percentage |
+| Speedup | $T_{old} / T_{new}$ | Performance improvement |
+| CPI | $Cycles / Instructions$ | Average cycles per instruction |
+| Pipeline Speedup | $k$ (for large n) | Theoretical maximum speedup |
+
 ---
 
 ## 📚 Navigation

@@ -60,6 +60,106 @@
 
 **Level: Exam-Style**
 4. A processor has 50 instructions. The micro-operation sequence length varies from 5 to 20 micro-instructions. What is the minimum size of the Control Memory (in words) to accommodate all instructions?
+
+---
+
+## Chapter 6: Number Systems and Arithmetic
+
+**Level: Easy**
+1. Convert decimal 156 to binary and hexadecimal.
+2. Find the 2's complement of binary number 10110101.
+3. Add binary numbers: 1011 + 1101. Show any carry/overflow.
+
+**Level: Medium**
+4. Perform subtraction using 2's complement: 45 - 27 (use 8-bit representation).
+5. Multiply binary numbers using Booth's algorithm: 0110 × 0011.
+6. A system uses 16-bit 2's complement. What is the range of representable numbers?
+
+**Level: Exam-Style**
+7. Detect overflow in the following 8-bit signed additions:
+   a) 01110101 + 00011010
+   b) 10101100 + 11010110
+8. Design a 4-bit binary adder-subtractor circuit. Explain the role of the mode control bit.
+
+---
+
+## Chapter 7: Pipelining
+
+**Level: Easy**
+1. A 5-stage pipeline has stage delays: 8ns, 10ns, 12ns, 9ns, 11ns. What should be the clock period?
+2. Calculate the speedup of a 4-stage pipeline processing 20 instructions.
+
+**Level: Medium**
+3. A pipeline has 6 stages. Without pipelining, each instruction takes 60ns. With pipelining, what is the throughput improvement for 100 instructions?
+4. Identify the type of hazard: Instruction 2 needs the result computed by Instruction 1.
+
+**Level: Exam-Style**
+5. A pipeline has structural hazard due to single memory. Calculate the performance loss if 30% of instructions need memory access.
+6. Given a sequence of instructions with data dependencies, draw the pipeline timing diagram and identify stalls.
+
+---
+
+## Chapter 8: RISC vs CISC
+
+**Level: Easy**
+1. List 3 characteristics each of RISC and CISC architectures.
+2. Which uses microprogrammed control unit: RISC or CISC?
+
+**Level: Medium**
+3. Compare the execution of operation `C = A + B` in:
+   a) RISC with load/store architecture
+   b) CISC with memory-to-memory operations
+4. Why do RISC processors typically have more registers than CISC?
+
+**Level: Exam-Style**
+5. Calculate code density (bytes per program) for computing `D = (A + B) × (C - E)` using:
+   a) 3-address CISC (4-byte instructions)
+   b) RISC load-store (4-byte instructions, register-register ops)
+6. Analyze power consumption tradeoffs between RISC and CISC for mobile devices.
+
+---
+
+## Chapter 9: Virtual Memory
+
+**Level: Easy**
+1. A system uses 32-bit virtual addresses and 4 KB pages. How many pages are in the virtual address space?
+2. Calculate the size of a single-level page table if each entry is 4 bytes (use data from Q1).
+
+**Level: Medium**
+3. A TLB has 95% hit rate, TLB access time is 5ns, memory access time is 100ns. Calculate effective access time.
+4. A two-level page table has:
+   - Level 1: 1024 entries
+   - Level 2: 1024 entries per table  
+   - Page size: 4 KB
+   What is the virtual address space size?
+
+**Level: Exam-Style**
+5. Design a three-level page table for 64-bit virtual addressing with 4 KB pages. Determine bits for each level if evenly distributed.
+6. Compare TLB performance:
+   - System A: 99% hit rate, 10ns TLB, 80ns memory
+   - System B: 95% hit rate, 5ns TLB, 60ns memory
+   Which is faster?
+
+---
+
+## Chapter 10: Multiprocessor Systems
+
+**Level: Easy**
+1. Differentiate between tightly coupled and loosely coupled multiprocessor systems.
+2. What is cache coherency problem in multiprocessor systems?
+
+**Level: Medium**
+3. A 4-processor system uses snoopy cache protocol. Processor P1 writes to address X. Describe the steps.
+4. Calculate speedup using Amdahl's law: 90% code parallelizable, 8 processors.
+
+**Level: Exam-Style**
+5. Compare MESI and MSI cache coherence protocols for the following access pattern:
+   - P1 reads X
+   - P2 reads X
+   - P3 writes X
+   - P1 reads X again
+6. Design a bus-based multiprocessor with 4 CPUs, shared memory, and cache coherence. Show interconnection.
+
 ---
 
 ## 📚 Navigation
