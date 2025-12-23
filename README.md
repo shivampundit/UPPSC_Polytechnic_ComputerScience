@@ -84,6 +84,31 @@ A comprehensive guide covering all aspects of Discrete Structures & Theory of Lo
 
 ---
 
+### [Database Management Systems](Database_Management_Systems/README.md)
+
+**Status:** ✅ Complete with Comprehensive Content
+
+A comprehensive guide covering all aspects of Database Management Systems, specifically designed for:
+- UPSC/UPPSC Technical Services
+- GATE Computer Science
+- ISRO/BARC Technical Examinations
+- Polytechnic and Engineering Programs
+
+**Features:**
+- ✅ **20 Theory Chapters** with detailed explanations
+- ✅ **500+ MCQs** with detailed explanations (all 20 chapters covered)
+- ✅ **Revision Notes** for quick review
+- ✅ **Numerical Problems** with solutions
+- ✅ **100% Syllabus Coverage**
+
+**Quick Links:**
+- 📖 [Theory Notes](Database_Management_Systems/01_Theory/)
+- 📝 [MCQs](Database_Management_Systems/02_MCQs/)
+- 📋 [Revision Notes](Database_Management_Systems/03_Revision/)
+- 🔢 [Numerical Problems](Database_Management_Systems/04_Numericals/)
+
+---
+
 ## 🎯 How to Use This Repository
 
 ### For Students:
@@ -133,6 +158,13 @@ A comprehensive guide covering all aspects of Discrete Structures & Theory of Lo
 - **Revision Files:** 4 comprehensive summaries
 - **Numerical Resources:** 4 files with formulas and solved problems
 - **Total Pages:** 30+ navigable sections
+
+### Database Management Systems:
+- **Theory Chapters:** 20 chapters + 2 overview chapters
+- **MCQs:** 20 chapter-wise sets (500+ questions)
+- **Revision Files:** 4 comprehensive summaries
+- **Numerical Resources:** 4 files with formulas and solved problems
+- **Total Pages:** 45+ navigable sections
 
 ---
 
@@ -248,6 +280,22 @@ This material is specifically designed for:
 
 ---
 
+### Database Management Systems
+
+**Start Learning:**
+- 🎯 [Course Overview](Database_Management_Systems/01_Theory/01_Course_Overview.md)
+- 🗺️ [Syllabus Mapping](Database_Management_Systems/01_Theory/02_Syllabus_Mapping.md)
+- 📖 [Chapter 1: Database System vs File System](Database_Management_Systems/01_Theory/Module_01_Database_Concepts_and_Architecture/Chapter_01_Database_System_vs_File_System.md)
+
+**Practice:**
+- 📝 [MCQs Overview](Database_Management_Systems/02_MCQs/README.md)
+- 🔢 [Formula Sheet](Database_Management_Systems/04_Numericals/Formula_Sheet.md)
+
+**Quick Review:**
+- ⚡ [Quick Revision Notes](Database_Management_Systems/03_Revision/Quick_Revision_Notes.md)
+
+---
+
 ## 💡 Tips for Success
 
 1. **Consistency is Key**: Study a little every day rather than cramming
@@ -282,6 +330,15 @@ After completing this material, you will be able to:
 - ✅ Apply logic to reasoning and problem-solving
 - ✅ Analyze trees and graphs effectively
 - ✅ Solve combinatorial counting problems
+
+### Database Management Systems:
+- ✅ Design and implement database systems using ER modeling
+- ✅ Master SQL for data definition and manipulation
+- ✅ Apply normalization techniques for optimal schema design
+- ✅ Understand transaction processing and concurrency control
+- ✅ Implement database recovery and logging mechanisms
+- ✅ Work with NoSQL databases and modern data architectures
+- ✅ Interface databases with web applications securely
 
 ### General:
 - ✅ Answer competitive exam questions with confidence
