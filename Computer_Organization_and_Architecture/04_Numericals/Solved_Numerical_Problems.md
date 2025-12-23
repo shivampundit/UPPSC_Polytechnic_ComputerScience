@@ -179,6 +179,215 @@ Construct a 4K $\times$ 16 memory using 1K $\times$ 8 RAM chips. How many chips 
 *   **Total Chips:** 8.
 *   **Arrangement:** 4 rows (banks) of 2 chips each.
 *   **Decoder:** A 2-to-4 decoder is needed to select one of the 4 rows (using the top 2 address bits).
+
+---
+
+## Topic 6: Set Associative Cache
+
+### Problem 7: 2-Way Set Associative Cache
+**Statement:**  
+A system has a 32-bit address space. The cache is 2-way set associative with 64 KB total capacity and a block size of 32 bytes. Calculate:
+a) Number of cache blocks
+b) Number of sets
+c) Bits required for Tag, Set Index, and Block Offset
+
+**Given Data:**
+*   Address Width = 32 bits
+*   Cache Size = 64 KB = $2^{16}$ bytes
+*   Block Size = 32 bytes = $2^5$ bytes
+*   Associativity = 2-way
+
+**Step-by-Step Solution:**
+
+**a) Number of Cache Blocks:**
+*   Total Blocks = $\frac{\text{Cache Size}}{\text{Block Size}} = \frac{64K}{32} = 2K = 2048$ blocks.
+
+**b) Number of Sets:**
+*   For 2-way set associative, each set contains 2 blocks.
+*   Number of Sets = $\frac{\text{Total Blocks}}{2} = \frac{2048}{2} = 1024 = 2^{10}$ sets.
+
+**c) Address Bit Distribution:**
+*   **Block Offset Bits:** $\log_2(32) = 5$ bits.
+*   **Set Index Bits:** $\log_2(1024) = 10$ bits.
+*   **Tag Bits:** $32 - (10 + 5) = 17$ bits.
+
+**Final Answer:**
+a) 2048 blocks
+b) 1024 sets
+c) Tag = 17 bits, Set Index = 10 bits, Offset = 5 bits
+
+---
+
+## Topic 7: Instruction Addressing
+
+### Problem 8: Multiple Addressing Modes
+**Statement:**  
+An instruction at address 1000 contains the operand field value 200. Register R1 contains 400. For each addressing mode, calculate the effective address:
+a) Immediate
+b) Direct
+c) Indirect (Memory[200] = 500)
+d) Register Indirect
+e) Indexed (Base=200, Index=R1)
+
+**Step-by-Step Solution:**
+
+**a) Immediate Mode:**
+*   Operand IS the value: EA = Not applicable (value = 200)
+
+**b) Direct Mode:**
+*   Operand field is the address: EA = 200
+
+**c) Indirect Mode:**
+*   Operand points to address containing actual address
+*   EA = Memory[200] = 500
+
+**d) Register Indirect Mode:**
+*   Register contains the address
+*   EA = [R1] = 400
+
+**e) Indexed Mode:**
+*   EA = Base + Index = 200 + 400 = 600
+
+**Final Answer:**
+a) Value = 200 (not an address)
+b) EA = 200
+c) EA = 500
+d) EA = 400
+e) EA = 600
+
+---
+
+## Topic 8: Interrupt Priority and Latency
+
+### Problem 9: Interrupt Service Time
+**Statement:**  
+A system has three interrupt sources with priorities: Device A (highest), Device B (medium), Device C (lowest). Their ISR execution times are: A=20μs, B=50μs, C=100μs. Device C raises an interrupt. After 30μs, Device A raises an interrupt. After another 10μs, Device B raises an interrupt. When will Device C's ISR complete?
+
+**Step-by-Step Solution:**
+
+**Timeline:**
+1.  $t=0$: Device C interrupt starts, begins ISR_C (100μs needed)
+2.  $t=30$μs: Device A interrupts (higher priority)
+    *   ISR_C suspended at 30μs completed
+    *   ISR_A starts (20μs)
+3.  $t=50$μs: ISR_A completes
+    *   Before resuming ISR_C, Device B interrupt pending
+    *   ISR_B starts (50μs)
+4.  $t=100$μs: ISR_B completes
+    *   Resume ISR_C (70μs remaining)
+5.  $t=170$μs: ISR_C completes
+
+**Final Answer:**
+Device C's ISR completes at **t = 170μs**.
+
+**Key Concept:** Higher priority interrupts can preempt lower priority ISRs.
+
+---
+
+## Topic 9: Bus Timing and Transfer Rate
+
+### Problem 10: Synchronous Bus Transfer
+**Statement:**  
+A synchronous bus operates at 100 MHz. Each memory read cycle requires 4 bus clock cycles (address setup, data access, data transfer, bus release). The data bus is 64 bits wide. Calculate:
+a) Time per memory read
+b) Maximum data transfer rate in MB/s
+c) How long to read 1 MB of data
+
+**Step-by-Step Solution:**
+
+**a) Time per Memory Read:**
+*   Bus period = $\frac{1}{100 \text{ MHz}} = 10$ ns
+*   Time per read = $4 \times 10$ ns = 40 ns
+
+**b) Maximum Transfer Rate:**
+*   Reads per second = $\frac{1}{40 \text{ ns}} = 25$ million reads/sec
+*   Data per read = 64 bits = 8 bytes
+*   Transfer rate = $25 \times 10^6 \times 8$ bytes/sec = 200 MB/s
+
+**c) Time to Read 1 MB:**
+*   Number of reads = $\frac{1 \text{ MB}}{8 \text{ bytes}} = \frac{2^{20}}{8} = 131,072$ reads
+*   Total time = $131,072 \times 40$ ns = 5.24 ms
+
+**Final Answer:**
+a) 40 ns per read
+b) 200 MB/s
+c) 5.24 milliseconds
+
+---
+
+## Topic 10: Cache Performance Comparison
+
+### Problem 11: Two-Level Cache Analysis
+**Statement:**  
+A system has L1 and L2 caches with main memory. Access times and hit rates:
+*   L1: 2 ns, 95% hit rate
+*   L2: 10 ns, 85% hit rate (when L1 misses)
+*   Main Memory: 100 ns
+
+Calculate:
+a) Average access time with only L1
+b) Average access time with L1 and L2
+c) Performance improvement
+
+**Step-by-Step Solution:**
+
+**a) With Only L1:**
+$AMAT_1 = H_{L1} \times T_{L1} + (1-H_{L1}) \times (T_{L1} + T_{mem})$
+$AMAT_1 = 0.95 \times 2 + 0.05 \times (2 + 100)$
+$AMAT_1 = 1.9 + 5.1 = 7.0$ ns
+
+**b) With L1 and L2:**
+*   L1 hit: 95% → 2 ns
+*   L1 miss, L2 hit: 5% × 85% = 4.25% → 2 + 10 = 12 ns
+*   L1 miss, L2 miss: 5% × 15% = 0.75% → 2 + 10 + 100 = 112 ns
+
+$AMAT_2 = 0.95 \times 2 + 0.0425 \times 12 + 0.0075 \times 112$
+$AMAT_2 = 1.9 + 0.51 + 0.84 = 3.25$ ns
+
+**c) Performance Improvement:**
+$\text{Speedup} = \frac{AMAT_1}{AMAT_2} = \frac{7.0}{3.25} = 2.15$
+
+**Final Answer:**
+a) 7.0 ns (L1 only)
+b) 3.25 ns (L1 + L2)
+c) 2.15× faster with L2 cache
+
+---
+
+## Topic 11: Pipelining and CPI
+
+### Problem 12: Pipeline Speedup
+**Statement:**  
+A non-pipelined processor executes an instruction in 5 stages, each taking 10 ns (total 50 ns per instruction). If the same processor is pipelined with 5 stages:
+a) What is the clock cycle time?
+b) What is the speedup for 100 instructions?
+c) What is the CPI (Cycles Per Instruction)?
+
+**Step-by-Step Solution:**
+
+**a) Clock Cycle Time:**
+*   In pipelined design, clock = slowest stage = 10 ns
+
+**b) Speedup for 100 Instructions:**
+*   **Non-pipelined time:**
+    *   $T_{np} = 100 \times 50$ ns = 5000 ns
+*   **Pipelined time:**
+    *   Fill pipeline: 5 cycles (5 × 10 = 50 ns)
+    *   Subsequent instructions: 95 cycles (one per cycle)
+    *   $T_p = (5 + 95) \times 10$ ns = 1000 ns
+*   **Speedup:** $S = \frac{5000}{1000} = 5$
+
+**c) CPI:**
+*   In ideal pipeline, CPI = 1 (one instruction completes per cycle)
+*   With n stages and k instructions: Effective CPI ≈ 1 (for large k)
+
+**Final Answer:**
+a) 10 ns clock cycle
+b) 5× speedup
+c) CPI ≈ 1
+
+**Note:** Real pipelines have hazards (structural, data, control) that increase effective CPI.
+
 ---
 
 ## 📚 Navigation
