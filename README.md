@@ -58,6 +58,32 @@ A comprehensive guide covering all aspects of Data Structures, specifically desi
 
 ---
 
+### [Discrete Structures & Theory of Logic](Discrete_Structures_and_Theory_of_Logic/README.md)
+
+**Status:** ✅ Complete with Navigation System
+
+A comprehensive guide covering all aspects of Discrete Structures & Theory of Logic, specifically designed for:
+- UPSC/UPPSC Technical Services
+- GATE Computer Science
+- ISRO/BARC Technical Examinations
+- Polytechnic and Engineering Programs
+
+**Features:**
+- ✅ **13 Theory Chapters** with detailed explanations
+- ✅ **300+ MCQs** with detailed explanations
+- ✅ **Revision Notes** for quick review
+- ✅ **Numerical Problems** with solutions
+- ✅ **Navigation System** - Easy chapter-to-chapter navigation
+- ✅ **100% Syllabus Coverage**
+
+**Quick Links:**
+- 📖 [Theory Notes](Discrete_Structures_and_Theory_of_Logic/01_Theory/)
+- 📝 [MCQs](Discrete_Structures_and_Theory_of_Logic/02_MCQs/)
+- 📋 [Revision Notes](Discrete_Structures_and_Theory_of_Logic/03_Revision/)
+- 🔢 [Numerical Problems](Discrete_Structures_and_Theory_of_Logic/04_Numericals/)
+
+---
+
 ## 🎯 How to Use This Repository
 
 ### For Students:
@@ -101,11 +127,18 @@ A comprehensive guide covering all aspects of Data Structures, specifically desi
 - **Numerical Resources:** 4 files with formulas and solved problems
 - **Total Pages:** 40+ navigable sections
 
+### Discrete Structures & Theory of Logic:
+- **Theory Chapters:** 13 chapters + 2 overview chapters
+- **MCQs:** 13 chapter-wise sets (300+ questions)
+- **Revision Files:** 4 comprehensive summaries
+- **Numerical Resources:** 4 files with formulas and solved problems
+- **Total Pages:** 30+ navigable sections
+
 ---
 
 ## 🚀 Getting Started
 
-1. **Choose Your Subject**: Computer Organization and Architecture or Data Structures
+1. **Choose Your Subject**: Computer Organization and Architecture, Data Structures, or Discrete Structures & Theory of Logic
 2. **Start with Overview**: Read the course overview to understand the scope
 3. **Follow Module by Module**: Don't skip ahead - concepts build on each other
 4. **Practice Regularly**: Use MCQs and numerical problems for reinforcement
@@ -196,6 +229,22 @@ This material is specifically designed for:
 
 **Quick Review:**
 - ⚡ [Quick Revision Notes](Data_Structures/03_Revision/Quick_Revision_Notes.md)
+
+---
+
+### Discrete Structures & Theory of Logic
+
+**Start Learning:**
+- 🎯 [Course Overview](Discrete_Structures_and_Theory_of_Logic/01_Theory/01_Course_Overview.md)
+- 🗺️ [Syllabus Mapping](Discrete_Structures_and_Theory_of_Logic/01_Theory/02_Syllabus_Mapping.md)
+- 📖 [Chapter 1: Set Theory](Discrete_Structures_and_Theory_of_Logic/01_Theory/Module_01_Set_Theory_and_Relations/Chapter_01_Set_Theory.md)
+
+**Practice:**
+- 📝 [MCQs Overview](Discrete_Structures_and_Theory_of_Logic/02_MCQs/README.md)
+- 🔢 [Formula Sheet](Discrete_Structures_and_Theory_of_Logic/04_Numericals/Formula_Sheet.md)
+
+**Quick Review:**
+- ⚡ [Quick Revision Notes](Discrete_Structures_and_Theory_of_Logic/03_Revision/Quick_Revision_Notes.md)
 
 ---
 
