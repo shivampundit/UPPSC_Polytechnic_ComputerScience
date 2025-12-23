@@ -2,426 +2,426 @@
 
 ## Level 1: Basic / Conceptual
 
-**Q1. What is a key concept in Queues?**
+**Q1. A Queue is a:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. LIFO data structure  
+B. FIFO data structure  
+C. Random access structure  
+D. Tree structure
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+Queue follows FIFO (First-In-First-Out) principle - the first element added is the first to be removed. Like a line of people: first person in line is first to be served.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q2. What is a key concept in Queues?**
+**Q2. The operation to add an element to a queue is called:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Push  
+B. Pop  
+C. Enqueue  
+D. Insert
 
-**Correct Answer:** B  
+**Correct Answer:** C  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+Enqueue operation adds an element to the rear (back) of the queue. The new element becomes the last element in the queue.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q3. What is a key concept in Queues?**
+**Q3. The operation to remove an element from a queue is called:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Dequeue  
+B. Pop  
+C. Delete  
+D. Remove
 
-**Correct Answer:** B  
+**Correct Answer:** A  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+Dequeue operation removes and returns the element from the front of the queue. After dequeue, the next element becomes the new front.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q4. What is a key concept in Queues?**
+**Q4. In a queue, elements are removed from:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Rear  
+B. Middle  
+C. Front  
+D. Any position
 
-**Correct Answer:** B  
+**Correct Answer:** C  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+In a queue, elements are always removed from the front (following FIFO). New elements are added at the rear, creating a flow from rear to front.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q5. What is a key concept in Queues?**
+**Q5. The time complexity of enqueue and dequeue operations is:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. O(1)  
+B. O(n)  
+C. O(log n)  
+D. O(n²)
 
-**Correct Answer:** B  
+**Correct Answer:** A  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+Both enqueue (add at rear) and dequeue (remove from front) are O(1) operations as they only involve updating pointers/indices at the ends.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q6. What is a key concept in Queues?**
+**Q6. A circular queue solves the problem of:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Overflow  
+B. Wasted space in linear queue  
+C. Slow operations  
+D. Memory leaks
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+In linear queue, rear moves forward with enqueues. Even after dequeues create space at front, it can't be reused. Circular queue wraps around using modulo, reusing freed space.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q7. What is a key concept in Queues?**
+**Q7. In a circular queue, front and rear wrap around using:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Division  
+B. Subtraction  
+C. Modulo operation  
+D. Multiplication
 
-**Correct Answer:** B  
+**Correct Answer:** C  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+Circular queue uses modulo: rear = (rear + 1) % SIZE and front = (front + 1) % SIZE. This wraps indices back to 0 when reaching SIZE, creating circular behavior.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q8. What is a key concept in Queues?**
+**Q8. A queue can be implemented using:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Array only  
+B. Linked list only  
+C. Both array and linked list  
+D. Neither
 
-**Correct Answer:** B  
+**Correct Answer:** C  
 **Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q9. What is a key concept in Queues?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q10. What is a key concept in Queues?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q11. What is a key concept in Queues?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
-**Difficulty Level:** Easy
-
----
-
-**Q12. What is a key concept in Queues?**
-
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
-
-**Correct Answer:** B  
-**Explanation:**  
-This question tests basic understanding of Queues. The correct answer demonstrates fundamental knowledge of the topic.  
+Queue can be implemented using arrays (circular queue for efficiency) or linked lists (with head and tail pointers). Both provide O(1) enqueue and dequeue operations.  
 **Difficulty Level:** Easy
 
 ---
 
 ## Level 2: Moderate / Application-based
 
-**Q13. Apply your knowledge of Queues to solve this problem:**
+**Q9. In a circular queue of size 5, if front=2 and rear=4, how many elements are present?**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. 2  
+B. 3  
+C. 4  
+D. 5
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+Elements = (rear - front + SIZE) % SIZE + 1 = (4-2+5)%5 + 1 = 7%5 + 1 = 2+1 = 3. Or count positions: 2, 3, 4 = 3 elements. One position kept empty to distinguish full from empty.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q14. Apply your knowledge of Queues to solve this problem:**
+**Q10. The condition for circular queue being full is:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. rear == front  
+B. (rear + 1) % SIZE == front  
+C. rear == SIZE - 1  
+D. front == -1
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+Queue is full when next rear position would overlap with front: (rear + 1) % SIZE == front. We keep one space empty to distinguish full from empty condition.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q15. Apply your knowledge of Queues to solve this problem:**
+**Q11. A priority queue dequeues elements based on:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Arrival order  
+B. Priority (highest/lowest first)  
+C. Random order  
+D. Alphabetical order
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+Priority queue serves elements based on priority, not arrival order. Can be min-priority (lowest first) or max-priority (highest first). Typically implemented using heaps.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q16. Apply your knowledge of Queues to solve this problem:**
+**Q12. Which algorithm uses a queue?**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Depth-first search  
+B. Breadth-first search  
+C. Quick sort  
+D. In-order traversal
 
-**Correct Answer:** C  
+**Correct Answer:** B  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+BFS uses a queue to explore nodes level by level. Enqueue start vertex, then repeatedly: dequeue vertex, process it, enqueue unvisited neighbors. Queue ensures level-order exploration.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q17. Apply your knowledge of Queues to solve this problem:**
+**Q13. A deque (double-ended queue) allows:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Insertion and deletion only at front  
+B. Insertion and deletion only at rear  
+C. Insertion and deletion at both front and rear  
+D. No operations
 
 **Correct Answer:** C  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+Deque supports insertFront(), insertRear(), deleteFront(), deleteRear() - all four operations at both ends. More flexible than standard queue, can be used as stack or queue.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q18. Apply your knowledge of Queues to solve this problem:**
+**Q14. To implement a queue using two stacks:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Use one stack for enqueue, one for dequeue  
+B. Impossible  
+C. Use one stack only  
+D. Use three stacks
 
-**Correct Answer:** C  
+**Correct Answer:** A  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+Stack1 for enqueue (just push). For dequeue: if Stack2 empty, transfer all from Stack1 to Stack2 (reversing order), then pop from Stack2. Amortized O(1) per operation.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q19. Apply your knowledge of Queues to solve this problem:**
+**Q15. In CPU scheduling, which queue implementation is used?**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Simple queue for FCFS  
+B. Priority queue for priority scheduling  
+C. Circular queue for round-robin  
+D. All of the above
 
-**Correct Answer:** C  
+**Correct Answer:** D  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+Different scheduling uses different queues: FCFS uses simple FIFO queue, priority scheduling uses priority queue, round-robin uses circular queue for cyclic process scheduling.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q20. Apply your knowledge of Queues to solve this problem:**
+**Q16. For a queue implemented using linked list with head and tail pointers:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. Enqueue at tail is O(1)  
+B. Dequeue at head is O(1)  
+C. Both A and B  
+D. Both are O(n)
 
 **Correct Answer:** C  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+With both head (front) and tail (rear) pointers: enqueue adds at tail (O(1)), dequeue removes from head (O(1)). Without tail pointer, enqueue would be O(n) to find last node.  
 **Difficulty Level:** Medium
 
 ---
 
-**Q21. Apply your knowledge of Queues to solve this problem:**
+**Q17. The main application of circular queue is:**
 
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
+A. CPU scheduling  
+B. Memory management  
+C. Traffic management systems  
+D. All of the above
 
-**Correct Answer:** C  
+**Correct Answer:** D  
 **Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
-**Difficulty Level:** Medium
-
----
-
-**Q22. Apply your knowledge of Queues to solve this problem:**
-
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
-
-**Correct Answer:** C  
-**Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
-**Difficulty Level:** Medium
-
----
-
-**Q23. Apply your knowledge of Queues to solve this problem:**
-
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
-
-**Correct Answer:** C  
-**Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
-**Difficulty Level:** Medium
-
----
-
-**Q24. Apply your knowledge of Queues to solve this problem:**
-
-A. Option A  
-B. Option B  
-C. Option C (Correct)  
-D. Option D
-
-**Correct Answer:** C  
-**Explanation:**  
-This question requires application of Queues concepts to practical scenarios. Understanding the underlying principles is essential.  
+Circular queues are used in: CPU scheduling (round-robin), buffering (keyboard, printer buffers), traffic systems (traffic light timing), anywhere cyclic resource allocation is needed.  
 **Difficulty Level:** Medium
 
 ---
 
 ## Level 3: Advanced / Complex
 
-**Q25. Advanced problem involving Queues:**
+**Q18. A queue with getMin() operation in O(1) requires:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. Single queue  
+B. Queue with auxiliary min-queue/deque  
+C. Priority queue  
+D. Cannot be done in O(1)
 
-**Correct Answer:** D  
+**Correct Answer:** B  
 **Explanation:**  
-This advanced question tests deep understanding of Queues, requiring synthesis of multiple concepts and analytical thinking.  
+Maintain auxiliary double-ended queue (deque) storing indices/values in increasing order. On enqueue, remove elements from back larger than new element. Front of deque always has minimum. All operations O(1) amortized.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q26. Advanced problem involving Queues:**
+**Q19. For implementing k queues in a single array:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. Divide array into k equal parts (fixed allocation)  
+B. Use dynamic allocation with overflow handling  
+C. Both A and B are possible  
+D. Cannot be done
 
-**Correct Answer:** D  
+**Correct Answer:** C  
 **Explanation:**  
-This advanced question tests deep understanding of Queues, requiring synthesis of multiple concepts and analytical thinking.  
+Fixed: divide array into k segments, simple but can waste space. Dynamic: track free space, allow queues to grow/shrink, handle overflow by shifting. Trade-off between simplicity and space efficiency.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q27. Advanced problem involving Queues:**
+**Q20. The sliding window maximum problem can be solved using:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. Simple queue O(nk)  
+B. Monotonic deque O(n)  
+C. Priority queue O(n log k)  
+D. Both B and C
 
 **Correct Answer:** D  
 **Explanation:**  
-This advanced question tests deep understanding of Queues, requiring synthesis of multiple concepts and analytical thinking.  
+Monotonic decreasing deque maintains potential maximums for current window - O(n). Priority queue (max-heap) can also solve it - O(n log k). Deque is more efficient for this specific problem.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q28. Advanced problem involving Queues:**
+**Q21. In a circular queue of size n, maximum elements that can be stored is:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. n  
+B. n-1  
+C. n+1  
+D. 2n
 
-**Correct Answer:** D  
+**Correct Answer:** B  
 **Explanation:**  
-This advanced question tests deep understanding of Queues, requiring synthesis of multiple concepts and analytical thinking.  
+One position must be kept empty to distinguish between full and empty conditions. If all n positions used, full and empty both have front==rear, creating ambiguity.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q29. Advanced problem involving Queues:**
+**Q22. Josephus problem can be efficiently solved using:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. Array  
+B. Circular queue/list  
+C. Stack  
+D. Tree
 
-**Correct Answer:** D  
+**Correct Answer:** B  
 **Explanation:**  
-This advanced question tests deep understanding of Queues, requiring synthesis of multiple concepts and analytical thinking.  
+Josephus problem: n people in circle, eliminate every kth. Circular queue/list naturally models this. Dequeue and enqueue (k-1) people, then dequeue (eliminate) one. Repeat until one remains.  
 **Difficulty Level:** Hard
 
 ---
 
-**Q30. Advanced problem involving Queues:**
+**Q23. For a priority queue implemented as binary heap:**
 
-A. Option A  
-B. Option B  
-C. Option C  
-D. Option D (Correct)
+A. Insertion is O(log n), extraction is O(1)  
+B. Insertion is O(1), extraction is O(log n)  
+C. Both insertion and extraction are O(log n)  
+D. Both are O(1)
 
-**Correct Answer:** D  
+**Correct Answer:** C  
 **Explanation:**  
-This advanced question tests deep understanding of Queues, requiring synthesis of multiple concepts and analytical thinking.  
+Binary heap: insert at end and bubble up (O(log n)), extract root and bubble down (O(log n)). Finding min/max is O(1) (root), but removing it requires restructuring - O(log n).  
+**Difficulty Level:** Hard
+
+---
+
+**Q24. To implement a stack using a single queue:**
+
+A. Impossible  
+B. Make enqueue costly O(n), pop is O(1)  
+C. Make push O(1), dequeue costly O(n)  
+D. Both B and C work
+
+**Correct Answer:** B  
+**Explanation:**  
+On push: enqueue new element, then dequeue and enqueue all n-1 existing elements. This moves new element to front. Pop is just dequeue. Makes most recent element accessible first (LIFO).  
+**Difficulty Level:** Hard
+
+---
+
+**Q25. In a bounded buffer producer-consumer problem:**
+
+A. Producers use stack, consumers use queue  
+B. Both use same circular queue with synchronization  
+C. No data structure needed  
+D. Use separate structures
+
+**Correct Answer:** B  
+**Explanation:**  
+Circular queue models bounded buffer: producers enqueue (produce), consumers dequeue (consume). Synchronization (semaphores/locks) prevents race conditions when buffer is full/empty.  
+**Difficulty Level:** Hard
+
+---
+
+**Q26. The time complexity of finding kth element from the front in a queue is:**
+
+A. O(1)  
+B. O(k)  
+C. O(log k)  
+D. O(n)
+
+**Correct Answer:** B  
+**Explanation:**  
+Must dequeue k-1 elements to reach kth element. Each dequeue is O(1), total O(k). If non-destructive peek needed, must enqueue back after viewing - still O(k).  
+**Difficulty Level:** Hard
+
+---
+
+**Q27. A queue supporting findMiddle() in O(1) requires:**
+
+A. Array implementation  
+B. Doubly linked list with pointer to middle  
+C. Single linked list  
+D. Cannot be done in O(1)
+
+**Correct Answer:** B  
+**Explanation:**  
+Use doubly linked list with front, rear, and middle pointers. On enqueue/dequeue, adjust middle pointer based on size parity. All operations including findMiddle() in O(1).  
+**Difficulty Level:** Hard
+
+---
+
+**Q28. For event-driven simulation, which queue type is most appropriate?**
+
+A. Simple FIFO queue  
+B. Priority queue ordered by event time  
+C. Stack  
+D. Circular queue
+
+**Correct Answer:** B  
+**Explanation:**  
+Event-driven simulation needs events processed in time order, not arrival order. Priority queue (min-heap) with event time as priority ensures next event to occur is always processed first.  
+**Difficulty Level:** Hard
+
+---
+
+**Q29. The wasted space problem in simple queue implementation can be quantified as:**
+
+A. Always 0%  
+B. Up to (rear/SIZE) × 100%  
+C. Up to (front/SIZE) × 100%  
+D. Always 50%
+
+**Correct Answer:** C  
+**Explanation:**  
+As front advances, space before it becomes unusable in simple queue. Worst case: front near SIZE-1, all space before front wasted. Wasted = front positions out of SIZE total ≈ (front/SIZE) × 100%.  
+**Difficulty Level:** Hard
+
+---
+
+**Q30. To reverse a queue using only queue operations:**
+
+A. Impossible  
+B. Use recursion (implicit stack)  
+C. Use auxiliary queue  
+D. Both B works
+
+**Correct Answer:** B  
+**Explanation:**  
+Recursively dequeue all elements (storing in call stack), then enqueue them back during unwinding. Base case: empty queue. Recursion depth = n, space O(n) for call stack.  
 **Difficulty Level:** Hard
 
 ---
@@ -430,6 +430,6 @@ This advanced question tests deep understanding of Queues, requiring synthesis o
 
 <div align="center">
 
-[⬅️ Previous: Chapter_11_Stacks.md](Chapter_11_Stacks.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter_13_Searching_and_Sorting.md ➡️](Chapter_13_Searching_and_Sorting.md)
+[⬅️ Previous: Chapter 11 MCQs](Chapter_11_Stacks.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 13 MCQs ➡️](Chapter_13_Searching_and_Sorting.md)
 
 </div>
