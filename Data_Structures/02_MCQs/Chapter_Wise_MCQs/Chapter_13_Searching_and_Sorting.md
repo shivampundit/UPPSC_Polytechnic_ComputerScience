@@ -2,30 +2,30 @@
 
 ## Level 1: Basic / Conceptual
 
-**Q1. What is a key concept in Searching and Sorting?**
+**Q1. Linear search has time complexity:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. O(1)  
+B. O(log n)  
+C. O(n)  
+D. O(n²)
 
-**Correct Answer:** B  
+**Correct Answer:** C  
 **Explanation:**  
-This question tests basic understanding of Searching and Sorting. The correct answer demonstrates fundamental knowledge of the topic.  
+Linear search examines each element sequentially from start to end. In worst case (element not found or at end), it checks all n elements, giving O(n) time complexity.  
 **Difficulty Level:** Easy
 
 ---
 
-**Q2. What is a key concept in Searching and Sorting?**
+**Q2. Binary search requires the array to be:**
 
-A. Option A  
-B. Option B (Correct)  
-C. Option C  
-D. Option D
+A. Unsorted  
+B. Sorted  
+C. Of size power of 2  
+D. Circular
 
 **Correct Answer:** B  
 **Explanation:**  
-This question tests basic understanding of Searching and Sorting. The correct answer demonstrates fundamental knowledge of the topic.  
+Binary search works by repeatedly dividing the search space in half based on comparisons. This requires the array to be sorted so that comparison reveals which half contains the target.  
 **Difficulty Level:** Easy
 
 ---
