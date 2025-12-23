@@ -56,7 +56,7 @@
 11) B+ tree height for 1 million records with fanout 200 is approximately:
 	A. 10 levels  B. 4 levels  C. 100 levels  D. 2 levels
 	Answer: B
-	Explanation: log_200(1M) ≈ 3-4 levels to leaves.
+	Explanation: Height = ceil(log₂₀₀(1,000,000)) ≈ ceil(3.3) = 4 levels from root to leaves.
 
 12) Checkpoint in WAL:
 	A. Deletes log  B. Marks consistent state, flushes dirty pages  C. Rolls back  D. No effect

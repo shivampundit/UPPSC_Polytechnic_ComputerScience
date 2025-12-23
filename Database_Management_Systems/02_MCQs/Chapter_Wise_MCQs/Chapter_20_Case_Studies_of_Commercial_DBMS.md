@@ -50,7 +50,7 @@
 10) MongoDB is:
 	A. Relational  B. NoSQL document database  C. Key-value  D. Graph
 	Answer: B
-	Explanation: MongoDB stores JSON-like documents, schemaless.
+	Explanation: MongoDB stores BSON (Binary JSON) documents, providing schema flexibility.
 
 ## Level 3 — Advanced
 11) PostgreSQL MVCC (Multi-Version Concurrency Control):

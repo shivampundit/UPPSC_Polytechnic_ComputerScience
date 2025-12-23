@@ -96,7 +96,7 @@
 19) Database connection leaks cause:
 	A. Faster queries  B. Exhaustion of connection pool  C. No issues  D. Better performance
 	Answer: B
-	Explanation: Failing to close connections depletes pool, causing timeouts.
+	Explanation: Failing to close connections depletes pool and exhausts database server resources, causing timeouts and preventing new connections.
 
 20) Horizontal scaling (sharding) for databases:
 	A. Vertical only  B. Distributes data across multiple servers  C. Single server  D. No scaling
