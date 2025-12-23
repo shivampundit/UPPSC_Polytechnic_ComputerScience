@@ -263,12 +263,30 @@ This material is specifically designed for:
 
 After completing this material, you will be able to:
 
+### Computer Organization and Architecture:
 - ✅ Understand computer system architecture and organization
 - ✅ Explain functional units and their interconnections
 - ✅ Design and analyze processor organizations
 - ✅ Understand memory hierarchies and I/O systems
-- ✅ Solve numerical problems related to COA
+
+### Data Structures:
+- ✅ Master fundamental and advanced data structures
+- ✅ Analyze time and space complexity of algorithms
+- ✅ Implement efficient searching and sorting techniques
+- ✅ Apply appropriate data structures to solve problems
+
+### Discrete Structures & Theory of Logic:
+- ✅ Perform set operations and analyze relations/functions
+- ✅ Construct rigorous mathematical proofs
+- ✅ Understand algebraic structures and their applications
+- ✅ Apply logic to reasoning and problem-solving
+- ✅ Analyze trees and graphs effectively
+- ✅ Solve combinatorial counting problems
+
+### General:
 - ✅ Answer competitive exam questions with confidence
+- ✅ Apply theoretical concepts to practical problems
+- ✅ Think logically and reason rigorously
 
 ---
 

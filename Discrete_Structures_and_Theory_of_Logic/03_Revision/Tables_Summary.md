@@ -4,10 +4,10 @@
 
 | Operation | Symbol | Definition | Example |
 |:----------|:-------|:-----------|:--------|
-| Union | A ∪ B | {x \| x∈A or x∈B} | {1,2}∪{2,3} = {1,2,3} |
-| Intersection | A ∩ B | {x \| x∈A and x∈B} | {1,2}∩{2,3} = {2} |
-| Difference | A - B | {x \| x∈A and x∉B} | {1,2}-{2,3} = {1} |
-| Complement | A' | {x \| x∈U and x∉A} | If U={1,2,3}, A={1}, then A'={2,3} |
+| Union | A ∪ B | {x | x∈A or x∈B} | {1,2}∪{2,3} = {1,2,3} |
+| Intersection | A ∩ B | {x | x∈A and x∈B} | {1,2}∩{2,3} = {2} |
+| Difference | A - B | {x | x∈A and x∉B} | {1,2}-{2,3} = {1} |
+| Complement | A' | {x | x∈U and x∉A} | If U={1,2,3}, A={1}, then A'={2,3} |
 
 ## Relation Properties
 
