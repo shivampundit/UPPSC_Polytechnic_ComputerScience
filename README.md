@@ -109,6 +109,31 @@ A comprehensive guide covering all aspects of Database Management Systems, speci
 
 ---
 
+### [Design and Analysis of Algorithms](Design_and_Analysis_of_Algorithms/README.md)
+
+**Status:** ✅ Complete with Comprehensive Content
+
+A comprehensive guide covering all aspects of Design and Analysis of Algorithms, specifically designed for:
+- UPSC/UPPSC Technical Services
+- GATE Computer Science
+- ISRO/BARC Technical Examinations
+- Polytechnic and Engineering Programs
+
+**Features:**
+- ✅ **39 Theory Chapters** with detailed explanations (covering all syllabus topics)
+- ✅ **1200+ MCQs** with detailed explanations (all 39 chapters covered)
+- ✅ **Revision Notes** for quick review
+- ✅ **Numerical Problems** with solutions
+- ✅ **100% Syllabus Coverage** (Algorithm Fundamentals, Advanced Data Structures, Divide & Conquer, Greedy, Dynamic Programming, Backtracking, NP-Completeness)
+
+**Quick Links:**
+- 📖 [Theory Notes](Design_and_Analysis_of_Algorithms/01_Theory/)
+- 📝 [MCQs](Design_and_Analysis_of_Algorithms/02_MCQs/)
+- 📋 [Revision Notes](Design_and_Analysis_of_Algorithms/03_Revision/)
+- 🔢 [Numerical Problems](Design_and_Analysis_of_Algorithms/04_Numericals/)
+
+---
+
 ## 🎯 How to Use This Repository
 
 ### For Students:
@@ -165,6 +190,14 @@ A comprehensive guide covering all aspects of Database Management Systems, speci
 - **Revision Files:** 4 comprehensive summaries
 - **Numerical Resources:** 4 files with formulas and solved problems
 - **Total Pages:** 45+ navigable sections
+
+### Design and Analysis of Algorithms:
+- **Theory Chapters:** 39 chapters + 2 overview chapters (covering 7 modules)
+- **MCQs:** 39 chapter-wise sets (1200+ questions)
+- **Revision Files:** 4 comprehensive summaries
+- **Numerical Resources:** 4 files with formulas and solved problems
+- **Total Pages:** 80+ navigable sections
+- **Topics Covered:** Algorithm Fundamentals, Advanced Data Structures (RB-Trees, B-Trees, Heaps, Tries), Divide & Conquer, Greedy Algorithms, Dynamic Programming, Backtracking & Branch-Bound, NP-Completeness
 
 ---
 
@@ -285,6 +318,32 @@ This material is specifically designed for:
 **Start Learning:**
 - 🎯 [Course Overview](Database_Management_Systems/01_Theory/01_Course_Overview.md)
 - 🗺️ [Syllabus Mapping](Database_Management_Systems/01_Theory/02_Syllabus_Mapping.md)
+- 📖 [Chapter 1: Database System vs File System](Database_Management_Systems/01_Theory/Module_01_Database_Concepts_and_Architecture/Chapter_01_Database_System_vs_File_System.md)
+
+**Practice:**
+- 📝 [MCQs Overview](Database_Management_Systems/02_MCQs/README.md)
+- 🔢 [Formula Sheet](Database_Management_Systems/04_Numericals/Formula_Sheet.md)
+
+**Quick Review:**
+- ⚡ [Quick Revision Notes](Database_Management_Systems/03_Revision/Quick_Revision_Notes.md)
+
+---
+
+### Design and Analysis of Algorithms
+
+**Start Learning:**
+- 🎯 [Course Overview](Design_and_Analysis_of_Algorithms/01_Theory/01_Course_Overview.md)
+- 🗺️ [Syllabus Mapping](Design_and_Analysis_of_Algorithms/01_Theory/02_Syllabus_Mapping.md)
+- 📖 [Chapter 3: Algorithms and Analysis](Design_and_Analysis_of_Algorithms/01_Theory/Module_01_Algorithm_Fundamentals/Chapter_03_Algorithms_and_Analysis.md)
+
+**Practice:**
+- 📝 [MCQs Overview](Design_and_Analysis_of_Algorithms/02_MCQs/README.md)
+- 🔢 [Formula Sheet](Design_and_Analysis_of_Algorithms/04_Numericals/Formula_Sheet.md)
+
+**Quick Review:**
+- ⚡ [Quick Revision Notes](Design_and_Analysis_of_Algorithms/03_Revision/Quick_Revision_Notes.md)
+
+---
 - 📖 [Chapter 1: Database System vs File System](Database_Management_Systems/01_Theory/Module_01_Database_Concepts_and_Architecture/Chapter_01_Database_System_vs_File_System.md)
 
 **Practice:**
