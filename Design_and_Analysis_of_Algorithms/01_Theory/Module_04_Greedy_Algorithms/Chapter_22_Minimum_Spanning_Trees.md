@@ -1,217 +1,275 @@
 # Chapter 22: Minimum Spanning Trees
 
 ## 1. Chapter Objective
-To master minimum spanning trees and apply them effectively in algorithm design and competitive programming.
+To master Minimum Spanning Tree algorithms (Prim's and Kruskal's), understand their correctness proofs, analyze their complexities, and apply them to solve network optimization problems.
 
 ## 2. Syllabus Coverage
-* **Topic:** Minimum Spanning Trees
-* **Module:** 04 Greedy Algorithms
+* **Topic:** Minimum Spanning Trees - Prim's and Kruskal's Algorithms
+* **Module:** 04 (Greedy Algorithms)
 
 ## 3. Conceptual Introduction
-Minimum Spanning Trees is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
+A Minimum Spanning Tree (MST) of a connected, weighted graph is a spanning tree with minimum total edge weight. MST algorithms are fundamental in network design, clustering, and approximation algorithms.
 
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
+* **The Big Picture:** Given a network (graph), find the cheapest way to connect all nodes. Applications range from computer networks to transportation systems.
+* **Why It Matters:** MST is a classic example where greedy algorithms provably find optimal solutions. Understanding MST helps in learning greedy strategy and graph algorithms.
 
 ## 4. Core Theory Explanation
 
-### A. Introduction to Minimum Spanning Trees
+### A. Spanning Tree Basics
 
-Minimum Spanning Trees represents an important algorithmic concept that combines theoretical elegance with practical utility.
+**Definitions:**
+- **Spanning Tree:** Subgraph that includes all vertices, is connected, and acyclic (tree)
+- **Minimum Spanning Tree:** Spanning tree with minimum sum of edge weights
+- **Cut:** Partition of vertices into two disjoint sets
+- **Light Edge:** Minimum weight edge crossing a cut
 
-### B. Prim's algorithm
+**Properties:**
+1. A connected graph with V vertices has a spanning tree with exactly V-1 edges
+2. Adding any edge to a spanning tree creates exactly one cycle
+3. Removing any edge from a spanning tree disconnects it
+4. MST may not be unique (if multiple edges have same weight)
 
-**Key Concepts:**
-Prim's algorithm involves understanding the fundamental principles and applying them systematically.
+### B. Prim's Algorithm
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
+**Concept:** Start with any vertex, repeatedly add the cheapest edge connecting the tree to a new vertex.
+
+**Algorithm:**
+```
+Algorithm Prim(Graph G, starting vertex s)
+Input: Weighted graph G = (V, E), start vertex s
+Output: MST edges
+
+1. Initialize:
+   MST = ∅
+   visited = {s}
+   Priority Queue PQ with all edges from s
+
+2. While |visited| < |V|:
+   a. Extract minimum weight edge (u,v) from PQ where u ∈ visited, v ∉ visited
+   b. Add (u,v) to MST
+   c. Add v to visited
+   d. Add all edges from v to unvisited vertices to PQ
+
+3. Return MST
+```
+
+**Complexity Analysis:**
+- **Time:** O(E log V) with binary heap
+- **Time:** O(E + V log V) with Fibonacci heap
+- **Space:** O(V + E) for adjacency list + heap
 
 **Example:**
 ```
-// Pseudocode example
-Algorithm Example_Prim'salgorithm
-Input: Problem parameters
-Output: Solution
+Graph:    A--1--B
+         /|     |\
+        4 |     | 2
+       /  2     3  \
+      D   |     |   C
+       \  |     |  /
+        3 |     | 5
+         \|     |/
+          E--6--F
 
-// Implementation steps
-1. Initialize data structures
-2. Apply prim's algorithm technique
-3. Return result
+Starting from A:
+Step 1: Add A, consider edges: A-B(1), A-D(4), A-E(2)
+Step 2: Pick A-B(1), add B, consider: B-C(2), B-F(3), A-D(4), A-E(2)
+Step 3: Pick A-E(2), add E, consider: E-D(3), E-F(6), B-C(2), B-F(3), A-D(4)
+Step 4: Pick B-C(2), add C, consider: C-F(5), E-D(3), E-F(6), B-F(3), A-D(4)
+Step 5: Pick E-D(3), add D, consider: C-F(5), E-F(6), B-F(3), A-D(4)
+Step 6: Pick B-F(3), add F
+MST edges: A-B(1), A-E(2), B-C(2), E-D(3), B-F(3)
+Total weight: 11
 ```
 
-### C. Kruskal's algorithm
+### C. Kruskal's Algorithm
 
-**Key Concepts:**
-Kruskal's algorithm involves understanding the fundamental principles and applying them systematically.
+**Concept:** Sort all edges by weight, add them one by one if they don't create a cycle.
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
+**Algorithm:**
 ```
-// Pseudocode example
-Algorithm Example_Kruskal'salgorithm
-Input: Problem parameters
-Output: Solution
+Algorithm Kruskal(Graph G)
+Input: Weighted graph G = (V, E)
+Output: MST edges
 
-// Implementation steps
-1. Initialize data structures
-2. Apply kruskal's algorithm technique
-3. Return result
+1. Initialize:
+   MST = ∅
+   Sort all edges E by weight (ascending)
+   Create disjoint-set forest (Union-Find) for V
+
+2. For each edge (u,v) in sorted order:
+   a. If Find(u) ≠ Find(v):  // Different components
+      i.  Add (u,v) to MST
+      ii. Union(u, v)  // Merge components
+   b. If |MST| = V-1, break
+
+3. Return MST
 ```
 
-### D. Comparison
+**Complexity Analysis:**
+- **Time:** O(E log E) for sorting + O(E α(V)) for Union-Find ≈ O(E log V)
+- **Space:** O(V) for Union-Find
 
-**Key Concepts:**
-Comparison involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
+**Example (same graph):**
 ```
-// Pseudocode example
-Algorithm Example_Comparison
-Input: Problem parameters
-Output: Solution
+Sorted edges: A-B(1), A-E(2), B-C(2), E-D(3), B-F(3), A-D(4), C-F(5), E-F(6)
 
-// Implementation steps
-1. Initialize data structures
-2. Apply comparison technique
-3. Return result
+Step 1: Add A-B(1), sets: {A,B}, {C}, {D}, {E}, {F}
+Step 2: Add A-E(2), sets: {A,B,E}, {C}, {D}, {F}
+Step 3: Add B-C(2), sets: {A,B,C,E}, {D}, {F}
+Step 4: Add E-D(3), sets: {A,B,C,D,E}, {F}
+Step 5: Add B-F(3), sets: {A,B,C,D,E,F}
+Done (5 edges for 6 vertices)
+
+MST edges: A-B(1), A-E(2), B-C(2), E-D(3), B-F(3)
+Total weight: 11
 ```
+
+### D. Correctness Proofs
+
+**Cut Property (Key Lemma):**
+For any cut (S, V-S), if edge e is the lightest edge crossing the cut, then e is in some MST.
+
+**Prim's Correctness:**
+At each step, Prim's adds the lightest edge crossing the cut (visited, unvisited). By cut property, this edge is in some MST.
+
+**Kruskal's Correctness:**
+When Kruskal's considers edge (u,v) with u and v in different components, (u,v) is the lightest edge crossing the cut (component of u, rest). By cut property, it's in some MST.
+
+**Cycle Property:**
+For any cycle, the heaviest edge in the cycle is not in any MST (can always replace it with a lighter edge).
+
+### E. Prim's vs Kruskal's Comparison
+
+| Aspect | Prim's | Kruskal's |
+|:---|:---|:---|
+| **Strategy** | Grow one tree | Merge trees/components |
+| **Data Structure** | Priority Queue | Union-Find |
+| **Edge Processing** | Only edges from tree | All edges (sorted) |
+| **Best For** | Dense graphs | Sparse graphs |
+| **Time (Binary Heap)** | O(E log V) | O(E log E) = O(E log V) |
+| **Time (Fibonacci Heap)** | O(E + V log V) | O(E log E) |
+| **Implementation** | Medium | Easier with Union-Find |
+
+**When to Use:**
+- **Dense graphs (E ≈ V²):** Prim's with Fibonacci heap is O(V²)
+- **Sparse graphs (E ≈ V):** Both similar, Kruskal's simpler to code
+- **Edge list given:** Kruskal's (already have edges)
+- **Adjacency list given:** Prim's (natural fit)
 
 ## 5. Definitions & Key Terminology
 
 | Term | Definition |
 |:---|:---|
-| **Key Term 1** | Fundamental concept definition |
-| **Key Term 2** | Important property or characteristic |
-| **Key Term 3** | Related algorithmic concept |
+| **Spanning Tree** | Connected acyclic subgraph including all vertices |
+| **MST** | Spanning tree with minimum total edge weight |
+| **Cut** | Partition of vertices into two disjoint sets |
+| **Light Edge** | Minimum weight edge crossing a cut |
+| **Union-Find** | Data structure for disjoint sets with Union and Find operations |
+| **Disjoint-Set Forest** | Collection of trees representing disjoint sets |
+| **Cycle Property** | Heaviest edge in cycle not in MST |
+| **Cut Property** | Lightest edge crossing cut is in some MST |
 
 ## 6. Visual Learning
 
-**TABLE: Complexity Analysis**
-| Operation | Time Complexity | Space Complexity |
-|:---|:---:|:---:|
-| Primary Operation | O(f(n)) | O(g(n)) |
-| Secondary Operation | O(h(n)) | O(k(n)) |
-
-**DIAGRAM DESCRIPTION: Algorithm Flow**
-```
-[Start] → [Initialize] → [Process] → [Output] → [End]
-```
+**TABLE: MST Algorithm Comparison**
+| Property | Prim's | Kruskal's |
+|:---|:---|:---|
+| Approach | Vertex-centric | Edge-centric |
+| Maintains | Single tree | Forest of trees |
+| Greedy Choice | Min edge from tree | Min edge overall |
+| Requires | Adjacency info | Sorted edges |
+| Output Order | Tree grows | Components merge |
 
 ## 7. Important Properties
 
-1. **Property 1:** Fundamental characteristic
-2. **Property 2:** Important constraint
-3. **Property 3:** Optimization criterion
-4. **Correctness:** Proof outline
-5. **Complexity:** Time and space analysis
+1. **Uniqueness:** MST is unique if all edge weights are distinct
+2. **Optimality:** Both Prim's and Kruskal's find optimal MST
+3. **Cut Property:** Foundation of correctness proof
+4. **Cycle Property:** Alternative characterization
+5. **Matroids:** MST problem has matroid structure (greedy works)
 
 ## 8. Solved Examples
 
-**Example 1:** Basic Problem
+**Example 1: Find MST using Prim's**
 
-**Problem Statement:**
-Given input parameters, find the optimal solution.
-
-**Solution:**
+**Problem:** Find MST for graph with edges:
 ```
-Step 1: Analyze the problem
-Step 2: Apply algorithm technique
-Step 3: Verify solution
+A-B: 4, A-C: 3, B-C: 1, B-D: 2, C-D: 4, D-E: 2, C-E: 3
 ```
 
-**Complexity:**
-- Time: O(n log n)
-- Space: O(n)
+**Solution:**
+Start from A:
+1. Add A, edges: A-B(4), A-C(3)
+2. Pick A-C(3), add C, edges: A-B(4), B-C(1), C-D(4), C-E(3)
+3. Pick B-C(1), add B, edges: A-B(4), B-D(2), C-D(4), C-E(3)
+4. Pick B-D(2), add D, edges: A-B(4), D-E(2), C-D(4), C-E(3)
+5. Pick D-E(2), add E
 
-**Example 2:** Advanced Problem
+**MST:** A-C(3), B-C(1), B-D(2), D-E(2)
+**Total weight:** 8
 
-**Problem Statement:**
-More complex scenario requiring deep understanding.
+**Example 2: Prove edge e is in MST**
+
+**Problem:** In MST problem, if edge e is the unique lightest edge crossing some cut, prove e is in every MST.
 
 **Solution:**
-Detailed step-by-step solution with analysis.
+- Assume MST T doesn't contain e
+- Let e = (u,v) cross cut (S, V-S) where u ∈ S, v ∈ V-S
+- T is spanning tree, so path from u to v exists in T
+- This path must cross the cut (S, V-S) at some edge f ≠ e
+- Since e is unique lightest, weight(f) > weight(e)
+- Replace f with e in T: T' = T - {f} + {e}
+- T' is spanning tree (connected, V-1 edges)
+- weight(T') = weight(T) - weight(f) + weight(e) < weight(T)
+- Contradiction! T was minimum
+- Therefore, e must be in T ∎
 
 ## 9. Lecturer Notes
 
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
+* **Analogy:** Building a road network:
+  - **Prim's:** Start from one city, expand network by adding nearest city each time
+  - **Kruskal's:** List all possible roads by cost, build cheapest roads that don't create loops
+
+* **Common Mistakes:**
+  - Forgetting that MST may not be unique
+  - Using Prim's without priority queue (O(V²) instead of O(E log V))
+  - Not checking for cycles in Kruskal's (must use Union-Find properly)
+  - Confusing spanning tree with shortest path tree
+
+* **Teaching Tip:** Visualize with physical cities/roads, have students trace both algorithms on same graph to see they produce same total weight
 
 ## 10. Exam-Oriented Highlights
 
-* **V. Imp:** Core algorithm and its complexity analysis
-* **V. Imp:** Proof of correctness and optimality
-* **V. Imp:** Comparison with alternative approaches
-* **Imp:** Implementation details and optimizations
-* **Imp:** Common variations and extensions
-
-**Typical Exam Questions:**
-1. Explain the algorithm and analyze its complexity
-2. Prove correctness using mathematical induction
-3. Compare with alternative approaches
-4. Apply to specific problem instances
-5. Optimize for special cases
+* **V. Imp:** Prim's and Kruskal's algorithms - complete pseudocode
+* **V. Imp:** Time complexity analysis for both algorithms
+* **V. Imp:** Cut property and its role in correctness proof
+* **V. Imp:** When to use Prim's vs Kruskal's
+* **Imp:** Union-Find data structure for Kruskal's
+* **Imp:** Uniqueness conditions for MST
 
 ## 11. Practice Problems
 
-**Problem 1:** 
-Apply the algorithm to a sample input and trace execution.
+**Problem 1:** Trace Prim's starting from vertex D on Example 1 graph
+**Answer:** D→E(2), E→C(3) or D→B(2), B→C(1), C→A(3), MST weight = 8 (same tree)
 
-**Solution:**
-Detailed trace with intermediate steps.
+**Problem 2:** Why can't greedy approach work for shortest path with negative weights?
+**Answer:** Greedy makes irrevocable choice. With negative weights, a longer path might become shorter later.
 
-**Problem 2:**
-Modify the algorithm for a variant of the problem.
+## 12. Summary
 
-**Solution:**
-Analysis of modifications and complexity changes.
-
-**Problem 3:**
-Prove a property of the algorithm mathematically.
-
-**Solution:**
-Formal proof with clear reasoning.
-
-## 12. Real-World Applications
-
-1. **Application 1:** Industry use case
-2. **Application 2:** Research application
-3. **Application 3:** Practical implementation
-4. **Application 4:** Competitive programming
-
-## 13. Summary
-
-Key takeaways from this chapter:
-- Understanding of core concepts
-- Ability to analyze complexity
-- Skill in applying techniques
-- Knowledge of optimizations
-- Awareness of applications
-
-**Remember:** Practice is essential for mastery. Solve multiple problems to internalize the concepts.
+- **MST:** Minimum weight tree connecting all vertices
+- **Two classic algorithms:** Prim's (grow tree) and Kruskal's (merge components)
+- **Both optimal:** Greedy strategy works due to cut property/matroid structure
+- **Complexity:** O(E log V) for both with appropriate data structures
+- **Choose based on graph:** Dense → Prim's, Sparse → Kruskal's
+- **Applications:** Network design, clustering, approximation algorithms
 
 ---
 
 ## 📑 Navigation
 
-⬅️ [Previous](../) | 🏠 [Home](../../README.md) | ➡️ [Next](../)
+⬅️ [Previous: Chapter 21 - Knapsack (Greedy)](Chapter_21_Knapsack_Problem_Greedy.md) | 🏠 [Home](../../README.md) | ➡️ [Next: Chapter 23 - Dijkstra's Algorithm](Chapter_23_Dijkstras_Algorithm.md)
 
 ---
 
-**Master this topic through consistent practice and application!**
+**Master MST algorithms - foundational greedy technique with guaranteed optimality!**
