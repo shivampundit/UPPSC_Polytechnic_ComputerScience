@@ -1,0 +1,26 @@
+# Computer Networks – Formula Sheet
+
+- Data Rate & Bandwidth:
+  - Nyquist (noise-free): C = 2 B log2(M)
+  - Shannon (noisy channel): C = B log2(1 + SNR)
+  - SNR (linear) = 10^(SNR_dB/10)
+- Delays:
+  - Transmission delay: t_tx = L / R (seconds); L: bits, R: bps
+  - Propagation delay: t_prop = d / v; d: distance (m), v: propagation speed (~2×10^8 m/s in copper, ~2×10^8–3×10^8 in fiber)
+  - End-to-end delay ≈ t_queue + t_proc + t_tx + t_prop
+- Bit Error & CRC:
+  - BER = errors / bits transmitted (context-specific)
+- ARQ Efficiency:
+  - Stop-and-Wait efficiency η ≈ 1 / (1 + 2a), where a = t_prop / t_tx
+  - Window size (Go-Back-N): W ≤ 2^k − 1 (k: bits in sequence number)
+  - Selective Repeat: W ≤ 2^(k−1)
+- Throughput:
+  - Effective rate with overhead: R_eff = R × (Payload / (Payload + Headers))
+- TCP/Flow:
+  - Bandwidth-Delay Product: BDP = R × RTT (bits); Window ≥ BDP for full link utilization
+  - Approx TCP throughput (simplified): T ≈ (MSS / RTT) × (1 / sqrt(p)) (p: loss prob)
+- IP Addressing:
+  - Usable hosts per subnet: 2^(32 − m) − 2 (IPv4, mask m)
+  - CIDR aggregation: summarize consecutive networks if they align on boundary
+- Queuing (M/M/1):
+  - ρ = λ / μ < 1; Wq = ρ / (μ − λ); W = 1 / (μ − λ); Lq = ρ^2 / (1 − ρ); L = ρ / (1 − ρ)

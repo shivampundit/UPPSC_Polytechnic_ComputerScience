@@ -1,203 +1,112 @@
 # Chapter 15: Sorting Algorithms
 
-## 1. Chapter Objective
-To master sorting algorithms and apply them effectively in algorithm design and competitive programming.
+## Objectives
+- Master comparison and non-comparison sorting algorithms, their properties, and complexities.
+- Understand stability, in-place behavior, and lower bounds for comparison-based sorting.
+- Implement and analyze divide-and-conquer sorts: mergesort and quicksort.
 
-## 2. Syllabus Coverage
-* **Topic:** Sorting Algorithms
-* **Module:** 03 Divide and Conquer
+## Theory
+### Sorting Foundations
+- Problem: Given array A of n keys, produce a permutation so A[i] ≤ A[i+1].
+- Properties:
+  - Stability: equal keys retain original relative order (important for multi-key sorting).
+  - In-place: uses O(1) extra space (beyond recursion stack).
+  - Comparison vs Non-comparison: comparison sorts have Ω(n log n) lower bound; counting/radix beat it under assumptions.
 
-## 3. Conceptual Introduction
-Sorting Algorithms is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
+### Mergesort (Divide and Conquer)
+- Idea: Split array into halves, sort recursively, merge two sorted halves.
+- Recurrence: T(n) = 2T(n/2) + Θ(n) ⇒ T(n) = Θ(n log n).
+- Stable: yes. In-place: no (typically O(n) aux array).
 
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
-
-## 4. Core Theory Explanation
-
-### A. Introduction to Sorting Algorithms
-
-Sorting Algorithms represents an important algorithmic concept that combines theoretical elegance with practical utility.
-
-### B. Merge sort
-
-**Key Concepts:**
-Merge sort involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
+Pseudo-code (top-down):
 ```
-// Pseudocode example
-Algorithm Example_Mergesort
-Input: Problem parameters
-Output: Solution
+MERGE_SORT(A, l, r):
+  if l >= r: return
+  m = ⌊(l + r)/2⌋
+  MERGE_SORT(A, l, m)
+  MERGE_SORT(A, m+1, r)
+  MERGE(A, l, m, r)
 
-// Implementation steps
-1. Initialize data structures
-2. Apply merge sort technique
-3. Return result
+MERGE(A, l, m, r):
+  create temp arrays L = A[l..m], R = A[m+1..r]
+  i=j=0; k=l
+  while i < |L| and j < |R|:
+    if L[i] ≤ R[j]: A[k] = L[i]; i++
+    else: A[k] = R[j]; j++
+    k++
+  copy remaining L and R into A
 ```
 
-### C. Quick sort
+Complexity:
+- Time: best/avg/worst Θ(n log n). Space: Θ(n).
+- External sort: multi-way merge for large datasets.
 
-**Key Concepts:**
-Quick sort involves understanding the fundamental principles and applying them systematically.
+### Quicksort (Divide and Conquer)
+- Idea: Partition array around pivot; recursively sort left and right partitions.
+- Partition schemes:
+  - Lomuto: simple, more swaps; Hoare: fewer swaps, faster in practice.
+- Pivot selection: first/last (bad on sorted inputs), random (expected good), median-of-three (robust).
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
+Pseudo-code (Hoare partition):
 ```
-// Pseudocode example
-Algorithm Example_Quicksort
-Input: Problem parameters
-Output: Solution
+QUICKSORT(A, l, r):
+  if l < r:
+    p = PARTITION_HOARE(A, l, r)
+    QUICKSORT(A, l, p)
+    QUICKSORT(A, p+1, r)
 
-// Implementation steps
-1. Initialize data structures
-2. Apply quick sort technique
-3. Return result
-```
-
-### D. Analysis
-
-**Key Concepts:**
-Analysis involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Analysis
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply analysis technique
-3. Return result
+PARTITION_HOARE(A, l, r):
+  pivot = A[⌊(l+r)/2⌋]
+  i = l - 1; j = r + 1
+  while true:
+    repeat i++ while A[i] < pivot
+    repeat j-- while A[j] > pivot
+    if i >= j: return j
+    swap A[i], A[j]
 ```
 
-## 5. Definitions & Key Terminology
+Complexity:
+- Time: best/avg Θ(n log n); worst Θ(n²) (avoid via randomization/median-of-three).
+- Space: Θ(log n) expected recursion; in-place: yes; stability: no (typical).
 
-| Term | Definition |
-|:---|:---|
-| **Key Term 1** | Fundamental concept definition |
-| **Key Term 2** | Important property or characteristic |
-| **Key Term 3** | Related algorithmic concept |
+Optimizations:
+- Cutoff to insertion sort for small subarrays (e.g., n ≤ 16).
+- Tail recursion elimination; 3-way partition for many duplicates.
+- Introsort: quicksort with heap sort fallback at depth limit.
 
-## 6. Visual Learning
+### Heapsort (Comparison, In-place)
+- Build max-heap; repeatedly extract max to end; sift-down.
+- Time: Θ(n log n); Space: Θ(1); Not stable.
 
-**TABLE: Complexity Analysis**
-| Operation | Time Complexity | Space Complexity |
-|:---|:---:|:---:|
-| Primary Operation | O(f(n)) | O(g(n)) |
-| Secondary Operation | O(h(n)) | O(k(n)) |
+### Non-comparison Sorts
+- Counting sort: assumes small integer key range [0..k]; Time Θ(n + k); stable with careful implementation.
+- Radix sort: LSD/MSD passes using stable bucket sort (often counting sort); Time Θ((n + k) · d) for d digits.
 
-**DIAGRAM DESCRIPTION: Algorithm Flow**
-```
-[Start] → [Initialize] → [Process] → [Output] → [End]
-```
+### Lower Bound for Comparison Sorting
+- Decision tree model: each comparison is a binary branch; any algorithm must distinguish n! permutations.
+- Height ≥ ⌈log₂(n!)⌉ = Ω(n log n) ⇒ no comparison sort beats Ω(n log n) in worst case.
 
-## 7. Important Properties
+## Key Terms
+- Stability, In-place, AE (auxiliary space), Partition, Pivot, Heap, Bucket, Decision tree.
 
-1. **Property 1:** Fundamental characteristic
-2. **Property 2:** Important constraint
-3. **Property 3:** Optimization criterion
-4. **Correctness:** Proof outline
-5. **Complexity:** Time and space analysis
+## Quick Revision
+- Mergesort: stable, Θ(n log n) time, Θ(n) space.
+- Quicksort: in-place, avg Θ(n log n), worst Θ(n²) if pivot poor; randomize.
+- Heapsort: Θ(n log n), in-place, not stable.
+- Counting/Radix: beat comparison lower bound under assumptions.
 
-## 8. Solved Examples
+## Exam Tips
+- Write mergesort and quicksort pseudo-code; explain stability/in-place.
+- Compare Lomuto vs Hoare partition; when to prefer each.
+- Prove Ω(n log n) lower bound via decision tree argument.
+- Choose appropriate sort given constraints (key range, need stability, memory limits).
 
-**Example 1:** Basic Problem
-
-**Problem Statement:**
-Given input parameters, find the optimal solution.
-
-**Solution:**
-```
-Step 1: Analyze the problem
-Step 2: Apply algorithm technique
-Step 3: Verify solution
-```
-
-**Complexity:**
-- Time: O(n log n)
-- Space: O(n)
-
-**Example 2:** Advanced Problem
-
-**Problem Statement:**
-More complex scenario requiring deep understanding.
-
-**Solution:**
-Detailed step-by-step solution with analysis.
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
-
-## 10. Exam-Oriented Highlights
-
-* **V. Imp:** Core algorithm and its complexity analysis
-* **V. Imp:** Proof of correctness and optimality
-* **V. Imp:** Comparison with alternative approaches
-* **Imp:** Implementation details and optimizations
-* **Imp:** Common variations and extensions
-
-**Typical Exam Questions:**
-1. Explain the algorithm and analyze its complexity
-2. Prove correctness using mathematical induction
-3. Compare with alternative approaches
-4. Apply to specific problem instances
-5. Optimize for special cases
-
-## 11. Practice Problems
-
-**Problem 1:** 
-Apply the algorithm to a sample input and trace execution.
-
-**Solution:**
-Detailed trace with intermediate steps.
-
-**Problem 2:**
-Modify the algorithm for a variant of the problem.
-
-**Solution:**
-Analysis of modifications and complexity changes.
-
-**Problem 3:**
-Prove a property of the algorithm mathematically.
-
-**Solution:**
-Formal proof with clear reasoning.
-
-## 12. Real-World Applications
-
-1. **Application 1:** Industry use case
-2. **Application 2:** Research application
-3. **Application 3:** Practical implementation
-4. **Application 4:** Competitive programming
-
-## 13. Summary
-
-Key takeaways from this chapter:
+## Practice Questions
+1. Implement mergesort and analyze time/space; show a merge trace.
+2. Implement quicksort with median-of-three; explain worst-case avoidance.
+3. Design counting sort for keys in [0..k]; analyze Θ(n + k) behavior.
+4. Explain why stable sorting matters with a two-key dataset example.
+5. Derive the decision tree lower bound and interpret implications.
 
 
 ---

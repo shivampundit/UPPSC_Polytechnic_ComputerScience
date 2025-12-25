@@ -1,0 +1,24 @@
+# Computer Networks – Tricks, Tips, and Common Mistakes
+
+- Subnetting speed:
+  - Memorize powers of 2 blocks: /25=128, /26=64, /27=32, /28=16, /29=8, /30=4.
+  - Usable hosts = block − 2 (network + broadcast) for IPv4.
+- OSI vs TCP/IP:
+  - Map quickly: OSI (App/Pres/Session) → TCP/IP Application; Transport ↔ Transport; Network ↔ Internet; Data Link/Physical ↔ Link.
+- Delays:
+  - Distinguish transmission (size/rate) vs propagation (distance/speed).
+  - High-rate short links: t_tx small; long fiber: t_prop dominates.
+- ARQ:
+  - Stop-and-Wait efficiency plummets with large a = t_prop/t_tx; prefer sliding windows.
+  - SR vs GBN: SR better efficiency but complex; window bounds differ.
+- TCP:
+  - Window must match BDP for full utilization; RTT changes → update RTO.
+  - Congestion vs flow control: different mechanisms (network vs sender/receiver).
+- Wi‑Fi vs Ethernet:
+  - CSMA/CA (Wi‑Fi) uses RTS/CTS optional; CSMA/CD is legacy (half-duplex Ethernet).
+- Security:
+  - TLS secures application streams; IPSec secures IP layer; don’t confuse.
+- Units & conversions:
+  - Bytes → bits (×8), ms → s (÷1000), Mbps → bps (×10^6).
+- Exam hygiene:
+  - Draw layer diagrams; annotate PDU names; show steps in subnetting.
