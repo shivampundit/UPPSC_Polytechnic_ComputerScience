@@ -11,7 +11,7 @@ D. The Memory Management Unit
 
 **Correct Answer:** C  
 **Explanation:**  
-In **Programmed I/O**, the CPU stays in a busy-wait loop, repeatedly reading the device's status register to check the "Ready" bit. This is also called "Polling" and wastes CPU cycles [web:327].  
+In **Programmed I/O**, the CPU stays in a busy-wait loop, repeatedly reading the device's status register to check the "Ready" bit. This is also called "Polling" and wastes CPU cycles.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Serial Transfer
 
 **Correct Answer:** C  
 **Explanation:**  
-**DMA (Direct Memory Access)** allows a dedicated hardware controller to take over the system bus and transfer data directly between I/O and Memory without constant CPU intervention, achieving the highest throughput for bulk data [web:325][web:335].  
+**DMA (Direct Memory Access)** allows a dedicated hardware controller to take over the system bus and transfer data directly between I/O and Memory without constant CPU intervention, achieving the highest throughput for bulk data.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Start and Stop bits.
 
 **Correct Answer:** B  
 **Explanation:**  
-**Strobe Control** uses a single line (Strobe) sent by the source to tell the destination that the data on the bus is valid. It does not provide confirmation (Acknowledgment) back to the source [web:98][web:333].  
+**Strobe Control** uses a single line (Strobe) sent by the source to tell the destination that the data on the bus is valid. It does not provide confirmation (Acknowledgment) back to the source.  
 **Difficulty Level:** Easy
 
 ---
@@ -55,7 +55,7 @@ D. The DMA controller steals instructions from the CPU cache.
 
 **Correct Answer:** B  
 **Explanation:**  
-In **Cycle Stealing**, the DMA controller "steals" a bus cycle from the CPU to transfer a single word of data. The CPU is paused only momentarily, allowing it to continue processing (mostly) while background transfer happens. In contrast, "Burst Mode" halts the CPU for the entire block duration [web:328][web:337].  
+In **Cycle Stealing**, the DMA controller "steals" a bus cycle from the CPU to transfer a single word of data. The CPU is paused only momentarily, allowing it to continue processing (mostly) while background transfer happens. In contrast, "Burst Mode" halts the CPU for the entire block duration.  
 **Difficulty Level:** Medium
 
 ---
@@ -69,7 +69,7 @@ D. It is only suitable for synchronous transfer.
 
 **Correct Answer:** C  
 **Explanation:**  
-Strobe is a "fire and forget" method. If the destination is busy and misses the strobe pulse, the data is lost, and the source never knows. **Handshaking** solves this with an "Acknowledge" signal [web:329][web:333].  
+Strobe is a "fire and forget" method. If the destination is busy and misses the strobe pulse, the data is lost, and the source never knows. **Handshaking** solves this with an "Acknowledge" signal.  
 **Difficulty Level:** Medium
 
 ---
@@ -91,7 +91,7 @@ D. 1-R, 2-P, 3-Q
 **Explanation:**  
 *   **Burst Mode:** Transfers a whole block at once (High throughput, CPU blocked) (Q).
 *   **Cycle Stealing:** Transfers one word at a time (CPU paused briefly) (R).
-*   **Transparent Mode:** Transfers only when CPU is idle/not using the bus (Lowest impact, slowest) (P) [web:332][web:337].  
+*   **Transparent Mode:** Transfers only when CPU is idle/not using the bus (Lowest impact, slowest) (P).  
 **Difficulty Level:** Medium
 
 ---
@@ -108,7 +108,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Programmed I/O wastes CPU cycles in a "busy-wait" loop. Interrupts allow the CPU to execute other tasks and only attend to the device when it signals (interrupts) that it is ready. This removal of busy-waiting is the direct cause (explanation) of the efficiency gain (II explains I) [web:327][web:328].  
+Programmed I/O wastes CPU cycles in a "busy-wait" loop. Interrupts allow the CPU to execute other tasks and only attend to the device when it signals (interrupts) that it is ready. This removal of busy-waiting is the direct cause (explanation) of the efficiency gain (II explains I).  
 **Difficulty Level:** Hard
 
 ---
@@ -125,7 +125,7 @@ D. The CPU stops completely.
 *   CPU Cycles per second = $500 \times 10^6$.
 *   DMA steals 1000 cycles per second (1 cycle per word).
 *   Percentage lost = $\frac{1000}{500,000,000} \times 100 = 0.0002\%$.
-*   This illustrates why DMA is efficient—the CPU barely notices the stolen cycles [web:331].  
+*   This illustrates why DMA is efficient—the CPU barely notices the stolen cycles.  
 **Difficulty Level:** Hard
 
 ---
@@ -140,7 +140,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-The essence of the handshake is confirmation. The Sequence is: Source puts Data $\rightarrow$ Asserts Valid $\rightarrow$ Destination reads $\rightarrow$ Asserts Ack $\rightarrow$ Source removes Data. If the Source removed data *before* the Ack, the Destination might latch garbage (R explains A) [web:329][web:333].  
+The essence of the handshake is confirmation. The Sequence is: Source puts Data $\rightarrow$ Asserts Valid $\rightarrow$ Destination reads $\rightarrow$ Asserts Ack $\rightarrow$ Source removes Data. If the Source removed data *before* the Ack, the Destination might latch garbage (R explains A).  
 **Difficulty Level:** Hard
 ---
 

@@ -14,7 +14,7 @@ D. Positive Voltage (+3V to +15V)
 **RS-232** uses "Negative Logic" for voltage.
 *   **Logic 0 (Space):** Positive Voltage (+3V to +15V, typically +12V).
 *   **Logic 1 (Mark):** Negative Voltage (-3V to -15V, typically -12V).
-This contrasts with standard TTL logic where 0 is 0V and 1 is +5V [web:421][web:434].  
+This contrasts with standard TTL logic where 0 is 0V and 1 is +5V.  
 **Difficulty Level:** Easy
 
 ---
@@ -28,7 +28,7 @@ D. Ethernet
 
 **Correct Answer:** B  
 **Explanation:**  
-**IEEE 1394** is the formal standard name for the high-speed serial bus interface developed primarily by Apple, commonly branded as **FireWire** (or i.LINK by Sony) [web:381][web:426].  
+**IEEE 1394** is the formal standard name for the high-speed serial bus interface developed primarily by Apple, commonly branded as **FireWire** (or i.LINK by Sony).  
 **Difficulty Level:** Easy
 
 ---
@@ -42,7 +42,7 @@ D. The peripheral with the highest ID.
 
 **Correct Answer:** A  
 **Explanation:**  
-USB uses a **Tiered Star** topology controlled by a **Host**. No peripheral can initiate data transfer; it must wait to be polled by the Host. This centralized control simplifies peripheral hardware but puts the burden on the host [web:378].  
+USB uses a **Tiered Star** topology controlled by a **Host**. No peripheral can initiate data transfer; it must wait to be polled by the Host. This centralized control simplifies peripheral hardware but puts the burden on the host.  
 **Difficulty Level:** Easy
 
 ---
@@ -58,7 +58,7 @@ D. Control Transfer
 
 **Correct Answer:** C  
 **Explanation:**  
-FireWire guarantees bandwidth for time-sensitive data using **Isochronous Transfer**. It allocates fixed time slots (up to 80% of bus bandwidth) every 125 $\mu$s cycle, ensuring steady data flow without retries, perfect for camcorders and audio interfaces [web:426][web:430].  
+FireWire guarantees bandwidth for time-sensitive data using **Isochronous Transfer**. It allocates fixed time slots (up to 80% of bus bandwidth) every 125 $\mu$s cycle, ensuring steady data flow without retries, perfect for camcorders and audio interfaces.  
 **Difficulty Level:** Medium
 
 ---
@@ -72,7 +72,7 @@ D. The user must install drivers before plugging in.
 
 **Correct Answer:** B  
 **Explanation:**  
-When a device is plugged in, the Host detects the voltage change on data lines. It then initiates **Enumeration**: assigning a unique 7-bit address to the device, reading its descriptors (capabilities), and loading the appropriate driver [web:378].  
+When a device is plugged in, the Host detects the voltage change on data lines. It then initiates **Enumeration**: assigning a unique 7-bit address to the device, reading its descriptors (capabilities), and loading the appropriate driver.  
 **Difficulty Level:** Medium
 
 ---
@@ -89,7 +89,7 @@ D. Pin 9 (RI)
 On a standard PC (DTE - Data Terminal Equipment) DB-9 connector:
 *   **Pin 3:** Transmit Data (TXD) - Output.
 *   **Pin 2:** Receive Data (RXD) - Input.
-*   **Pin 5:** Signal Ground (GND) [web:431].  
+*   **Pin 5:** Signal Ground (GND).  
 **Difficulty Level:** Medium
 
 ---
@@ -107,7 +107,7 @@ D. Statement I is false, but Statement II is true.
 **Correct Answer:** A  
 **Explanation:**  
 *   **Statement I is True:** USB was designed for Hot Swapping.
-*   **Statement II is True:** FireWire's architecture allows devices to negotiate mastership, enabling direct device-to-device transfers (like dubbing from one camcorder to another) without a computer host, a feature USB OTG later mimicked [web:426][web:428].  
+*   **Statement II is True:** FireWire's architecture allows devices to negotiate mastership, enabling direct device-to-device transfers (like dubbing from one camcorder to another) without a computer host, a feature USB OTG later mimicked.  
 **Difficulty Level:** Hard
 
 ---
@@ -121,7 +121,7 @@ D. Because light travels slower in copper.
 
 **Correct Answer:** B  
 **Explanation:**  
-RS-232 is a single-ended (unbalanced) high-voltage signal. The **capacitance** of the cable limits the rate at which the voltage can slew (change) from +12V to -12V. Longer cables increase capacitance, distorting the square wave into a saw-tooth, causing bit errors at higher baud rates [web:432].  
+RS-232 is a single-ended (unbalanced) high-voltage signal. The **capacitance** of the cable limits the rate at which the voltage can slew (change) from +12V to -12V. Longer cables increase capacitance, distorting the square wave into a saw-tooth, causing bit errors at higher baud rates.  
 **Difficulty Level:** Hard
 
 ---
@@ -137,7 +137,7 @@ D. A is false, but R is true.
 **Correct Answer:** C  
 **Explanation:**  
 *   **Assertion (A) is True:** PCIe is the standard expansion bus.
-*   **Reason (R) is False:** PCIe uses a **Serial** point-to-point topology (lanes), not parallel. It achieves higher speed by using differential signaling at very high frequencies (GHz), avoiding the clock skew problems of the parallel PCI bus [web:429].  
+*   **Reason (R) is False:** PCIe uses a **Serial** point-to-point topology (lanes), not parallel. It achieves higher speed by using differential signaling at very high frequencies (GHz), avoiding the clock skew problems of the parallel PCI bus.  
 **Difficulty Level:** Hard
 ---
 

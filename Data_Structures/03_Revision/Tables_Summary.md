@@ -1,5 +1,16 @@
 # Tables Summary - Data Structures
 
+### Contents
+- Time Complexity Comparison
+- Sorting Algorithms Comparison
+- Searching Algorithms
+- Graph Algorithms Complexity
+- Trees/Heaps/Hashing (if present)
+- Recursion vs Iteration
+- Complexity Growth Rates
+- Hash Collision Resolution Methods
+- Trie vs Hash Table vs BST
+
 ## 1. Time Complexity Comparison
 
 | Data Structure | Access | Search | Insert | Delete | Space |
@@ -187,6 +198,46 @@
 | **O(n³)** | Cubic | Matrix multiplication |
 | **O(2ⁿ)** | Exponential | Recursive Fibonacci |
 | **O(n!)** | Factorial | Traveling salesman (brute) |
+
+### Exam Traps
+- Big-O vs Θ: give tight bounds when asked; avoid loose O only.
+- Stable sort requirements: do not pick unstable algorithms for stability-dependent tasks.
+- Hash collisions: always specify resolution (chaining/open addressing) and load factor.
+- Binary search prerequisites: sorted data; off-by-one errors break correctness.
+- BFS/DFS complexities: O(V+E) for adjacency lists; not O(V²) unless matrix.
+
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Quick Revision Notes](Quick_Revision_Notes.md) | [🏠 Table of Contents](../README.md) | [Next: Flowcharts Summary ➡️](Flowcharts_Summary.md)
+
+</div>
+
+---
+
+## 14. Hash Collision Resolution Methods
+
+| Method | Idea | Pros | Cons | Typical Use |
+|:-------|:-----|:-----|:-----|:------------|
+| Chaining | Each bucket stores a list | Simple, flexible | Extra pointers, cache misses | General-purpose hashing |
+| Linear Probing | Next free slot (i+1) | Cache-friendly | Primary clustering | Compact hash tables |
+| Quadratic Probing | Jumps by i^2 | Less clustering | Secondary clustering | Moderate load factors |
+| Double Hashing | Second hash for step | Best distribution | Two hash costs | High-performance open addressing |
+
+Load factor (α) guidelines: Open addressing works best with α ≤ 0.7.
+
+---
+
+## 15. Trie vs Hash Table vs BST
+
+| Structure | Lookup | Memory | Ordered Ops | Prefix Search | Notes |
+|:----------|:-------|:-------|:------------|:--------------|:------|
+| Trie | O(L) | High (pointers) | No | Excellent | Suited for dictionaries, autocomplete |
+| Hash Table | O(1) avg | Moderate | No | Poor | Key distribution matters |
+| Balanced BST | O(log n) | Moderate | Yes | Good (range) | Sorted data and range queries |
 
 ---
 

@@ -1,217 +1,90 @@
 # Chapter 21: Knapsack Problem Greedy
 
 ## 1. Chapter Objective
-To master knapsack problem greedy and apply them effectively in algorithm design and competitive programming.
+Master the fractional knapsack greedy algorithm and its proof of optimality; understand why greedy fails for the 0/1 knapsack and what alternatives (DP/branch-and-bound) are appropriate.
 
 ## 2. Syllabus Coverage
-* **Topic:** Knapsack Problem Greedy
-* **Module:** 04 Greedy Algorithms
+* Topic: Knapsack Problem (Greedy)  
+* Module: 04 (Greedy Algorithms)
 
 ## 3. Conceptual Introduction
-Knapsack Problem Greedy is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
-
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
+Given items with values vᵢ and weights wᵢ, capacity W, choose items to maximize total value without exceeding W. Two variants:
+* Fractional knapsack: items can be split; greedily taking highest value/weight ratio is optimal.  
+* 0/1 knapsack: items are indivisible; simple greedy strategies can be suboptimal—requires dynamic programming or other methods.
 
 ## 4. Core Theory Explanation
 
-### A. Introduction to Knapsack Problem Greedy
+### A. Fractional Knapsack (Greedy Optimal)
+Rule: Sort items by decreasing density ρᵢ = vᵢ/wᵢ, take whole items in that order until capacity is near full, then take a fraction of the next item to fill W.
 
-Knapsack Problem Greedy represents an important algorithmic concept that combines theoretical elegance with practical utility.
+Pseudocode sketch:
+1. Sort items by ρᵢ descending (O(n log n)).  
+2. For each item i: if wᵢ ≤ remaining, take full; else take fraction (remaining / wᵢ) and stop.  
+3. Return total value and selected fractions.
 
-### B. Fractional knapsack
+Complexity: O(n log n) for sorting; O(n) selection. Space: O(1)–O(n) depending on tracking selections.
 
-**Key Concepts:**
-Fractional knapsack involves understanding the fundamental principles and applying them systematically.
+### B. Correctness (Exchange Argument)
+Consider an optimal solution S that violates density order (contains lower-density weight before higher-density weight while capacity is tight). Swap a small amount of lower-density weight with higher-density weight; total value increases. Repeating swaps yields a solution that respects density order without decreasing value, hence the greedy solution is optimal.
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
+Alternative view: Linear programming relaxation yields a basic feasible solution that picks highest ρᵢ; fractional knapsack is the LP itself, so greedy coincides with the optimal LP solution.
 
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Fractionalknapsack
-Input: Problem parameters
-Output: Solution
+### C. 0/1 Knapsack (Greedy Fails)
+Counterexample: W=50; items A: v=60, w=10 (ρ=6); B: v=100, w=20 (ρ=5); C: v=120, w=30 (ρ=4). Greedy by ρ picks A+B+C? Capacity exceeded; picking A+B (w=30, v=160) leaves room 20 not enough for C; optimal is B+C (w=50, v=220), which greedy by ρ misses. Therefore greedy by ρ is not optimal for 0/1.
 
-// Implementation steps
-1. Initialize data structures
-2. Apply fractional knapsack technique
-3. Return result
-```
+Solutions: Dynamic programming over weight (O(nW)) or value (pseudo-polynomial), meet-in-the-middle (O(2^{n/2})), branch-and-bound with upper bounds from fractional relaxation.
 
-### C. Greedy strategy
-
-**Key Concepts:**
-Greedy strategy involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Greedystrategy
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply greedy strategy technique
-3. Return result
-```
-
-### D. Analysis
-
-**Key Concepts:**
-Analysis involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Analysis
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply analysis technique
-3. Return result
-```
+### D. Other Greedy Heuristics (Not Always Optimal)
+* Greedy by highest value vᵢ or lowest weight wᵢ can also fail for 0/1.  
+* Combination heuristics may work well empirically but lack guarantees.
 
 ## 5. Definitions & Key Terminology
+* Density (ratio) ρᵢ = vᵢ/wᵢ: value per unit weight.  
+* Capacity W: maximum total weight allowed.  
+* Fractional selection: taking a portion of an item; valid only in fractional variant.  
+* Optimal substructure: subproblem after the greedy choice remains a fractional knapsack instance.  
+* Exchange argument: swap operations that strictly improve value respecting the greedy rule.
 
-| Term | Definition |
-|:---|:---|
-| **Key Term 1** | Fundamental concept definition |
-| **Key Term 2** | Important property or characteristic |
-| **Key Term 3** | Related algorithmic concept |
+## 6. Visual Learning (Descriptions)
+* Ratio bar chart: items sorted by ρᵢ; cumulative fill of capacity with optional partial last bar.  
+* Counterexample timeline: show 0/1 selection sets vs greedy outcome.
 
-## 6. Visual Learning
+## 7. Properties and Analysis
+1. Fractional knapsack is solvable optimally by sorting (or selection + partition around threshold) and greedy fill.  
+2. 0/1 knapsack lacks greedy-choice property under common rules; requires global optimization (DP/BB).  
+3. Upper bounds from fractional relaxation guide branch-and-bound for 0/1.
 
-**TABLE: Complexity Analysis**
-| Operation | Time Complexity | Space Complexity |
-|:---|:---:|:---:|
-| Primary Operation | O(f(n)) | O(g(n)) |
-| Secondary Operation | O(h(n)) | O(k(n)) |
-
-**DIAGRAM DESCRIPTION: Algorithm Flow**
-```
-[Start] → [Initialize] → [Process] → [Output] → [End]
-```
-
-## 7. Important Properties
-
-1. **Property 1:** Fundamental characteristic
-2. **Property 2:** Important constraint
-3. **Property 3:** Optimization criterion
-4. **Correctness:** Proof outline
-5. **Complexity:** Time and space analysis
-
-## 8. Solved Examples
-
-**Example 1:** Basic Problem
-
-**Problem Statement:**
-Given input parameters, find the optimal solution.
-
-**Solution:**
-```
-Step 1: Analyze the problem
-Step 2: Apply algorithm technique
-Step 3: Verify solution
-```
-
-**Complexity:**
-- Time: O(n log n)
-- Space: O(n)
-
-**Example 2:** Advanced Problem
-
-**Problem Statement:**
-More complex scenario requiring deep understanding.
-
-**Solution:**
-Detailed step-by-step solution with analysis.
+## 8. Worked Example (Numeric)
+Items: (v,w) = (60,10), (100,20), (120,30); W=50.  
+* Fractional: take ρ order A(6), B(5) fully (w=30), then take 20/30 of C ⇒ value = 60+100+120*(20/30)=240.  
+* 0/1: optimal is B+C = 220; greedy by ρ choosing A+B = 160 (suboptimal).
 
 ## 9. Lecturer Notes
-
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
+* Emphasize distinguishing fractional vs 0/1 early.  
+* For proofs, prefer exchange argument; optionally mention LP relaxation.  
+* Discuss ties (equal ρᵢ): any tie-breaking is fine for fractional.
 
 ## 10. Exam-Oriented Highlights
-
-* **V. Imp:** Core algorithm and its complexity analysis
-* **V. Imp:** Proof of correctness and optimality
-* **V. Imp:** Comparison with alternative approaches
-* **Imp:** Implementation details and optimizations
-* **Imp:** Common variations and extensions
-
-**Typical Exam Questions:**
-1. Explain the algorithm and analyze its complexity
-2. Prove correctness using mathematical induction
-3. Compare with alternative approaches
-4. Apply to specific problem instances
-5. Optimize for special cases
+* Prove fractional knapsack greedy optimality via exchange.  
+* Provide a concrete 0/1 counterexample against ratio/value/weight heuristics.  
+* Outline DP recurrence for 0/1: DP[i][W] = max(DP[i-1][W], vᵢ + DP[i-1][W-wᵢ]).
 
 ## 11. Practice Problems
-
-**Problem 1:** 
-Apply the algorithm to a sample input and trace execution.
-
-**Solution:**
-Detailed trace with intermediate steps.
-
-**Problem 2:**
-Modify the algorithm for a variant of the problem.
-
-**Solution:**
-Analysis of modifications and complexity changes.
-
-**Problem 3:**
-Prove a property of the algorithm mathematically.
-
-**Solution:**
-Formal proof with clear reasoning.
+1. Implement fractional knapsack; analyze time and space.  
+2. Construct and prove a counterexample where ratio-greedy fails for 0/1.  
+3. Derive an O(nW) DP for 0/1 knapsack and optimize space to O(W).  
+4. Use fractional relaxation to compute upper bounds in branch-and-bound.
 
 ## 12. Real-World Applications
-
-1. **Application 1:** Industry use case
-2. **Application 2:** Research application
-3. **Application 3:** Practical implementation
-4. **Application 4:** Competitive programming
+* Resource allocation with divisible resources (bandwidth, fluids).  
+* Approximate upper bounds for discrete optimization.  
+* Packing and portfolio selection under linear constraints.
 
 ## 13. Summary
-
-Key takeaways from this chapter:
-- Understanding of core concepts
-- Ability to analyze complexity
-- Skill in applying techniques
-- Knowledge of optimizations
-- Awareness of applications
-
-**Remember:** Practice is essential for mastery. Solve multiple problems to internalize the concepts.
+Greedy by ratio solves fractional knapsack optimally and efficiently. For 0/1 knapsack, greedy strategies fail—use dynamic programming or bounding-based search. Recognize the variant before choosing the method.
 
 ---
 
 ## 📑 Navigation
 
 ⬅️ [Previous](../) | 🏠 [Home](../../README.md) | ➡️ [Next](../)
-
----
-
-**Master this topic through consistent practice and application!**

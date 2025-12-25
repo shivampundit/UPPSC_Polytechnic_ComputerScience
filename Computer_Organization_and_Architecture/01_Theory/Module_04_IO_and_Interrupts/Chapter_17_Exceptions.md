@@ -1,18 +1,11 @@
 # Chapter 17: Exceptions
 
-## 1. Chapter Objective
-To distinguish "Exceptions" (Internal Software Interrupts) from hardware interrupts, and classify them into Faults, Traps, and Aborts.
-
-## 2. Syllabus Coverage
-*   **Topic:** Exceptions.
-*   **Module:** 04 (IO and Interrupts).
-
-## 3. Conceptual Introduction
+## Conceptual Introduction
 While Interrupts come from **outside** the CPU (Hardware), Exceptions come from **inside** (Software/Execution errors).
 *   **Definition:** An event occurring *during* program execution that disrupts the normal flow.
-*   **Examples:** Dividing by zero, trying to access protected memory, or an invalid opcode [web:87][web:92].
+*   **Examples:** Dividing by zero, trying to access protected memory, or an invalid opcode.
 
-## 4. Core Theory Explanation
+## Core Theory Explanation
 
 ### A. Classification of Exceptions
 1.  **Traps (Software Interrupts):**
@@ -24,7 +17,7 @@ While Interrupts come from **outside** the CPU (Hardware), Exceptions come from 
     *   **Return:** Returns to the *same* instruction (to retry it).
 3.  **Aborts:**
     *   Fatal errors. Hardware failure or severe corruption.
-    *   **Action:** Terminate the process (Blue Screen of Death) [web:97].
+    *   **Action:** Terminate the process (Blue Screen of Death).
 
 ### B. Exception Handling Process
 Similar to interrupts, but synchronous to the instruction clock.
@@ -33,7 +26,7 @@ Similar to interrupts, but synchronous to the instruction clock.
 3.  **Handler:** OS runs the specific Exception Handler (e.g., "Divide by Zero" handler).
 4.  **Action:** Kill program OR Fix and Resume.
 
-## 5. Definitions & Key Terminology
+## Definitions & Key Terminology
 | Term | Definition |
 | :--- | :--- |
 | **Synchronous** | Happens at a predictable time (when the specific instruction executes). |
@@ -41,7 +34,7 @@ Similar to interrupts, but synchronous to the instruction clock.
 | **Trap Vector** | The address of the exception handler. |
 | **System Call** | A deliberate exception triggered by a user program to request OS services. |
 
-## 6. Visual Learning
+## Visual Learning
 
 ### 📊 Comparison Table: Interrupts vs Exceptions
 
@@ -84,7 +77,7 @@ Similar to interrupts, but synchronous to the instruction clock.
 *   **Handler:** Jump to Vector Table Index 0 (Divide Error).
 *   **Termination:** OS kills the application and displays error.
 
-## 7. Working / Operation
+## Working / Operation
 **Scenario: Page Fault**
 1.  Instruction: `LOAD R1, [Address X]`.
 2.  MMU check: "Address X is not in RAM (it's on disk)."
@@ -93,18 +86,12 @@ Similar to interrupts, but synchronous to the instruction clock.
 5.  Retry: OS returns execution to the **same** `LOAD` instruction.
 6.  Success: Instruction now succeeds.
 
-## 8. Examples
+## Examples
 *   **Debugging:** Breakpoints in IDEs are implemented using "Trap" exceptions. When the CPU hits the breakpoint, it triggers an exception to let the Debugger take over.
 
-## 9. Lecturer Notes
-*   **Key Distinction:** "Interrupts are for the **Device's** benefit (I need service!). Exceptions are for the **CPU's** benefit (I can't process this!)."
-*   **Safety:** Explain that exceptions are the primary mechanism for memory protection (preventing one app from crashing another).
+ 
 
-## 10. Exam-Oriented Highlights
-*   **Q:** Is "Division by Zero" an interrupt or exception? **A:** Exception (Internal fault).
-*   **Q:** What happens after a Page Fault is handled? **A:** The instruction that caused it is **re-executed**.
-
-## 11. Summary
+## Summary
 **Exceptions** are synchronous internal events handling errors (Faults) or system calls (Traps). Unlike hardware interrupts, they often require the CPU to either kill the process or fix the condition (like loading memory) and retry the instruction.
 ---
 

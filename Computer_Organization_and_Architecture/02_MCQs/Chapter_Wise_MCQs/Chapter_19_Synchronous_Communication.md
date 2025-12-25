@@ -11,7 +11,7 @@ D. A Handshake Request signal.
 
 **Correct Answer:** B  
 **Explanation:**  
-In **Synchronous Transmission**, the data transfer is controlled by a common clock signal (either a separate wire or embedded in the data stream). This ensures both devices agree on exactly when to read each bit, eliminating the need for start/stop bits [web:334][web:391].  
+In **Synchronous Transmission**, the data transfer is controlled by a common clock signal (either a separate wire or embedded in the data stream). This ensures both devices agree on exactly when to read each bit, eliminating the need for start/stop bits.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. It allows random gaps between characters.
 
 **Correct Answer:** C  
 **Explanation:**  
-Synchronous communication is efficient because it sends large blocks (frames) of data back-to-back without the overhead of start/stop bits for every byte. It does not allow gaps between bytes within a frame; if no data is available, "idle" or "sync" characters must be sent to maintain synchronization [web:110][web:395].  
+Synchronous communication is efficient because it sends large blocks (frames) of data back-to-back without the overhead of start/stop bits for every byte. It does not allow gaps between bytes within a frame; if no data is available, "idle" or "sync" characters must be sent to maintain synchronization.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Morse Code
 
 **Correct Answer:** B  
 **Explanation:**  
-**HDLC** is a bit-oriented synchronous protocol. It treats data as a stream of bits and uses a specific bit pattern (`01111110`) as a flag to delimit frames, rather than relying on specific control characters like older character-oriented protocols (e.g., BISYNC) [web:389][web:392].  
+**HDLC** is a bit-oriented synchronous protocol. It treats data as a stream of bits and uses a specific bit pattern (`01111110`) as a flag to delimit frames, rather than relying on specific control characters like older character-oriented protocols (e.g., BISYNC).  
 **Difficulty Level:** Easy
 
 ---
@@ -72,7 +72,7 @@ D. It does not require error checking.
 
 **Correct Answer:** B  
 **Explanation:**  
-In Asynchronous transfer (e.g., 8N1), every 8 bits of data require at least 2 extra bits (Start + Stop), a 25% overhead. Synchronous transfer sends a long stream of thousands of bits with only a small header/footer overhead, resulting in much higher "useful" data throughput [web:110][web:395].  
+In Asynchronous transfer (e.g., 8N1), every 8 bits of data require at least 2 extra bits (Start + Stop), a 25% overhead. Synchronous transfer sends a long stream of thousands of bits with only a small header/footer overhead, resulting in much higher "useful" data throughput.  
 **Difficulty Level:** Medium
 
 ---
@@ -94,7 +94,7 @@ D. 1-Q, 2-R, 3-P
 **Explanation:**  
 *   **I2C:** Uses 2 wires (Data + Clock) and addresses devices (Q).
 *   **SPI:** Uses 4 wires and Chip Selects, simpler but requires more pins (P).
-*   **USART (Sync):** Configurable to use a clock pin for sync transmission (R) [web:393][web:399].  
+*   **USART (Sync):** Configurable to use a clock pin for sync transmission (R).  
 **Difficulty Level:** Medium
 
 ---
@@ -111,7 +111,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-The flag pattern `01111110` marks the frame boundary. If the payload data contains `01111110`, the receiver would falsely detect an end-of-frame. **Bit Stuffing** prevents this by artificially inserting a `0` after five `1`s. The receiver removes these stuffed `0`s to recover the original data (II explains I) [web:389][web:400].  
+The flag pattern `01111110` marks the frame boundary. If the payload data contains `01111110`, the receiver would falsely detect an end-of-frame. **Bit Stuffing** prevents this by artificially inserting a `0` after five `1`s. The receiver removes these stuffed `0`s to recover the original data (II explains I).  
 **Difficulty Level:** Hard
 
 ---
@@ -125,7 +125,7 @@ D. It cannot handle full-duplex.
 
 **Correct Answer:** B  
 **Explanation:**  
-Synchronous systems are more complex because they must maintain precise clock synchronization. If a separate clock wire is not used (as in modems or Ethernet), the receiver must use a **Phase-Locked Loop (PLL)** or similar circuit to recover the clock from the data stream transitions, adding hardware cost and complexity [web:110][web:395].  
+Synchronous systems are more complex because they must maintain precise clock synchronization. If a separate clock wire is not used (as in modems or Ethernet), the receiver must use a **Phase-Locked Loop (PLL)** or similar circuit to recover the clock from the data stream transitions, adding hardware cost and complexity.  
 **Difficulty Level:** Hard
 
 ---
@@ -140,7 +140,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-In synchronous links, the bit stream is continuous. If the line goes quiet (no transitions), the receiver's recovered clock might drift out of phase. By sending continuous "Idle" patterns (like `01111110` flags or SYN characters) during gaps, the link maintains active transitions, keeping the clocks synchronized (R explains A) [web:391][web:402].  
+In synchronous links, the bit stream is continuous. If the line goes quiet (no transitions), the receiver's recovered clock might drift out of phase. By sending continuous "Idle" patterns (like `01111110` flags or SYN characters) during gaps, the link maintains active transitions, keeping the clocks synchronized (R explains A).  
 **Difficulty Level:** Hard
 ---
 

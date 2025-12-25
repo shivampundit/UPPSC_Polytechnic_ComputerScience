@@ -1,123 +1,86 @@
 # Chapter 17: Convex Hull
 
 ## 1. Chapter Objective
-To master convex hull and apply them effectively in algorithm design and competitive programming.
+Learn convex hull definitions, core algorithms (Graham scan, Jarvis march, divide-and-conquer, Andrew’s monotone chain), and analyze correctness and complexity.
 
 ## 2. Syllabus Coverage
-* **Topic:** Convex Hull
-* **Module:** 03 Divide and Conquer
+* Topic: Convex Hull  
+* Module: 03 (Divide and Conquer)
 
 ## 3. Conceptual Introduction
-Convex Hull is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
-
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
+Given a set of points in the plane, the convex hull is the smallest convex polygon containing all points. Hull algorithms are fundamental in computational geometry and serve as building blocks for many geometric problems.
 
 ## 4. Core Theory Explanation
 
-### A. Introduction to Convex Hull
+### A. Definitions
+* Convex set: for any two points, the line segment lies entirely in the set.  
+* Convex hull: intersection of all convex sets containing S; equivalently, the set of extreme points (vertices) forming the outer boundary.
 
-Convex Hull represents an important algorithmic concept that combines theoretical elegance with practical utility.
+Orientation test: Given points a, b, c, cross product `cross(b−a, c−a)` > 0 indicates counter-clockwise (left turn), < 0 right turn, = 0 collinear.
 
-### B. Graham scan
+### B. Graham Scan (O(n log n))
+1. Choose pivot (lowest y, break ties by x).  
+2. Sort remaining points by polar angle around pivot (break ties by distance).  
+3. Traverse sorted list; maintain stack. While stack’s top two and next point make a non-left turn, pop. Push next point.  
+Correctness: invariant maintains a strictly convex boundary; sorting ensures radial sweep.  
+Complexity: sorting dominates O(n log n); scan is O(n).
 
-**Key Concepts:**
-Graham scan involves understanding the fundamental principles and applying them systematically.
+### C. Jarvis March (Gift Wrapping) (O(nh))
+1. Start from leftmost point.  
+2. At each step, pick next point that is most counter-clockwise relative to current (select by orientation).  
+3. Continue until returning to start.  
+Correctness: selects extreme points in angular order.  
+Complexity: O(nh) where h is hull size; efficient when hull is small.
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
+### D. Andrew’s Monotone Chain (O(n log n))
+1. Sort points by x (then y).  
+2. Build lower hull by scanning and popping non-left turns; then build upper hull similarly.  
+3. Concatenate lower and upper hulls (excluding endpoints duplication).  
+Correctness: orientation test guarantees convexity.  
+Complexity: sort O(n log n), scans O(n).
 
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Grahamscan
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply graham scan technique
-3. Return result
-```
-
-### C. Jarvis march
-
-**Key Concepts:**
-Jarvis march involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Jarvismarch
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply jarvis march technique
-3. Return result
-```
-
-### D. Divide conquer
-
-**Key Concepts:**
-Divide conquer involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Divideconquer
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply divide conquer technique
-3. Return result
-```
+### E. Divide and Conquer (O(n log n))
+Divide points by x-coordinate; recursively compute left/right hulls; merge by finding upper and lower tangents and splicing.  
+Correctness: tangents preserve convexity; merge forms a valid hull of union.  
+Complexity: recurrence T(n) = 2T(n/2) + O(n) → O(n log n).
 
 ## 5. Definitions & Key Terminology
+* Extreme point, tangent, left/right turn, hull size `h`, orientation test, collinearity handling.
 
-| Term | Definition |
-|:---|:---|
-| **Key Term 1** | Fundamental concept definition |
-| **Key Term 2** | Important property or characteristic |
-| **Key Term 3** | Related algorithmic concept |
+## 6. Visual Learning (Descriptions)
+* Monotone chain diagram: sorted points, building lower then upper boundary using pops on right turns.  
+* Jarvis march: angular sweep selecting next hull vertex.  
+* Divide-and-conquer merge: finding tangents and stitching hulls.
 
-## 6. Visual Learning
+## 7. Properties and Edge Cases
+1. Handle collinear points: include/exclude based on problem (strict vs non-strict hull).  
+2. Duplicate points: deduplicate before processing.  
+3. Degenerate cases: all points collinear → hull is segment endpoints; 1–2 points trivial.
 
-**TABLE: Complexity Analysis**
-| Operation | Time Complexity | Space Complexity |
-|:---|:---:|:---:|
-| Primary Operation | O(f(n)) | O(g(n)) |
-| Secondary Operation | O(h(n)) | O(k(n)) |
+## 8. Worked Example
+Given a small set of points, run monotone chain: sort, build lower/upper by orientation tests; show stack operations and final hull ordering.
 
-**DIAGRAM DESCRIPTION: Algorithm Flow**
-```
-[Start] → [Initialize] → [Process] → [Output] → [End]
-```
+## 9. Lecturer Notes
+* Emphasize orientation test and stack invariants.  
+* Compare O(nh) vs O(n log n) algorithms depending on hull size.  
+* Visual demos help intuit tangents and sweeping.
 
-## 7. Important Properties
+## 10. Exam-Oriented Highlights
+* Derive and argue correctness of Graham scan’s popping rule.  
+* Complexity differences: when Jarvis march excels.  
+* Outline D&C merge tangents and recurrence.
 
-1. **Property 1:** Fundamental characteristic
-2. **Property 2:** Important constraint
-3. **Property 3:** Optimization criterion
-4. **Correctness:** Proof outline
-5. **Complexity:** Time and space analysis
+## 11. Practice Problems
+1. Implement monotone chain and prove correctness.  
+2. Modify monotone chain to include/exclude collinear boundary points.  
+3. Analyze Jarvis march for uniformly random points (expected h).  
+4. Explain tangent finding in D&C merge.
 
-## 8. Solved Examples
+## 12. Real-World Applications
+* Pattern recognition, collision detection, GIS, graphics, clustering boundary identification.
+
+## 13. Summary
+Convex hull algorithms rely on orientation tests and well-structured scans or merges; mastering them strengthens geometric reasoning and algorithm analysis.
 
 **Example 1:** Basic Problem
 
@@ -198,20 +161,10 @@ Formal proof with clear reasoning.
 ## 13. Summary
 
 Key takeaways from this chapter:
-- Understanding of core concepts
-- Ability to analyze complexity
-- Skill in applying techniques
-- Knowledge of optimizations
-- Awareness of applications
 
-**Remember:** Practice is essential for mastery. Solve multiple problems to internalize the concepts.
 
 ---
 
 ## 📑 Navigation
 
 ⬅️ [Previous](../) | 🏠 [Home](../../README.md) | ➡️ [Next](../)
-
----
-
-**Master this topic through consistent practice and application!**

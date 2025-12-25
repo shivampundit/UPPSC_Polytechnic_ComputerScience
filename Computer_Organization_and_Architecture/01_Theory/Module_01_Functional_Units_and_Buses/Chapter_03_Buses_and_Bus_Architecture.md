@@ -1,19 +1,12 @@
 # Chapter 03: Buses and Bus Architecture
 
-## 1. Chapter Objective
-To dissect the "Bus" into its constituent lines (Address, Data, Control) and compare Single vs. Multiple bus organizations.
-
-## 2. Syllabus Coverage
-*   **Topic:** Buses, bus architecture, types of buses.
-*   **Module:** 01 (Functional Units and Buses).
-
-## 3. Conceptual Introduction
+## Introduction
 A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires. To organize traffic, these wires are grouped by function.
-*   **Why split them?** So the system knows *what* the data is (Data Bus), *where* it goes (Address Bus), and *when* to move it (Control Bus) [web:26].
+*   **Why split them?** So the system knows *what* the data is (Data Bus), *where* it goes (Address Bus), and *when* to move it (Control Bus).
 
-## 4. Core Theory Explanation
+## Core Theory
 
-### A. The Three Functional Groups (Bus Lines)
+### A. The Three Functional Groups (Bus Lines) — V. Imp
 1.  **Data Bus:**
     *   **Function:** Carries the actual information (instructions, integers, characters).
     *   **Direction:** **Bi-directional** (Data flows in and out of CPU).
@@ -21,35 +14,35 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 2.  **Address Bus:**
     *   **Function:** Identifies the source or destination of data (e.g., memory cell address 0x4F).
     *   **Direction:** **Uni-directional** (CPU generates address → Memory/IO receives it).
-    *   **Width:** Determines maximum memory capacity (e.g., 32-bit address bus = $2^{32}$ = 4GB memory) [web:21].
+    *   **Width:** Determines maximum memory capacity (e.g., 32-bit address bus = $2^{32}$ = 4GB memory).
 3.  **Control Bus:**
     *   **Function:** Carries command and timing signals (e.g., Memory Read, Memory Write, Interrupt Request, Clock).
     *   **Direction:** Mixed (mostly CPU → System, some System → CPU).
 
-### B. Bus Architecture Types
+### B. Bus Architecture Types — Imp
 
-#### 1. Single Bus Architecture
+#### 1. Single Bus Architecture — Imp
 *   All units (CPU, Memory, I/O) share **one common bus**.
 *   **Pros:** Low cost, simple design.
-*   **Cons:** Slow. Only one transfer at a time. The CPU must wait for slow I/O devices [web:32].
+*   **Cons:** Slow. Only one transfer at a time. The CPU must wait for slow I/O devices.
 
-#### 2. Multiple Bus Architecture (Double/Hierarchical)
+#### 2. Multiple Bus Architecture (Double/Hierarchical) — V. Imp
 *   Uses separate buses for different speeds.
 *   **System Bus:** Connects CPU and fast Memory.
 *   **I/O Bus (Expansion Bus):** Connects slow I/O devices.
 *   **Bridge:** Connects the System Bus to the I/O Bus.
-*   **Pros:** High performance; CPU isn't slowed down by the printer or mouse [web:29][web:37].
+*   **Pros:** High performance; CPU isn't slowed down by the printer or mouse.
 
-## 5. Definitions & Key Terminology
+## Key Terminology — Imp
 | Term | Definition |
 | :--- | :--- |
 | **Bus Width** | The number of parallel lines in a bus (e.g., 32 lines). |
 | **Bandwidth** | The data transfer rate of the bus (Bytes/second). |
 | **Multiplexed Bus** | Using the same lines for Address and Data at different times (saves space, slower speed). |
 
-## 6. Visual Learning 🎨
+## Visual Learning
 
-### 📊 Comparison Table: Single Bus vs. Multiple Bus Architecture
+### Comparison: Single Bus vs. Multiple Bus — Imp
 
 | Feature | 🔵 Single Bus Architecture | 🟢 Multiple Bus Architecture |
 |:--------|:---------------------------|:-----------------------------|
@@ -90,21 +83,21 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 >     └───────────────────────────────────────────────────────┘
 > ```
 
-**🎯 Bus Line Details:**
+Bus Line Details — V. Imp:
 
-1. **📍 Address Bus (Unidirectional: CPU → Memory/IO)**
+1. **📍 Address Bus (Unidirectional: CPU → Memory/IO)** — V. Imp
    - **Purpose**: Specifies location (memory address or I/O port)
    - **Width**: Determines addressable space
-   - **Formula**: `Memory Space = 2^(Address_Bus_Width)`
+    - **Formula (V. Imp)**: `Memory Space = 2^(Address_Bus_Width)`
    - **Example**: 20-bit address bus → 2²⁰ = 1,048,576 locations (1 MB)
 
-2. **📦 Data Bus (Bidirectional: CPU ↔ Memory/IO)**
+2. **📦 Data Bus (Bidirectional: CPU ↔ Memory/IO)** — Imp
    - **Purpose**: Transfers actual information
    - **Width**: Determines data throughput per cycle
    - **Example**: 32-bit data bus → 4 bytes per transfer
    - **Impact**: Wider bus = faster data transfer
 
-3. **🎛️ Control Bus (Mixed Direction)**
+3. **🎛️ Control Bus (Mixed Direction)** — Imp
    - **Purpose**: Coordinates operations with timing signals
    - **Key Signals**:
      - `Memory Read` (CPU → Memory)
@@ -115,7 +108,7 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 
 ---
 
-### 🏗️ Diagram 2: Multiple Bus Architecture
+### Diagram: Multiple Bus Architecture — Imp
 
 > **Hierarchical Bus System for Performance**
 > 
@@ -153,7 +146,7 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 >     └────────────────────────────────────────────────┘
 > ```
 
-**⚡ Benefits of Multiple Bus Design:**
+Benefits of Multiple Bus Design — Imp:
 
 | Advantage | Description |
 |:----------|:------------|
@@ -164,7 +157,7 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 
 ---
 
-### 💡 Memory Calculation Examples
+### Memory Calculation Examples — Imp
 
 > **Example 1: Address Space**
 > - Address Bus Width: **16 bits**
@@ -175,25 +168,18 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 > - Bus Speed: **100 MHz**
 > - Throughput: 8 bytes × 100M = **800 MB/s**
 
-## 7. Working / Operation
+## Working / Operation — Imp
 *   **Write Operation:** CPU puts `Address` on Address Bus → Puts `Data` on Data Bus → Asserts `Write` signal on Control Bus.
 *   **Read Operation:** CPU puts `Address` on Address Bus → Asserts `Read` signal → Memory puts `Data` on Data Bus.
 
-## 8. Examples
+## Examples
 *   **Address Space Calculation:** If Address Bus = 16 bits, Memory Space = $2^{16} = 65,536$ locations (64KB).
 
-## 9. Lecturer Notes
-*   **Analogy:**
-    *   **Data Bus:** The highway lanes (width = lanes).
-    *   **Address Bus:** The GPS coordinates (destination).
-    *   **Control Bus:** Traffic lights and signs (stop, go, turn).
-*   **Math Tip:** Always teach the relationship: $Memory Space = 2^{Address Bus Width}$.
+## Key Points — V. Imp
+- Address Bus is unidirectional (CPU → Memory/IO) due to master-slave access model.
+- Internal bus connects internal CPU units; external/system bus connects CPU to Memory/IO.
 
-## 10. Exam-Oriented Highlights
-*   **Q:** Why is the Address Bus unidirectional? **A:** Because the CPU is the master that requests data; memory is a passive slave that only responds.
-*   **Q:** Difference between internal bus and external bus? **A:** Internal connects ALU/Registers (inside CPU); External connects CPU to Memory/IO.
-
-## 11. Summary
+## Summary
 A Bus is composed of Data, Address, and Control lines. Modern computers use **Multiple Bus Architectures** to isolate fast memory traffic from slow I/O traffic, solving the bottleneck of the Single Bus design.
 ---
 

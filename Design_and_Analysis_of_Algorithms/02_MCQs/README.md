@@ -2,7 +2,7 @@
 
 ## 📝 About These MCQs
 
-This section contains **1200+ carefully crafted multiple-choice questions** covering all aspects of Design and Analysis of Algorithms. Each question includes:
+This section contains **1290+ carefully crafted multiple-choice questions** covering all aspects of Design and Analysis of Algorithms. Each question includes:
 - ✅ Detailed explanations
 - ✅ Difficulty level indicators
 - ✅ Concept tags for easy reference
@@ -28,6 +28,8 @@ This section contains **1200+ carefully crafted multiple-choice questions** cove
 ## 📚 Chapter-wise MCQs
 
 ### Module 1: Algorithm Fundamentals
+- [Chapter 01: Introduction to Algorithms](Chapter_Wise_MCQs/Chapter_01_Introduction_to_Algorithms.md) - 30 MCQs
+- [Chapter 02: Algorithm Specification & Pseudocode](Chapter_Wise_MCQs/Chapter_02_Algorithm_Specification_and_Pseudocode.md) - 30 MCQs
 - [Chapter 03: Algorithms and Analysis](Chapter_Wise_MCQs/Chapter_03_Algorithms_and_Analysis.md) - 30 MCQs
 - [Chapter 04: Complexity of Algorithms](Chapter_Wise_MCQs/Chapter_04_Complexity_of_Algorithms.md) - 30 MCQs
 - [Chapter 05: Growth of Functions](Chapter_Wise_MCQs/Chapter_05_Growth_of_Functions.md) - 30 MCQs
@@ -84,12 +86,12 @@ This section contains **1200+ carefully crafted multiple-choice questions** cove
 
 ## 📊 Statistics
 
-- **Total MCQs:** 1,200+ questions
-- **Total Chapters:** 39 chapters
+- **Total MCQs:** 1,290 questions (30 per chapter × 43 chapters)
+- **Total Chapters:** 43 chapters
 - **Difficulty Distribution:** 
-  - Level 1 (Basic): ~400 questions
-  - Level 2 (Intermediate): ~500 questions  
-  - Level 3 (Advanced): ~300 questions
+  - Level 1 (Basic): ~430 questions
+  - Level 2 (Intermediate): ~430 questions  
+  - Level 3 (Advanced): ~430 questions
 
 ---
 

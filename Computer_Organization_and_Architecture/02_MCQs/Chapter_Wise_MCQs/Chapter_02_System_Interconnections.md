@@ -124,7 +124,7 @@ D. The cost of wiring will exceed that of Independent Request.
 In Polling, the arbiter must "ask" each device if it needs the bus. As the number of devices grows, the time spent polling (addressing each device) increases, introducing significant latency before a transfer can actually begin. This reduces the time available for actual data transfer.  
 **Difficulty Level:** Hard
 
----
+
 
 **Q9. Statement I: In a Multiple Bus Hierarchy, the "System Bus" is typically isolated from the "Expansion Bus" using a Bridge.**  
 **Statement II: This isolation ensures that slow I/O devices do not affect the speed of CPU-Memory transactions.**
@@ -153,8 +153,6 @@ D. A is false, but R is true.
 **Explanation:**  
 Both statements are false. Daisy Chaining is the *least* reliable method because the grant signal is passed serially. If Device 1 fails (breaks the circuit), Device 2 and Device 3 will never receive the grant signal, causing a partial system failure.  
 **Difficulty Level:** Hard
----
-
 ## 📚 Navigation
 
 <div align="center">
@@ -162,3 +160,5 @@ Both statements are false. Daisy Chaining is the *least* reliable method because
 [⬅️ Previous: Chapter 01 MCQs](Chapter_01_Functional_Units.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 03 MCQs ➡️](Chapter_03_Buses_and_Bus_Architecture.md)
 
 </div>
+
+---

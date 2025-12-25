@@ -1,4 +1,11 @@
 # Diagram Descriptions Summary - Computer Organization & Architecture
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Flowcharts Summary](Flowcharts_Summary.md) | [🏠 Table of Contents](../README.md) | Next: *None* ➡️
+
+</div>
 
 > **Note:** These are textual descriptions and ASCII representations of key diagrams for quick understanding.
 
@@ -464,10 +471,4 @@ Input: Argument (search key) + Mask (which bits to compare)
 
 ---
 
-## 📚 Navigation
-
-<div align="center">
-
-[⬅️ Previous: Flowcharts Summary](Flowcharts_Summary.md) | [🏠 Table of Contents](../README.md) | Next: *None* ➡️
-
-</div>
+ 

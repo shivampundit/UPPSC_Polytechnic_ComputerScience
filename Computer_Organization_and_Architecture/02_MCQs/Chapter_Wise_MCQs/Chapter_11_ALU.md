@@ -11,7 +11,7 @@ D. Managing Input/Output devices.
 
 **Correct Answer:** C  
 **Explanation:**  
-The ALU is the combinational digital circuit within the processor that executes all arithmetic (Add, Sub, Mul) and logical (AND, OR, NOT) operations [web:261][web:265].  
+The ALU is the combinational digital circuit within the processor that executes all arithmetic (Add, Sub, Mul) and logical (AND, OR, NOT) operations.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Sign Flag (S)
 
 **Correct Answer:** C  
 **Explanation:**  
-The **Zero Flag (Z)** is a single bit in the status register (PSW) that is set to `1` (True) if the result of the last ALU operation was zero. Otherwise, it is cleared to `0` [web:266].  
+The **Zero Flag (Z)** is a single bit in the status register (PSW) that is set to `1` (True) if the result of the last ALU operation was zero. Otherwise, it is cleared to `0`.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. There is no difference; they are synonymous.
 
 **Correct Answer:** C  
 **Explanation:**  
-**Arithmetic Shift Right (ASR)** is used for signed numbers (divide by 2). It replicates the sign bit (MSB) to ensure a negative number stays negative. **Logical Shift Right (LSR)** is for unsigned data and simply shifts in a 0, potentially changing the sign [web:260][web:274].  
+**Arithmetic Shift Right (ASR)** is used for signed numbers (divide by 2). It replicates the sign bit (MSB) to ensure a negative number stays negative. **Logical Shift Right (LSR)** is for unsigned data and simply shifts in a 0, potentially changing the sign.  
 **Difficulty Level:** Easy
 
 ---
@@ -55,7 +55,7 @@ D. It can perform subtraction without extra hardware.
 
 **Correct Answer:** C  
 **Explanation:**  
-In a **Ripple Carry Adder**, each bit position must wait for the carry from the previous position, causing a delay proportional to $N$ bits. A **Carry Look-Ahead Adder** calculates the carry signals for all positions simultaneously (in parallel) using extra logic ($G$ and $P$ functions), drastically reducing delay [web:264][web:270].  
+In a **Ripple Carry Adder**, each bit position must wait for the carry from the previous position, causing a delay proportional to $N$ bits. A **Carry Look-Ahead Adder** calculates the carry signals for all positions simultaneously (in parallel) using extra logic ($G$ and $P$ functions), drastically reducing delay.  
 **Difficulty Level:** Medium
 
 ---
@@ -69,7 +69,7 @@ D. The Sign bit of the result is 1.
 
 **Correct Answer:** B  
 **Explanation:**  
-For signed 2's complement arithmetic, overflow occurs if the addition of two positive numbers yields a negative result or vice-versa. This is detected electronically by `XOR`ing the Carry-In ($C_{n-1}$) and Carry-Out ($C_n$) of the Most Significant Bit. If $C_{in} \neq C_{out}$, Overflow ($V=1$) [web:263][web:269].  
+For signed 2's complement arithmetic, overflow occurs if the addition of two positive numbers yields a negative result or vice-versa. This is detected electronically by `XOR`ing the Carry-In ($C_{n-1}$) and Carry-Out ($C_n$) of the Most Significant Bit. If $C_{in} \neq C_{out}$, Overflow ($V=1$).  
 **Difficulty Level:** Medium
 
 ---
@@ -108,7 +108,7 @@ D. Both statements are false.
 
 **Correct Answer:** B  
 **Explanation:**  
-The core ALU is a **Combinational Circuit** (gates, adders, muxes). It does *not* store data; it processes it. The registers (Accumulator, Flags) that store the results are external to the ALU core, though functionally tightly coupled. Thus, Statement I is false and II is true [web:261][web:268].  
+The core ALU is a **Combinational Circuit** (gates, adders, muxes). It does *not* store data; it processes it. The registers (Accumulator, Flags) that store the results are external to the ALU core, though functionally tightly coupled. Thus, Statement I is false and II is true.  
 **Difficulty Level:** Hard
 
 ---
@@ -143,7 +143,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Software multiplication involves a loop executing `ADD` and `SHIFT` instructions repeatedly, taking many clock cycles. A hardware multiplier (combinational or array multiplier) implements this logic in silicon gates, allowing the product to be calculated in just one or a few clock cycles (R explains A) [web:265].  
+Software multiplication involves a loop executing `ADD` and `SHIFT` instructions repeatedly, taking many clock cycles. A hardware multiplier (combinational or array multiplier) implements this logic in silicon gates, allowing the product to be calculated in just one or a few clock cycles (R explains A).  
 **Difficulty Level:** Hard
 ---
 

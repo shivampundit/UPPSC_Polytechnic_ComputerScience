@@ -1,153 +1,74 @@
 # Chapter 12: Tries
 
 ## 1. Chapter Objective
-To master tries and apply them effectively in algorithm design and competitive programming.
+Understand trie (prefix tree) structure, implement insert/search/delete/prefix-match operations, analyze time (O(m) for key length m) and space (O(ALPHABET_SIZE × N × M)), and apply to autocomplete, spell-check, and IP routing.
 
 ## 2. Syllabus Coverage
-* **Topic:** Tries
-* **Module:** 02 Advanced Data Structures
+* Topic: Tries (Prefix Trees)  
+* Module: 02 (Advanced Data Structures)
 
 ## 3. Conceptual Introduction
-Tries is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
+A trie is a tree where each node represents a character; paths from root to nodes spell out stored strings. Edges are labeled with alphabet symbols. Common prefixes share paths, enabling fast prefix queries.
 
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
+* Big Picture: Tries excel at string retrieval, prefix matching, and lexicographic ordering.  
+* Why It Matters: Core of autocomplete systems, dictionaries, IP routing tables, and DNA sequence analysis.
 
 ## 4. Core Theory Explanation
 
-### A. Introduction to Tries
+### A. Structure
+* Root represents empty string.  
+* Each node has up to |Σ| children (one per alphabet symbol); often stored as array or hash map.  
+* End-of-word marker (boolean flag or count) distinguishes complete keys from prefixes.
 
-Tries represents an important algorithmic concept that combines theoretical elegance with practical utility.
+### B. Operations
+1. **Insert(key)**: Start at root; for each character c, follow edge c or create new node; mark last node as end-of-word. Complexity: O(m) where m=|key|.  
+2. **Search(key)**: Traverse from root following characters; return true if path exists and end-marker is set. O(m).  
+3. **Delete(key)**: Traverse to end, unmark; remove nodes bottom-up if they have no other children or markers. O(m).  
+4. **Prefix search**: Traverse to prefix end; collect all words in subtree via DFS. O(m + k) for k results.  
+5. **Longest prefix**: Descend as far as possible matching characters; useful for IP routing.
 
-### B. Prefix trees
+### C. Space Analysis
+Worst case: O(ALPHABET_SIZE × total_characters). Sharing common prefixes reduces space vs storing strings separately. Sparse alphabets or long unique suffixes cause overhead.
 
-**Key Concepts:**
-Prefix trees involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Prefixtrees
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply prefix trees technique
-3. Return result
-```
-
-### C. Operations
-
-**Key Concepts:**
-Operations involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Operations
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply operations technique
-3. Return result
-```
-
-### D. Applications
-
-**Key Concepts:**
-Applications involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Applications
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply applications technique
-3. Return result
-```
+### D. Compressed Tries (Radix/Patricia Trees)
+Merge chains of single-child nodes into one edge labeled with substring. Reduces node count for sparse tries; trade-off is more complex edge management.
 
 ## 5. Definitions & Key Terminology
+* Node: Represents a prefix; children correspond to next characters.  
+* End-of-word: Flag marking valid key termination.  
+* Alphabet size Σ: Determines branching factor (e.g., 26 for lowercase English).  
+* Compressed trie: Edges labeled with strings; reduces node count.  
+* Radix tree / Patricia trie: Variants with edge-label compression.  
+* Autocomplete: Prefix query returning all matching completions.
 
-| Term | Definition |
-|:---|:---|
-| **Key Term 1** | Fundamental concept definition |
-| **Key Term 2** | Important property or characteristic |
-| **Key Term 3** | Related algorithmic concept |
+## 6. Visual Learning (Descriptions)
+* Trie diagram for {"cat","car","dog"}: root → c → a → {t[end], r[end]}; root → d → o → g[end].  
+* Compressed trie: Merge single-child chains (e.g., "cat" and "catastrophe" share "cat" edge).
 
-## 6. Visual Learning
+## 7. Properties and Analysis
+1. Insert/Search/Delete: O(m) independent of n (number of keys).  
+2. Space: O(ALPHABET_SIZE × N × M) worst case; better with compression or sparse storage.  
+3. Prefix queries: Fast; O(m + output_size).  
+4. Not cache-friendly: Pointer chasing; high memory if alphabet is large.
 
-**TABLE: Complexity Analysis**
-| Operation | Time Complexity | Space Complexity |
-|:---|:---:|:---:|
-| Primary Operation | O(f(n)) | O(g(n)) |
-| Secondary Operation | O(h(n)) | O(k(n)) |
-
-**DIAGRAM DESCRIPTION: Algorithm Flow**
-```
-[Start] → [Initialize] → [Process] → [Output] → [End]
-```
-
-## 7. Important Properties
-
-1. **Property 1:** Fundamental characteristic
-2. **Property 2:** Important constraint
-3. **Property 3:** Optimization criterion
-4. **Correctness:** Proof outline
-5. **Complexity:** Time and space analysis
-
-## 8. Solved Examples
-
-**Example 1:** Basic Problem
-
-**Problem Statement:**
-Given input parameters, find the optimal solution.
-
-**Solution:**
-```
-Step 1: Analyze the problem
-Step 2: Apply algorithm technique
-Step 3: Verify solution
-```
-
-**Complexity:**
-- Time: O(n log n)
-- Space: O(n)
-
-**Example 2:** Advanced Problem
-
-**Problem Statement:**
-More complex scenario requiring deep understanding.
-
-**Solution:**
-Detailed step-by-step solution with analysis.
+## 8. Worked Example (Numeric)
+Insert {"the", "there", "answer", "any"}:  
+- Root: children 't', 'a'.  
+- 't' → 'h' → 'e'[end] → 'r' → 'e'[end].  
+- 'a' → 'n' → {'s' → 'w' → 'e' → 'r'[end], 'y'[end]}.  
+Search "an": reach 'n' but not end-marked → false.  
+Prefix "an": DFS subtree → {"answer", "any"}.
 
 ## 9. Lecturer Notes
+* Emphasize prefix sharing as memory advantage.  
+* Discuss storage strategies: array (fast, memory-heavy), hash map (flexible), compressed (complex).  
+* Compare to hash tables (O(1) average but no prefix ops) and BSTs (O(log n) but more comparisons).
 
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
+## 10. Exam-Oriented Highlights
+* Prove insert/search are O(m) where m is key length.  
+* Analyze space: O(ALPHABET_SIZE × # nodes).  
+* Implement prefix autocomplete and analyze output-sensitive complexity.  
+* Contrast standard vs compressed tries.
   - Mistake 2: Incorrect complexity analysis
   - Mistake 3: Edge case handling
 * **Teaching Tip:** Use visual demonstrations and interactive examples
@@ -198,20 +119,10 @@ Formal proof with clear reasoning.
 ## 13. Summary
 
 Key takeaways from this chapter:
-- Understanding of core concepts
-- Ability to analyze complexity
-- Skill in applying techniques
-- Knowledge of optimizations
-- Awareness of applications
 
-**Remember:** Practice is essential for mastery. Solve multiple problems to internalize the concepts.
 
 ---
 
 ## 📑 Navigation
 
 ⬅️ [Previous](../) | 🏠 [Home](../../README.md) | ➡️ [Next](../)
-
----
-
-**Master this topic through consistent practice and application!**

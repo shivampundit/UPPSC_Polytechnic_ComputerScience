@@ -1,17 +1,10 @@
 # Chapter 16: Interrupts
 
-## 1. Chapter Objective
-To explore the mechanism of Interrupts, how the CPU handles them, and how multiple simultaneous interrupts are prioritized (Daisy Chaining vs. Priority Encoder).
-
-## 2. Syllabus Coverage
-*   **Topic:** Interrupts.
-*   **Module:** 04 (IO and Interrupts).
-
-## 3. Conceptual Introduction
+## Conceptual Introduction
 An **Interrupt** is a signal that demands immediate attention. It forces the CPU to stop its current program, save its state, handle the urgent event, and then resume exactly where it left off.
 *   **Analogy:** A phone call interrupt while you are reading a book. You bookmark the page (Save PC), answer the call (ISR), and resume reading (Restore PC).
 
-## 4. Core Theory Explanation
+## Core Theory Explanation
 
 ### A. The Interrupt Cycle
 1.  **Request:** Device raises an Interrupt Request (IRQ).
@@ -26,14 +19,14 @@ What if 3 devices interrupt at once? Who goes first?
 #### 1. Daisy Chaining (Serial)
 *   **Hardware:** A "Grant" line passes through devices in series.
 *   **Logic:** The first device closest to the CPU that has a pending request "eats" the grant signal and blocks it from going further.
-*   **Priority:** Fixed by physical position [web:86][web:96].
+*   **Priority:** Fixed by physical position.
 
 #### 2. Parallel Priority (Priority Encoder)
 *   **Hardware:** A specialized chip (Interrupt Controller) accepts multiple lines.
 *   **Logic:** It outputs the vector address of the highest priority active request.
-*   **Priority:** Determined by internal logic, often programmable [web:91].
+*   **Priority:** Determined by internal logic, often programmable.
 
-## 5. Definitions & Key Terminology
+## Definitions & Key Terminology
 | Term | Definition |
 | :--- | :--- |
 | **ISR (Interrupt Service Routine)** | The small program that handles the specific interrupt (e.g., code to save keypress). |
@@ -41,7 +34,7 @@ What if 3 devices interrupt at once? Who goes first?
 | **Non-Vectored Interrupt** | The CPU jumps to a fixed default address and polls to find the source. |
 | **Maskable Interrupt** | Can be disabled (ignored) by the CPU. |
 
-## 6. Visual Learning 🎨
+## Visual Learning 🎨
 
 ### 📊 Diagram 1: Daisy Chain Priority System
 
@@ -328,7 +321,7 @@ Device ──► Asserts IRQ line ──► CPU
                    (Slower - requires polling)
 ```
 
-## 7. Working / Operation
+## Working / Operation
 **Scenario:** Disk Drive Interrupt
 1.  Disk finishes reading. Sends IRQ.
 2.  CPU completes current `ADD` instruction.
@@ -338,19 +331,13 @@ Device ──► Asserts IRQ line ──► CPU
 6.  Driver executes `Return`.
 7.  CPU restores PC and continues the next instruction.
 
-## 8. Examples
+## Examples
 *   **Real Life:** A fire alarm (Non-maskable interrupt). You stop everything immediately.
 *   **Tech:** Moving a mouse generates interrupts to update the cursor position 60 times a second.
 
-## 9. Lecturer Notes
-*   **Crucial Step:** Emphasize **State Saving**. If the CPU doesn't save the PC and Flags, it can never go back to the main program correctly. The system would crash.
-*   **Nesting:** Explain that higher priority interrupts can interrupt lower priority ISRs (Nested Interrupts).
+ 
 
-## 10. Exam-Oriented Highlights
-*   **Q:** What is the difference between Vectored and Non-Vectored? **A:** Vectored provides the address of the ISR; Non-vectored requires the CPU to poll devices to find the address.
-*   **Q:** In Daisy Chaining, which device has highest priority? **A:** The one physically closest to the CPU [web:91].
-
-## 11. Summary
+## Summary
 Interrupts allow asynchronous hardware events to pause the synchronous CPU. Handling involves **Saving State**, executing the **ISR**, and **Restoring State**. Priority mechanisms like **Daisy Chaining** ensure the most critical events are handled first.
 ---
 

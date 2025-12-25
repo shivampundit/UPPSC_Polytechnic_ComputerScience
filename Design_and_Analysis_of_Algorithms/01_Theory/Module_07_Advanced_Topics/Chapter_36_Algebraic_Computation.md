@@ -1,217 +1,99 @@
 # Chapter 36: Algebraic Computation
 
 ## 1. Chapter Objective
-To master algebraic computation and apply them effectively in algorithm design and competitive programming.
+Understand polynomial arithmetic (add, multiply, divide), efficient evaluation (Horner's), interpolation (Lagrange, Newton), and fast multiplication via FFT; analyze complexities and apply to symbolic computation and signal processing.
 
 ## 2. Syllabus Coverage
-* **Topic:** Algebraic Computation
-* **Module:** 07 Advanced Topics
+* Topic: Algebraic Computation  
+* Module: 07 (Advanced Topics)
 
 ## 3. Conceptual Introduction
-Algebraic Computation is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
+Algebraic computation manipulates mathematical objects (polynomials, matrices, symbolic expressions) algorithmically. Polynomials appear in coding theory, signal processing, numerical methods, and complexity theory.
 
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
+* Big Picture: Efficient polynomial operations underpin FFT-based fast multiplication, error-correcting codes, and cryptography.  
+* Why It Matters: Bridging algebra and algorithms enables powerful tools in computer algebra systems, scientific computing, and competitive programming.
 
 ## 4. Core Theory Explanation
 
-### A. Introduction to Algebraic Computation
+### A. Polynomial Representation
+* Coefficient form: P(x) = Σ aᵢxⁱ for i=0..n. Storage: array of n+1 coefficients.  
+* Point-value form: P represented by n+1 pairs (xᵢ, P(xᵢ)). Useful for multiplication and interpolation.
 
-Algebraic Computation represents an important algorithmic concept that combines theoretical elegance with practical utility.
+### B. Basic Arithmetic
+1. **Addition/Subtraction**: Coefficient-wise; O(n).  
+2. **Multiplication (naive)**: (Σ aᵢxⁱ)(Σ bⱼxʲ) = Σ cₖxᵏ where cₖ = Σ aᵢbⱼ (i+j=k). Nested loops → O(n²).  
+3. **Division**: Long division or Newton iteration for inverse; O(n²) naive, faster with FFT.
 
-### B. Polynomial arithmetic
-
-**Key Concepts:**
-Polynomial arithmetic involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Polynomialarithmetic
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply polynomial arithmetic technique
-3. Return result
-```
-
-### C. Evaluation
-
-**Key Concepts:**
-Evaluation involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Evaluation
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply evaluation technique
-3. Return result
-```
+### C. Evaluation (Horner's Method)
+P(x₀) = aₙxₙ + ... + a₀ rewritten as ((…((aₙx₀ + aₙ₋₁)x₀ + aₙ₋₂)…)x₀ + a₀).  
+One pass from highest to lowest degree; O(n) multiplications and additions. Optimal for single-point evaluation.
 
 ### D. Interpolation
+Given n+1 points (xᵢ, yᵢ), find unique polynomial P of degree ≤n with P(xᵢ)=yᵢ.
+* Lagrange form: P(x) = Σ yᵢ Lᵢ(x) where Lᵢ(x) = Π_{j≠i} (x-xⱼ)/(xᵢ-xⱼ). Complexity: O(n²) evaluation.  
+* Newton form: P(x) = a₀ + a₁(x-x₀) + a₂(x-x₀)(x-x₁) + ... Coefficients computed via divided differences; O(n²).  
+* Fast interpolation: Use FFT for evaluation at roots of unity; O(n log n) inverse FFT.
 
-**Key Concepts:**
-Interpolation involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Interpolation
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply interpolation technique
-3. Return result
-```
+### E. Fast Multiplication (FFT Overview)
+Convert coefficient → point-value form via DFT at n-th roots of unity (O(n log n)), multiply point-wise (O(n)), convert back via inverse DFT (O(n log n)). Total: O(n log n) vs O(n²) naive.
 
 ## 5. Definitions & Key Terminology
+* Degree: Highest power with nonzero coefficient.  
+* Coefficient form: Standard representation as sum of terms.  
+* Point-value form: n+1 evaluations uniquely determine degree-n polynomial.  
+* Horner's rule: Efficient single-point evaluation via nested multiplication.  
+* Lagrange interpolation: Explicit formula using basis polynomials Lᵢ.  
+* Divided differences: Recursive coefficients for Newton interpolation.  
+* Roots of unity: Complex numbers ωₙᵏ = e^{2πik/n} used in FFT.
 
-| Term | Definition |
-|:---|:---|
-| **Key Term 1** | Fundamental concept definition |
-| **Key Term 2** | Important property or characteristic |
-| **Key Term 3** | Related algorithmic concept |
+## 6. Visual Learning (Descriptions)
+* Horner's method: Nested parentheses diagram showing iterative accumulation.  
+* Lagrange basis: Each Lᵢ(x) is 1 at xᵢ and 0 at other sample points.  
+* FFT butterfly: Divide-and-conquer structure recursively combining even/odd coefficients.
 
-## 6. Visual Learning
+## 7. Properties and Analysis
+1. Addition: O(n).  
+2. Naive multiplication: O(n²).  
+3. Horner evaluation: O(n) per point; optimal for single point.  
+4. Lagrange/Newton interpolation: O(n²) construction; O(n²) evaluation at arbitrary point.  
+5. FFT-based multiplication: O(n log n).  
+6. Space: O(n) for coefficients or point-value pairs.
 
-**TABLE: Complexity Analysis**
-| Operation | Time Complexity | Space Complexity |
-|:---|:---:|:---:|
-| Primary Operation | O(f(n)) | O(g(n)) |
-| Secondary Operation | O(h(n)) | O(k(n)) |
+## 8. Worked Example (Brief)
+Polynomial P(x) = 2x² + 3x + 1; evaluate at x=5 using Horner:  
+Start with 2; multiply by 5 → 10, add 3 → 13; multiply by 5 → 65, add 1 → 66. Result: P(5)=66. Steps: 2 multiplications, 2 additions (O(n)).
 
-**DIAGRAM DESCRIPTION: Algorithm Flow**
-```
-[Start] → [Initialize] → [Process] → [Output] → [End]
-```
-
-## 7. Important Properties
-
-1. **Property 1:** Fundamental characteristic
-2. **Property 2:** Important constraint
-3. **Property 3:** Optimization criterion
-4. **Correctness:** Proof outline
-5. **Complexity:** Time and space analysis
-
-## 8. Solved Examples
-
-**Example 1:** Basic Problem
-
-**Problem Statement:**
-Given input parameters, find the optimal solution.
-
-**Solution:**
-```
-Step 1: Analyze the problem
-Step 2: Apply algorithm technique
-Step 3: Verify solution
-```
-
-**Complexity:**
-- Time: O(n log n)
-- Space: O(n)
-
-**Example 2:** Advanced Problem
-
-**Problem Statement:**
-More complex scenario requiring deep understanding.
-
-**Solution:**
-Detailed step-by-step solution with analysis.
+Interpolation: Given (1,1), (2,4), (3,9); Lagrange form yields P(x) = (unique quadratic through these points).
 
 ## 9. Lecturer Notes
-
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
+* Emphasize duality: coefficient ↔ point-value via evaluation/interpolation.  
+* Show FFT intuition: exploit symmetry of roots of unity; defer full FFT details to dedicated chapter.  
+* Discuss numerical stability: Horner is stable; Lagrange can suffer from rounding in floating-point.
 
 ## 10. Exam-Oriented Highlights
-
-* **V. Imp:** Core algorithm and its complexity analysis
-* **V. Imp:** Proof of correctness and optimality
-* **V. Imp:** Comparison with alternative approaches
-* **Imp:** Implementation details and optimizations
-* **Imp:** Common variations and extensions
-
-**Typical Exam Questions:**
-1. Explain the algorithm and analyze its complexity
-2. Prove correctness using mathematical induction
-3. Compare with alternative approaches
-4. Apply to specific problem instances
-5. Optimize for special cases
+* Prove Horner's method evaluates in O(n) operations.  
+* Derive Lagrange interpolation formula and verify uniqueness.  
+* Compare naive O(n²) vs FFT O(n log n) multiplication.  
+* Discuss applications: polynomial GCD, symbolic differentiation, error-correcting codes.
 
 ## 11. Practice Problems
-
-**Problem 1:** 
-Apply the algorithm to a sample input and trace execution.
-
-**Solution:**
-Detailed trace with intermediate steps.
-
-**Problem 2:**
-Modify the algorithm for a variant of the problem.
-
-**Solution:**
-Analysis of modifications and complexity changes.
-
-**Problem 3:**
-Prove a property of the algorithm mathematically.
-
-**Solution:**
-Formal proof with clear reasoning.
+1. Implement Horner's method for polynomial evaluation.  
+2. Use Lagrange interpolation for three points; verify by direct substitution.  
+3. Multiply two polynomials naively and measure time vs library FFT-based method.  
+4. Compute divided differences for Newton interpolation.
 
 ## 12. Real-World Applications
-
-1. **Application 1:** Industry use case
-2. **Application 2:** Research application
-3. **Application 3:** Practical implementation
-4. **Application 4:** Competitive programming
+* Computer algebra systems (Mathematica, Maple).  
+* Error-correcting codes (Reed-Solomon).  
+* Signal processing (convolution via FFT-based polynomial multiplication).  
+* Numerical methods (root finding, integration via polynomial approximation).
 
 ## 13. Summary
+Algebraic computation provides efficient algorithms for polynomial manipulation. Horner's rule optimizes evaluation; interpolation reconstructs polynomials from samples; FFT enables fast multiplication. Master these for symbolic and numerical applications.
 
-Key takeaways from this chapter:
-- Understanding of core concepts
-- Ability to analyze complexity
-- Skill in applying techniques
-- Knowledge of optimizations
-- Awareness of applications
-
-**Remember:** Practice is essential for mastery. Solve multiple problems to internalize the concepts.
 
 ---
 
 ## 📑 Navigation
 
 ⬅️ [Previous](../) | 🏠 [Home](../../README.md) | ➡️ [Next](../)
-
----
-
-**Master this topic through consistent practice and application!**

@@ -1,5 +1,11 @@
 # Quick Revision Notes: Computer Organization & Architecture
+## 📚 Navigation
 
+<div align="center">
+
+⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Tables Summary ➡️](Tables_Summary.md)
+
+</div>
 ## 1. Functional Units & Bus Architecture
 *   **Von Neumann Architecture:** Stored program concept. Instructions and data stored in the same memory.
     *   Single memory space for both instructions and data
@@ -236,10 +242,4 @@
 | **Transmission** | Synchronous (Clock, efficient) | Asynchronous (Start/Stop, simple) |
 ---
 
-## 📚 Navigation
-
-<div align="center">
-
-⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Tables Summary ➡️](Tables_Summary.md)
-
-</div>
+ 

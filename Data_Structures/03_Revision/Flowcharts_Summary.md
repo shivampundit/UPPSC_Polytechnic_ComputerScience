@@ -1,5 +1,20 @@
 # Flowcharts Summary - Data Structures
 
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Tables Summary](Tables_Summary.md) | [🏠 Table of Contents](../README.md) | [Next: Diagram Descriptions Summary ➡️](Diagram_Descriptions_Summary.md)
+
+</div>
+
+### Contents
+- 1. Linear Search
+- 2. Binary Search
+- 3. Insertion Sort
+- 4. Stack/Queue operations
+- 5. Expression evaluation (stack-based)
+
 ## 1. Linear Search Flowchart
 
 ```
@@ -475,3 +490,10 @@ END
 [⬅️ Previous: Tables Summary](Tables_Summary.md) | [🏠 Table of Contents](../README.md) | [Next: Diagram Descriptions ➡️](Diagram_Descriptions_Summary.md)
 
 </div>
+
+### Exam Traps
+- Binary search off-by-one: use `while (l ≤ r)` and recompute mid carefully.
+- Stability confusion: quicksort/heap sort are not stable; insertion/merge are.
+- Hashing assumptions: uniform distribution required; handle collisions explicitly.
+- Recursion base cases: missing base leads to stack overflow; verify termination.
+- Queue vs stack behavior: ensure FIFO vs LIFO is preserved in implementations.

@@ -11,7 +11,7 @@ D. A programmed subroutine call.
 
 **Correct Answer:** B  
 **Explanation:**  
-Exceptions (also called Synchronous Interrupts or Traps) are events triggered by the CPU itself when it encounters an error condition (like divide by zero) or a specific request (system call) while executing an instruction, as opposed to external hardware interrupts [web:357][web:361].  
+Exceptions (also called Synchronous Interrupts or Traps) are events triggered by the CPU itself when it encounters an error condition (like divide by zero) or a specific request (system call) while executing an instruction, as opposed to external hardware interrupts.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Interrupt
 
 **Correct Answer:** B  
 **Explanation:**  
-A **Fault** is an exception that occurs *before* or *during* instruction execution but is potentially correctable (or reportable). Division by zero is a classic fault; the instruction cannot complete successfully, and the OS must handle the error (usually by terminating the process) [web:358][web:360].  
+A **Fault** is an exception that occurs *before* or *during* instruction execution but is potentially correctable (or reportable). Division by zero is a classic fault; the instruction cannot complete successfully, and the OS must handle the error (usually by terminating the process).  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Interrupts always terminate the program.
 
 **Correct Answer:** B  
 **Explanation:**  
-**Traps** (Software Interrupts) are synchronous events triggered explicitly by instructions (like `INT 21h` or `SYSENTER`) to request OS services. **Interrupts** are asynchronous signals from external hardware (like a mouse click) [web:358][web:365].  
+**Traps** (Software Interrupts) are synchronous events triggered explicitly by instructions (like `INT 21h` or `SYSENTER`) to request OS services. **Interrupts** are asynchronous signals from external hardware (like a mouse click).  
 **Difficulty Level:** Easy
 
 ---
@@ -55,7 +55,7 @@ D. Restart the computer.
 
 **Correct Answer:** C  
 **Explanation:**  
-A **Page Fault** indicates that the requested data is not in RAM. The OS handler pauses the process, fetches the page from the disk (Swap), updates the page table, and then **re-starts** the instruction that caused the fault. It is a recoverable fault [web:359][web:361].  
+A **Page Fault** indicates that the requested data is not in RAM. The OS handler pauses the process, fetches the page from the disk (Swap), updates the page table, and then **re-starts** the instruction that caused the fault. It is a recoverable fault.  
 **Difficulty Level:** Medium
 
 ---
@@ -69,7 +69,7 @@ D. Maskable Interrupt
 
 **Correct Answer:** C  
 **Explanation:**  
-**Aborts** are severe exceptions indicating catastrophic failures (like a parity error in memory or a bus error) where the precise state of the machine cannot be recovered. The only safe action is to terminate the affected process or halt the system [web:358][web:362].  
+**Aborts** are severe exceptions indicating catastrophic failures (like a parity error in memory or a bus error) where the precise state of the machine cannot be recovered. The only safe action is to terminate the affected process or halt the system.  
 **Difficulty Level:** Medium
 
 ---
@@ -91,7 +91,7 @@ D. 1-R, 2-Q, 3-P
 **Explanation:**  
 *   **Trap:** Used for system calls; execution resumes at the *next* instruction (R).
 *   **Fault:** Like a page fault; the cause is fixed, and the *same* instruction runs again (P).
-*   **Abort:** Fatal error; no return (Q) [web:360].  
+*   **Abort:** Fatal error; no return (Q).  
 **Difficulty Level:** Medium
 
 ---
@@ -108,7 +108,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-**Exceptions** (Traps, Faults) are synchronous because they happen exactly when a specific instruction is executed (e.g., `DIV`). **Hardware Interrupts** are asynchronous because they can arrive at any random nanosecond (e.g., network packet arrival), unrelated to what the CPU is currently doing [web:358][web:362].  
+**Exceptions** (Traps, Faults) are synchronous because they happen exactly when a specific instruction is executed (e.g., `DIV`). **Hardware Interrupts** are asynchronous because they can arrive at any random nanosecond (e.g., network packet arrival), unrelated to what the CPU is currently doing.  
 **Difficulty Level:** Hard
 
 ---
@@ -122,7 +122,7 @@ D. Traps do not use the stack.
 
 **Correct Answer:** B  
 **Explanation:**  
-A standard `CALL` just jumps to an address. If a user program could `CALL` kernel code directly, it could bypass security checks. A **Trap** triggers a hardware mechanism that elevates privilege level (User $\rightarrow$ Kernel) and jumps to a fixed, trusted handler in the vector table, ensuring security [web:360][web:365].  
+A standard `CALL` just jumps to an address. If a user program could `CALL` kernel code directly, it could bypass security checks. A **Trap** triggers a hardware mechanism that elevates privilege level (User $\rightarrow$ Kernel) and jumps to a fixed, trusted handler in the vector table, ensuring security.  
 **Difficulty Level:** Hard
 
 ---
@@ -137,7 +137,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-The defining characteristic of a **Fault** is that the system state is restored to *before* the instruction executed so it can be retried (since the instruction failed to fetch data). A **Trap** (like a debugger breakpoint) implies the instruction finished successfully (or was intended to stop), so execution continues forward (R explains A) [web:358][web:360].  
+The defining characteristic of a **Fault** is that the system state is restored to *before* the instruction executed so it can be retried (since the instruction failed to fetch data). A **Trap** (like a debugger breakpoint) implies the instruction finished successfully (or was intended to stop), so execution continues forward (R explains A).  
 **Difficulty Level:** Hard
 ---
 

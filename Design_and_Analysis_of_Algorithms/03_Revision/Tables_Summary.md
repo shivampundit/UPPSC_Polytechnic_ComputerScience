@@ -1,5 +1,11 @@
 # Tables Summary - Design and Analysis of Algorithms
 
+### Contents
+- Time Complexity Comparison Tables
+- Data Structure Operations
+- Asymptotic Notation Comparison
+- Module-wise Coverage Snapshot
+
 ## Time Complexity Comparison Tables
 
 ### Table 1: Common Algorithm Time Complexities
@@ -146,5 +152,12 @@
 ⬅️ [Quick Revision](Quick_Revision_Notes.md) | 🏠 [Home](../README.md) | ➡️ [Flowcharts](Flowcharts_Summary.md)
 
 ---
+
+### Exam Traps
+- Master theorem case selection: verify regularity and compare f(n) properly.
+- Greedy vs DP: ensure greedy-choice property before choosing greedy.
+- Hashing amortized costs: worst-case O(n) exists; specify assumptions.
+- Stability and space trade-offs: choose algorithms appropriate to constraints.
+- Tight bounds: prefer Θ where possible; avoid only O upper bounds in proofs.
 
 **Use these tables for quick reference during problem-solving!**

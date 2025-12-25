@@ -1,63 +1,79 @@
 # Chapter 09: B-Trees
 
 ## 1. Chapter Objective
-To master b-trees and apply them effectively in algorithm design and competitive programming.
+Understand B-tree structure and operations: search, insertion (splitting), deletion (borrowing/merging), height analysis, and practical use in disk-based indices.
 
 ## 2. Syllabus Coverage
-* **Topic:** B-Trees
-* **Module:** 02 Advanced Data Structures
+* Topic: B-Trees  
+* Module: 02 (Advanced Data Structures)
 
 ## 3. Conceptual Introduction
-B-Trees is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
-
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
+B-trees generalize BSTs to multi-way search trees optimized for external memory. By keeping nodes with many keys and children, they reduce the height and the number of disk accesses.
 
 ## 4. Core Theory Explanation
 
-### A. Introduction to B-Trees
+### A. Definitions and Properties
+Minimum degree `t` (t ≥ 2):
+* Each internal node (except root) has between `t-1` and `2t-1` keys, and `t` to `2t` children.  
+* Root has between 1 and `2t-1` keys (unless empty).  
+* Keys in a node are kept sorted; children pointers partition key ranges.  
+* All leaves appear at the same depth.
 
-B-Trees represents an important algorithmic concept that combines theoretical elegance with practical utility.
+Height bound: h ≤ log_t((n+1)/2) where n keys in the tree → O(log n) height.
 
-### B. Properties
+### B. Search
+At a node, binary (or linear) search its sorted keys; based on comparison, either return match or follow the appropriate child.  
+Complexity: O(log n) node visits; per node, O(log t) comparisons or O(t) with small t.
 
-**Key Concepts:**
-Properties involves understanding the fundamental principles and applying them systematically.
+### C. Insertion (Split on Full)
+1. Descend to leaf where key should be inserted, splitting any full nodes on the way down (preemptive split).  
+2. Splitting a full node of `2t-1` keys: promote the median key to parent; left and right halves become two nodes with `t-1` keys each.  
+3. Insert key into non-full leaf.
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
+Root split: when root is full, create new root, split, and increase height by 1.
 
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Properties
-Input: Problem parameters
-Output: Solution
+### D. Deletion (Borrow/Merge)
+Goal: after deletion, nodes maintain minimum occupancy.
+1. If key in leaf with ≥ `t` keys → delete directly.  
+2. If key in internal node: replace with predecessor/successor from child and delete there (ensuring child has enough keys).  
+3. If child targeted has `t-1` keys:  
+  * Borrow from a sibling with ≥ `t` keys by moving a separator key from parent and appropriate child key up/down.  
+  * Otherwise merge two `t-1` siblings with a parent separator into one node (size `2t-1`), reducing parent’s keys and potentially height.
 
-// Implementation steps
-1. Initialize data structures
-2. Apply properties technique
-3. Return result
-```
+Correctness: maintains order and occupancy invariants; height changes only when root becomes empty.
 
-### C. Operations
+### E. Practical Considerations
+* Node size aligns with disk/page size to minimize I/O.  
+* Variants: B+ trees store all keys in leaves with linked leaf level for range queries.  
+* Cache-efficient in-memory variants use larger branching factors than binary trees.
 
-**Key Concepts:**
-Operations involves understanding the fundamental principles and applying them systematically.
+## 5. Definitions & Key Terminology
+* Degree `t`: controls min/max keys per node.  
+* Separator key: key in parent dividing child ranges.  
+* Borrow/Merge: rebalancing actions during deletion.
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
+## 6. Visual Learning (Descriptions)
+* Split diagram: full node split with median promotion.  
+* Borrow vs merge: show flows for maintaining occupancy.  
+* Height vs n: logarithmic relation via degree.
 
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Operations
-Input: Problem parameters
-Output: Solution
+## 7. Properties and Use Cases
+* Balanced height ensures O(log n) search/insert/delete.  
+* Preferred for databases and filesystems due to I/O characteristics.  
+* B+ trees optimize range scans and sequential access.
+
+## 8. Exam-Oriented Highlights
+* Derive height bound h ≤ log_t((n+1)/2).  
+* Work through insertion descent with preemptive splits.  
+* Deletion sequences demonstrating borrow and merge.
+
+## 9. Practice Problems
+1. Insert a sequence of keys into a B-tree of degree t=3; show splits.  
+2. Delete from the same tree triggering borrow then merge.  
+3. Compare B-tree vs B+ tree for range query performance.
+
+## 10. Summary
+B-trees maintain balanced, shallow multi-way structure with node occupancy rules, delivering efficient ordered operations especially in external-memory contexts.
 
 // Implementation steps
 1. Initialize data structures
@@ -211,7 +227,3 @@ Key takeaways from this chapter:
 ## 📑 Navigation
 
 ⬅️ [Previous](../) | 🏠 [Home](../../README.md) | ➡️ [Next](../)
-
----
-
-**Master this topic through consistent practice and application!**

@@ -11,7 +11,7 @@ D. Handling control signals from the CPU.
 
 **Correct Answer:** C  
 **Explanation:**  
-The **I/O Interface** acts as a bridge between the CPU and peripherals. It handles speed mismatch (buffering), signal conversion (logic levels), and data format changes. It does *not* perform arithmetic processing; that is the job of the ALU [web:315].  
+The **I/O Interface** acts as a bridge between the CPU and peripherals. It handles speed mismatch (buffering), signal conversion (logic levels), and data format changes. It does *not* perform arithmetic processing; that is the job of the ALU.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Logic Gates
 
 **Correct Answer:** B  
 **Explanation:**  
-**Peripherals** are external devices connected to the computer to provide input, output, or storage capabilities. They "surround" the core processing unit [web:319][web:321].  
+**Peripherals** are external devices connected to the computer to provide input, output, or storage capabilities. They "surround" the core processing unit.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. By checking the device ID.
 
 **Correct Answer:** C  
 **Explanation:**  
-In **Memory-Mapped I/O**, I/O ports are assigned specific addresses within the main memory address space. The CPU uses standard memory instructions (like `MOV` or `LOAD`) to access them, treating them exactly like RAM locations [web:80][web:83].  
+In **Memory-Mapped I/O**, I/O ports are assigned specific addresses within the main memory address space. The CPU uses standard memory instructions (like `MOV` or `LOAD`) to access them, treating them exactly like RAM locations.  
 **Difficulty Level:** Easy
 
 ---
@@ -55,7 +55,7 @@ D. It eliminates the need for an I/O interface.
 
 **Correct Answer:** B  
 **Explanation:**  
-**Isolated I/O** uses a separate address space for I/O ports (accessed via special `IN`/`OUT` instructions). This ensures that the full range of memory addresses is available for system RAM, which is crucial in systems with limited address bits [web:83][web:317].  
+**Isolated I/O** uses a separate address space for I/O ports (accessed via special `IN`/`OUT` instructions). This ensures that the full range of memory addresses is available for system RAM, which is crucial in systems with limited address bits.  
 **Difficulty Level:** Medium
 
 ---
@@ -93,7 +93,7 @@ D. 1-R, 2-P, 3-Q
 **Explanation:**  
 *   **Control Register:** CPU writes commands here to control the device (R).
 *   **Status Register:** CPU reads this to check if the device is ready or has an error (Q).
-*   **Data Out Register:** CPU writes the actual data to be output here (P) [web:315].  
+*   **Data Out Register:** CPU writes the actual data to be output here (P).  
 **Difficulty Level:** Medium
 
 ---
@@ -110,7 +110,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Because Memory-Mapped I/O treats ports as memory locations, the CPU doesn't need specialized `IN` and `OUT` opcodes. It reuses the existing `LOAD`, `STORE`, and arithmetic logic instructions for I/O, effectively reducing the size/complexity of the instruction set (I is true because of II) [web:83][web:323].  
+Because Memory-Mapped I/O treats ports as memory locations, the CPU doesn't need specialized `IN` and `OUT` opcodes. It reuses the existing `LOAD`, `STORE`, and arithmetic logic instructions for I/O, effectively reducing the size/complexity of the instruction set (I is true because of II).  
 **Difficulty Level:** Hard
 
 ---
@@ -124,7 +124,7 @@ D. Because the keyboard is an output device.
 
 **Correct Answer:** B  
 **Explanation:**  
-A human types at ~10 characters/second, while a CPU executes millions of instructions/second. Without a **Buffer** (register) in the interface to hold the keystroke code until the CPU reads it, the data might be lost or the CPU would have to synchronize dangerously slow [web:314].  
+A human types at ~10 characters/second, while a CPU executes millions of instructions/second. Without a **Buffer** (register) in the interface to hold the keystroke code until the CPU reads it, the data might be lost or the CPU would have to synchronize dangerously slow.  
 **Difficulty Level:** Hard
 
 ---
@@ -140,7 +140,7 @@ D. A is false, but R is true.
 **Correct Answer:** B  
 **Explanation:**  
 *   **Assertion is False:** Isolated I/O is not inherently faster; in fact, the specialized instructions might take longer than simple memory moves.
-*   **Reason is False:** Isolated I/O typically shares the *same* physical data and address buses as memory; it just uses a different *control signal* (IO/M) to distinguish the address space. It rarely has a physically separate bus [web:323][web:80].  
+*   **Reason is False:** Isolated I/O typically shares the *same* physical data and address buses as memory; it just uses a different *control signal* (IO/M) to distinguish the address space. It rarely has a physically separate bus.  
 **Difficulty Level:** Hard
 ---
 

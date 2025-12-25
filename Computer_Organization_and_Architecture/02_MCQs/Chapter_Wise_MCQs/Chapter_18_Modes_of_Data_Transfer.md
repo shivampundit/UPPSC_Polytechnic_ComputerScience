@@ -11,7 +11,7 @@ D. Multiplex
 
 **Correct Answer:** B  
 **Explanation:**  
-In **Half-Duplex** mode, both stations can transmit and receive, but not simultaneously (e.g., Walkie-Talkies). **Simplex** is one-way only (e.g., Keyboard to CPU), and **Full-Duplex** is simultaneous two-way (e.g., Telephone) [web:113][web:371].  
+In **Half-Duplex** mode, both stations can transmit and receive, but not simultaneously (e.g., Walkie-Talkies). **Simplex** is one-way only (e.g., Keyboard to CPU), and **Full-Duplex** is simultaneous two-way (e.g., Telephone).  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Isochronous Transmission
 
 **Correct Answer:** B  
 **Explanation:**  
-**Parallel Transmission** uses a group of wires (e.g., 8 or 32) to send an entire byte or word at one clock tick. It is faster for short distances but expensive due to cabling [web:334][web:373].  
+**Parallel Transmission** uses a group of wires (e.g., 8 or 32) to send an entire byte or word at one clock tick. It is faster for short distances but expensive due to cabling.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Downloading static images.
 
 **Correct Answer:** C  
 **Explanation:**  
-**Isochronous** transfer guarantees data arrives at a steady rate with fixed latency, which is critical for time-sensitive data like video or voice where gaps/jitter would cause glitches. It prioritizes timing over absolute data integrity (no retries) [web:375][web:381].  
+**Isochronous** transfer guarantees data arrives at a steady rate with fixed latency, which is critical for time-sensitive data like video or voice where gaps/jitter would cause glitches. It prioritizes timing over absolute data integrity (no retries).  
 **Difficulty Level:** Easy
 
 ---
@@ -57,7 +57,7 @@ D. Satellite Communication.
 **Explanation:**  
 *   **Skew:** In parallel cables, different bits travel at slightly different speeds, arriving at different times.
 *   **Crosstalk:** Electrical interference between adjacent wires affects signal quality.
-These issues limit the length and speed of parallel cables (like old Printer ports) compared to modern serial links (like USB) [web:377][web:380].  
+These issues limit the length and speed of parallel cables (like old Printer ports) compared to modern serial links (like USB).  
 **Difficulty Level:** Medium
 
 ---
@@ -71,7 +71,7 @@ D. Using Manchester encoding only.
 
 **Correct Answer:** B  
 **Explanation:**  
-Asynchronous transfer does not use a shared clock. Instead, each byte is preceded by a **Start Bit** (to wake up the receiver) and followed by **Stop Bits** (to mark the end), allowing the receiver to resynchronize for each character [web:334][web:373].  
+Asynchronous transfer does not use a shared clock. Instead, each byte is preceded by a **Start Bit** (to wake up the receiver) and followed by **Stop Bits** (to mark the end), allowing the receiver to resynchronize for each character.  
 **Difficulty Level:** Medium
 
 ---
@@ -93,7 +93,7 @@ D. 1-R, 2-Q, 3-P
 **Explanation:**  
 *   **Walkie-Talkie:** Talk *or* Listen (Half-Duplex) (R).
 *   **Telephone:** Talk *and* Listen simultaneously (Full-Duplex) (P).
-*   **TV Broadcast:** Receiver only (Simplex) (Q) [web:113][web:372].  
+*   **TV Broadcast:** Receiver only (Simplex) (Q).  
 **Difficulty Level:** Medium
 
 ---
@@ -110,7 +110,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Historically, Parallel was faster (sending 8 bits at once). However, Parallel suffers from **Skew** (bits arriving out of sync) which limits speed. Serial sends 1 bit at a time, eliminating skew. This allows the clock rate to be increased into the GHz range, making modern Serial (like PCIe) much faster than old Parallel busses (II explains I) [web:377][web:380].  
+Historically, Parallel was faster (sending 8 bits at once). However, Parallel suffers from **Skew** (bits arriving out of sync) which limits speed. Serial sends 1 bit at a time, eliminating skew. This allows the clock rate to be increased into the GHz range, making modern Serial (like PCIe) much faster than old Parallel busses (II explains I).  
 **Difficulty Level:** Hard
 
 ---
@@ -124,7 +124,7 @@ D. The cable must be fiber optic.
 
 **Correct Answer:** A  
 **Explanation:**  
-In **Synchronous** transfer, the data stream is continuous without start/stop bits. To interpret the bits correctly, the receiver's clock must be perfectly locked to the sender's clock (often via a dedicated clock line or embedded clock signal) [web:334][web:373].  
+In **Synchronous** transfer, the data stream is continuous without start/stop bits. To interpret the bits correctly, the receiver's clock must be perfectly locked to the sender's clock (often via a dedicated clock line or embedded clock signal).  
 **Difficulty Level:** Hard
 
 ---
@@ -139,7 +139,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-USB is a **host-controlled** bus. The host controller polls each device (asks if it has data) according to a schedule. This strict control prevents collisions and allows the host to reserve specific time slots (bandwidth) for isochronous transfers (audio/video), guaranteeing quality of service (R explains A) [web:378][web:384].  
+USB is a **host-controlled** bus. The host controller polls each device (asks if it has data) according to a schedule. This strict control prevents collisions and allows the host to reserve specific time slots (bandwidth) for isochronous transfers (audio/video), guaranteeing quality of service (R explains A).  
 **Difficulty Level:** Hard
 ---
 

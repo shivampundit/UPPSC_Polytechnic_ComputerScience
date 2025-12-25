@@ -11,7 +11,7 @@ D. Determine the clock speed of the processor.
 
 **Correct Answer:** B  
 **Explanation:**  
-The **Control Word** is a binary code that simultaneously configures the Multiplexers (to select operands), the ALU (to select the operation), and the Decoder (to select the destination register) for executing one micro-operation [web:56][web:214].  
+The **Control Word** is a binary code that simultaneously configures the Multiplexers (to select operands), the ALU (to select the operation), and the Decoder (to select the destination register) for executing one micro-operation.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Flip-Flop
 
 **Correct Answer:** C  
 **Explanation:**  
-**Multiplexers** are used to select one register out of many to drive the A-bus or B-bus (inputs to the ALU). For example, if there are 7 registers, two 8x1 MUXes would be used to select the two operands [web:51][web:215].  
+**Multiplexers** are used to select one register out of many to drive the A-bus or B-bus (inputs to the ALU). For example, if there are 7 registers, two 8x1 MUXes would be used to select the two operands.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Comparator
 
 **Correct Answer:** B  
 **Explanation:**  
-A **Decoder** (connected to the SELD field of the control word) activates the "Load" enable signal of exactly one register, allowing the result on the output bus to be stored in that specific register [web:215].  
+A **Decoder** (connected to the SELD field of the control word) activates the "Load" enable signal of exactly one register, allowing the result on the output bus to be stored in that specific register.  
 **Difficulty Level:** Easy
 
 ---
@@ -75,7 +75,7 @@ D. SELA selects R1, SELB selects R3, SELD selects R2.
 **Explanation:**  
 *   **SELA:** Selects the first operand (R2).
 *   **SELB:** Selects the second operand (R3).
-*   **SELD:** Selects the destination register where the result will be stored (R1) [web:56].
+*   **SELD:** Selects the destination register where the result will be stored (R1).
 **Difficulty Level:** Medium
 
 ---
@@ -89,7 +89,7 @@ D. The ALU performs a No-Op.
 
 **Correct Answer:** C  
 **Explanation:**  
-In many designs, code `000` of the MUX is reserved for external data input. This allows data to be brought into the register file from the outside world (like Memory or I/O) through the ALU path [web:56].  
+In many designs, code `000` of the MUX is reserved for external data input. This allows data to be brought into the register file from the outside world (like Memory or I/O) through the ALU path.  
 **Difficulty Level:** Medium
 
 ---
@@ -106,7 +106,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-A 3-bus structure consists of a **Bus A** (Source 1), **Bus B** (Source 2), and **Output Bus/Bus C** (Result). This specific architecture is chosen to enable the simultaneous movement of two operands to the ALU and the result back to the register file within a single clock tick, achieving high throughput [web:215].  
+A 3-bus structure consists of a **Bus A** (Source 1), **Bus B** (Source 2), and **Output Bus/Bus C** (Result). This specific architecture is chosen to enable the simultaneous movement of two operands to the ALU and the result back to the register file within a single clock tick, achieving high throughput.  
 **Difficulty Level:** Hard
 
 ---

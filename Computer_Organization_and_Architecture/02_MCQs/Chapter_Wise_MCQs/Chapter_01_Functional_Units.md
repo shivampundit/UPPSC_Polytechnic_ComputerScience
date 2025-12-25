@@ -1,9 +1,3 @@
-
-***
-
-### 2. `02_MCQs/Chapter_Wise_MCQs/Chapter_01_Functional_Units.md`
-
-```markdown
 # Chapter 01: Functional Units - MCQs
 
 ## Level 1: Basic / Conceptual
@@ -146,6 +140,14 @@ D. The inability of the CPU to execute floating-point operations efficiently.
 In Von Neumann architecture, a single shared bus is used for both data and instructions. The CPU is much faster than the memory transfer rate. Consequently, the CPU spends a significant amount of time waiting for data/instructions to arrive from memory, creating a bottleneck.  
 **Difficulty Level:** Hard
 
+## 📚 Navigation
+
+<div align="center">
+
+⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Chapter 02 MCQs ➡️](Chapter_02_System_Interconnections.md)
+
+</div>
+
 ---
 
 **Q10. Statement I: The ALU performs operations on data stored in the main memory directly.**  
@@ -192,12 +194,3 @@ For a Read operation:
 2. The CPU issues a Read control signal.
 3. The Memory responds by placing the data found at that address onto the data bus, which is then latched into the MDR.
 **Difficulty Level:** Hard
----
-
-## 📚 Navigation
-
-<div align="center">
-
-⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Chapter 02 MCQs ➡️](Chapter_02_System_Interconnections.md)
-
-</div>

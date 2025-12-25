@@ -1,123 +1,104 @@
 # Chapter 18: Searching Algorithms
 
 ## 1. Chapter Objective
-To master searching algorithms and apply them effectively in algorithm design and competitive programming.
+Study key searching techniques on arrays and matrices: binary search and its variants, interpolation and exponential search, rotated sorted arrays, and 2D matrix search; with correctness invariants and complexity analysis.
 
 ## 2. Syllabus Coverage
-* **Topic:** Searching Algorithms
-* **Module:** 03 Divide and Conquer
+* Topic: Searching Algorithms  
+* Module: 03 (Divide and Conquer)
 
 ## 3. Conceptual Introduction
-Searching Algorithms is a fundamental topic in algorithm design that provides powerful techniques for solving complex computational problems efficiently.
-
-* **The Big Picture:** Understanding this topic enables you to tackle a wide range of problems in competitive programming, interviews, and real-world applications.
-* **Why It Matters:** This forms the foundation for advanced algorithmic techniques used in industry and research.
+Searching aims to locate a target within structured data efficiently. Performance depends on assumptions: sortedness, distribution of keys, and structure (1D vs 2D).
 
 ## 4. Core Theory Explanation
 
-### A. Introduction to Searching Algorithms
+### A. Binary Search (Sorted Arrays)
+Invariant: If the target exists, it lies in the range [low..high]. On each step, compare at mid, then reduce the range accordingly.
 
-Searching Algorithms represents an important algorithmic concept that combines theoretical elegance with practical utility.
+Correctness: The invariant is preserved; termination occurs when low > high or target found.
 
-### B. Binary search
+Complexity: Θ(log n) comparisons; space Θ(1) (iterative) or Θ(log n) (recursive stack).
 
-**Key Concepts:**
-Binary search involves understanding the fundamental principles and applying them systematically.
+Edge cases: Overflow in mid computation (use `low + (high - low)/2`), duplicates (first/last occurrence variants).
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
+### B. Variants on Binary Search
+1. First/Last Occurrence: After a match, continue searching left/right while maintaining invariant; Θ(log n).  
+2. Lower/Upper Bound: Find smallest index i with A[i] ≥ x (lower) or > x (upper).  
+3. Fixed Point (A[i] = i) in sorted distinct integers: compare A[mid] vs mid to move boundaries.
 
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Binarysearch
-Input: Problem parameters
-Output: Solution
+### C. Exponential Search (Unknown Size or Unbounded Arrays)
+Idea: Probe indices at 1, 2, 4, 8, … until A[k] ≥ x or end; then binary search within the discovered range.  
+Complexity: Θ(log p) where p is position of x; handles streams or unknown bounds.
 
-// Implementation steps
-1. Initialize data structures
-2. Apply binary search technique
-3. Return result
-```
+### D. Interpolation Search (Uniformly Distributed Keys)
+Estimate position by linear interpolation:  
+`pos = low + (x - A[low]) * (high - low) / (A[high] - A[low])`.
 
-### C. Variants
+Performance: Average O(log log n) under uniform distribution; worst-case O(n) with skewed data.  
+Use only when distribution assumptions hold.
 
-**Key Concepts:**
-Variants involves understanding the fundamental principles and applying them systematically.
+### E. Ternary Search (Unimodal Functions)
+For discrete unimodal arrays or continuous functions: split into thirds; discard the side that cannot contain the maximum/minimum.  
+Complexity: Θ(log n) iterations; requires unimodality.
 
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
+### F. Searching in Rotated Sorted Arrays
+Array sorted then rotated at pivot; with distinct elements:
 
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Variants
-Input: Problem parameters
-Output: Solution
+Method: At each step, check which half is sorted (A[low] ≤ A[mid] or A[mid] ≤ A[high]); decide if target lies within that half; otherwise search the other.  
+Complexity: Θ(log n); with duplicates, worst-case degenerates to O(n).
 
-// Implementation steps
-1. Initialize data structures
-2. Apply variants technique
-3. Return result
-```
+### G. 2D Matrix Search (Row/Column Sorted)
+Matrix with rows and columns sorted ascending:
 
-### D. Analysis
+Staircase method: Start at top-right; move left if current > target, down if < target.  
+Complexity: O(n + m) for m×n matrix.
 
-**Key Concepts:**
-Analysis involves understanding the fundamental principles and applying them systematically.
-
-**Mathematical Foundation:**
-- Formal definition and properties
-- Complexity analysis
-- Proof of correctness
-
-**Example:**
-```
-// Pseudocode example
-Algorithm Example_Analysis
-Input: Problem parameters
-Output: Solution
-
-// Implementation steps
-1. Initialize data structures
-2. Apply analysis technique
-3. Return result
-```
+Binary on rows + binary on columns: select candidate row via binary search on first/last elements; then binary within row; O(log m + log n).
 
 ## 5. Definitions & Key Terminology
+* Invariant: Condition maintained throughout algorithm execution.  
+* Lower/Upper bound search: boundary-finding variants.  
+* Unimodal: sequence increases then decreases (or vice versa).  
+* Rotated array: sorted array shifted circularly.
 
-| Term | Definition |
-|:---|:---|
-| **Key Term 1** | Fundamental concept definition |
-| **Key Term 2** | Important property or characteristic |
-| **Key Term 3** | Related algorithmic concept |
+## 6. Visual Learning (Descriptions)
+* Binary search recursion tree: halves range each level.  
+* Rotated array case diagram: identify sorted half and target containment.  
+* Staircase search path: monotonic moves across matrix.
 
-## 6. Visual Learning
+## 7. Properties and Analysis
+1. Binary search requires sorted input; stable under duplicates with boundary variants.  
+2. Interpolation assumptions are critical; prefer binary when distribution unknown.  
+3. Rotated arrays retain piecewise sorted structure enabling Θ(log n) decisions.  
+4. 2D monotone matrices admit linear-time or double-binary strategies.
 
-**TABLE: Complexity Analysis**
-| Operation | Time Complexity | Space Complexity |
-|:---|:---:|:---:|
-| Primary Operation | O(f(n)) | O(g(n)) |
-| Secondary Operation | O(h(n)) | O(k(n)) |
+## 8. Worked Examples
+* First occurrence via binary search: maintain `ans` and move `high = mid - 1` after a match.  
+* Rotated array search: trace decisions selecting sorted half and narrowing range.  
+* Staircase search: demonstrate O(n + m) movement count.
 
-**DIAGRAM DESCRIPTION: Algorithm Flow**
-```
-[Start] → [Initialize] → [Process] → [Output] → [End]
-```
+## 9. Lecturer Notes
+* Emphasize the invariant for binary search; common off-by-one errors at boundaries.  
+* Discuss when to choose interpolation vs binary; show adversarial worst-case.  
+* Use diagrams for rotated array decision-making.
 
-## 7. Important Properties
+## 10. Exam-Oriented Highlights
+* Prove correctness of boundary variants (lower/upper bound).  
+* Analyze exponential search for streaming contexts.  
+* Compare complexities and assumptions across techniques.
 
-1. **Property 1:** Fundamental characteristic
-2. **Property 2:** Important constraint
-3. **Property 3:** Optimization criterion
-4. **Correctness:** Proof outline
-5. **Complexity:** Time and space analysis
+## 11. Practice Problems
+1. Implement lower/upper bound and prove correctness.  
+2. Search in rotated arrays with duplicates; analyze worst-case.  
+3. Apply staircase search to k target values; bound runtime.
 
-## 8. Solved Examples
+## 12. Real-World Applications
+* Index lookups in sorted datasets; pagination.  
+* Time-series peak finding via ternary search.  
+* Database range queries and search in sorted 2D tables.
+
+## 13. Summary
+Searching strategies rely on structure and assumptions; binary search is the baseline, with specialized methods for distribution, rotation, and higher-dimensional order.
 
 **Example 1:** Basic Problem
 
@@ -198,20 +179,10 @@ Formal proof with clear reasoning.
 ## 13. Summary
 
 Key takeaways from this chapter:
-- Understanding of core concepts
-- Ability to analyze complexity
-- Skill in applying techniques
-- Knowledge of optimizations
-- Awareness of applications
 
-**Remember:** Practice is essential for mastery. Solve multiple problems to internalize the concepts.
 
 ---
 
 ## 📑 Navigation
 
 ⬅️ [Previous](../) | 🏠 [Home](../../README.md) | ➡️ [Next](../)
-
----
-
-**Master this topic through consistent practice and application!**

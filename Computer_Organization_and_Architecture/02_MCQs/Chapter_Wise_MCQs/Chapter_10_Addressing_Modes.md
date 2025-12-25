@@ -11,7 +11,7 @@ D. Register Addressing Mode
 
 **Correct Answer:** B  
 **Explanation:**  
-In **Immediate Addressing Mode**, the operand is part of the instruction (e.g., `ADD R1, #5` adds the value 5). No memory reference is needed to fetch the operand, making it very fast for constants [web:243][web:244].  
+In **Immediate Addressing Mode**, the operand is part of the instruction (e.g., `ADD R1, #5` adds the value 5). No memory reference is needed to fetch the operand, making it very fast for constants.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Implied Mode
 
 **Correct Answer:** B  
 **Explanation:**  
-In **Direct Addressing Mode**, the instruction contains the actual memory address of the operand. If the instruction says `LOAD 500`, the data is fetched from memory location 500. $EA = \text{Address Field}$ [web:239].  
+In **Direct Addressing Mode**, the instruction contains the actual memory address of the operand. If the instruction says `LOAD 500`, the data is fetched from memory location 500. $EA = \text{Address Field}$.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Indexed Mode
 
 **Correct Answer:** C  
 **Explanation:**  
-**Implied Mode** instructions do not explicitly specify an effective address for the operand. The location (in this case, the Top of Stack) is implied by the opcode itself [web:252].  
+**Implied Mode** instructions do not explicitly specify an effective address for the operand. The location (in this case, the Top of Stack) is implied by the opcode itself.  
 **Difficulty Level:** Easy
 
 ---
@@ -55,7 +55,7 @@ D. Register Mode
 
 **Correct Answer:** B  
 **Explanation:**  
-**PC-Relative Addressing** calculates the effective address as $PC + \text{Offset}$. If the program is moved (relocated) in memory, the relative distance (offset) between the instruction and the target remains the same, so the code works without modification [web:245][web:254].  
+**PC-Relative Addressing** calculates the effective address as $PC + \text{Offset}$. If the program is moved (relocated) in memory, the relative distance (offset) between the instruction and the target remains the same, so the code works without modification.  
 **Difficulty Level:** Medium
 
 ---
@@ -69,7 +69,7 @@ D. Relative Mode
 
 **Correct Answer:** C  
 **Explanation:**  
-**Indexed Addressing** uses a base address (start of array) plus an index register (holding `i`). By incrementing the index register, successive elements of the array can be accessed easily in a loop [web:248][web:239].  
+**Indexed Addressing** uses a base address (start of array) plus an index register (holding `i`). By incrementing the index register, successive elements of the array can be accessed easily in a loop.  
 **Difficulty Level:** Medium
 
 ---

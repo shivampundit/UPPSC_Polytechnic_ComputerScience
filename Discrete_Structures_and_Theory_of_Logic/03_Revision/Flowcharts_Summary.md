@@ -1,5 +1,21 @@
 # Flowcharts Summary - Discrete Structures & Theory of Logic
 
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Tables Summary](Tables_Summary.md) | [🏠 Table of Contents](../README.md) | [Next: Diagram Descriptions Summary ➡️](Diagram_Descriptions_Summary.md)
+
+</div>
+
+### Contents
+- Proof by Induction
+- Proof by Contradiction
+- Choosing Proof Method
+- Function Type (injective/surjective/bijective)
+- BFS and DFS Algorithms
+- CNF Conversion
+- Combinatorics Strategy
 ## Proof by Induction Flowchart
 ```
 Start: Want to prove P(n) for all n ∈ ℕ
@@ -99,6 +115,46 @@ For each unvisited neighbor v of s:
   Recursively call DFS(v)
   ↓
 All neighbors processed? → END
+```
+
+---
+
+[🏠 Back to Main](../README.md)
+
+### Exam Traps
+- Induction needs strong form sometimes (prove up to k, then k+1).
+- Contrapositive vs contradiction: pick the simpler; avoid mixing them.
+- BFS/DFS visitation: mark on enqueue (BFS) or on entry (DFS) to prevent revisits.
+- Function types: bijection requires both properties; surjectivity depends on codomain.
+- CNF conversion: distribute ∨ over ∧ correctly; avoid premature simplification.
+
+## CNF Conversion Flowchart
+```
+Start: Given propositional formula φ
+  ↓
+Eliminate ↔ and →
+  ↓
+Push ¬ inward (De Morgan, double negation)
+  ↓
+Distribute ∨ over ∧ to obtain CNF
+  ↓
+Simplify (remove tautologies, duplicates)
+  ↓
+Result: Conjunctive Normal Form (END)
+```
+
+## Combinatorics Strategy Flowchart
+```
+Start: Identify whether order matters?
+  ↓ Yes → Permutations (with/without repetition)
+  ↓ No → Combinations (with/without repetition)
+  ↓
+Are selections partitioned into groups?
+  ↓ Yes → Multinomial/Stars-and-Bars
+  ↓ No → Use basic P(n,r)/C(n,r)
+  ↓
+Check constraints (distinctness, adjacency, bounds)
+  ↓ Apply inclusion–exclusion or casework if needed (END)
 ```
 
 ---

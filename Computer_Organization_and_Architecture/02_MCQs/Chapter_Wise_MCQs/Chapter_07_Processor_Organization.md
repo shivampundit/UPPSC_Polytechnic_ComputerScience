@@ -11,7 +11,7 @@ D. On the top of the stack.
 
 **Correct Answer:** C  
 **Explanation:**  
-In Single Accumulator organizations (like early CPUs), instructions such as `ADD X` imply `AC ← AC + M[X]`. The Accumulator register is always one of the source operands and the destination for the result [web:200][web:201].  
+In Single Accumulator organizations (like early CPUs), instructions such as `ADD X` imply `AC ← AC + M[X]`. The Accumulator register is always one of the source operands and the destination for the result.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Vector Processor Organization
 
 **Correct Answer:** C  
 **Explanation:**  
-Stack-based processors use a Last-In-First-Out (LIFO) stack. Arithmetic instructions like `ADD` implicitly pop the top two values, add them, and push the result back. Since no explicit operand address is needed in the instruction, it is called a "Zero Address" instruction [web:206].  
+Stack-based processors use a Last-In-First-Out (LIFO) stack. Arithmetic instructions like `ADD` implicitly pop the top two values, add them, and push the result back. Since no explicit operand address is needed in the instruction, it is called a "Zero Address" instruction.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Elimination of the need for an ALU.
 
 **Correct Answer:** B  
 **Explanation:**  
-With multiple general-purpose registers (GPRs), frequently used variables can be kept inside the CPU. This avoids the bottleneck of constantly fetching operands from and storing results to the slower main memory, which is common in accumulator-based systems [web:199][web:205].  
+With multiple general-purpose registers (GPRs), frequently used variables can be kept inside the CPU. This avoids the bottleneck of constantly fetching operands from and storing results to the slower main memory, which is common in accumulator-based systems.  
 **Difficulty Level:** Easy
 
 ---
@@ -55,7 +55,7 @@ D. Memory-Memory Organization
 
 **Correct Answer:** C  
 **Explanation:**  
-This is a **Three-Address Instruction**, typical of General Register Organization. It explicitly specifies two source registers and one destination register. Accumulator machines use One-Address, and Stack machines use Zero-Address formats [web:205].  
+This is a **Three-Address Instruction**, typical of General Register Organization. It explicitly specifies two source registers and one destination register. Accumulator machines use One-Address, and Stack machines use Zero-Address formats.  
 **Difficulty Level:** Medium
 
 ---
@@ -69,7 +69,7 @@ D. The speed of the Instruction Decoder.
 
 **Correct Answer:** C  
 **Explanation:**  
-In a single bus CPU, the ALU operands, results, and memory data all travel over the same path. For an operation like `C = A + B`, the bus is occupied sequentially for fetching A, fetching B, and storing C. This serial usage (contention) creates a performance bottleneck compared to multi-bus designs [web:120][web:207].  
+In a single bus CPU, the ALU operands, results, and memory data all travel over the same path. For an operation like `C = A + B`, the bus is occupied sequentially for fetching A, fetching B, and storing C. This serial usage (contention) creates a performance bottleneck compared to multi-bus designs.  
 **Difficulty Level:** Medium
 
 ---
@@ -108,7 +108,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Since stack instructions (like `ADD`, `MUL`) have no operand fields (Zero Address), they are very short (often just the opcode byte). A program consisting of many such short instructions occupies less memory than one using 32-bit or 64-bit instructions with full addresses. Thus, II explains I [web:206].  
+Since stack instructions (like `ADD`, `MUL`) have no operand fields (Zero Address), they are very short (often just the opcode byte). A program consisting of many such short instructions occupies less memory than one using 32-bit or 64-bit instructions with full addresses. Thus, II explains I.  
 **Difficulty Level:** Hard
 
 ---
@@ -122,7 +122,7 @@ D. When you need to perform operations directly on data in memory without explic
 
 **Correct Answer:** D  
 **Explanation:**  
-**Register-Memory** architectures allow arithmetic operations where one operand is in memory (e.g., `ADD EAX, [VAR]`). This reduces the "register pressure" (need for many registers) and code length (fewer `LOAD` instructions), whereas **Load-Store** (RISC) architectures strictly separate memory access from ALU operations [web:205].  
+**Register-Memory** architectures allow arithmetic operations where one operand is in memory (e.g., `ADD EAX, [VAR]`). This reduces the "register pressure" (need for many registers) and code length (fewer `LOAD` instructions), whereas **Load-Store** (RISC) architectures strictly separate memory access from ALU operations.  
 **Difficulty Level:** Hard
 
 ---
@@ -137,8 +137,35 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-In a 3-bus organization (for example), Bus A and Bus B can feed the ALU from registers, while the Instruction Fetch unit uses a separate path (or a previous cycle's buffer) to interact with memory. This parallelism reduces the number of cycles per instruction (CPI) compared to single-bus execution (R explains A) [web:207].  
+In a 3-bus organization (for example), Bus A and Bus B can feed the ALU from registers, while the Instruction Fetch unit uses a separate path (or a previous cycle's buffer) to interact with memory. This parallelism reduces the number of cycles per instruction (CPI) compared to single-bus execution (R explains A).  
 **Difficulty Level:** Hard
+
+---
+
+## Numerical MCQs
+
+**Q10. If each bus transfer takes 1 cycle and the ALU operation takes 1 cycle, how many cycles are needed to execute `R1 ← R2 + R3` when operands are in registers? Compare Single-Bus vs 3-Bus organization.**
+
+A. Single-Bus: 3 cycles; 3-Bus: 2 cycles  
+B. Single-Bus: 4 cycles; 3-Bus: 2 cycles  
+C. Single-Bus: 4 cycles; 3-Bus: 3 cycles  
+D. Single-Bus: 5 cycles; 3-Bus: 3 cycles
+
+**Correct Answer:** B  
+**Solution:** Single-Bus requires sequential transfers: move R2 (1), move R3 (1), ALU add (1), write result to R1 (1) ⇒ 4 cycles. 3-Bus can feed both operands concurrently and write back on the next step: ALU add (1), write result (1) ⇒ 2 cycles.
+
+---
+
+**Q11. A stack machine uses 1-byte zero-address opcodes; a general register machine uses 4-byte three-address opcodes. For a program of 20 arithmetic operations, approximate code sizes are:**
+
+A. Stack: 20B; Register: 80B  
+B. Stack: 40B; Register: 80B  
+C. Stack: 20B; Register: 20B  
+D. Stack: 80B; Register: 20B
+
+**Correct Answer:** A  
+**Solution:** Stack: 20 × 1B = 20B. Register: 20 × 4B = 80B.
+
 ---
 
 ## 📚 Navigation

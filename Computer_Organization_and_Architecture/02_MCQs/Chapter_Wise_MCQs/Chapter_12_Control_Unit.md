@@ -11,7 +11,7 @@ D. Data Buffer Register (DBR)
 
 **Correct Answer:** B  
 **Explanation:**  
-The **Control Address Register (CAR)** (sometimes called the Micro-program Counter or $\mu$PC) performs the same function for the Control Unit that the Program Counter does for the main CPU—it holds the address in Control Memory where the next micro-instruction resides [web:283][web:290].  
+The **Control Address Register (CAR)** (sometimes called the Micro-program Counter or $\mu$PC) performs the same function for the Control Unit that the Program Counter does for the main CPU—it holds the address in Control Memory where the next micro-instruction resides.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. A software compiler.
 
 **Correct Answer:** B  
 **Explanation:**  
-**Hardwired** control units use fixed physical logic circuits (decoders, counters, gates) to generate signals immediately based on the instruction opcode and timing steps. This makes them faster but inflexible compared to microprogrammed units [web:278][web:281].  
+**Hardwired** control units use fixed physical logic circuits (decoders, counters, gates) to generate signals immediately based on the instruction opcode and timing steps. This makes them faster but inflexible compared to microprogrammed units.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Virtual Memory
 
 **Correct Answer:** C  
 **Explanation:**  
-The **Control Store** (or Control Memory) is a special, fast read-only memory (ROM) inside the CPU that holds the micro-instructions defining the instruction set architecture [web:280].  
+The **Control Store** (or Control Memory) is a special, fast read-only memory (ROM) inside the CPU that holds the micro-instructions defining the instruction set architecture.  
 **Difficulty Level:** Easy
 
 ---
@@ -56,7 +56,7 @@ D. Vertical formats are faster than horizontal formats.
 **Correct Answer:** C  
 **Explanation:**  
 *   **Horizontal:** Bits directly drive control lines (1 bit per line). No decoding needed $\rightarrow$ Fast, High parallelism, Long words.
-*   **Vertical:** Bits are encoded (e.g., 3 bits select 1 of 8 lines). Requires decoding $\rightarrow$ Slower, Less parallelism, Short words [web:282][web:286].  
+*   **Vertical:** Bits are encoded (e.g., 3 bits select 1 of 8 lines). Requires decoding $\rightarrow$ Slower, Less parallelism, Short words.  
 **Difficulty Level:** Medium
 
 ---
@@ -86,7 +86,7 @@ D. Elimination of the Control Address Register.
 
 **Correct Answer:** C  
 **Explanation:**  
-Since the control logic is stored as data (micro-code) in ROM, modifying the instruction set (e.g., adding a new `FADD` instruction) only requires updating the ROM contents, not redesigning the physical chip layout. This flexibility is the hallmark of CISC architectures [web:280][web:288].  
+Since the control logic is stored as data (micro-code) in ROM, modifying the instruction set (e.g., adding a new `FADD` instruction) only requires updating the ROM contents, not redesigning the physical chip layout. This flexibility is the hallmark of CISC architectures.  
 **Difficulty Level:** Medium
 
 ---
@@ -103,7 +103,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-RISC (Reduced Instruction Set Computer) design philosophy emphasizes speed and simplicity. Instructions are regular and execute in one cycle (mostly). This simplicity allows the control logic to be implemented efficiently using hardwired circuits, avoiding the latency of micro-program memory lookups (II explains I) [web:203][web:280].  
+RISC (Reduced Instruction Set Computer) design philosophy emphasizes speed and simplicity. Instructions are regular and execute in one cycle (mostly). This simplicity allows the control logic to be implemented efficiently using hardwired circuits, avoiding the latency of micro-program memory lookups (II explains I).  
 **Difficulty Level:** Hard
 
 ---
@@ -126,7 +126,7 @@ The sequencer must handle all execution flows:
 *   **New Instruction:** Map Opcode to start address (2).
 *   **Conditional Branch:** Check flags (3).
 *   **Micro-subroutines:** Return from calls (4).  
-All are essential functions [web:283].  
+All are essential functions.  
 **Difficulty Level:** Hard
 
 ---
@@ -141,7 +141,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Horizontal words are very wide (e.g., 100+ bits) because they don't use encoding. Even though they might use fewer *lines* of code (due to parallelism), the sheer width ($Width \times Depth$) often results in a larger total ROM size in bits compared to the compact Vertical format (R explains A) [web:282][web:289].  
+Horizontal words are very wide (e.g., 100+ bits) because they don't use encoding. Even though they might use fewer *lines* of code (due to parallelism), the sheer width ($Width \times Depth$) often results in a larger total ROM size in bits compared to the compact Vertical format (R explains A).  
 **Difficulty Level:** Hard
 ---
 

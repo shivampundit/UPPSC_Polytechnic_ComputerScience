@@ -11,7 +11,7 @@ D. Software Interrupt
 
 **Correct Answer:** C  
 **Explanation:**  
-**Maskable Interrupts** can be disabled (masked) by setting a bit in the processor's status register. The CPU can choose to ignore them while executing critical tasks. **Non-Maskable Interrupts (NMI)** cannot be ignored (e.g., power failure) [web:340][web:348].  
+**Maskable Interrupts** can be disabled (masked) by setting a bit in the processor's status register. The CPU can choose to ignore them while executing critical tasks. **Non-Maskable Interrupts (NMI)** cannot be ignored (e.g., power failure).  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. An interrupt that uses a daisy chain connection.
 
 **Correct Answer:** B  
 **Explanation:**  
-In a **Vectored Interrupt**, the interrupting device sends a specific code (vector) or address directly to the CPU. The CPU uses this vector to jump immediately to the correct Interrupt Service Routine (ISR) without polling [web:344][web:356].  
+In a **Vectored Interrupt**, the interrupting device sends a specific code (vector) or address directly to the CPU. The CPU uses this vector to jump immediately to the correct Interrupt Service Routine (ISR) without polling.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Clear all memory.
 
 **Correct Answer:** B  
 **Explanation:**  
-To resume the original program correctly after handling the interrupt, the CPU must save the "Context" (Program Counter and Status Flags) onto the Stack before jumping to the ISR [web:345][web:347].  
+To resume the original program correctly after handling the interrupt, the CPU must save the "Context" (Program Counter and Status Flags) onto the Stack before jumping to the ISR.  
 **Difficulty Level:** Easy
 
 ---
@@ -55,7 +55,7 @@ D. The device that requests the interrupt first.
 
 **Correct Answer:** A  
 **Explanation:**  
-The **Daisy Chain** passes the "Interrupt Acknowledge" (Grant) signal serially from the CPU. The first device in the chain gets the signal first; if it has a pending request, it "eats" the signal (blocks it). Therefore, the device closest to the CPU has the highest priority [web:346][web:355].  
+The **Daisy Chain** passes the "Interrupt Acknowledge" (Grant) signal serially from the CPU. The first device in the chain gets the signal first; if it has a pending request, it "eats" the signal (blocks it). Therefore, the device closest to the CPU has the highest priority.  
 **Difficulty Level:** Medium
 
 ---
@@ -69,7 +69,7 @@ D. Software Polling
 
 **Correct Answer:** B  
 **Explanation:**  
-In **Parallel Priority** arbitration, individual request lines from all devices are fed into a hardware **Priority Encoder**. The encoder outputs the binary vector of the highest priority active request, allowing the CPU to identify the source immediately [web:346][web:355].  
+In **Parallel Priority** arbitration, individual request lines from all devices are fed into a hardware **Priority Encoder**. The encoder outputs the binary vector of the highest priority active request, allowing the CPU to identify the source immediately.  
 **Difficulty Level:** Medium
 
 ---
@@ -108,7 +108,7 @@ D. Statement I is false, but Statement II is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Vectored interrupts jump directly to the handler. Polling requires the CPU to run a loop checking Device 1, then Device 2, etc. If the interrupting device is #50 in the list, the CPU wastes time checking the first 49. This software overhead makes it slower (II explains I) [web:344][web:349].  
+Vectored interrupts jump directly to the handler. Polling requires the CPU to run a loop checking Device 1, then Device 2, etc. If the interrupting device is #50 in the list, the CPU wastes time checking the first 49. This software overhead makes it slower (II explains I).  
 **Difficulty Level:** Hard
 
 ---
@@ -122,7 +122,7 @@ D. The higher priority interrupt is placed in a queue.
 
 **Correct Answer:** C  
 **Explanation:**  
-This is called **Interrupt Nesting**. If interrupts are enabled within the ISR (and the hardware supports priority), a critical event can interrupt a non-critical handler. The CPU pushes the current ISR's context to the stack and handles the new, urgent one [web:135].  
+This is called **Interrupt Nesting**. If interrupts are enabled within the ISR (and the hardware supports priority), a critical event can interrupt a non-critical handler. The CPU pushes the current ISR's context to the stack and handles the new, urgent one.  
 **Difficulty Level:** Hard
 
 ---
@@ -137,7 +137,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-When an interrupt occurs, the hardware automatically pushes flags (PSW) to preserve the processor status (Zero, Carry, etc.) because the ISR might change them. A standard function call (`CALL`) assumes the software will manage flags if needed. Therefore, `RTI` must restore the full hardware context (R explains A) [web:347][web:351].  
+When an interrupt occurs, the hardware automatically pushes flags (PSW) to preserve the processor status (Zero, Carry, etc.) because the ISR might change them. A standard function call (`CALL`) assumes the software will manage flags if needed. Therefore, `RTI` must restore the full hardware context (R explains A).  
 **Difficulty Level:** Hard
 ---
 

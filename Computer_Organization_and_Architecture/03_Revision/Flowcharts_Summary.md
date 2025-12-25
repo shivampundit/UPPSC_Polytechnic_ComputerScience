@@ -1,9 +1,19 @@
 # Flowcharts Summary - Computer Organization & Architecture
+## 📚 Navigation
 
-> **Note:** These are text-based flowchart representations for easy understanding and quick revision.
+<div align="center">
 
----
+[⬅️ Previous: Tables Summary](Tables_Summary.md) | [🏠 Table of Contents](../README.md) | [Next: Diagram Descriptions Summary ➡️](Diagram_Descriptions_Summary.md)
 
+</div>
+### Contents
+- 1. Instruction Cycle (Fetch–Decode–Execute)
+- 2. Effective Address Evaluation
+- 3. Operand Fetch / Execute / Store
+- 4. Interrupt Handling Cycle
+- 5. Next Instruction & Control Flow
+
+# Flowcharts Summary - Computer Organization & Architecture
 ## 1. Instruction Cycle (Fetch-Decode-Execute)
 
 ```
@@ -565,3 +575,11 @@ Solution: Data Forwarding/Bypassing from EX/MEM to ID/EX
 [⬅️ Previous: Tables Summary](Tables_Summary.md) | [🏠 Table of Contents](../README.md) | [Next: Diagram Descriptions Summary ➡️](Diagram_Descriptions_Summary.md)
 
 </div>
+
+### Exam Traps
+- Program Counter (PC) update timing: increment in fetch before decode.
+- Addressing mode confusion (direct vs indirect vs indexed): verify EA formula.
+- ALU flags: carry vs overflow semantics differ; do not interchange.
+- Interrupt service order: save context → ISR → restore → return; maskable vs NMI.
+- DMA coordination: CPU may be stalled (burst); expect cycle stealing effects.
+

@@ -1,4 +1,10 @@
 # Tricks, Tips & Common Exam Mistakes
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Solved Numerical Problems](Solved_Numerical_Problems.md) | [🏠 Table of Contents](../README.md) | Next: *None* ➡️
+</div>
 
 ## 💡 Shortcuts & Tricks
 
@@ -56,10 +62,4 @@
 *   **Step 3:** For performance questions (Speedup, AMAT), check if the answer unit is required in ns, $\mu$s, or cycles.
 ---
 
-## 📚 Navigation
-
-<div align="center">
-
-[⬅️ Previous: Solved Numerical Problems](Solved_Numerical_Problems.md) | [🏠 Table of Contents](../README.md) | Next: *None* ➡️
-
-</div>
+ 

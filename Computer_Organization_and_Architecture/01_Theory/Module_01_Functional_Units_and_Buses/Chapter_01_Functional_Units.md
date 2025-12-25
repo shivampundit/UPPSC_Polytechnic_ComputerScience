@@ -1,18 +1,11 @@
 # Chapter 01: Functional Units
 
-## 1. Chapter Objective
-To understand the five fundamental components of a computer system based on the Von Neumann model and how they collaborate to execute instructions.
-
-## 2. Syllabus Coverage
-*   **Topic:** Functional units of digital systems.
-*   **Module:** 01 (Functional Units and Buses).
-
-## 3. Conceptual Introduction
-A computer is not a single device but a system of cooperating units. Just as a human body has organs for specific tasks (eyes to see, brain to think, hands to act), a computer has "Functional Units" [web:27][web:38].
+## Introduction — Imp
+A computer is not a single device but a system of cooperating units. Just as a human body has organs for specific tasks (eyes to see, brain to think, hands to act), a computer has "Functional Units".
 *   **The Big Picture:** At its core, a computer accepts data (Input), stores it (Memory), processes it (ALU + Control), and produces results (Output).
-*   **Von Neumann Concept:** The key idea is the "Stored Program Concept"—instructions and data are kept in the same memory unit [web:30].
+*   **Von Neumann Concept:** The key idea is the "Stored Program Concept"—instructions and data are kept in the same memory unit.
 
-## 4. Core Theory Explanation
+## Core Theory — V. Imp
 The five independent functional units are:
 
 ### A. Input Unit
@@ -31,27 +24,27 @@ The five independent functional units are:
 *   **Function:** Performs actual execution.
     *   *Arithmetic:* Addition, Subtraction, Multiplication.
     *   *Logical:* AND, OR, NOT, Comparisons (Greater Than, Less Than).
-*   **Operation:** Data is brought from memory to registers, the ALU operates on them, and the result goes back to a register or memory [web:30][web:33].
+*   **Operation:** Data is brought from memory to registers, the ALU operates on them, and the result goes back to a register or memory.
 
 ### D. Control Unit (CU)
 *   **Role:** The "nervous system" or "manager." It does not process data itself but tells other units what to do.
-*   **Function:** It fetches instructions from memory, decodes them, and generates **Timing and Control Signals** to coordinate the Input, Output, ALU, and Memory [web:33].
+*   **Function:** It fetches instructions from memory, decodes them, and generates **Timing and Control Signals** to coordinate the Input, Output, ALU, and Memory.
 
 ### E. Output Unit
 *   **Role:** The "voice" of the computer.
 *   **Process:** Converts processed binary results into a human-readable format or signals for other machines.
 *   **Examples:** Monitor, Printer, Speaker, Actuators.
 
-## 5. Definitions & Key Terminology
+## Key Terminology — Imp
 | Term | Definition |
 | :--- | :--- |
 | **CPU (Central Processing Unit)** | The combination of the ALU and Control Unit (and Registers). |
 | **Word** | The number of bits the CPU can process in one go (e.g., 32-bit, 64-bit). |
 | **I/O Subsystem** | The collective term for Input and Output units and their interface logic. |
 
-## 6. Visual Learning 🎨
+## Visual Learning — Imp
 
-### 📊 Diagram 1: Von Neumann Architecture
+### Diagram: Von Neumann Architecture — V. Imp
 
 > **System Architecture Overview**
 > 
@@ -73,7 +66,7 @@ The five independent functional units are:
 > └─────────────┘
 > ```
 
-**🔑 Key Components:**
+Key Components — V. Imp:
 
 1. **🎯 CPU (Central Processing Unit)**
    - **Control Unit**: Coordinates and manages all operations
@@ -91,13 +84,13 @@ The five independent functional units are:
    - Converts processed data
    - Presents results in human-readable form
 
-**🔄 Data Flow:**
+Data Flow — Imp:
 - **Solid Lines (━━━)**: Data transfer paths (bidirectional between CPU ↔ Memory)
 - **Dashed Lines (┄┄┄)**: Control signals (from Control Unit to all components)
 
 ---
 
-### 🔄 Flowchart: Instruction Execution Cycle
+### Flowchart: Instruction Execution Cycle — Imp
 
 ```mermaid
 graph LR
@@ -111,7 +104,7 @@ graph LR
     style D fill:#e1ffe1
 ```
 
-**Step-by-Step Process:**
+Step-by-Step Process — Imp:
 
 | Step | Component | Action | Description |
 |:----:|:---------:|:------:|:------------|
@@ -120,7 +113,7 @@ graph LR
 | **3** | ⚙️ **Execute** | ALU | Performs the required operation |
 | **4** | 💾 **Store** | ALU → Memory | Saves the result back to memory/register |
 
-## 7. Working / Operation
+## Working / Operation — Imp
 1.  **Input:** User types '5 + 3' via keyboard.
 2.  **Storage:** '5', '+', '3' are stored in Memory.
 3.  **Fetch:** Control Unit fetches the instruction "Add 5 and 3".
@@ -128,21 +121,12 @@ graph LR
 5.  **Execute:** ALU adds 5 + 3 = 8.
 6.  **Output:** Result '8' is sent to the Monitor.
 
-## 8. Examples
+## Examples
 *   *Real-world Analogy:* A Chef (ALU) follows a Recipe (Control Unit) using Ingredients (Data in Memory) brought from the Pantry (Input) to make a Dish (Output).
 
-## 9. Lecturer Notes
-*   **Teaching Tip:** Draw the block diagram on the board first. As you explain each unit, highlight its connection to the others.
-*   **Confusion Point:** Students often confuse "Hard Disk" with "Memory". Clarify that "Memory" in architecture context usually implies RAM (Primary Storage).
-
-## 10. Exam-Oriented Highlights
-*   **Q:** What are the components of the CPU? **A:** ALU + Control Unit + Registers.
-*   **Q:** Define the Von Neumann bottleneck. **A:** The speed disparity between the fast CPU and the slower Main Memory [web:26].
-
-## 11. Summary
+## Summary
 The computer consists of Input, Output, Memory, ALU, and Control Unit. The CPU (ALU + CU) processes data retrieved from Memory, while I/O units handle external communication.
 ---
-
 ## 📚 Navigation
 
 <div align="center">
@@ -150,3 +134,5 @@ The computer consists of Input, Output, Memory, ALU, and Control Unit. The CPU (
 [⬅️ Previous: Syllabus Mapping](../02_Syllabus_Mapping.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 02: System Interconnections ➡️](Chapter_02_System_Interconnections.md)
 
 </div>
+ 
+

@@ -1,5 +1,12 @@
 # Flowcharts Summary - Design and Analysis of Algorithms
 
+### Contents
+- Algorithm Analysis
+- Divide and Conquer
+- Greedy Strategy
+- Dynamic Programming
+- Backtracking (search/prune)
+
 ## Algorithm Analysis Flowchart
 ```
 [Problem] → [Design Algorithm] → [Analyze Complexity]
@@ -75,5 +82,12 @@ Memoization   Tabulation
         ↓ No
 [Recursive call]
 ```
+
+### Exam Traps
+- Greedy correctness requires greedy-choice + optimal substructure; counterexamples abound.
+- DP needs overlapping subproblems; avoid recomputation without memoization.
+- Backtracking pruning: ensure safe/feasible checks early to reduce search space.
+- Master theorem use: verify case conditions; avoid misclassifying f(n).
+- Asymptotics: distinguish Θ from O/Ω; provide tight bounds when asked.
 
 **Use these flowcharts to understand algorithm flow!**

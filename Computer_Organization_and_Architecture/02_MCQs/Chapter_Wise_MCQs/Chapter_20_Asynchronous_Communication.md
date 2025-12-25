@@ -11,7 +11,7 @@ D. Synch Character
 
 **Correct Answer:** B  
 **Explanation:**  
-The idle state of an asynchronous line is usually Logic 1. When transmission begins, the transmitter pulls the line to **Logic 0** for one bit period. This "Start Bit" wakes up the receiver and synchronizes its internal clock for the incoming data byte [web:403][web:409].  
+The idle state of an asynchronous line is usually Logic 1. When transmission begins, the transmitter pulls the line to **Logic 0** for one bit period. This "Start Bit" wakes up the receiver and synchronizes its internal clock for the incoming data byte.  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Unique Asynchronous Remote Terminal
 
 **Correct Answer:** A  
 **Explanation:**  
-**UART** (Universal Asynchronous Receiver Transmitter) is the physical hardware circuit (or IC) responsible for converting parallel data from the CPU into serial form (and vice versa) for asynchronous transmission [web:410][web:416].  
+**UART** (Universal Asynchronous Receiver Transmitter) is the physical hardware circuit (or IC) responsible for converting parallel data from the CPU into serial form (and vice versa) for asynchronous transmission.  
 **Difficulty Level:** Easy
 
 ---
@@ -43,7 +43,7 @@ D. 8 Stop bits, No Parity, 1 Data bit.
 *   **8:** Data bits per character.
 *   **N:** No Parity bit.
 *   **1:** One Stop bit.
-This is the most common setting for serial ports [web:412].  
+This is the most common setting for serial ports.  
 **Difficulty Level:** Easy
 
 ---
@@ -59,7 +59,7 @@ D. The cable is disconnected.
 
 **Correct Answer:** B  
 **Explanation:**  
-After reading the data bits and parity, the receiver expects to see the line return to the idle state (Logic 1) during the **Stop Bit** time slot. If the line is Low (0) at that moment, it indicates that the receiver has lost synchronization with the frame boundaries, causing a **Framing Error** [web:414][web:419].  
+After reading the data bits and parity, the receiver expects to see the line return to the idle state (Logic 1) during the **Stop Bit** time slot. If the line is Low (0) at that moment, it indicates that the receiver has lost synchronization with the frame boundaries, causing a **Framing Error**.  
 **Difficulty Level:** Medium
 
 ---
@@ -76,7 +76,7 @@ D. 50%
 *   **Data Bits:** 7
 *   **Overhead Bits:** 1 (Start) + 1 (Parity) + 2 (Stop) = 4 bits.
 *   **Total Bits per Frame:** $7 + 4 = 11$ bits.
-*   **Efficiency:** $\frac{\text{Useful Data}}{\text{Total Bits}} = \frac{7}{11} \approx 63.6\%$ [web:403].  
+*   **Efficiency:** $\frac{\text{Useful Data}}{\text{Total Bits}} = \frac{7}{11} \approx 63.6\%$.  
 **Difficulty Level:** Medium
 
 ---
@@ -90,7 +90,7 @@ D. GND (Ground)
 
 **Correct Answer:** C  
 **Explanation:**  
-**RTS/CTS** are handshake lines. When the receiver is ready, it asserts CTS. If its buffer fills up, it de-asserts CTS, telling the sender to pause transmission until space becomes available, preventing data loss (Overrun) [web:405].  
+**RTS/CTS** are handshake lines. When the receiver is ready, it asserts CTS. If its buffer fills up, it de-asserts CTS, telling the sender to pause transmission until space becomes available, preventing data loss (Overrun).  
 **Difficulty Level:** Medium
 
 ---
@@ -108,7 +108,7 @@ D. Statement I is false, but Statement II is true.
 **Correct Answer:** D  
 **Explanation:**  
 *   **Statement I is False:** They are only equal if 1 signal change carries exactly 1 bit (Binary signaling). If modulation (like QAM) is used, 1 Baud can carry multiple bits, making Bit Rate > Baud Rate.
-*   **Statement II is True:** This is the correct definition. Baud is the symbol rate; Bit rate is the data throughput [web:403].  
+*   **Statement II is True:** This is the correct definition. Baud is the symbol rate; Bit rate is the data throughput.  
 **Difficulty Level:** Hard
 
 ---
@@ -122,7 +122,7 @@ D. To support 16 data bits.
 
 **Correct Answer:** A  
 **Explanation:**  
-Using a 16x oversampling clock allows the UART to detect the falling edge of the Start Bit and then count 8 clocks to sample the **center** of the start bit, and then 16 clocks for the center of subsequent bits. This ensures reliable sampling even if there is slight clock drift or noise [web:407][web:410].  
+Using a 16x oversampling clock allows the UART to detect the falling edge of the Start Bit and then count 8 clocks to sample the **center** of the start bit, and then 16 clocks for the center of subsequent bits. This ensures reliable sampling even if there is slight clock drift or noise.  
 **Difficulty Level:** Hard
 
 ---
@@ -137,7 +137,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Without a shared clock wire, the receiver restarts its timing on the Start Bit edge. It must blindly estimate where the subsequent bits are based on its own baud rate setting. If the sender is slightly faster/slower, the error accumulates with each bit. By the 8th or 10th bit (Stop bit), the drift must remain less than half a bit width to avoid a Framing Error (R explains A) [web:407][web:414].  
+Without a shared clock wire, the receiver restarts its timing on the Start Bit edge. It must blindly estimate where the subsequent bits are based on its own baud rate setting. If the sender is slightly faster/slower, the error accumulates with each bit. By the 8th or 10th bit (Stop bit), the drift must remain less than half a bit width to avoid a Framing Error (R explains A).  
 **Difficulty Level:** Hard
 ---
 

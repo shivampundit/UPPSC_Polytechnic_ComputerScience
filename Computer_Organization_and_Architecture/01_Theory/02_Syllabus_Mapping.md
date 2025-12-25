@@ -1,11 +1,8 @@
 # Syllabus Mapping
 
-## 1. Chapter Objective
-To demonstrate full compliance with the official syllabus and provide a roadmap of where each syllabus topic is covered within the modular note structure.
+## Mapping Table — V. Imp
 
-## 2. Mapping Table
-
-The following table correlates the **Official Syllabus** items to the **Repository Chapters**.
+Correlation of official syllabus items to repository chapters.
 
 | **Official Syllabus Item** | **Module** | **Covered In Chapter(s)** |
 | :--- | :---: | :--- |
@@ -27,16 +24,12 @@ The following table correlates the **Official Syllabus** items to the **Reposito
 | **Synchronous & asynchronous communication** | 05 | Ch 19: Synchronous, Ch 20: Asynchronous Communication |
 | **Standard communication interfaces** | 05 | Ch 21: Standard Communication Interfaces |
 
-## 3. Syllabus Coverage Verification
-*   **Status:** 100% Coverage.
-*   **Additional Context:** The "Memory" topic in the syllabus is broad. In this course, we cover it primarily from the perspective of organization (Hierarchy, Cache, Virtual Memory) in Chapter 13, aligning with standard competitive exam patterns [web:4][web:8].
-*   **Flow:** The syllabus follows a bottom-up approach (Basic Units → Data Flow → Processor Design → I/O), which is preserved in the module structure.
 ---
 
 ## 📚 Navigation
 
 <div align="center">
 
-[⬅️ Previous: Course Overview](01_Course_Overview.md) | [🏠 Table of Contents](../../README.md) | [Next: Chapter 01: Functional Units ➡️](Module_01_Functional_Units_and_Buses/Chapter_01_Functional_Units.md)
+[⬅️ Previous: Course Overview](01_Course_Overview.md) | [🏠 Table of Contents](../README.md) | [Next: Chapter 01: Functional Units ➡️](Module_01_Functional_Units_and_Buses/Chapter_01_Functional_Units.md)
 
 </div>

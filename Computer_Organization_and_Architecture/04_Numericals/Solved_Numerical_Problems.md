@@ -1,4 +1,10 @@
 # Solved Numerical Problems
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Chapter-Wise Numericals](Chapter_Wise_Numericals.md) | [🏠 Table of Contents](../README.md) | [Next: Tricks, Tips and Common Mistakes ➡️](Tricks_Tips_and_Common_Mistakes.md)
+</div>
 
 ## Topic 1: Memory & Cache Organization
 
@@ -390,10 +396,4 @@ c) CPI ≈ 1
 
 ---
 
-## 📚 Navigation
-
-<div align="center">
-
-[⬅️ Previous: Chapter-Wise Numericals](Chapter_Wise_Numericals.md) | [🏠 Table of Contents](../README.md) | [Next: Tricks, Tips and Common Mistakes ➡️](Tricks_Tips_and_Common_Mistakes.md)
-
-</div>
+ 

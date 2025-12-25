@@ -1,5 +1,22 @@
 # Tables Summary - Computer Organization & Architecture
 
+### Contents
+- Bus Types Comparison
+- Bus Arbitration Methods
+- Addressing Modes Summary
+- Cache Mapping Techniques
+- Cache Write Policies
+- Pipelining Hazards
+- Virtual Memory Page Tables
+- Interrupt Types & Priority
+- DMA Transfer Modes
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Quick Revision Notes](Quick_Revision_Notes.md) | [🏠 Table of Contents](../README.md) | [Next: Flowcharts Summary ➡️](Flowcharts_Summary.md)
+
+</div>
 ## 1. Bus Types Comparison
 
 | **Bus Type** | **Direction** | **Purpose** | **Width** | **Example** |
@@ -196,10 +213,34 @@
 
 ---
 
-## 📚 Navigation
+## 16. Interrupt Types & Priority
 
-<div align="center">
+| Type | Trigger | Maskable | Typical Priority |
+|:-----|:--------|:---------|:-----------------|
+| Hardware (IRQ) | External device | Often maskable | Medium |
+| Non-maskable (NMI) | Critical fault | No | Highest |
+| Software | Instruction/Trap | Yes | Low/Medium |
+| Exceptions | Faults (e.g., divide-by-zero) | Kernel-defined | High |
 
-[⬅️ Previous: Quick Revision Notes](Quick_Revision_Notes.md) | [🏠 Table of Contents](../README.md) | [Next: Flowcharts Summary ➡️](Flowcharts_Summary.md)
+Priority handling: Vector table lookup → save context → service ISR → restore → return.
 
-</div>
+---
+
+## 17. DMA Transfer Modes
+
+| Mode | Behavior | Pros | Cons | Use Case |
+|:-----|:---------|:-----|:-----|:--------|
+| Burst | DMA seizes bus until block done | Fast throughput | CPU starved | Large sequential transfers |
+| Cycle Stealing | DMA takes cycles intermittently | CPU proceeds slowly | Slight performance hit | Mixed workloads |
+| Transparent | DMA uses bus only when CPU idle | No CPU impact | Lower throughput | Low-priority background copies |
+
+Coordination signals: `HOLD/HLDA` (classic), bus mastering in modern systems.
+
+### Exam Traps
+- Addressing mode EA mistakes (direct vs indirect vs indexed); double-check formulas.
+- Cache coherence assumptions: mapping ≠ coherence; replacement impacts hit rate.
+- Pipeline hazards: distinguish carry/overflow; use forwarding to avoid RAW stalls.
+- Virtual memory and TLB: multi-level page walk costs; TLB misses dominate.
+- DMA bus control: CPU stalls under burst; expect performance impact in cycle stealing.
+
+ 

@@ -153,6 +153,7 @@ D. A is false, but R is true.
 **Explanation:**  
 Polling incurs a delay because the arbiter must sequence through device addresses (1, 2, 3...). Independent Request lines allow the arbiter to see "Device 5 wants the bus" instantly in hardware logic, minimizing the arbitration delay (latency).  
 **Difficulty Level:** Hard
+
 ---
 
 ## 📚 Navigation

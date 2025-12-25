@@ -1,52 +1,177 @@
 # Chapter-Wise Practice Numericals
 
+**Format:** MCQ-style numerical problems with options and concise solutions. For detailed derivations, see [Solved Numerical Problems](Solved_Numerical_Problems.md).
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Formula Sheet](Formula_Sheet.md) | [🏠 Table of Contents](../README.md) | [Next: Solved Numerical Problems ➡️](Solved_Numerical_Problems.md)
+</div>
+
 ## Chapter 1: Bus & Memory Transfer
-**Level: Easy**
-1. A system has a 32-bit Address Bus and a 16-bit Data Bus. What is the maximum addressable memory size in Bytes?
-2. If a memory transfer requires 4 clock cycles and the bus clock is 200 MHz, what is the data transfer rate in MB/s for a 32-bit bus?
+Q1. A system has a 32-bit Address Bus and a 16-bit Data Bus. What is the maximum addressable memory size in Bytes?
+- A) 64 KB
+- B) 1 GB
+- C) 4 GB
+- D) 16 GB
+- Correct Answer: C
+- Solution: Address space = $2^{32}$ Bytes ≈ 4 GB.
 
-**Level: Medium**
-3. Design a common bus system for four 4-bit registers (A, B, C, D) using Multiplexers. Specify the size and number of MUXes required.
-4. Calculate the required bandwidth of a bus that must support a video stream of 1024x768 pixels at 60 fps with 24-bit color depth.
+Q2. If a memory transfer requires 4 clock cycles and the bus clock is 200 MHz, what is the data transfer rate in MB/s for a 32-bit bus?
+- A) 50 MB/s
+- B) 100 MB/s
+- C) 200 MB/s
+- D) 400 MB/s
+- Correct Answer: C
+- Solution: Transfers/sec = $200\,\text{MHz} / 4 = 50\,\text{M}$. Each transfer = 4 Bytes ⇒ $50\,\text{M} \times 4 = 200\,\text{MB/s}$.
 
-**Level: Exam-Style**
-5. A bus uses a "Handshake" protocol. The sender asserts 'Request' at $t=0$. The wire delay is 5 ns. The receiver takes 10 ns to process and assert 'Acknowledge'. When does the sender receive the acknowledgment?
+Q3. For a common bus connecting four 4-bit registers (A, B, C, D) using multiplexers, how many and what size MUXes are required?
+- A) 1 of 4×1 MUX
+- B) 4 of 4×1 MUX (one per bit)
+- C) 8 of 2×1 MUX
+- D) 16 of 2×1 MUX
+- Correct Answer: B
+- Solution: One 4×1 MUX per bus line (4 bits) → 4 multiplexers total.
+
+Q4. Required bandwidth to support a 1024×768@60 fps video stream with 24-bit color?
+- A) ~72 MB/s
+- B) ~90 MB/s
+- C) ~135 MB/s
+- D) ~200 MB/s
+- Correct Answer: C
+- Solution: Pixels/sec = $1024\times768\times60 = 47{,}185{,}920$. Bytes/sec = $\times 3 = 141{,}557{,}760 \approx 135\,\text{MiB/s}$.
+
+Q5. Handshake: Request at $t=0$, wire delay = 5 ns, receiver processing = 10 ns. When does sender see Acknowledge?
+- A) 10 ns
+- B) 15 ns
+- C) 20 ns
+- D) 25 ns
+- Correct Answer: C
+- Solution: Request reaches receiver at 5 ns; ACK asserted at 15 ns; returns to sender at 20 ns.
 
 ## Chapter 2: Processor & Addressing Modes
-**Level: Easy**
-1. An instruction is stored at address 300. It contains the value 50. If the addressing mode is "Direct", what is the effective address?
-2. A stack pointer contains 500. A PUSH operation decrements the SP. What is the value of SP after 3 PUSH operations?
+Q1. Instruction at address 300 contains value 50. With Direct addressing, what is the effective address?
+- A) 50
+- B) 300
+- C) 350
+- D) 500
+- Correct Answer: A
+- Solution: Direct mode uses the operand as the effective address.
 
-**Level: Medium**
-3. In "Indexed Addressing", the Index Register contains 20 and the instruction contains address 500. If the instruction is `LOAD R1, 500(XR)`, what memory address is accessed?
-4. A CPU uses 3-address instructions. The instruction length is 32 bits. Addresses are 8 bits each. How many bits are available for the Opcode?
+Q2. Stack pointer SP=500; PUSH decrements SP. What is SP after 3 PUSH operations?
+- A) 503
+- B) 500
+- C) 497
+- D) 493
+- Correct Answer: C
+- Solution: Each PUSH: SP = SP - 1 ⇒ $500 - 3 = 497$.
 
-**Level: Exam-Style**
-5. Compare the code size (in bytes) for calculating `A = B + C` using: (a) 3-Address Machine, (b) 1-Address (Accumulator) Machine, (c) 0-Address (Stack) Machine. Assume opcode is 1 byte and addresses are 2 bytes.
+Q3. Indexed addressing: Index Register=20, base address=500. `LOAD R1, 500(XR)` accesses which address?
+- A) 500
+- B) 520
+- C) 20
+- D) 480
+- Correct Answer: B
+- Solution: Effective Address = Base + Index = $500 + 20 = 520$.
+
+Q4. 3-address instruction length = 32 bits; each address = 8 bits. Opcode bits?
+- A) 6 bits
+- B) 8 bits
+- C) 10 bits
+- D) 12 bits
+- Correct Answer: B
+- Solution: Opcode = $32 - (3 \times 8) = 8$ bits.
+
+Q5. Code size for `A = B + C` (Opcode=1 byte, address=2 bytes): 3-address vs 1-address vs 0-address (stack)?
+- A) 3-addr: 6 bytes; 1-addr: 9 bytes; 0-addr: 10 bytes
+- B) 3-addr: 7 bytes; 1-addr: 9 bytes; 0-addr: 10 bytes
+- C) 3-addr: 9 bytes; 1-addr: 7 bytes; 0-addr: 10 bytes
+- D) 3-addr: 7 bytes; 1-addr: 7 bytes; 0-addr: 7 bytes
+- Correct Answer: B
+- Solution: 3-addr: 1+3×2=7 bytes; 1-addr: LOAD B, ADD C, STORE A → 3×(1+2)=9 bytes; 0-addr: PUSH B, PUSH C (3+3), ADD (1), POP A (3) → 10 bytes.
 
 ## Chapter 3: Memory Organization (Cache)
-**Level: Easy**
-1. A main memory has 1 MB capacity. The block size is 16 bytes. How many blocks are there in main memory?
-2. A Direct Mapped cache has 128 lines. To which line does the memory block address `1234` map? (Hint: $1234 \pmod{128}$).
+Q1. A main memory has 1 MB capacity. The block size is 16 bytes. How many blocks are there in main memory?
+- A) 4,096
+- B) 65,536
+- C) 262,144
+- D) 1,048,576
+- Correct Answer: B
+- Solution: $\frac{1{,}048{,}576\,\text{Bytes}}{16\,\text{Bytes}} = 65{,}536$ blocks.
 
-**Level: Medium**
-3. A 4-way Set Associative cache has 64 KB size and 32-byte blocks. The system uses 32-bit physical addresses. Calculate the size of the Tag field.
-4. Calculate AMAT if Hit time = 5ns, Miss Penalty = 100ns, and Hit Rate = 95%.
+Q2. A Direct Mapped cache has 128 lines. To which line does the memory block address 1234 map?
+- A) 26
+- B) 82
+- C) 96
+- D) 104
+- Correct Answer: B
+- Solution: $1234 \bmod 128 = 82$.
 
-**Level: Exam-Style**
-5. Consider a Fully Associative cache with 512 lines. The tag directory memory size is $512 \times 20$ bits. What is the size of the physical address space if the block size is 64 bytes?
+Q3. A 4-way Set Associative cache has 64 KB size and 32-byte blocks (32-bit addresses). What is the Tag field size?
+- A) 12 bits
+- B) 15 bits
+- C) 18 bits
+- D) 20 bits
+- Correct Answer: C
+- Solution: Blocks $= \frac{64\,\text{KB}}{32} = 2048$; Sets $= \frac{2048}{4} = 512$ ⇒ Set bits $= \log_2 512 = 9$; Offset bits $= \log_2 32 = 5$; Tag $= 32 - (9 + 5) = 18$ bits.
+
+Q4. AMAT if Hit time = 5 ns, Miss Penalty = 100 ns, Hit Rate = 95%?
+- A) 5 ns
+- B) 10 ns
+- C) 9 ns
+- D) 10.25 ns
+- Correct Answer: D
+- Solution: $AMAT = T_c + (1-H)\times T_{miss\_penalty} = 5 + 0.05\times 100 = 10.25\,\text{ns}$.
+
+Q5. Fully Associative cache with 512 lines; tag directory = $512 \times 20$ bits; block size 64 bytes. Physical address width?
+- A) 20 bits
+- B) 26 bits
+- C) 32 bits
+- D) 36 bits
+- Correct Answer: B
+- Solution: Offset $= \log_2 64 = 6$; Tag $= 20$ ⇒ Address $= 20 + 6 = 26$ bits.
 
 ## Chapter 4: I/O & DMA
-**Level: Easy**
-1. A UART transmits at 9600 baud. How long does it take to transmit 1 KB of data (using 8N1 format)?
-2. A DMA controller transfers 16-bit words. If the Byte Count register is set to 2048, how many bytes are transferred?
+Q1. A UART transmits at 9600 baud (8N1: 8 data, 1 start, 1 stop). Time to transmit 1 KB?
+- A) ~0.85 s
+- B) ~1.07 s
+- C) ~1.20 s
+- D) ~1.50 s
+- Correct Answer: B
+- Solution: 10 bits/byte ⇒ $1024 \times 10 = 10240$ bits; Time $= \frac{10240}{9600} \approx 1.067\,\text{s}$.
 
-**Level: Medium**
-3. A device generates an interrupt every 1 ms. The ISR takes 50 $\mu$s to execute. What percentage of CPU time is spent handling interrupts?
-4. In Cycle Stealing mode, a DMA device requests transfer of 1 word every 4 $\mu$s. If the CPU bus cycle is 1 $\mu$s, calculate the CPU slowdown percentage.
+Q2. DMA transfers 16-bit words; Byte Count register = 2048. How many bytes are transferred?
+- A) 1024 bytes
+- B) 2048 bytes
+- C) 4096 bytes
+- D) 8192 bytes
+- Correct Answer: B
+- Solution: Byte Count directly specifies bytes; 2048 bytes transferred.
 
-**Level: Exam-Style**
-5. A hard disk has a Seek Time of 10 ms, Rotational Latency of 5 ms, and Transfer Rate of 50 MBps. How long does it take to read a 1 MB file? (Ignore controller overhead).
+Q3. Interrupt every 1 ms; ISR takes 50 $\mu$s. CPU time spent handling interrupts?
+- A) 2.5%
+- B) 5%
+- C) 10%
+- D) 20%
+- Correct Answer: B
+- Solution: $\frac{50\,\mu s}{1000\,\mu s} \times 100 = 5\%$ per period.
+
+Q4. Cycle Stealing: DMA requests 1 word every 4 $\mu$s; CPU bus cycle = 1 $\mu$s. CPU slowdown?
+- A) 10%
+- B) 20%
+- C) 25%
+- D) 50%
+- Correct Answer: C
+- Solution: One cycle stolen per 4 $\mu$s ⇒ $\frac{1}{4} = 25\%$ of cycles unavailable to CPU.
+
+Q5. Disk: Seek=10 ms, Rotational=5 ms, Transfer=50 MB/s for 1 MB file. Total time?
+- A) 15 ms
+- B) 25 ms
+- C) 35 ms
+- D) 45 ms
+- Correct Answer: C
+- Solution: Transfer $= \frac{1\,\text{MB}}{50\,\text{MB/s}} = 0.02\,\text{s} = 20\,\text{ms}$; Total $= 10 + 5 + 20 = 35\,\text{ms}$.
 
 ## Chapter 5: Control Unit & Micro-programming
 **Level: Easy**
@@ -162,10 +287,4 @@
 
 ---
 
-## 📚 Navigation
-
-<div align="center">
-
-[⬅️ Previous: Formula Sheet](Formula_Sheet.md) | [🏠 Table of Contents](../README.md) | [Next: Solved Numerical Problems ➡️](Solved_Numerical_Problems.md)
-
-</div>
+ 

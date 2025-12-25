@@ -1,5 +1,22 @@
 # Tables Summary: DBMS
 
+### Contents
+- DBMS vs File System
+- Architecture Layers
+- Relational Algebra Operators
+- Calculus vs Algebra
+- Keys and Functional Dependencies
+- Normal Forms (1NF → 5NF)
+- Isolation Levels
+- Index Types (PostgreSQL/MySQL/SQL Server)
+- SQL ↔ Relational Algebra Mapping
+- NoSQL Types
+- EER Mapping Strategies
+- Recovery (ARIES)
+- Web DB Patterns
+- SQL JOIN Cheat Sheet
+- Lock Types (2PL)
+
 ## 1. DBMS vs File System
 | Aspect | File System | DBMS |
 |---|---|---|
@@ -112,3 +129,47 @@
 | Pagination | Keyset for large offsets |
 | Caching | ETag/Redis; invalidate carefully |
 | Least-privilege | Narrow DB roles per service |
+
+---
+
+## 📚 Navigation
+
+<div align="center">
+
+[⬅️ Previous: Quick Revision Notes](Quick_Revision_Notes.md) | [🏠 Table of Contents](../README.md) | [Next: Flowcharts Summary ➡️](Flowcharts_Summary.md)
+
+</div>
+---
+
+## 14. SQL JOIN Cheat Sheet
+
+| Join Type | Keeps from Left | Keeps from Right | Drops Unmatched | Typical SQL |
+|:----------|:----------------|:-----------------|:----------------|:------------|
+| INNER JOIN | Matched | Matched | Yes | `SELECT * FROM A INNER JOIN B ON ...` |
+| LEFT JOIN | All | Matched | Right unmatched → NULLs | `SELECT * FROM A LEFT JOIN B ON ...` |
+| RIGHT JOIN | Matched | All | Left unmatched → NULLs | `SELECT * FROM A RIGHT JOIN B ON ...` |
+| FULL OUTER | All | All | No (fills NULLs) | `SELECT * FROM A FULL OUTER JOIN B ON ...` |
+| CROSS JOIN | All pairs | All pairs | No | `SELECT * FROM A CROSS JOIN B` |
+
+Semantics notes: Prefer `LEFT JOIN` + `WHERE B.id IS NULL` for anti-joins.
+
+---
+
+## 15. Lock Types (2PL)
+
+| Lock | Purpose | Compatible with |
+|:-----|:--------|:----------------|
+| IS | Intend shared | IS, IX |
+| IX | Intend exclusive | IS, IX |
+| S | Read | IS, S |
+| SIX | Read + intend exclusive below | IS |
+| X | Write | None |
+
+Guideline: Use intent locks on ancestors; S/X only at leaf granularity.
+
+### Exam Traps
+- Using `INNER JOIN` for anti-joins; prefer `LEFT JOIN` with `WHERE B.id IS NULL`.
+- Assuming BCNF always better; 3NF may be required to preserve dependencies.
+- Misreading isolation levels: Read Committed still allows non-repeatable reads.
+- Indexing expressions without sargability; prefer indexed columns usable by optimizer.
+- Overusing OFFSET pagination; prefer keyset pagination for large datasets.

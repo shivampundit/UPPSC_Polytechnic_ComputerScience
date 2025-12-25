@@ -1,5 +1,11 @@
 # Formula Sheet: Computer Organization and Architecture
+## 📚 Navigation
 
+<div align="center">
+
+⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Chapter-Wise Numericals ➡️](Chapter_Wise_Numericals.md)
+
+</div>
 ## 1. Memory Organization & Cache Memory
 
 ### Average Memory Access Time (AMAT)
@@ -304,10 +310,4 @@ $\text{Utilization} = 1 - \frac{\text{Interrupt Rate} \times \text{ISR Time}}{\t
 
 ---
 
-## 📚 Navigation
-
-<div align="center">
-
-⬅️ Previous: *None* | [🏠 Table of Contents](../README.md) | [Next: Chapter-Wise Numericals ➡️](Chapter_Wise_Numericals.md)
-
-</div>
+ 

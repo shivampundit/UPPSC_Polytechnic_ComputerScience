@@ -14,7 +14,7 @@ D. Principle of Parallelism
 The **Principle of Locality of Reference** states that programs tend to access a small portion of their address space at any given time.
 *   **Temporal Locality:** Same data reused (loops).
 *   **Spatial Locality:** Nearby data accessed (arrays).
-This allows the small cache to satisfy most requests [web:304][web:307].  
+This allows the small cache to satisfy most requests.  
 **Difficulty Level:** Easy
 
 ---
@@ -28,7 +28,7 @@ D. Indexed Mapping
 
 **Correct Answer:** C  
 **Explanation:**  
-In **Fully Associative Mapping**, there are no restrictions. A block from RAM can occupy any available slot in the cache. This offers the best hit rate but requires expensive parallel search hardware (comparators) [web:298][web:308].  
+In **Fully Associative Mapping**, there are no restrictions. A block from RAM can occupy any available slot in the cache. This offers the best hit rate but requires expensive parallel search hardware (comparators).  
 **Difficulty Level:** Easy
 
 ---
@@ -42,7 +42,7 @@ D. Located on a remote server.
 
 **Correct Answer:** B  
 **Explanation:**  
-**Virtual Memory** creates an illusion of a large memory address space by using the hard disk (swap space) as an extension of RAM. This enables running programs whose size exceeds the actual physical RAM installed [web:299].  
+**Virtual Memory** creates an illusion of a large memory address space by using the hard disk (swap space) as an extension of RAM. This enables running programs whose size exceeds the actual physical RAM installed.  
 **Difficulty Level:** Easy
 
 ---
@@ -58,7 +58,7 @@ D. The corruption of data due to power failure.
 
 **Correct Answer:** B  
 **Explanation:**  
-**Internal Fragmentation** occurs in **Paging** systems where memory is allocated in fixed chunks (Pages). If a process needs 5KB but pages are 4KB, it gets two pages (8KB), wasting 3KB *inside* the allocated block. **Segmentation** avoids this but suffers from External Fragmentation [web:299][web:301].  
+**Internal Fragmentation** occurs in **Paging** systems where memory is allocated in fixed chunks (Pages). If a process needs 5KB but pages are 4KB, it gets two pages (8KB), wasting 3KB *inside* the allocated block. **Segmentation** avoids this but suffers from External Fragmentation.  
 **Difficulty Level:** Medium
 
 ---
@@ -89,7 +89,7 @@ D. It increases the access time significantly.
 
 **Correct Answer:** B  
 **Explanation:**  
-In Direct Mapping, if two active blocks map to the same line, they constantly overwrite each other (Thrashing/Conflict Miss). **Set-Associative** mapping provides a few alternative slots (ways) within a set, significantly reducing these conflicts while being cheaper than Fully Associative [web:294][web:305].  
+In Direct Mapping, if two active blocks map to the same line, they constantly overwrite each other (Thrashing/Conflict Miss). **Set-Associative** mapping provides a few alternative slots (ways) within a set, significantly reducing these conflicts while being cheaper than Fully Associative.  
 **Difficulty Level:** Medium
 
 ---
@@ -107,7 +107,7 @@ D. Statement I is false, but Statement II is true.
 **Correct Answer:** A  
 **Explanation:**  
 *   **Paging** allocates fixed-size blocks; the last block is often partially filled (Internal Fragmentation).
-*   **Segmentation** allocates variable-sized blocks based on logical units (code, stack). As segments are loaded and removed, free holes of odd sizes appear between them that are too small to use (External Fragmentation) [web:299][web:303].  
+*   **Segmentation** allocates variable-sized blocks based on logical units (code, stack). As segments are loaded and removed, free holes of odd sizes appear between them that are too small to use (External Fragmentation).  
 **Difficulty Level:** Hard
 
 ---
@@ -138,7 +138,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Standard paging requires an extra memory access to read the Page Table before accessing the actual data (doubling access time). The **TLB** caches these translations. If the page is in the TLB (Hit), the translation is instant, restoring performance (R explains A) [web:298].  
+Standard paging requires an extra memory access to read the Page Table before accessing the actual data (doubling access time). The **TLB** caches these translations. If the page is in the TLB (Hit), the translation is instant, restoring performance (R explains A).  
 **Difficulty Level:** Hard
 ---
 

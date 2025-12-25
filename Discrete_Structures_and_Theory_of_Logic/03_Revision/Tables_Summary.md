@@ -1,5 +1,14 @@
 # Tables Summary - Discrete Structures & Theory of Logic
 
+### Contents
+- Set Operations
+- Relation Properties
+- Function Types
+- Logical Connectives (Truth Tables)
+- Algebraic Structures Comparison
+- Graph Types
+- Combinatorics Formulas
+
 ## Set Operations
 
 | Operation | Symbol | Definition | Example |
@@ -89,3 +98,9 @@
 ---
 
 [🏠 Back to Main](../README.md)
+
+### Exam Traps
+- Truth tables: implication `p→q` is true when `p` is false; avoid intuition traps.
+- Equivalence of functions: bijection requires both injective and surjective.
+- Relations: antisymmetry vs symmetry confusion; check definitions carefully.
+- Counting: use inclusion–exclusion for overlapping sets; avoid double counting.

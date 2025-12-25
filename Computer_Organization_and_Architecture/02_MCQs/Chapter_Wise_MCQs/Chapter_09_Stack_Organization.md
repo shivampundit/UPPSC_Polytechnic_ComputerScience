@@ -11,7 +11,7 @@ D. Associative Access
 
 **Correct Answer:** B  
 **Explanation:**  
-A stack is a storage structure that operates on the **Last-In-First-Out (LIFO)** principle. The item most recently added (pushed) is the first one to be removed (popped) [web:202][web:235].  
+A stack is a storage structure that operates on the **Last-In-First-Out (LIFO)** principle. The item most recently added (pushed) is the first one to be removed (popped).  
 **Difficulty Level:** Easy
 
 ---
@@ -25,7 +25,7 @@ D. Accumulator (AC)
 
 **Correct Answer:** C  
 **Explanation:**  
-The **Stack Pointer (SP)** is a dedicated register that holds the address of the data item currently at the "top" of the stack. It is automatically incremented or decremented during PUSH/POP operations [web:202][web:226].  
+The **Stack Pointer (SP)** is a dedicated register that holds the address of the data item currently at the "top" of the stack. It is automatically incremented or decremented during PUSH/POP operations.  
 **Difficulty Level:** Easy
 
 ---
@@ -39,7 +39,7 @@ D. Page Fault
 
 **Correct Answer:** B  
 **Explanation:**  
-**Stack Underflow** happens when the stack contains no elements (SP is at the base), and a POP command is executed. Conversely, pushing onto a full stack causes **Stack Overflow** [web:225][web:231].  
+**Stack Underflow** happens when the stack contains no elements (SP is at the base), and a POP command is executed. Conversely, pushing onto a full stack causes **Stack Overflow**.  
 **Difficulty Level:** Easy
 
 ---
@@ -90,7 +90,7 @@ D. Memory stacks do not require a Stack Pointer.
 **Correct Answer:** C  
 **Explanation:**  
 **Register Stack:** Implemented inside the CPU using a limited number of flip-flops. It is very fast but expensive and small.
-**Memory Stack:** Implemented in RAM. It is slower (requires memory cycles) but flexible and large [web:202][web:204].  
+**Memory Stack:** Implemented in RAM. It is slower (requires memory cycles) but flexible and large.  
 **Difficulty Level:** Medium
 
 ---
@@ -139,7 +139,7 @@ D. A is false, but R is true.
 
 **Correct Answer:** A  
 **Explanation:**  
-Standard infix notation `(A + B) * C` requires complex parsing logic to handle precedence and brackets. RPN `A B + C *` represents the execution order linearly. A computer can evaluate it in a single pass using a simple stack, making it highly efficient for compilers (R explains A) [web:224][web:236].  
+Standard infix notation `(A + B) * C` requires complex parsing logic to handle precedence and brackets. RPN `A B + C *` represents the execution order linearly. A computer can evaluate it in a single pass using a simple stack, making it highly efficient for compilers (R explains A).  
 **Difficulty Level:** Hard
 ---
 
