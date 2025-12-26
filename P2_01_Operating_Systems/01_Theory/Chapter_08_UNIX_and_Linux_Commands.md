@@ -82,9 +82,10 @@ UNIX and Linux are powerful, multiuser, multitasking operating systems widely us
 - **User Management:** `useradd`, `passwd`, `usermod`, `groups`.
 
 ---
-**Exam Tips:**
-- Practice basic and advanced commands with options.
-- Understand file permissions, ownership, and special bits.
-- Write and debug simple shell scripts.
-- Know how to monitor and manage processes and resources.
-- Be familiar with package management and system logs.
+## Advanced Topics
+- **Pipelines & Redirection:** Efficient data flow; subshells; process substitution.
+- **Job Control:** `nohup`, `disown`, `screen/tmux` for persistent sessions.
+- **Security:** `sudo` policies, `auditd`, SELinux contexts; log analysis.
+- **Networking Tools:** `tcpdump`, `nmap`, `ss`, `ethtool`, `nc` for diagnostics.
+- **Performance:** `perf`, `pidstat`, `sar`, `iotop`; locating bottlenecks.
+- **Automation:** `make`, `cron`, `systemd` units and timers; service management.

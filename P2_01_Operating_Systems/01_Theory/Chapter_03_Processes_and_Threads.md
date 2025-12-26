@@ -48,8 +48,12 @@ IPC allows processes to communicate and synchronize their actions. Methods inclu
 - **Semaphores:** Synchronization primitives for signaling.
 
 ---
-**Exam Tips:**
-- Draw and explain process state diagrams.
-- Know PCB structure and its importance.
-- Compare user and kernel threads.
-- List and explain IPC mechanisms.
+## Advanced Topics
+- **Affinity & NUMA:** Pin threads to cores/sockets to enhance locality; `sched_setaffinity`, `numactl`.
+- **Futexes:** Fast userspace mutexes minimize kernel transitions; core of glibc pthread primitives.
+- **Lock-Free & Wait-Free:** Atomic operations (CAS), memory ordering, ABA problem; designing non-blocking structures.
+- **Thread Pools:** Work-stealing queues, task scheduling, balancing IO-bound vs CPU-bound workloads.
+- **Process Lifecycle:** cgroups-based resource controls; OOM killer interactions; graceful shutdown vs SIGKILL.
+- **IPC Performance:** Shared memory + ring buffers vs pipes/sockets; cache coherency considerations.
+- **Scheduling:** CFS vruntime, priorities, real-time (SCHED_FIFO/RR) semantics; latency tuning.
+- **Observability:** `strace`, `perf`, `bcc/eBPF` tools for syscall and CPU profiling.

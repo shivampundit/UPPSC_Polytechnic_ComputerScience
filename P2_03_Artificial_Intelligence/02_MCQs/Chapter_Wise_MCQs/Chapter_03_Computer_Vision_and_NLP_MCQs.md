@@ -71,3 +71,111 @@
    
 	**Answer:** a) Variability in lighting and viewpoint
 	**Explanation:** Computer vision systems must handle changes in lighting, viewpoint, occlusion, and background clutter, making accurate interpretation of images challenging.
+
+9. A common feature descriptor in classical vision is:
+	a) MFCC
+	b) SIFT/SURF
+	c) BLEU
+	d) TF-IDF
+   
+	**Answer:** b) SIFT/SURF
+	**Explanation:** SIFT/SURF are local feature descriptors; MFCC for audio, TF-IDF/ BLEU for NLP.
+
+10. CNNs are effective for vision because they:
+	a) Ignore spatial locality
+	b) Exploit local receptive fields and weight sharing
+	c) Use only fully connected layers
+	d) Require no data
+   
+	**Answer:** b) Exploit local receptive fields and weight sharing
+	**Explanation:** Convolutions capture spatial patterns efficiently.
+
+11. In NLP, word embeddings (e.g., Word2Vec) map:
+	a) Words to random numbers
+	b) Words to dense vectors capturing semantic similarity
+	c) Images to labels
+	d) Audio to spectrograms
+   
+	**Answer:** b) Words to dense vectors capturing semantic similarity
+	**Explanation:** Embeddings position semantically similar words nearby in vector space.
+
+12. Transformers use:
+	a) Recurrence for long-range dependencies
+	b) Self-attention to model token relationships
+	c) Only CNNs
+	d) Hand-crafted rules
+   
+	**Answer:** b) Self-attention to model token relationships
+	**Explanation:** Attention mechanisms replace recurrence for sequence modeling.
+
+13. BLEU score evaluates:
+	a) Image classification accuracy
+	b) Machine translation quality
+	c) Object detection IoU
+	d) Speech recognition WER
+   
+	**Answer:** b) Machine translation quality
+	**Explanation:** BLEU compares candidate translations to references using n-gram precision.
+
+14. NER identifies:
+	a) On-screen pixels
+	b) Named entities (people, places, dates) in text
+	c) Audio features
+	d) Segmented regions in images
+   
+	**Answer:** b) Named entities (people, places, dates) in text
+	**Explanation:** NER is an information extraction task.
+
+15. Data augmentation in vision helps by:
+	a) Reducing dataset size only
+	b) Improving generalization via transformations (flip, crop, noise)
+	c) Removing labels
+	d) Eliminating training
+   
+	**Answer:** b) Improving generalization via transformations (flip, crop, noise)
+	**Explanation:** Augmentation increases variability and reduces overfitting.
+
+16. Tokenization challenges include:
+	a) Handling multi-word expressions and languages without clear word boundaries
+	b) Measuring disk usage
+	c) Video frame rates
+	d) GPU memory
+   
+	**Answer:** a) Handling multi-word expressions and languages without clear word boundaries
+	**Explanation:** Chinese/Japanese require segmentation; idioms complicate tokens.
+
+17. IoU (Intersection over Union) measures:
+	a) Overlap between predicted and ground truth boxes in detection
+	b) BLEU quality
+	c) Audio similarity
+	d) Cosine similarity of embeddings
+   
+	**Answer:** a) Overlap between predicted and ground truth boxes in detection
+	**Explanation:** IoU quantifies detection quality; higher IoU means better localization.
+
+18. Attention mechanism benefits include:
+	a) Fixed-length context only
+	b) Dynamic focus on relevant tokens/features
+	c) No interpretability
+	d) Only speed gains
+   
+	**Answer:** b) Dynamic focus on relevant tokens/features
+	**Explanation:** Attention improves sequence modeling and interpretability.
+
+19. Language models are evaluated with:
+	a) Perplexity (lower is better)
+	b) MSE
+	c) IoU
+	d) PSNR
+   
+	**Answer:** a) Perplexity (lower is better)
+	**Explanation:** Perplexity measures how well a model predicts text sequences.
+
+20. OCR pipelines typically include:
+	a) Edge detection, segmentation, character recognition, post-processing
+	b) Audio filtering only
+	c) Face detection
+	d) Speech-to-text
+   
+	**Answer:** a) Edge detection, segmentation, character recognition, post-processing
+	**Explanation:** OCR combines vision steps to convert images of text to machine-encoded text.

@@ -19,7 +19,63 @@ High-Yield Formulas & Rules
 - Tail recursion: Optimizable when final action is the recursive call.
 - LSP: Derived types must preserve base type behavioral contracts.
 
-Exam Tips
-- Draw the compilation pipeline clearly and label each phase.
-- Compare typing systems with precise examples and trade-offs.
-- Use small code snippets to illustrate closures, pattern matching, and dynamic dispatch.
+## Advanced Quick Reference
+
+### Parsing Complexity
+- LL(k): O(n) top-down; no left recursion
+- LR(k)/LALR(1): O(n) bottom-up; yacc/bison standard
+- Earley: O(n³) general CFG; O(n) for LR-like grammars
+- GLR: handles ambiguity; parallel parses
+
+### Type Systems
+- Substructural: Linear (use exactly once), Affine (≤1), Relevant (≥1)
+- Dependent: types depend on values (Agda, Coq)
+- Refinement: predicates constrain values {x: int | x > 0}
+- Effect: track side effects in signatures
+
+### Garbage Collection
+- Mark-Sweep: trace + reclaim; fragmentation
+- Copying: semispace; fast bump allocation; 2× memory
+- Generational: nursery + tenured; write barriers; minor GC frequent
+- Concurrent: tri-color marking; read/write barriers
+
+### Concurrency Patterns
+- Lock-free: CAS loops; some thread progresses
+- Wait-free: all threads progress (rare)
+- ABA problem: version tags or hazard pointers
+- RCU (Read-Copy-Update): readers lockless; writers copy-update
+- Work-stealing: idle threads steal from busy queues
+
+### Lambda Calculus
+- Beta-reduction: (λx. e) v → e[v/x]
+- Y combinator: Y f = f (Y f); enables recursion
+- Church encodings: booleans, numbers as functions
+
+### Monad Laws
+- Left identity: return a >>= f ≡ f a
+- Right identity: m >>= return ≡ m
+- Associativity: (m >>= f) >>= g ≡ m >>= (\x -> f x >>= g)
+
+### Ownership (Rust)
+- One owner; automatic drop
+- Shared (&T) xor mutable (&mut T) borrows
+- Borrow checker prevents aliasing + mutation
+
+### Prolog Techniques
+- Difference lists: O(1) append
+- Cut (!): green (optimization) vs red (semantic)
+- Tabling: memoize goals; XSB/SWI
+- CLP(FD): constraint propagation + labeling
+
+## Common Pitfalls
+
+1. **Left recursion in LL parsers**: Must eliminate or use LR
+2. **Occurs check omission**: Can create infinite types in unification
+3. **Unchecked downcasts**: Violate type safety; prefer pattern matching
+4. **Space leaks in lazy evaluation**: Force strictness with seq/bang patterns
+5. **Deadlock via lock ordering**: Impose global resource order
+6. **Red cuts in Prolog**: Change semantics; prefer green cuts or if-then-else
+7. **Exceptions for control flow**: Anti-pattern; use Result/Either types
+8. **Forgetting write barriers in GC**: Old→young pointers must be tracked
+9. **ABA in lock-free structures**: Use version counters or hazard pointers
+10. **Non-tail recursion in strict languages**: Stack overflow; convert to tail or iteration

@@ -120,9 +120,11 @@ Given processes with burst times: P1=10, P2=5, P3=8 (FCFS order: P1, P2, P3)
   - **Non-Preemptive:** Once a process starts, it runs to completion or blocks.
 
 ---
-**Exam Tips:**
-- Draw Gantt charts for different algorithms and calculate waiting/turnaround times.
-- Compare and contrast algorithms with examples and calculations.
-- Understand the impact of time quantum in Round Robin.
-- Be able to explain real-time scheduling, processor affinity, and load balancing.
-- Practice solving scheduling problems with sample data.
+## Advanced Topics
+- **CFS Details:** RB-tree keyed by vruntime; fairness via proportional CPU shares.
+- **Affinity & NUMA:** Scheduler considers CPU affinity, locality; load balancing across cores/sockets.
+- **RT Scheduling:** RM vs EDF, priority inversion handling, latency tuning for SCHED_FIFO/RR.
+- **Multi-Level Feedback Queues:** Adaptive quanta, demotion/promotion based on behavior.
+- **Work-Conserving vs Non-Conserving:** Throughput vs latency trade-offs.
+- **Latency-Sensitive Workloads:** Isolation via cgroups, priority boosting, CPU shielding.
+- **Energy-Aware Scheduling:** Frequency scaling, idle states impacting scheduling decisions.

@@ -69,3 +69,83 @@
 - C. Hidden from teams
 - D. Only vanity metrics
 - Answer: B — Use actionable, balanced indicators.
+
+**Q11.** ISO 9001 emphasizes:
+- A. No documentation
+- B. Quality management system with PDCA (Plan-Do-Check-Act) cycle
+- C. Only testing
+- D. No customer focus
+- **Correct Answer:** B  
+- **Explanation:** ISO 9001 provides framework for continual improvement and customer satisfaction.
+
+**Q12.** CMMI maturity levels are:
+- A. 1-3 only
+- B. 1 (Initial), 2 (Managed), 3 (Defined), 4 (Quantitatively Managed), 5 (Optimizing)
+- C. Only level 5
+- D. No levels
+- **Correct Answer:** B  
+- **Explanation:** Capability Maturity Model Integration assesses process maturity.
+
+**Q13.** Six Sigma aims for:
+- A. High defect rates
+- B. < 3.4 defects per million opportunities (DPMO)
+- C. No metrics
+- D. Only cost reduction
+- **Correct Answer:** B  
+- **Explanation:** Six Sigma targets near-zero defects through DMAIC methodology.
+
+**Q14.** Halstead metrics measure:
+- A. Only LOC
+- B. Operators and operands in code; complexity and volume
+- C. Only test cases
+- D. Only defects
+- **Correct Answer:** B  
+- **Explanation:** Software science metrics based on operators/operands count.
+
+**Q15.** Mutation testing:
+- A. Tests only performance
+- B. Introduces code mutations (faults) to assess test suite effectiveness
+- C. Only stress testing
+- D. No testing
+- **Correct Answer:** B  
+- **Explanation:** Validates whether tests detect injected defects; measures test quality.
+
+**Q16.** Technical debt refers to:
+- A. Financial loans
+- B. Shortcuts/poor design choices requiring future rework
+- C. Only documentation gaps
+- D. Hardware costs
+- **Correct Answer:** B  
+- **Explanation:** Metaphor for accumulated quality compromises; interest = maintenance cost.
+
+**Q17.** TDD (Test-Driven Development) workflow is:
+- A. Code first, test later
+- B. Write failing test → write code to pass → refactor
+- C. No tests
+- D. Only manual testing
+- **Correct Answer:** B  
+- **Explanation:** Red-Green-Refactor cycle ensures testability and coverage.
+
+**Q18.** Definition of Done (DoD) ensures:
+- A. Work is complete per agreed criteria (coded, tested, reviewed, docs updated)
+- B. Only coding done
+- C. No testing needed
+- D. Only deployment
+- **Correct Answer:** A  
+- **Explanation:** Shared checklist for user story/task completion.
+
+**Q19.** SonarQube provides:
+- A. Only version control
+- B. Static code analysis for bugs, vulnerabilities, code smells, coverage
+- C. Only manual reviews
+- D. No quality metrics
+- **Correct Answer:** B  
+- **Explanation:** Continuous inspection platform for code quality and security.
+
+**Q20.** Quality gate in CI/CD pipeline:
+- A. No criteria
+- B. Automated checks (coverage %, critical bugs, security scan) before promotion
+- C. Only manual approval
+- D. Eliminates testing
+- **Correct Answer:** B  
+- **Explanation:** Enforces quality standards; fails build if criteria not met.

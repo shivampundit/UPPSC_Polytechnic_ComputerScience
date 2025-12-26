@@ -32,14 +32,47 @@
 - Dynamic dispatch enables runtime method selection
 - Interfaces define contracts; abstract classes share base logic
 
-## Exam Tips
-- Provide UML class diagrams for design questions
-- Explain LSP violations with examples
-- Contrast multiple inheritance vs interfaces
+## Advanced Topics
 
-## Practice Questions
-1. Show composition vs inheritance with a design example.
-2. Explain dynamic dispatch and method overriding.
-3. Discuss SOLID principles applied to a small system.
-4. Compare abstract classes and interfaces.
-5. Describe mixins/traits and their benefits/constraints.
+### Dynamic Dispatch Mechanisms
+- **Virtual table (vtable)**: array of function pointers; index by method slot
+- **Interface table (itable)**: map interface methods to implementation
+- **Inline caching**: speculative optimization; check type, call direct if match
+- **Devirtualization**: static analysis or PGO determine exact type, inline call
+
+### SOLID Principles Deep Dive
+- **Single Responsibility Principle (SRP)**: class has one reason to change
+- **Open/Closed Principle (OCP)**: open for extension, closed for modification (via inheritance/composition)
+- **Liskov Substitution Principle (LSP)**: subtypes must honor base contracts; contravariant inputs, covariant outputs
+- **Interface Segregation Principle (ISP)**: many specific interfaces > one general
+- **Dependency Inversion Principle (DIP)**: depend on abstractions, not concretions
+
+### Multiple Inheritance & Diamond Problem
+- **Diamond problem**: ambiguity when same base inherited via two paths
+- **Solutions**: virtual inheritance (C++), interfaces (Java/C#), linearization (C3 MRO in Python), traits (Scala/Rust)
+- **Traits**: composable units of behavior; no state (or minimal); resolved at compile time
+
+### Generics & Variance
+- **Invariance**: `List<Dog>` ≠ `List<Animal>`
+- **Covariance**: if Dog <: Animal, then `Producer<Dog>` <: `Producer<Animal>`; safe for read-only (out in C#)
+- **Contravariance**: `Consumer<Animal>` <: `Consumer<Dog>`; safe for write-only (in in C#)
+- **Wildcards (Java)**: `? extends T` (covariant), `? super T` (contravariant)
+
+### Reflection & Metaprogramming
+- **Reflection**: inspect types/members at runtime; invoke methods dynamically
+- **Use cases**: serialization, ORMs, dependency injection, plugin systems
+- **Trade-offs**: flexibility vs performance, type safety, security
+- **Annotations/Attributes**: metadata for declarative configuration
+
+### Design Patterns (Selected)
+- **Creational**: Singleton, Factory, Builder, Prototype
+- **Structural**: Adapter, Decorator, Proxy, Composite, Facade
+- **Behavioral**: Strategy, Observer, Command, Iterator, Visitor, Template Method
+- **Concurrency**: Active Object, Monitor, Reactor
+
+### Aspect-Oriented Programming (AOP)
+- **Cross-cutting concerns**: logging, security, transactions
+- **Join points**: points in execution (method call, field access)
+- **Pointcuts**: select join points
+- **Advice**: code to run (before, after, around)
+- **Weaving**: compile-time, load-time, or runtime

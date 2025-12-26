@@ -9,8 +9,25 @@
 - Security: TLS/SSL, IPSec, firewalls, VPN, hashing (SHA), symmetric vs asymmetric crypto.
 - Performance: Throughput, latency, jitter, packet loss; effective rate with protocol overhead; efficiency in ARQ.
 
-Exam Tips:
-- Be able to compute subnet masks, usable hosts, and CIDR blocks quickly.
-- Practice propagation/transmission delay and BDP/window size numericals.
-- Recall differences: CSMA/CD vs CSMA/CA; TCP vs UDP; RIP vs OSPF vs BGP.
-- Map OSI ↔ TCP/IP layers and typical protocols per layer.
+## Advanced Quick Reference
+- BDP: $\text{BDP} = R \times \text{RTT}$; set window $\ge$ BDP for full utilization.
+- Stop-and-Wait utilization: $U = \dfrac{t_{tx}}{t_{tx} + 2\,\text{RTT}}$; pipeline to improve.
+- TCP timers: $\text{RTO} \approx \text{SRTT} + \max(4\,\text{RTTVAR}, G)$; backoff on loss.
+- ECN/AQM: Mark before drop to control queues; CoDel/PIE target standing queue.
+- PMTUD: Avoid fragmentation; typical Internet path MTU 1500 B; IPv6 doesn’t fragment in-network.
+- Goodput vs throughput: Remove headers, retransmissions, TLS/TCP handshakes from rate.
+- Wi‑Fi efficiency: Use aggregate frames (A-MPDU/A-MSDU), OFDMA/MU‑MIMO, minimize airtime.
+
+## Troubleshooting Cheatsheet
+- L1: No link light, high FEC errors → check cable, optics, power.
+- L2: FCS errors, MAC flaps → duplex mismatch, bad cables, loops (check STP).
+- L3: TTL exceeded/ICMP unreachable → routing loop, missing route/ACL.
+- L4: DupACK bursts, RTO spikes → congestion/loss, bufferbloat (check ECN/AQM).
+- L7: High TTFB, many 301/302 → backend latency, chatty protocols, DNS.
+
+## Common Pitfalls
+- Ignoring propagation delay on long-haul links (underestimating window size).
+- Small MSS causing header-dominated traffic; excessive tiny objects.
+- MTU mismatches → blackholing due to ICMP blocked (PLPMTUD helps).
+- Overtrusting lower-layer checksums; add end-to-end validation.
+

@@ -69,3 +69,83 @@
 - C. Fixing estimates early
 - D. Avoiding stakeholder input
 - Answer: B — Triangulate and evolve estimates.
+
+**Q11.** Function Point transaction types include:
+- A. EI (External Input), EO (External Output), EQ (External inQuiry)
+- B. PV, EV, AC
+- C. FS, SS, FF, SF
+- D. WBS, OBS, RBS
+- **Correct Answer:** A  
+- **Explanation:** FP counts transactions crossing system boundary; EI updates data, EO/EQ retrieve data (EO with calculations, EQ without).
+
+**Q12.** COCOMO II has __ cost drivers (effort multipliers):
+- A. 5
+- B. 17
+- C. 2
+- D. 100
+- **Correct Answer:** B  
+- **Explanation:** Post-Architecture model uses 17 EMs (Product, Platform, Personnel, Project).
+
+**Q13.** COCOMO reuse model adjusts effort for:
+- A. New code only
+- B. Design modification (DM%), Code modification (CM%), Integration (IM%)
+- C. Testing only
+- D. Documentation only
+- **Correct Answer:** B  
+- **Explanation:** Reuse model accounts for effort to modify and integrate reused components.
+
+**Q14.** Cone of uncertainty means:
+- A. Estimates are certain from day one
+- B. Estimate range narrows as project progresses (±4x → ±1.25x)
+- C. Estimates never change
+- D. No planning needed
+- **Correct Answer:** B  
+- **Explanation:** Early estimates have wide variance; accuracy improves with more information.
+
+**Q15.** Three-point estimation (PERT) formula:
+- A. (Optimistic + Pessimistic) / 2
+- B. (O + 4M + P) / 6
+- C. (O + P) / 3
+- D. Most Likely only
+- **Correct Answer:** B  
+- **Explanation:** Weighted average emphasizing Most Likely estimate 4x.
+
+**Q16.** Monte Carlo simulation for estimation involves:
+- A. Single deterministic run
+- B. Thousands of simulations with random sampling from distributions
+- C. No probability
+- D. Only worst-case analysis
+- **Correct Answer:** B  
+- **Explanation:** Monte Carlo models uncertainty via probabilistic inputs, generates cumulative probability curves.
+
+**Q17.** Story points are:
+- A. Absolute time estimates in hours
+- B. Relative complexity/effort measure (often Fibonacci: 1,2,3,5,8,13…)
+- C. Dollar amounts
+- D. Lines of code
+- **Correct Answer:** B  
+- **Explanation:** Agile teams estimate relative size; velocity converts story points to time capacity.
+
+**Q18.** Velocity in Agile is:
+- A. Constant regardless of sprint
+- B. Average story points completed per sprint; used for release planning
+- C. Code execution speed
+- D. Team size
+- **Correct Answer:** B  
+- **Explanation:** Velocity stabilizes over sprints; projects capacity for upcoming iterations.
+
+**Q19.** Checkpoint (by SPR) is:
+- A. Only a risk tool
+- B. Estimation and benchmarking tool using industry data
+- C. Only a defect tracker
+- D. Hardware tool
+- **Correct Answer:** B  
+- **Explanation:** Checkpoint uses historical benchmarks for software project estimation and risk analysis.
+
+**Q20.** Parametric estimation uses:
+- A. Random guesses
+- B. Statistical relationships between historical data and variables (e.g., Effort = f(Size, Complexity))
+- C. No data
+- D. Only expert judgment
+- **Correct Answer:** B  
+- **Explanation:** Parametric models (COCOMO, Putnam) use mathematical formulas with calibrated parameters.

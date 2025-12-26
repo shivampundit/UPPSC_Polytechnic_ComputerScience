@@ -28,10 +28,26 @@
 - Use coordination services for locks/election.
 - Prefer data‑local scheduling for throughput.
 
-## Exam Tips
-- Sketch a load balancer strategy for heterogeneous nodes.
-- Map resource allocation to objectives (latency vs throughput).
+## Advanced Topics
 
-## Practice Questions
-1. Design a naming scheme with replication and caching for a large cluster.
-2. Propose a dynamic load balancing algorithm and analyze its stability qualitatively.
+### Distributed Scheduling
+- **Task Scheduling:** YARN, Kubernetes scheduler; resource requests/limits, affinity/anti-affinity, taints/tolerations.
+- **Data-Aware Scheduling:** Move computation to data (Hadoop); reduce network I/O; locality optimization.
+- **Gang Scheduling:** Schedule related tasks together (MPI, deep learning); all-or-nothing allocation.
+- **Fair Scheduling:** Dominant Resource Fairness (DRF); weighted fair queueing; prevent starvation.
+
+### Load Balancing Strategies
+- **Client-Side:** Client picks server (consistent hashing, random, least connections).
+- **Server-Side:** Layer 4 (TCP/UDP, HAProxy, NGINX), Layer 7 (HTTP, application-aware).
+- **Consistent Hashing:** Minimize remapping on node add/remove; virtual nodes for balance.
+- **Dynamic Load Balancing:** Monitor server load; adaptive algorithms; feedback-based decisions.
+
+### Resource Allocation Algorithms
+- **Best-Fit, First-Fit, Worst-Fit:** Bin packing heuristics for resource allocation.
+- **Auction-Based:** Economic models; bid for resources; incentive-compatible mechanisms.
+- **Machine Learning-Based:** Predict resource needs; autoscaling; workload classification.
+
+### Naming and Directory Services
+- **DNS (Domain Name System):** Hierarchical naming; caching, TTL, anycast for geo-distribution.
+- **Service Discovery:** Consul, etcd, ZooKeeper; dynamic registration, health checks, DNS/HTTP APIs.
+- **Content-Addressable Storage:** IPFS, Git; name by content hash; deduplication, versioning.

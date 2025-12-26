@@ -99,15 +99,14 @@ Explain the OSI reference model, roles of each layer, how services and protocols
 - Encapsulation path and a typical HTTP/TCP/IP/Ethernet flow.
 - Differences between OSI and TCP/IP stacks.
 
-## 15. Exam Tips
-- Draw and label OSI with examples per layer.
-- Define service vs protocol with a concrete primitive sequence.
-- Explain encapsulation/decapsulation with PDU names at each step.
-- Map real protocols (HTTP, TLS, TCP, IP, Ethernet) to layers.
+## 15. Advanced Notes: Service/Protocol Semantics
+- Service (what) vs protocol (how) distinction helps isolate bugs. E.g., an L4 service may promise ordered delivery even if the network is reordering; protocol achieves it via sequencing and retransmission.
+- PDU growth across layers: payload fraction declines; MTU constraints drive MSS selection and encourage header compression or multiplexing where appropriate.
 
-## 16. Practice Questions
-1. Distinguish service, protocol, and interface using OSI examples.
-2. Describe the encapsulation of an HTTPS request over Wi‑Fi including all headers.
-3. Compare OSI and TCP/IP stacks; when is OSI still useful?
-4. What are service primitives? Illustrate with a connection establishment example.
-5. Name PDUs at each OSI layer and explain how MTU affects fragmentation.
+### 15.1 SAP/SDU/PDU Walkthrough (Concrete)
+- App SDU (HTTP payload) → L4 PDU (TCP segment with seq/ack/window) → L3 PDU (IP packet with src/dst, TTL, DF/ECN) → L2 PDU (Ethernet frame with MACs, EtherType, FCS).
+- Failure mapping: FCS errors (L2), TTL expiry (L3), RTO/dupACK storms (L4), 5xx/timeout (L7).
+
+### 15.2 Encapsulation Costing
+- Example: 1200‑byte HTTP body over TLS/TCP/IP/Ethernet (typical headers ~ 20+20+18 bytes; TLS record overhead varies). Payload fraction ≈ 1200/(1200+~58) ≈ 95% (before TLS overhead). Multiple small objects degrade payload fraction—prefer coalescing.
+

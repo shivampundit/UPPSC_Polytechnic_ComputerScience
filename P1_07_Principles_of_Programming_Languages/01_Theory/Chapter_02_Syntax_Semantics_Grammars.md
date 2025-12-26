@@ -38,14 +38,33 @@
 - Ambiguity → multiple parse trees; fix via grammar refactoring
 - Hoare logic proves partial/total correctness using pre/postconditions
 
-## Exam Tips
-- Write small BNF snippets for expressions and statements
-- Explain LL vs LR with pros/cons and typical use cases
-- Show a Hoare triple proof for a simple assignment or loop
+## Advanced Topics
 
-## Practice Questions
-1. Define a CFG for arithmetic expressions with +, -, *, / and parentheses.
-2. Explain how precedence and associativity are enforced in parsing.
-3. Describe differences between LL and LR parsing with examples.
-4. Provide operational semantics for evaluating a conditional expression.
-5. Use Hoare logic to show correctness of a swap routine.
+### Parsing Algorithms Deep Dive
+- **LL(k)**: Top-down, left-to-right, k lookahead; recursive descent friendly; cannot handle left recursion
+- **LR(k)**: Bottom-up, shift-reduce; handles left recursion; larger class of grammars
+- **LALR(1)**: Lookahead LR; common in yacc/bison
+- **Earley Parser**: handles any CFG; O(n³) worst, O(n²) unambiguous, O(n) for LR grammars
+- **GLR (Generalized LR)**: handles ambiguity by pursuing multiple parses in parallel
+- **PEG (Parsing Expression Grammars)**: ordered choice; no ambiguity but can be less expressive
+
+### Error Recovery in Parsing
+- Panic mode: skip tokens until synchronization point
+- Phrase-level recovery: insert/delete/replace single token
+- Error productions: grammar explicitly models common mistakes
+
+### Semantic Actions & Attribute Grammars
+- **Synthesized attributes**: computed bottom-up (e.g., expression value)
+- **Inherited attributes**: passed top-down (e.g., symbol table)
+- **S-attributed**: synthesized only; L-attributed: subset allowing one-pass translation
+
+### Formal Semantics Deep Dive
+- **Structural Operational Semantics (SOS)**: big-step vs small-step reduction rules
+- **Denotational Semantics**: map syntax to mathematical domains (Scott domains, cpos)
+- **Axiomatic Semantics**: Hoare logic, weakest preconditions, loop invariants, total correctness (termination)
+- **Action Semantics**: hybrid approach with actions/facets
+
+### Advanced Grammar Transformations
+- Left-factoring: eliminate common prefixes for LL parsing
+- Left-recursion elimination: convert to right recursion or iteration
+- Ambiguity resolution: precedence declarations, grammar rewriting

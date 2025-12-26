@@ -61,3 +61,10 @@ In healthcare, AI-powered diagnostic tools analyze medical images (like X-rays a
 ---
 
 AI continues to evolve rapidly, impacting every sector and raising important questions about how society should harness its power responsibly and ethically.
+
+## Advanced Topics
+- **Data-Centric AI:** Emphasize data quality, labeling, augmentation; model improvements hinge on better datasets.
+- **MLOps:** Lifecycle management—versioning, CI/CD, model monitoring, drift detection, reproducibility.
+- **Responsible AI:** Fairness metrics (equalized odds), explainability (SHAP/LIME), privacy (differential privacy, federated learning).
+- **Foundation Models:** Large-scale pretraining (vision, language) with transfer to downstream tasks.
+- **Robustness:** Adversarial examples, distribution shifts; defenses via adversarial training and calibration.

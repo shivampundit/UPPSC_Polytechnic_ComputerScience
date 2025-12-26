@@ -105,3 +105,38 @@ B) Unrolling loops for speed
 C) Removing loops  
 D) Allocating registers for loop variables  
 **Answer:** A) Moving code outside the loop if it does not change within the loop
+
+### 16. Constant propagation is an optimization that:
+A) Removes constants  
+B) Replaces variables with known constant values  
+C) Generates new variables  
+D) Handles errors  
+**Answer:** B) Replaces variables with known constant values
+
+### 17. Copy propagation involves:
+A) Copying files  
+B) Replacing copied variables with their source  
+C) Duplicating code  
+D) Creating backups  
+**Answer:** B) Replacing copied variables with their source
+
+### 18. Common Subexpression Elimination (CSE) aims to:
+A) Remove all expressions  
+B) Reuse computed values instead of recomputing  
+C) Add more computations  
+D) Simplify syntax  
+**Answer:** B) Reuse computed values instead of recomputing
+
+### 19. Profile-Guided Optimization (PGO) uses:
+A) Static analysis only  
+B) Runtime profiling data to guide optimization decisions  
+C) No data  
+D) Random decisions  
+**Answer:** B) Runtime profiling data to guide optimization decisions
+
+### 20. Link-Time Optimization (LTO) performs optimizations:
+A) During lexical analysis  
+B) At link time across compilation units  
+C) Only within single functions  
+D) During parsing  
+**Answer:** B) At link time across compilation units

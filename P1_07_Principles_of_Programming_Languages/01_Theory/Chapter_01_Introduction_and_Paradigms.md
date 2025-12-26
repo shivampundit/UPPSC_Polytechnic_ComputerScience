@@ -45,14 +45,32 @@
 - Static typing catches errors early; dynamic typing favors flexibility
 - GC eases memory; manual control can be faster but riskier
 
-## Exam Tips
-- Contrast paradigms with examples and trade-offs
-- Explain static vs dynamic vs strong vs weak typing clearly
-- Draw the compilation pipeline and name each phase
+## Advanced Topics
 
-## Practice Questions
-1. Compare imperative, functional, and logic paradigms with language examples.
-2. Distinguish static vs dynamic typing and strong vs weak typing.
-3. Outline compilation stages from source to machine code.
-4. Explain operational vs denotational semantics with a simple expression.
-5. Discuss pros/cons of garbage collection versus manual memory management.
+### Gradual Typing
+- Combines static and dynamic with optional annotations; TypeScript, Typed Racket
+- Casts at boundaries; soundness vs completeness trade-offs
+
+### Multi-Paradigm Language Design
+- C++, Scala, Swift blend OOP + FP + imperative
+- Interoperability: FFI (Foreign Function Interface), JNI, P/Invoke
+
+### Intermediate Representations
+- SSA (Static Single Assignment): every variable assigned once; phi nodes at joins
+- CPS (Continuation-Passing Style): explicit control flow via continuations
+- ANF (A-Normal Form): named intermediate results for simpler analysis
+
+### JIT Compilation
+- Tiered compilation: interpreter → baseline JIT → optimizing JIT
+- Profiling-guided optimization (PGO): hot paths, inlining, devirtualization
+- Deoptimization: speculative assumptions invalidated, fall back to interpreter
+
+### Language Safety & Security
+- Memory safety: bounds checking, no dangling pointers
+- Type safety: well-typed programs don't get stuck (progress + preservation)
+- Information flow: track taint, prevent leaks
+
+### Domain-Specific Languages (DSLs)
+- Internal (embedded): leverage host language syntax/types
+- External: custom parser; full control but more infrastructure
+- Examples: SQL, regex, Verilog, VHDL; modern: Halide, TensorFlow graph IR

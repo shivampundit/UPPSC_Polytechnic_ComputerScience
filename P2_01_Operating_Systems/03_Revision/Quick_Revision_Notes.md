@@ -16,3 +16,17 @@ Exam Tips:
 - Distinguish paging vs segmentation clearly; recall TLB role.
 - Understand differences between monolithic and microkernel architectures with pros/cons.
 - Practice UNIX commands with flags (e.g., ps -ef, ls -l, grep -r).
+
+Advanced Quick Notes:
+- Kernel Designs: Monolithic (fast, less isolation) vs Microkernel (small kernel, user-space services) vs Hybrid (Windows/macOS). Modular kernels use loadable modules.
+- Virtualization: Type-1 (bare-metal) vs Type-2 (hosted). Containers use namespaces + cgroups (process, mount, net, pid). Hypervisor assist: VT-x/AMD-V.
+- NUMA & Affinity: Place threads near their memory; use `taskset`/`sched_setaffinity`. First-touch memory allocation impacts locality.
+- Syscalls: Overhead from mode switch; VDSO accelerates some time syscalls. Seccomp-BPF filters dangerous syscalls for sandboxing.
+- Capabilities: Fine-grained privileges (`CAP_NET_ADMIN`, `CAP_SYS_ADMIN`) instead of full root.
+- IPC Performance: Shared memory + ring buffers outperform pipes/sockets for throughput; watch cache coherency.
+- Synchronization: Use mutex/RW locks; avoid busy waits except short critical sections (spinlocks). Priority inversion → apply inheritance.
+- Scheduling: CFS with vruntime; RT (SCHED_FIFO/RR) for bounded latency; EDF/RM for real-time tasks; aging prevents starvation.
+- Memory: Multi-level page tables; TLB shootdowns are costly on SMP; huge pages reduce misses; OOM killer heuristics; page cache buffering.
+- Filesystems: Journaling (ordered/writeback), snapshots (Btrfs/ZFS), checksums for integrity; inodes store metadata.
+- I/O: DMA and zero-copy (`sendfile`, `splice`) reduce CPU overhead; pick schedulers per device (deadline/BFQ for HDD, noop for SSD).
+- Linux Ops: `systemd` units/timers; observability via `perf`, `strace`, eBPF; security via SELinux/AppArmor and `auditd`.

@@ -74,3 +74,10 @@ The environment in which an agent operates can be described along several dimens
 - **Bounded Rationality:** Real-world agents have limited computational resources and must make satisfactory, not always optimal, decisions.
 
 Understanding the structure, types, and environments of intelligent agents is fundamental to designing robust, adaptive, and effective AI systems for real-world applications.
+
+## Advanced Topics
+- **BDI Architecture:** Belief–Desire–Intention agents for deliberative reasoning.
+- **Planning & RL:** Integrate model-based planning with reinforcement learning (model predictive control).
+- **POMDPs:** Belief state updates via Bayes filtering; policies over distributions.
+- **Multi-Agent RL:** Cooperation/competition, centralized training with decentralized execution.
+- **Safety & Ethics:** Reward hacking, safe exploration, human-in-the-loop oversight.

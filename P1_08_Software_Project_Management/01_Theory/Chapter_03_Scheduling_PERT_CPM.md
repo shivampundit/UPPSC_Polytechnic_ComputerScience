@@ -37,14 +37,34 @@
 - Critical path drives project duration; zero slack
 - Leveling addresses resource over-allocation
 
-## Exam Tips
-- Draw a small network and compute TE/variance
-- Find critical path via forward/backward pass
-- Show leveling on a resource histogram
+## Advanced Topics
 
-## Practice Questions
-1. Build a WBS for a sample software project.
-2. Compute TE and variance for activities using PERT.
-3. Determine critical path and slack for a given network.
-4. Explain crashing and when it’s cost-effective.
-5. Demonstrate resource leveling strategies.
+### Schedule Network Analysis
+- **PDM (Precedence Diagramming Method)**: AON with FS/SS/FF/SF dependencies; leads (+) and lags (−)
+- **ADM (Arrow Diagramming Method)**: AOA; dummy activities for logic
+- **Schedule compression**: Fast-tracking (parallel critical tasks; adds risk) vs Crashing (add resources at cost)
+
+### PERT Probability & Confidence Intervals
+- **Standard deviation of path**: σ_path = √(Σσ²_i) for activities on path
+- **Z-score**: Z = (T_target − T_expected) / σ_path
+- **Confidence**: P(completion ≤ target) using normal distribution table
+
+### Critical Chain Method (CCM)
+- **Buffer management**: Project buffer at end; feeding buffers where non-critical merges into critical
+- **Resource contention**: schedule resources first, then add buffers
+- **Buffer consumption**: monitor burn rate; triggers corrective action
+
+### Simulation & Monte Carlo
+- **Activity duration distributions**: triangular, beta, uniform
+- **Simulate thousands of project outcomes**: histogram of completion dates; P90, P50 estimates
+- **Identify risks**: activities with high variance impact schedule confidence
+
+### Resource Optimization Techniques
+- **Resource leveling**: adjust activity start dates within float to smooth resource usage; may extend duration
+- **Resource smoothing**: within fixed duration; adjust resources without changing end date
+- **Heuristics**: latest finish time (LFT), minimum slack first, most resources required
+
+### Agile Release & Sprint Planning
+- **Velocity-based planning**: historical velocity × #sprints = scope capacity
+- **Release burn-down/burn-up**: track remaining story points / completed features over sprints
+- **Iteration zero**: infrastructure setup before feature sprints begin

@@ -40,14 +40,40 @@
 - Generics enable parametric polymorphism; interfaces/classes enable subtyping
 - Hindley–Milner is common in functional languages for inference
 
-## Exam Tips
-- Illustrate scope with nested blocks and shadowing examples
-- Distinguish polymorphism kinds with precise examples
-- Define soundness (progress & preservation) succinctly
+## Advanced Topics
 
-## Practice Questions
-1. Differentiate scope vs lifetime with examples.
-2. Explain strong vs weak typing with counter-examples.
-3. Show parametric polymorphism using a generic function signature.
-4. Describe Hindley–Milner inference on a simple function.
-5. State and explain the Liskov substitution principle.
+### Binding Time Spectrum
+- Language design: operator precedence, reserved words
+- Implementation: layout of stack frames, instruction set
+- Compile: static type checking, constant folding
+- Link: combining object files, resolving external symbols
+- Load: virtual addresses, DLL loading
+- Runtime: dynamic dispatch, late binding, reflection
+
+### Advanced Type Systems
+- **Substructural types**: Linear (exactly once), Affine (at most once), Relevant (at least once)
+- **Dependent types**: types depend on values; proofs as programs (Agda, Coq, Idris)
+- **Refinement types**: predicates constrain values (e.g., {x: int | x > 0})
+- **Effect types**: track side effects (IO, state, exceptions) in signatures
+- **Row polymorphism**: extensible records (OCaml variants, PureScript)
+
+### Type Inference
+- **Hindley–Milner (Algorithm W)**: let-polymorphism, principal types; decidable
+- **Bidirectional type checking**: combines inference and checking modes
+- **Local type inference**: require annotations at key points (Java generics, C# var)
+- **Unification**: most general unifier (MGU), occurs check to prevent infinite types
+
+### Gradual Typing
+- Mix static/dynamic; unknown type (? or dynamic) at boundaries
+- Casts inserted; blame tracking for debugging
+- Compromises soundness for flexibility
+
+### Ownership & Borrowing (Rust)
+- Ownership: one owner, automatic drop
+- Borrowing: shared (&T) or mutable (&mut T); lifetime annotations
+- Borrow checker enforces aliasing XOR mutation
+
+### Null Safety
+- Option/Maybe types encode absence; no implicit null
+- Non-nullable by default (Kotlin, Swift); opt-in nullability
+- Null-object pattern or sentinel values as alternatives

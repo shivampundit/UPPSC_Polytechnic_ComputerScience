@@ -28,10 +28,27 @@
 - Testing finds defects; audits ensure process and compliance.
 - Audits produce findings and corrective action plans.
 
-## Exam Tips
-- Provide a simple audit plan with scope, criteria, and evidence sources.
-- Contrast product vs process audits with examples.
+## Advanced Topics
 
-## Practice Questions
-1. Draft an audit checklist for a release candidate and explain evidence collection.
-2. Map audit findings to corrective actions and process improvements.
+### Software Auditing Practices
+- **Types of Audits:** Process audits (CMMI, ISO compliance), product audits (code quality, security), compliance audits (regulatory).
+- **Audit Phases:** Planning (scope, criteria), execution (evidence collection, interviews), reporting (findings, recommendations), follow-up (corrective actions).
+- **Audit Evidence:** Documents, test results, code reviews, logs, interviews; must be verifiable and traceable.
+- **Audit Standards:** ISO 19011 (auditing guidelines), IEEE 1028 (software reviews and audits).
+
+### Security Testing and Auditing
+- **SAST (Static):** Analyze source code for vulnerabilities; tools like SonarQube, Checkmarx.
+- **DAST (Dynamic):** Test running applications; tools like OWASP ZAP, Burp Suite.
+- **Penetration Testing:** Simulate attacks; identify exploitable vulnerabilities.
+- **Security Audits:** Verify compliance with security policies, standards (PCI DSS, HIPAA, GDPR).
+
+### Compliance and Governance
+- **Regulatory Compliance:** Industry-specific regulations (healthcare HIPAA, finance SOX, data GDPR).
+- **Software Licensing:** Open-source compliance (GPL, MIT, Apache); license scanning tools.
+- **Data Privacy:** Anonymization, pseudonymization, consent management, right to be forgotten.
+- **Audit Trails:** Immutable logs for accountability; who, what, when, where.
+
+### Continuous Compliance
+- **Compliance as Code:** Automate compliance checks in CI/CD; policy as code (OPA, Sentinel).
+- **DevSecOps Audits:** Security integrated in pipeline; automated vulnerability scanning, dependency checks.
+- **Governance Frameworks:** COBIT, ITIL for IT governance; align IT with business objectives.

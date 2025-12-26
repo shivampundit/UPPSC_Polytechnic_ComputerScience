@@ -34,14 +34,46 @@
 - Use visual management for transparency and alignment
 - Choose conflict resolution approach contextually
 
-## Exam Tips
-- Draft a stakeholder communication matrix
-- Explain motivation theories with project examples
-- Discuss remote team best practices
+## Advanced Topics
 
-## Practice Questions
-1. Build a communication plan for a distributed project.
-2. Compare leadership styles and when to apply them.
-3. Propose conflict resolution for a requirements dispute.
-4. Design information radiators for an Agile team.
-5. Discuss cultural challenges and mitigation strategies.
+### Team Development Models
+- **Tuckman's stages**: Forming → Storming → Norming → Performing → Adjourning
+- **Characteristics**: Forming (polite, uncertain); Storming (conflict, clarity on roles); Norming (cohesion, agreements); Performing (autonomous, high output)
+- **PM role**: facilitate through stages; conflict resolution in Storming; empowerment in Performing
+
+### Motivation Theories Deep Dive
+- **Maslow's Hierarchy**: Physiological → Safety → Social → Esteem → Self-Actualization; address lower needs first
+- **Herzberg's Two-Factor**: Hygiene factors (salary, conditions; dissatisfaction if absent) vs Motivators (achievement, recognition; satisfaction if present)
+- **McClelland's Three Needs**: Achievement (nAch; challenge, feedback), Affiliation (nAff; belonging), Power (nPow; influence)
+- **Theory X/Y (McGregor)**: X assumes workers lazy, need control; Y assumes workers self-motivated, seek responsibility
+- **Expectancy Theory (Vroom)**: Motivation = Expectancy × Instrumentality × Valence; effort → performance → reward → value
+
+### Leadership Styles & Situational Leadership
+- **Autocratic**: leader decides; fast but low buy-in
+- **Democratic**: participative; higher buy-in but slower
+- **Laissez-faire**: hands-off; high autonomy; requires mature team
+- **Servant leadership**: leader serves team; removes blockers; Agile-friendly
+- **Situational Leadership (Hersey-Blanchard)**: adapt style to team maturity (Directing → Coaching → Supporting → Delegating)
+
+### Communication Models & Channels
+- **Sender-Receiver model**: encode → transmit → decode; feedback loop; noise interference
+- **Communication channels**: N(N−1)/2 for N people; complexity grows quadratically
+- **Push (email, reports) vs Pull (wiki, dashboard) vs Interactive (meetings, chat)**
+- **Formal (status reports, CCB meetings) vs Informal (hallway conversations, Slack channels)**
+
+### Stakeholder Management
+- **Power/Interest grid**: High power/High interest (Manage Closely); High power/Low interest (Keep Satisfied); Low power/High interest (Keep Informed); Low power/Low interest (Monitor)
+- **Salience model**: Power, Legitimacy, Urgency; prioritize stakeholders with all three
+- **Engagement strategies**: Unaware → Resistant → Neutral → Supportive → Leading; tailor communication to move stakeholders right
+
+### Conflict Resolution Modes (Thomas-Kilmann)
+- **Competing (Forcing)**: assertive, uncooperative; win-lose; use for critical decisions
+- **Collaborating (Problem-Solving)**: assertive, cooperative; win-win; best for lasting solutions
+- **Compromising**: middle ground; lose-lose; acceptable for time constraints
+- **Avoiding**: withdraw; use when issue trivial or cooling-off needed
+- **Accommodating**: yield; preserve relationships; use when wrong or issue minor
+
+### Distributed & Remote Teams
+- **Challenges**: time zones, cultural differences, lack of informal interaction, communication lags
+- **Best practices**: overlap hours, video-first meetings, async docs, explicit norms, virtual coffee, regular retrospectives
+- **Tools**: Zoom/Teams (sync), Slack/Discord (chat), Miro/Mural (whiteboarding), Confluence/Notion (docs), Jira (tracking)

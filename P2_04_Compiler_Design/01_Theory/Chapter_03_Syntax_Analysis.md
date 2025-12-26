@@ -70,3 +70,37 @@ However, CFGs cannot describe context-sensitive features like variable declarati
 - Syntax analysis checks the structure of code using grammars.
 - BNF and CFGs are fundamental for language definition.
 - Ambiguity must be avoided for deterministic parsing.
+
+## Advanced Topics
+
+### Parser Generators and Tooling
+- **Bison/YACC:** Generate LALR parsers from grammar specifications; widely used in production compilers.
+- **ANTLR:** Modern LL(*) parser generator supporting multiple target languages; provides rich error reporting and tree construction.
+- **Hand-Written Parsers:** Recursive descent parsers are common in production compilers (Clang uses hand-written parser for C++).
+
+### Ambiguity Resolution Techniques
+- **Precedence and Associativity:** Operator precedence rules resolve expression ambiguities (e.g., `2 + 3 * 4`).
+- **Longest Match:** Prefer longer token matches (e.g., `<=` over `<` and `=`).
+- **Context-Sensitive Parsing:** Use symbol table lookups to distinguish between types and variables.
+
+### Error Recovery and Diagnostics
+- **Error Messages:** Modern compilers provide rich, actionable error messages with code snippets and fix suggestions.
+- **Error Cascading:** Avoid reporting spurious errors caused by a single mistake.
+- **Incremental Parsing:** Update parse tree incrementally as code changes (IDEs, language servers).
+
+### Extended BNF (EBNF)
+- Adds convenience operators: `{ }` (repetition), `[ ]` (optional), `|` (alternation).
+- More concise grammar specifications.
+
+### Packrat Parsing (PEG)
+- **Parsing Expression Grammars (PEGs):** Alternative to CFGs; ordered choice (first match wins), no ambiguity by design.
+- **Packrat Parsing:** Memoization-based parsing for PEGs; guarantees linear time but high memory usage.
+
+### Abstract Syntax Trees (AST) vs. Parse Trees
+- **Parse Tree:** Detailed tree showing all grammar derivations.
+- **AST:** Simplified tree capturing program structure; omits syntactic details (parentheses, punctuation).
+- Compilers typically build ASTs for semantic analysis and code generation.
+
+### Grammar Transformations
+- **Left Recursion Elimination:** Transform left-recursive grammars for top-down parsers.
+- **Left Factoring:** Remove common prefixes to enable LL(1) parsing.

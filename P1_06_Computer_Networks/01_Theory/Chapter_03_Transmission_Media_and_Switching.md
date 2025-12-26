@@ -107,15 +107,13 @@ Modern Ethernet switches operate at Layer‑2.
 - Circuit vs packet switching differences.
 - L2 switch behavior: MAC learning, STP, VLAN tagging.
 
-## 10. Exam Tips
-- Draw and label UTP categories, SMF/MMF differences with typical distances.
-- Explain delay components with a numerical example.
-- Compare circuit vs packet switching with real use cases.
-- Show a VLAN/trunk diagram and explain how broadcasts are contained.
+## 10. Advanced Notes: PHY/Link and Switching Details
+- PAM‑4 in high‑speed Ethernet encodes 2 bits/symbol; raises SNR requirements—FEC on the link mitigates residual errors.
+- 802.1p PCP (priority code point) enables per‑class queuing/scheduling; combine with DSCP at L3 for end‑to‑end QoS.
+- Cut‑through vs store‑and‑forward latency: for small frames and low BER environments, cut‑through can save several µs per hop; store‑and‑forward contains errors and supports speed changes.
+- VOQ on crossbar switches prevents HoL blocking; schedulers (iSLIP/DRR/WFQ) arbitrate output fairly.
 
-## 11. Practice Questions
-1. Calculate propagation and transmission delays for a 1500‑byte frame over 1 Gbps Ethernet across 2 km of fiber.
-2. Describe how STP prevents loops and what happens during convergence.
-3. Contrast datagram vs virtual circuit packet switching with examples.
-4. Explain differences between SMF and MMF, and when to choose each.
-5. What is 802.1Q tagging and how do trunks carry multiple VLANs?
+### 10.1 Wireless Specifics
+- OFDMA (11ax/be) allows parallel subcarrier scheduling; BSS coloring reduces co‑channel contention; TWT (Target Wake Time) reduces power consumption on clients.
+- Rate adaptation selects MCS based on SNR/packet error rate; aggregation increases efficiency but can increase latency under loss.
+

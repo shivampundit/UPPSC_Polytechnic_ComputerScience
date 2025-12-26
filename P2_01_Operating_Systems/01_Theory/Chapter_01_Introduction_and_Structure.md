@@ -38,7 +38,16 @@ An Operating System (OS) is system software that manages computer hardware, soft
 System calls provide the interface between a process and the OS. They allow user-level processes to request services from the OS, such as file operations, process control, and device management.
 
 ---
-**Exam Tips:**
-- Be able to define OS and list its main functions.
-- Know the differences between OS types and kernel structures.
-- Understand the role of system calls.
+## Advanced Topics
+- **Kernel Designs:** Monolithic vs Microkernel vs Hybrid; trade-offs in performance, reliability, and extensibility.
+- **Modularity:** Loadable kernel modules (LKMs) enable hot-plug features and drivers without reboot.
+- **Virtualization:** Type-1 vs Type-2 hypervisors; CPU virtualization, IOMMU, paravirtualized drivers; VT-x/AMD-V.
+- **Containers:** OS-level virtualization (namespaces, cgroups) provides isolation and resource control (Docker, LXC).
+- **NUMA Awareness:** Memory locality and CPU affinity matter for multi-socket scalability; scheduler and allocator policies.
+- **Interrupt Handling:** Top-half (ISR) vs bottom-half (tasklets/workqueues); latency management, real-time constraints.
+- **System Initialization:** Bootloader → kernel → init/systemd; device discovery and driver binding (udev).
+- **Security Architecture:** Mandatory Access Control (SELinux/AppArmor), capabilities (drop root privileges), seccomp-BPF.
+- **Observability:** eBPF for tracing/profiling; metrics, logs, and distributed tracing integration.
+- **Power Management:** CPU frequency scaling (cpufreq), idle states (C-states), performance governors.
+- **Reliability:** Watchdogs, kernel panic handling, kdump/crash analysis.
+- **Resource Control:** cgroups v1/v2 for CPU, memory, I/O throttling; priority and fairness across workloads.

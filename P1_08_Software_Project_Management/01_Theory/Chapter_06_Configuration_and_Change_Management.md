@@ -30,14 +30,38 @@
 - CCB ensures disciplined changes with impact awareness
 - DevOps streamlines delivery while maintaining governance
 
-## Exam Tips
-- Draw a Git branching model and release flow
-- Explain a change control workflow with roles
-- Show traceability links across lifecycle artifacts
+## Advanced Topics
 
-## Practice Questions
-1. Propose a branching strategy for a large team.
-2. Describe baseline creation and usage in audits.
-3. Outline a change control process step-by-step.
-4. Explain CI/CD pipeline stages and gates.
-5. Discuss feature flags and safe rollout patterns.
+### Branching Strategies
+- **Git Flow**: master (production), develop (integration), feature/*, release/*, hotfix/*; structured but heavyweight
+- **Trunk-based development**: short-lived feature branches (1-2 days); continuous integration; feature flags for incomplete work
+- **GitHub Flow**: main + feature branches; merge via PR with reviews; deploy from main; simpler than Git Flow
+- **Release branching**: cut release/* branch; stabilize; backport critical fixes
+
+### Baseline Management
+- **Functional baseline**: approved requirements; reference for traceability
+- **Allocated baseline**: design allocated to components; configuration item identification
+- **Product baseline**: released software; version-tagged; reproduced from build scripts
+- **Change request lifecycle**: submit → assess impact → approve/reject → implement → verify → close
+
+### CI/CD Pipeline Deep Dive
+- **Stages**: commit → build → unit test → integration test → static analysis → security scan → package → deploy to staging → smoke test → deploy to production
+- **Artifacts**: binaries stored in repository (Nexus, Artifactory); immutable; tagged with version + commit SHA
+- **Blue-green deployment**: two production environments; switch traffic after validation; rollback = switch back
+- **Canary releases**: gradual rollout (5% → 50% → 100%); monitor metrics; auto-rollback on anomalies
+- **Feature toggles (flags)**: deploy code disabled; enable per environment/user; A/B testing; decouple deployment from release
+
+### Infrastructure as Code (IaC)
+- **Declarative**: Terraform, CloudFormation; define desired state; idempotent
+- **Imperative**: Ansible, Chef; scripts to achieve state
+- **Version control for infra**: treat infra config like code; review, test, version
+- **Immutable infrastructure**: never update servers; replace with new version; reduces configuration drift
+
+### Change Advisory Board (CAB) & ITIL
+- **CAB**: review change requests; assess risk/impact; schedule changes; CAB emergency for urgent fixes
+- **ITIL Change Management**: Standard, Normal, Emergency change types; RFC (Request For Change)
+- **Pre-implementation review (PIR)**: verify change met objectives; lessons learned
+
+### Configuration Audits
+- **Physical audit**: verify CI content matches documentation; checksums; reproducible builds
+- **Functional audit**: verify software meets requirements; test reports aligned with baseline

@@ -69,3 +69,83 @@
 - C. Writing tests
 - D. Auditing code
 - Answer: B — Accountable for managing the risk.
+
+**Q11.** Sensitivity analysis (Tornado diagram) shows:
+- A. Equal impact of all variables
+- B. Ranking of variables by influence on outcome
+- C. Only probability distributions
+- D. No quantitative data
+- **Correct Answer:** B  
+- **Explanation:** Visualizes which input variables most affect project cost/schedule.
+
+**Q12.** Risk-adjusted backlog prioritization means:
+- A. Ignore risks
+- B. Prioritize high-risk stories early to learn and adapt
+- C. Only low-risk items
+- D. No prioritization
+- **Correct Answer:** B  
+- **Explanation:** Agile strategy to surface uncertainties early.
+
+**Q13.** Risk burndown chart tracks:
+- A. Story points
+- B. Number or exposure of open risks over time
+- C. Only cost variance
+- D. Only schedule variance
+- **Correct Answer:** B  
+- **Explanation:** Visualizes risk mitigation progress; target is downward trend.
+
+**Q14.** Opportunity (positive risk) response strategies include:
+- A. Avoid, mitigate
+- B. Exploit, Enhance, Share, Accept
+- C. Only transfer
+- D. Ignore all
+- **Correct Answer:** B  
+- **Explanation:** Maximize likelihood/impact of beneficial events.
+
+**Q15.** Decision tree uses:
+- A. Only deterministic outcomes
+- B. Branch probabilities and payoffs to compute EMV for each path
+- C. No probabilities
+- D. Only qualitative data
+- **Correct Answer:** B  
+- **Explanation:** Quantitative tool for sequential decision analysis under uncertainty.
+
+**Q16.** Risk threshold is:
+- A. Always zero
+- B. Acceptable level of exposure for stakeholder/organization
+- C. Maximum project cost
+- D. Minimum schedule
+- **Correct Answer:** B  
+- **Explanation:** Defines risk appetite; risks exceeding threshold require escalation.
+
+**Q17.** Contingency reserve is for:
+- A. Unknown unknowns
+- B. Known risks (identified in risk register)
+- C. Only schedule risks
+- D. Management bonuses
+- **Correct Answer:** B  
+- **Explanation:** Budget/schedule buffer for anticipated risks; management reserve for unforeseen events.
+
+**Q18.** Residual risk is:
+- A. Risk before response
+- B. Risk remaining after response implementation
+- C. Eliminated risk
+- D. Initial risk
+- **Correct Answer:** B  
+- **Explanation:** Leftover exposure; may require acceptance or secondary response.
+
+**Q19.** Risk audit assesses:
+- A. Only financial statements
+- B. Effectiveness of risk responses and process adherence
+- C. Only code quality
+- D. Only test coverage
+- **Correct Answer:** B  
+- **Explanation:** Periodic review to validate risk management practices.
+
+**Q20.** Secondary risk is:
+- A. Initial risk
+- B. New risk introduced by risk response
+- C. Low-priority risk
+- D. Qualitative risk
+- **Correct Answer:** B  
+- **Explanation:** Risk response may create new risks requiring management (e.g., outsourcing introduces vendor dependency risk).

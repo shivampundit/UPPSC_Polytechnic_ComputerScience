@@ -96,15 +96,9 @@ Explain the TCP/IP stack, IPv4 and IPv6 headers and addressing, fragmentation vs
 - ICMP/ICMPv6 roles and why blocking harms network operation.
 - Transition: dual‑stack vs tunneling vs translation; when to use each.
 
-## 12. Exam Tips
-- Draw IPv4 and IPv6 headers and annotate key fields.
-- Explain PMTUD and why IPv6 routers don’t fragment; show sender‑side fragmentation.
-- Outline ND message types and contrast with ARP.
-- Compare dual‑stack and NAT64/DNS64 with a migration scenario.
+## 12. Advanced Notes: PMTUD, Extension Headers, and ND Security
+- PMTUD relies on ICMP unreachable (Frag Needed) messages; PLPMTUD probes with growing sizes to avoid ICMP dependence.
+- IPv6 routers never fragment; sources must segment to path MTU; use Fragment extension header only at hosts.
+- Extension headers: Hop‑by‑Hop (rarely used, may be rate‑limited), Routing, Fragment, Destination Options; middleboxes may mishandle—prefer minimal EH chains.
+- ND security: RA Guard on switches; SEND (CGA/RSA) offers cryptographic protection but limited deployment; avoid rogue RAs via port security/802.1X.
 
-## 13. Practice Questions
-1. Given an IPv6 prefix 2001:db8:20::/56, design four /64 LANs and show example host addresses with SLAAC.
-2. Why is IPv4 fragmentation discouraged? Describe PMTUD and PLPMTUD mitigations.
-3. Enumerate ICMPv6 message types used in ND and explain a typical address resolution sequence.
-4. Describe dual‑stack vs NAT64/DNS64 deployment trade‑offs in an IPv6‑only client environment.
-5. What is anycast? Provide an example of DNS anycast and its operational benefits.

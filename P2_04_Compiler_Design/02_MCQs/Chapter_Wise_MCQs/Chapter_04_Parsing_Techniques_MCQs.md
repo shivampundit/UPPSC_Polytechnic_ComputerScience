@@ -49,3 +49,94 @@ B) SLR parsing
 C) LALR parsing  
 D) Recursive descent parsing  
 **Answer:** C) LALR parsing
+
+### 8. What is the main advantage of LL(*) parsing over LL(1)?
+A) Simpler implementation  
+B) Adaptive lookahead for more powerful parsing  
+C) Requires no lookahead  
+D) Only works for regular grammars  
+**Answer:** B) Adaptive lookahead for more powerful parsing
+
+### 9. FIRST and FOLLOW sets are used in:
+A) Lexical analysis  
+B) Constructing predictive parsing tables for LL parsers  
+C) Code generation  
+D) Symbol table management  
+**Answer:** B) Constructing predictive parsing tables for LL parsers
+
+### 10. What are item sets in LR parsing?
+A) Collections of tokens  
+B) States tracking parser progress through grammar productions  
+C) Symbol table entries  
+D) Error messages  
+**Answer:** B) States tracking parser progress through grammar productions
+
+### 11. Shift-reduce conflicts in LR parsing indicate:
+A) The grammar is unambiguous  
+B) The parser cannot decide whether to shift or reduce  
+C) Lexical errors  
+D) Memory overflow  
+**Answer:** B) The parser cannot decide whether to shift or reduce
+
+### 12. Reduce-reduce conflicts occur when:
+A) Multiple reductions are possible for the same input  
+B) No shifts are possible  
+C) The grammar has no ambiguity  
+D) Lexical analysis fails  
+**Answer:** A) Multiple reductions are possible for the same input
+
+### 13. GLR (Generalized LR) parsing can handle:
+A) Only unambiguous grammars  
+B) Ambiguous grammars by maintaining multiple parse stacks  
+C) Only regular languages  
+D) Lexical analysis  
+**Answer:** B) Ambiguous grammars by maintaining multiple parse stacks
+
+### 14. The Earley parser is notable for:
+A) Handling any context-free grammar  
+B) Being limited to LL grammars  
+C) Requiring no memory  
+D) Working only for regular expressions  
+**Answer:** A) Handling any context-free grammar
+
+### 15. Operator precedence parsing is best suited for:
+A) General-purpose parsing  
+B) Expression grammars with operator precedence  
+C) Lexical analysis  
+D) Natural language processing  
+**Answer:** B) Expression grammars with operator precedence
+
+### 16. Burke-Fisher error recovery involves:
+A) Skipping to synchronizing tokens  
+B) Inserting, deleting, or replacing tokens to find valid parse  
+C) Terminating compilation  
+D) Ignoring all errors  
+**Answer:** B) Inserting, deleting, or replacing tokens to find valid parse
+
+### 17. The CYK algorithm requires grammars in:
+A) BNF  
+B) Chomsky Normal Form  
+C) Extended BNF  
+D) Regular form  
+**Answer:** B) Chomsky Normal Form
+
+### 18. Parser combinators are:
+A) Tools for combining multiple parsers  
+B) Functional programming constructs composing small parsers  
+C) Hardware devices  
+D) Error recovery strategies  
+**Answer:** B) Functional programming constructs composing small parsers
+
+### 19. Minimum distance error correction finds:
+A) The fastest parse  
+B) The smallest edit distance to a valid input  
+C) The largest parse tree  
+D) All possible parses  
+**Answer:** B) The smallest edit distance to a valid input
+
+### 20. Parallel parsing techniques involve:
+A) Parsing multiple files simultaneously  
+B) Splitting input and parsing sections concurrently  
+C) Using multiple lexers  
+D) Sequential processing only  
+**Answer:** B) Splitting input and parsing sections concurrently

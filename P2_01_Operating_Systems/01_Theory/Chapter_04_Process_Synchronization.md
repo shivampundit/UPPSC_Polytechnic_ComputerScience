@@ -176,14 +176,13 @@ A deadlock is a situation where a set of processes are blocked, each waiting for
 - **Aging:** Gradually increase the priority of waiting processes to prevent starvation.
 
 ## 8. Synchronization in Modern Systems
-- **Spinlocks, Read-Write Locks, Condition Variables:** Used in modern OS kernels and multithreaded applications.
-- **Lock-Free and Wait-Free Algorithms:** Advanced techniques to avoid blocking and improve performance.
-- **Transactional Memory:** Allows a group of memory operations to execute atomically.
 
----
-**Exam Tips:**
-- Write and explain code for semaphore-based solutions to classical problems.
-- Draw diagrams for deadlock and synchronization scenarios.
-- Compare software and hardware synchronization methods.
-- Discuss real-world examples of deadlock and starvation.
-- Practice writing pseudocode for synchronization algorithms.
+## Advanced Topics
+- **Memory Models:** Sequential consistency vs relaxed models; acquire/release semantics.
+- **Atomic Ops & Barriers:** `atomic_*` primitives, `mfence/sfence/lfence`; avoiding reordering bugs.
+- **Lock Contention:** Backoff strategies, queue locks (MCS), split locking, NUMA-aware locking.
+- **Transactional Memory:** Hardware/Software TM (HTM/STM) for speculative concurrency.
+- **Priority Inversion:** Inheritance and ceiling protocols; real-time constraints.
+- **Deadlock Handling:** Detection vs avoidance (Banker’s algorithm) vs prevention strategies.
+- **Wait-Free Progress:** Guarantees across threads; starvation-free algorithms.
+- **Producer-Consumer:** Bounded buffers with semaphores/condvars; throughput vs latency tradeoffs.

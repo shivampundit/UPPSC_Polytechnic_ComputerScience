@@ -69,3 +69,28 @@ A **pass** is a traversal of the program, or its intermediate representation, by
 - Each phase has a specific role in the compilation process.
 - Passes refer to how many times the compiler processes the code.
 - Bootstrapping enables a compiler to be self-hosted.
+
+## Advanced Topics
+
+### Modern Compiler Architectures
+- **LLVM:** Modular compiler infrastructure with reusable components; separates front-end, optimizer (middle-end), and back-end. Uses LLVM IR (Intermediate Representation) as a common format, enabling language-agnostic optimizations.
+- **GCC:** GNU Compiler Collection supporting multiple languages and targets; uses GIMPLE and RTL intermediate representations.
+- **Just-In-Time (JIT) Compilation:** Compiles code at runtime for dynamic languages (JavaScript V8, Java HotSpot); balances compilation speed with runtime performance.
+
+### Intermediate Representations (IR)
+- **Three-Address Code (TAC):** At most three operands per instruction; simplifies analysis and optimization.
+- **Static Single Assignment (SSA):** Each variable is assigned exactly once; enables powerful data-flow analyses and optimizations (constant propagation, dead code elimination).
+- **Control Flow Graph (CFG):** Nodes are basic blocks; edges represent control flow; essential for optimization and analysis.
+
+### Incremental and Interactive Compilation
+- **Incremental Compilation:** Recompile only changed parts; used in IDEs for fast feedback (language servers, live compilers).
+- **Interactive Tools:** REPLs, debuggers, and profilers integrated into compiler pipelines.
+
+### Cross-Compilation and Toolchains
+- **Cross-Compilers:** Generate code for different target platforms (e.g., compiling ARM code on x86).
+- **Toolchains:** Compiler, assembler, linker, and libraries packaged together (GNU Toolchain, Clang/LLVM).
+
+### Static Analysis and Verification
+- **Data Flow Analysis:** Tracks how data values propagate through the program (reaching definitions, live variable analysis).
+- **Type Systems:** Advanced type checking (generics, dependent types, effect systems) ensures correctness at compile time.
+- **Formal Verification:** Prove compiler correctness using tools like CompCert (verified C compiler).

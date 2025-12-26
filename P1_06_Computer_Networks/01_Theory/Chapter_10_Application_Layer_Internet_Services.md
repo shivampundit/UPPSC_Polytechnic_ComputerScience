@@ -75,16 +75,3 @@ Cover major Internet application protocols and services: DNS, HTTP/HTTPS, email 
 - DHCP for config; SNMP/NTP for ops; SSH for secure remote access.
 - Caching/CDN patterns; REST vs gRPC.
 
-## 14. Exam Tips
-- Draw DNS query flow and identify where caching occurs.
-- Compare HTTP/2 vs HTTP/3 transport differences and benefits.
-- Explain SPF/DKIM/DMARC roles in preventing email spoofing.
-- Show DORA steps with the key DHCP options delivered.
-- Describe how CDNs reduce origin load and improve latency (headers involved).
-
-## 15. Practice Questions
-1. Given a domain using DNSSEC and a CDN, explain resolution and caching behavior for `www.example.com` with 300s TTL and ETag‑based caching.
-2. Enumerate HTTP security headers for a public web app and justify each.
-3. Design an email setup enforcing SPF/DKIM/DMARC; outline failure handling and reporting.
-4. Contrast SFTP vs FTPS in terms of control/data channels, certificates/keys, and firewall friendliness.
-5. Propose an API design choice (REST vs gRPC) for a low‑latency service and explain transport implications (HTTP/2/3).

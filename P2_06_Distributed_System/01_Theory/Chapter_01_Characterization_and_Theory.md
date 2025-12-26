@@ -32,10 +32,26 @@
 - No global clock; use logical/vector clocks for causality.
 - FLP/CAP shape protocol and architecture choices.
 
-## Exam Tips
-- Draw happens‑before and show vector clock updates.
-- Explain CAP with a simple partition example.
+## Advanced Topics
 
-## Practice Questions
-1. Illustrate causality with Lamport and vector clocks for three processes.
-2. Discuss system design under CAP for a social feed service.
+### Modern Distributed Systems Architectures
+- **Microservices:** Service mesh (Istio, Linkerd), API gateways, sidecar pattern, service discovery (Consul, etcd).
+- **Serverless/FaaS:** AWS Lambda, Azure Functions, Google Cloud Functions; event-driven, auto-scaling, pay-per-use.
+- **Edge Computing:** Process data near source; reduce latency; fog computing, CDNs (CloudFlare, Akamai).
+- **Hybrid/Multi-Cloud:** Distribute across providers; avoid vendor lock-in; data sovereignty concerns.
+
+### Consistency Models Beyond CAP
+- **Eventual Consistency:** CRDTs (Conflict-Free Replicated Data Types), causal consistency, session guarantees.
+- **Strong Consistency:** Linearizability, sequential consistency, serializability.
+- **Tunable Consistency:** Cassandra/DynamoDB quorum reads/writes (R+W > N); trade-off latency vs consistency.
+- **PACELC Theorem:** Extension of CAP; if Partition, choose A or C; Else choose Latency or Consistency.
+
+### Clock Synchronization and Ordering
+- **Physical Clocks:** NTP, PTP (Precision Time Protocol); Google TrueTime (GPS + atomic clocks).
+- **Logical Clocks:** Lamport timestamps, Vector clocks, Version vectors; track causality without physical time.
+- **Hybrid Logical Clocks (HLC):** Combine physical and logical; CockroachDB, Spanner use variants.
+
+### Consensus Protocols in Production
+- **Raft:** Leader-based, understandable; etcd, Consul use Raft; log replication, leader election, safety.
+- **Multi-Paxos:** Google Chubby, Apache ZooKeeper (Zab variant); roles (proposer, acceptor, learner).
+- **Byzantine Fault Tolerance:** PBFT, Tendermint; blockchain consensus; tolerates malicious nodes.

@@ -34,14 +34,36 @@
 - Clear owners and triggers drive timely response
 - Keep the register active and visible
 
-## Exam Tips
-- Build a small risk register from a scenario
-- Explain EMV with decision tree example
-- Show mitigation vs transfer with insurance/vendor cases
+## Advanced Topics
 
-## Practice Questions
-1. Create a risk register for a web app project.
-2. Compute EMV for risks with given probabilities and impacts.
-3. Describe triggers and how they are used in monitoring.
-4. Propose mitigations for top technical risks.
-5. Compare qualitative and quantitative analysis outcomes.
+### Quantitative Risk Analysis Deep Dive
+- **Expected Monetary Value (EMV)**: Σ(Probability_i × Impact_i); decision trees select max EMV path
+- **Monte Carlo simulation**: sample risk distributions; simulate project cost/schedule; produce probability curves
+- **Sensitivity analysis**: Tornado diagrams rank variables by influence on outcome
+- **Probability distributions**: Triangular, Beta, Normal for cost/schedule uncertainties
+
+### Risk Response Strategies
+- **Threats**: Avoid (eliminate cause), Mitigate (reduce P or I), Transfer (insurance, outsourcing), Accept (contingency reserve)
+- **Opportunities**: Exploit (ensure realization), Enhance (increase P or I), Share (partnership), Accept (passive)
+- **Contingent responses**: triggered when risk occurs; pre-planned fallback
+- **Risk appetite & threshold**: organization/stakeholder tolerance levels
+
+### Risk Register & Tracking
+- **Burn-down**: track # of open risks over time; target reduction
+- **Risk exposure trends**: total EMV or top 10 risks tracked periodically
+- **Triggers & early warning indicators**: leading metrics (e.g., requirements churn → scope creep risk)
+- **Risk audits**: periodic review of response effectiveness; identify new risks
+
+### Specific Software Risk Areas
+- **Technical**: unproven technology, integration complexity, performance, scalability
+- **Schedule**: aggressive deadlines, dependencies on external teams/vendors, resource availability
+- **Scope**: requirements volatility, gold-plating, feature creep
+- **People**: key person risk, skills gaps, attrition
+- **External**: regulatory changes, market shifts, vendor failures, third-party API changes
+- **Security**: vulnerabilities, data breaches, compliance violations
+
+### Risk in Agile Contexts
+- **Risk-adjusted backlog**: prioritize high-risk stories early for learning
+- **Spikes**: time-boxed research to reduce uncertainty
+- **Fail-fast**: small experiments; pivot or persevere based on feedback
+- **Retrospectives**: identify risks and process improvements each sprint

@@ -70,3 +70,73 @@ B) Dynamic arrays
 C) Recursive function calls  
 D) Objects created at runtime  
 **Answer:** A) Variables whose size and lifetime are known at compile time
+
+### 11. Hash table collisions in symbol tables are typically handled using:
+A) Ignoring collisions  
+B) Chaining or open addressing  
+C) Deleting entries  
+D) Creating new tables  
+**Answer:** B) Chaining or open addressing
+
+### 12. Lexical scoping means that:
+A) Variable binding is determined by runtime call stack  
+B) Variable binding is determined by code structure  
+C) All variables are global  
+D) Variables have no scope  
+**Answer:** B) Variable binding is determined by code structure
+
+### 13. Dynamic scoping is used in languages like:
+A) C and Java  
+B) Lisp and Perl  
+C) Python only  
+D) Assembly language  
+**Answer:** B) Lisp and Perl
+
+### 14. Closures in programming languages require:
+A) Stack-only allocation  
+B) Heap-allocated activation records to capture environment  
+C) No memory allocation  
+D) Static variables only  
+**Answer:** B) Heap-allocated activation records to capture environment
+
+### 15. Tail call optimization allows:
+A) Faster lexical analysis  
+B) Reusing activation records for tail-recursive calls  
+C) More memory usage  
+D) Slower execution  
+**Answer:** B) Reusing activation records for tail-recursive calls
+
+### 16. Garbage collection is a technique for:
+A) Manual memory management  
+B) Automatic reclamation of unused heap memory  
+C) Stack allocation  
+D) Register allocation  
+**Answer:** B) Automatic reclamation of unused heap memory
+
+### 17. Mark-and-sweep is a:
+A) Lexical analysis technique  
+B) Garbage collection algorithm  
+C) Parsing strategy  
+D) Optimization method  
+**Answer:** B) Garbage collection algorithm
+
+### 18. Escape analysis determines:
+A) Which variables escape from functions  
+B) Whether objects can be stack-allocated instead of heap-allocated  
+C) Syntax errors  
+D) Token types  
+**Answer:** B) Whether objects can be stack-allocated instead of heap-allocated
+
+### 19. Reference counting is a memory management technique that:
+A) Counts lines of code  
+B) Tracks object references and deallocates when count is zero  
+C) Optimizes loops  
+D) Generates code  
+**Answer:** B) Tracks object references and deallocates when count is zero
+
+### 20. Calling conventions specify:
+A) How to name functions  
+B) How parameters are passed and who cleans up the stack  
+C) Which variables to use  
+D) Syntax rules  
+**Answer:** B) How parameters are passed and who cleans up the stack

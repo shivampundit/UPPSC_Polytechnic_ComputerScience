@@ -28,10 +28,31 @@
 - Waterfall strict; Agile adaptive.
 - Spiral focuses on risk; V‑Model ties tests to design.
 
-## Exam Tips
-- Draw V‑Model mapping design levels to test levels.
-- Compare Waterfall vs Agile with 3 concise points.
+## Advanced Topics
 
-## Practice Questions
-1. Choose an SDLC for a safety-critical system and justify.
-2. Explain how Spiral mitigates project risks with an example.
+### DevOps and CI/CD
+- **DevOps:** Culture and practices bridging development and operations; emphasizes automation, collaboration, monitoring.
+- **CI/CD Pipelines:** Continuous Integration (automated builds/tests), Continuous Delivery/Deployment (automated release to production).
+- **Tools:** Jenkins, GitLab CI, GitHub Actions, CircleCI, Travis CI.
+- **Benefits:** Faster feedback, reduced deployment risk, higher quality.
+
+### Modern SDLC Practices
+- **Lean Software Development:** Eliminate waste, amplify learning, decide late, deliver fast, empower teams.
+- **Kanban:** Visual workflow management; limit work-in-progress (WIP), optimize flow.
+- **Scrum:** Time-boxed sprints (1-4 weeks), roles (Product Owner, Scrum Master, Dev Team), ceremonies (planning, daily standup, review, retrospective).
+- **SAFe (Scaled Agile Framework):** Agile at enterprise scale; multiple teams, alignment, coordination.
+
+### Hybrid and Adaptive Models
+- **DevSecOps:** Integrate security into DevOps pipeline; shift-left security testing.
+- **Site Reliability Engineering (SRE):** Apply software engineering to operations; error budgets, SLOs/SLIs.
+- **Microservices Architecture:** Decompose monolithic applications; independent deployment, scaling, technology choices.
+
+### SDLC Automation and Tooling
+- **Infrastructure as Code (IaC):** Terraform, Ansible, Kubernetes for reproducible infrastructure.
+- **Automated Testing:** Unit, integration, E2E, performance tests in CI pipeline.
+- **Monitoring & Observability:** Prometheus, Grafana, ELK stack for production visibility.
+
+### Risk Management in Modern SDLC
+- **Chaos Engineering:** Deliberately inject failures to test system resilience (Netflix Chaos Monkey).
+- **Feature Flags:** Gradually roll out features; decouple deployment from release.
+- **Canary Deployments:** Release to subset of users first; monitor before full rollout.

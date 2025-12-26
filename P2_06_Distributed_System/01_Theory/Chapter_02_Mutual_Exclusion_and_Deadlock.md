@@ -26,10 +26,26 @@
 - Token‑based vs permission‑based: trade message count vs coordination.
 - Deadlock detection needs consistent global view.
 
-## Exam Tips
-- Derive messages for Ricart–Agrawala with N processes.
-- Sketch edge‑chasing detection across two sites.
+## Advanced Topics
 
-## Practice Questions
-1. Compare Suzuki–Kasami vs Ricart–Agrawala in terms of message complexity.
-2. Design a deadlock detector for a two‑site system with shared resources.
+### Distributed Locking and Coordination
+- **Distributed Locks:** ZooKeeper locks, etcd leases, Redis Redlock algorithm.
+- **Lease-Based Mechanisms:** Time-bound locks; prevent indefinite holding; handle crash failures.
+- **Quorum-Based Mutual Exclusion:** Maekawa's algorithm; reduce message complexity via subsets.
+- **Optimizations:** Request batching, token piggyback, priority-based access.
+
+### Deadlock Handling Strategies
+- **Prevention:** Resource ordering, no hold-and-wait, preemption.
+- **Avoidance:** Banker's algorithm (centralized); timestamp-based (wait-die, wound-wait).
+- **Detection and Recovery:** Wait-for graph (WFG), edge chasing, chandy-misra-haas; victim selection for rollback.
+- **Distributed Snapshot Algorithms:** Chandy-Lamport snapshot; captures consistent global state; deadlock detection, checkpointing.
+
+### Modern Coordination Primitives
+- **Distributed Transactions:** 2PC (Two-Phase Commit), 3PC (Three-Phase Commit); blocking vs non-blocking.
+- **Optimistic Concurrency Control:** Validate before commit; abort on conflicts; MVCC (Multi-Version Concurrency Control).
+- **Distributed Semaphores and Barriers:** Synchronize distributed processes; shared counters, consensus-based barriers.
+
+### Practical Coordination Services
+- **Apache ZooKeeper:** Leader election, configuration, distributed locks, group membership.
+- **etcd:** Kubernetes backing store; consistent key-value store with watch API.
+- **Consul:** Service discovery, health checking, KV store with strong consistency.

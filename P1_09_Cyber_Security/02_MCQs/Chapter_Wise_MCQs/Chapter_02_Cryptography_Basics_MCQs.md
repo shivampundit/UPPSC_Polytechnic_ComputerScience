@@ -69,3 +69,83 @@
 - C. Hash validation
 - D. MAC computation
 - Answer: A — Live revocation verification.
+
+**Q11.** Perfect secrecy (Shannon) is achieved by:
+- A. Any cipher
+- B. One-Time Pad (OTP) with key ≥ message length, truly random, used once
+- C. MD5 hashing
+- D. Short keys
+- **Correct Answer:** B  
+- **Explanation:** OTP provides perfect secrecy but impractical due to key length requirement.
+
+**Q12.** IND-CPA security means:
+- A. No security
+- B. Indistinguishability under chosen-plaintext attack; ciphertext reveals nothing
+- C. Weak encryption
+- D. Only authentication
+- **Correct Answer:** B  
+- **Explanation:** IND-CPA is a security notion where adversary can't distinguish encryptions even with chosen plaintexts.
+
+**Q13.** Post-Quantum Cryptography (PQC) addresses:
+- A. Classical computers only
+- B. Quantum computers breaking RSA/ECC via Shor's algorithm
+- C. Faster hashing
+- D. No threat
+- **Correct Answer:** B  
+- **Explanation:** PQC (lattice-based, hash-based) resists quantum attacks; NIST standardizing Kyber, Dilithium.
+
+**Q14.** NIST PQC standards (2024) include:
+- A. Only RSA
+- B. Kyber (lattice KEM), Dilithium (lattice signatures), SPHINCS+ (hash signatures)
+- C. No standards
+- D. Only AES
+- **Correct Answer:** B  
+- **Explanation:** NIST selected PQC algorithms for migration before quantum computers mature.
+
+**Q15.** Birthday attack on hash functions:
+- A. Requires 2^n trials for n-bit hash
+- B. Requires ~√(2^n) = 2^(n/2) trials for collision
+- C. Impossible
+- D. No probability
+- **Correct Answer:** B  
+- **Explanation:** Birthday paradox reduces collision complexity; why 128-bit hashes deprecated.
+
+**Q16.** HMAC provides:
+- A. Only confidentiality
+- B. Integrity + Authenticity with shared key
+- C. Encryption
+- D. No security
+- **Correct Answer:** B  
+- **Explanation:** HMAC = keyed hash; verifies message integrity and sender authenticity.
+
+**Q17.** Certificate Transparency (CT) logs:
+- A. Hide certificates
+- B. Public append-only logs of all issued certificates; detect rogue certs
+- C. Only for revocation
+- D. No benefit
+- **Correct Answer:** B  
+- **Explanation:** CT enables monitoring for misissued certificates; detects CA compromises.
+
+**Q18.** Let's Encrypt provides:
+- A. Paid certificates only
+- B. Free automated CA; ACME protocol; 90-day certs
+- C. No automation
+- D. Only manual certs
+- **Correct Answer:** B  
+- **Explanation:** Let's Encrypt democratized TLS via free, automated certificate issuance.
+
+**Q19.** Padding oracle attack exploits:
+- A. Strong encryption
+- B. CBC mode; error messages reveal decryption status
+- C. AES-GCM
+- D. No vulnerability
+- **Correct Answer:** B  
+- **Explanation:** Padding oracle (BEAST, POODLE) leverages timing/error differences to decrypt.
+
+**Q20.** CSPRNG (Cryptographically Secure PRNG) requirements:
+- A. Predictable output
+- B. Unpredictable; pass statistical tests; proper entropy seeding
+- C. No randomness
+- D. Simple linear congruence
+- **Correct Answer:** B  
+- **Explanation:** CSPRNGs essential for keys, nonces; use /dev/urandom, CryptGenRandom.

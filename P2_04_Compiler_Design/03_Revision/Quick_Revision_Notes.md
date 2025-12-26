@@ -55,5 +55,17 @@
 ## Bootstrapping
 - Writing a compiler in its own language; enables self-hosting and portability.
 
+## Advanced Quick Notes
+- **LLVM IR:** Common intermediate representation used across LLVM toolchain; enables language-agnostic optimizations.
+- **SSA Form:** Each variable assigned once; simplifies data flow analysis and optimization.
+- **JIT Compilation:** Runtime code generation (V8, HotSpot); balances compile speed with performance.
+- **Parser Generators:** YACC/Bison (LALR), ANTLR (LL(*)), Flex/Lex (lexers).
+- **Error Diagnostics:** Modern compilers provide rich error messages with fix suggestions.
+- **Incremental Compilation:** Recompile only changed parts (language servers, IDEs).
+- **LTO/PGO:** Link-time optimization and profile-guided optimization improve real-world performance.
+- **Type Inference:** Hindley-Milner algorithm automatically deduces types.
+- **Garbage Collection:** Automatic memory management (mark-sweep, copying, generational).
+- **Calling Conventions:** Platform ABIs (cdecl, stdcall, fastcall) for parameter passing.
+
 ---
 **Tip:** Use these notes for last-minute revision and to reinforce key concepts before exams.

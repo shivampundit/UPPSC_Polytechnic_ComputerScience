@@ -1,0 +1,724 @@
+====================================================================================================
+COMPREHENSIVE DIRECTORY AUDIT WITH FILES (SORTED)
+UPPSC Polytechnic Lecturer Computer Science Preparation Material
+====================================================================================================
+
+FOLDER STRUCTURE OVERVIEW:
+  Subject/
+    ├── 01_Theory/           (Theory chapters)
+    ├── 02_MCQs/             (Multiple choice questions)
+    ├── 03_Revision/         (Quick revision materials)
+    └── 04_Numericals/       (Numerical problems - if applicable)
+
+====================================================================================================
+
+PAPER 1 SUBJECTS
+----------------------------------------------------------------------------------------------------
+
+P1_01_Computer_Organization_and_Architecture
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           21 chapters
+    - Chapter_01_Functional_Units.md
+    - Chapter_02_System_Interconnections.md
+    - Chapter_03_Buses_and_Bus_Architecture.md
+    - Chapter_04_Bus_Arbitration.md
+    - Chapter_05_Register_and_Bus_Transfer.md
+    - Chapter_06_Memory_Transfer.md
+    - Chapter_07_Processor_Organization.md
+    - Chapter_08_General_Register_Organization.md
+    - Chapter_09_Stack_Organization.md
+    - Chapter_10_Addressing_Modes.md
+    - Chapter_11_ALU.md
+    - Chapter_12_Control_Unit.md
+    - Chapter_13_Memory_Organization.md
+    - Chapter_14_IO_Devices.md
+    - Chapter_15_Interfaces_and_Ports.md
+    - Chapter_16_Interrupts.md
+    - Chapter_17_Exceptions.md
+    - Chapter_18_Modes_of_Data_Transfer.md
+    - Chapter_19_Synchronous_Communication.md
+    - Chapter_20_Asynchronous_Communication.md
+    - Chapter_21_Standard_Communication_Interfaces.md
+  02_MCQs/             21 chapter files → 197 total questions
+    - Chapter_01_Functional_Units.md
+    - Chapter_02_System_Interconnections.md
+    - Chapter_03_Buses_and_Bus_Architecture.md
+    - Chapter_04_Bus_Arbitration.md
+    - Chapter_05_Register_and_Bus_Transfer.md
+    - Chapter_06_Memory_Transfer.md
+    - Chapter_07_Processor_Organization.md
+    - Chapter_08_General_Register_Organization.md
+    - Chapter_09_Stack_Organization.md
+    - Chapter_10_Addressing_Modes.md
+    - Chapter_11_ALU.md
+    - Chapter_12_Control_Unit.md
+    - Chapter_13_Memory_Organization.md
+    - Chapter_14_IO_Devices.md
+    - Chapter_15_Interfaces_and_Ports.md
+    - Chapter_16_Interrupts.md
+    - Chapter_17_Exceptions.md
+    - Chapter_18_Modes_of_Data_Transfer.md
+    - Chapter_19_Synchronous_Communication.md
+    - Chapter_20_Asynchronous_Communication.md
+    - Chapter_21_Standard_Communication_Interfaces.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 197
+
+P1_02_Data_Structures
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           17 chapters
+    - Chapter_01_Elementary_Data_Organization.md
+    - Chapter_02_Built_in_Data_Types.md
+    - Chapter_03_Algorithms_and_Efficiency.md
+    - Chapter_04_Time_and_Space_Complexity.md
+    - Chapter_05_Asymptotic_Notations.md
+    - Chapter_06_Time_Space_Tradeoff.md
+    - Chapter_07_Abstract_Data_Types.md
+    - Chapter_08_Arrays_and_Applications.md
+    - Chapter_09_Sparse_Matrices.md
+    - Chapter_10_Linked_Lists.md
+    - Chapter_11_Stacks.md
+    - Chapter_12_Queues.md
+    - Chapter_13_Searching_and_Sorting.md
+    - Chapter_14_Graphs.md
+    - Chapter_15_Trees.md
+    - Chapter_16_Binary_Trees.md
+    - Chapter_17_Hashing_and_B_Plus_Trees.md
+  02_MCQs/             17 chapter files → 490 total questions
+    - Chapter_01_Elementary_Data_Organization.md
+    - Chapter_02_Built_in_Data_Types.md
+    - Chapter_03_Algorithms_and_Efficiency.md
+    - Chapter_04_Time_and_Space_Complexity.md
+    - Chapter_05_Asymptotic_Notations.md
+    - Chapter_06_Time_Space_Tradeoff.md
+    - Chapter_07_Abstract_Data_Types.md
+    - Chapter_08_Arrays_and_Applications.md
+    - Chapter_09_Sparse_Matrices.md
+    - Chapter_10_Linked_Lists.md
+    - Chapter_11_Stacks.md
+    - Chapter_12_Queues.md
+    - Chapter_13_Searching_and_Sorting.md
+    - Chapter_14_Graphs.md
+    - Chapter_15_Trees.md
+    - Chapter_16_Binary_Trees.md
+    - Chapter_17_Hashing_and_B_Plus_Trees.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 490
+
+P1_03_Discrete_Structures_and_Theory_of_Logic
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           13 chapters
+    - Chapter_01_Set_Theory.md
+    - Chapter_02_Relations.md
+    - Chapter_03_Functions.md
+    - Chapter_04_Natural_Numbers.md
+    - Chapter_05_Proof_Methods.md
+    - Chapter_06_Proof_by_Counter_Example.md
+    - Chapter_07_Proof_by_Contradiction.md
+    - Chapter_08_Algebraic_Structures.md
+    - Chapter_09_Lattices.md
+    - Chapter_10_Propositional_Logic.md
+    - Chapter_11_Trees.md
+    - Chapter_12_Graphs.md
+    - Chapter_13_Combinatorics.md
+  02_MCQs/             13 chapter files → 340 total questions
+    - Chapter_01_Set_Theory.md
+    - Chapter_02_Relations.md
+    - Chapter_03_Functions.md
+    - Chapter_04_Natural_Numbers.md
+    - Chapter_05_Proof_Methods.md
+    - Chapter_06_Proof_by_Counter_Example.md
+    - Chapter_07_Proof_by_Contradiction.md
+    - Chapter_08_Algebraic_Structures.md
+    - Chapter_09_Lattices.md
+    - Chapter_10_Propositional_Logic.md
+    - Chapter_11_Trees.md
+    - Chapter_12_Graphs.md
+    - Chapter_13_Combinatorics.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 340
+
+P1_04_Database_Management_Systems
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           20 chapters
+    - Chapter_01_Database_System_vs_File_System.md
+    - Chapter_02_Database_System_Concept_and_Architecture.md
+    - Chapter_03_Data_Models_Schema_and_Instances.md
+    - Chapter_04_Data_Independence_and_Languages.md
+    - Chapter_05_DDL_DML_and_DB_Interfaces.md
+    - Chapter_06_Overall_Database_Structure.md
+    - Chapter_07_Entity_Relationship_Modeling.md
+    - Chapter_08_Enhanced_ER_Model.md
+    - Chapter_09_Relational_Data_Model_and_Language.md
+    - Chapter_10_Relational_Algebra.md
+    - Chapter_11_Relational_Calculus.md
+    - Chapter_12_Tuple_and_Domain_Calculus.md
+    - Chapter_13_SQL.md
+    - Chapter_14_Database_Design_and_Normalization.md
+    - Chapter_15_NoSQL_Databases.md
+    - Chapter_16_Object_Oriented_Databases.md
+    - Chapter_17_Transaction_Processing.md
+    - Chapter_18_Concurrency_Control_Techniques.md
+    - Chapter_19_Web_Interface_to_DBMS.md
+    - Chapter_20_Case_Studies_of_Commercial_DBMS.md
+  02_MCQs/             20 chapter files → 458 total questions
+    - Chapter_01_Database_System_vs_File_System.md
+    - Chapter_02_DBMS_Concepts_and_Architecture.md
+    - Chapter_03_Data_Models_Schema_and_Instances.md
+    - Chapter_04_Data_Independence_and_Languages.md
+    - Chapter_05_DDL_DML_and_DB_Interfaces.md
+    - Chapter_06_Overall_Database_Structure.md
+    - Chapter_07_ER_Modeling.md
+    - Chapter_08_Enhanced_ER_Model.md
+    - Chapter_09_Relational_Data_Model_and_Language.md
+    - Chapter_10_Relational_Algebra.md
+    - Chapter_11_Relational_Calculus.md
+    - Chapter_12_Tuple_and_Domain_Calculus.md
+    - Chapter_13_SQL.md
+    - Chapter_14_Normalization.md
+    - Chapter_15_NoSQL.md
+    - Chapter_16_Object_Oriented_Databases.md
+    - Chapter_17_Transactions.md
+    - Chapter_18_Concurrency_Control.md
+    - Chapter_19_Web_Interface_to_DBMS.md
+    - Chapter_20_Case_Studies_of_Commercial_DBMS.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 458
+
+P1_05_Design_and_Analysis_of_Algorithms
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           41 chapters
+    - Chapter_01_Introduction_to_Algorithms.md
+    - Chapter_02_Algorithm_Specification_and_Pseudocode.md
+    - Chapter_03_Algorithms_and_Analysis.md
+    - Chapter_04_Complexity_of_Algorithms.md
+    - Chapter_05_Growth_of_Functions.md
+    - Chapter_06_Performance_Measurements.md
+    - Chapter_07_Sorting_and_Order_Statistics.md
+    - Chapter_08_Red_Black_Trees.md
+    - Chapter_09_B_Trees.md
+    - Chapter_10_Binomial_Heaps.md
+    - Chapter_11_Fibonacci_Heaps.md
+    - Chapter_12_Tries.md
+    - Chapter_13_Skip_List.md
+    - Chapter_14_Divide_and_Conquer_Introduction.md
+    - Chapter_15_Sorting_Algorithms.md
+    - Chapter_16_Matrix_Multiplication.md
+    - Chapter_17_Convex_Hull.md
+    - Chapter_18_Searching_Algorithms.md
+    - Chapter_19_Greedy_Method_Introduction.md
+    - Chapter_20_Optimal_Reliability_Allocation.md
+    - Chapter_21_Knapsack_Problem_Greedy.md
+    - Chapter_22_Minimum_Spanning_Trees.md
+    - Chapter_23_Dijkstras_Algorithm.md
+    - Chapter_24_Bellman_Ford_Algorithm.md
+    - Chapter_25_Dynamic_Programming_Introduction.md
+    - Chapter_26_Knapsack_Problem_DP.md
+    - Chapter_27_All_Pair_Shortest_Paths.md
+    - Chapter_28_Resource_Allocation_Problem.md
+    - Chapter_29_Backtracking_Introduction.md
+    - Chapter_30_Branch_and_Bound_Introduction.md
+    - Chapter_31_Travelling_Salesman_Problem.md
+    - Chapter_32_Graph_Coloring.md
+    - Chapter_33_n_Queen_Problem.md
+    - Chapter_34_Hamiltonian_Cycles.md
+    - Chapter_35_Sum_of_Subsets.md
+    - Chapter_36_Algebraic_Computation.md
+    - Chapter_37_Fast_Fourier_Transform.md
+    - Chapter_38_String_Matching.md
+    - Chapter_39_NP_Completeness_Theory.md
+    - Chapter_40_Approximation_Algorithms.md
+    - Chapter_41_Randomized_Algorithms.md
+  02_MCQs/             41 chapter files → 1230 total questions
+    - Chapter_01_Introduction_to_Algorithms.md
+    - Chapter_02_Algorithm_Specification_and_Pseudocode.md
+    - Chapter_03_Algorithms_and_Analysis.md
+    - Chapter_04_Complexity_of_Algorithms.md
+    - Chapter_05_Growth_of_Functions.md
+    - Chapter_06_Performance_Measurements.md
+    - Chapter_07_Sorting_and_Order_Statistics.md
+    - Chapter_08_Red_Black_Trees.md
+    - Chapter_09_B_Trees.md
+    - Chapter_10_Binomial_Heaps.md
+    - Chapter_11_Fibonacci_Heaps.md
+    - Chapter_12_Tries.md
+    - Chapter_13_Skip_List.md
+    - Chapter_14_Divide_and_Conquer_Introduction.md
+    - Chapter_15_Sorting_Algorithms.md
+    - Chapter_16_Matrix_Multiplication.md
+    - Chapter_17_Convex_Hull.md
+    - Chapter_18_Searching_Algorithms.md
+    - Chapter_19_Greedy_Method_Introduction.md
+    - Chapter_20_Optimal_Reliability_Allocation.md
+    - Chapter_21_Knapsack_Problem_Greedy.md
+    - Chapter_22_Minimum_Spanning_Trees.md
+    - Chapter_23_Dijkstras_Algorithm.md
+    - Chapter_24_Bellman_Ford_Algorithm.md
+    - Chapter_25_Dynamic_Programming_Introduction.md
+    - Chapter_26_Knapsack_Problem_DP.md
+    - Chapter_27_All_Pair_Shortest_Paths.md
+    - Chapter_28_Resource_Allocation_Problem.md
+    - Chapter_29_Backtracking_Introduction.md
+    - Chapter_30_Branch_and_Bound_Introduction.md
+    - Chapter_31_Travelling_Salesman_Problem.md
+    - Chapter_32_Graph_Coloring.md
+    - Chapter_33_n_Queen_Problem.md
+    - Chapter_34_Hamiltonian_Cycles.md
+    - Chapter_35_Sum_of_Subsets.md
+    - Chapter_36_Algebraic_Computation.md
+    - Chapter_37_Fast_Fourier_Transform.md
+    - Chapter_38_String_Matching.md
+    - Chapter_39_NP_Completeness_Theory.md
+    - Chapter_40_Approximation_Algorithms.md
+    - Chapter_41_Randomized_Algorithms.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 1230
+
+P1_06_Computer_Networks
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           10 chapters
+    - Chapter_01_Goals_Applications_Network_Structure.md
+    - Chapter_02_OSI_Model_and_Services.md
+    - Chapter_03_Transmission_Media_and_Switching.md
+    - Chapter_04_Medium_Access_and_LAN_Protocols.md
+    - Chapter_05_Data_Link_Protocols_and_Error_Handling.md
+    - Chapter_06_Network_Layer_Routing_Congestion.md
+    - Chapter_07_TCP_IP_IPv4_IPv6_Internetworking.md
+    - Chapter_08_Transport_Layer_Connection_Management.md
+    - Chapter_09_Session_Presentation_Security.md
+    - Chapter_10_Application_Layer_Internet_Services.md
+  02_MCQs/             10 chapter files → 202 total questions
+    - Chapter_01_Goals_Applications_Network_Structure.md
+    - Chapter_02_OSI_Model_and_Services.md
+    - Chapter_03_Transmission_Media_and_Switching.md
+    - Chapter_04_Medium_Access_and_LAN_Protocols.md
+    - Chapter_05_Data_Link_Protocols_and_Error_Handling.md
+    - Chapter_06_Network_Layer_Routing_Congestion.md
+    - Chapter_07_TCP_IP_IPv4_IPv6_Internetworking.md
+    - Chapter_08_Transport_Layer_Connection_Management.md
+    - Chapter_09_Session_Presentation_Security.md
+    - Chapter_10_Application_Layer_Internet_Services.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 202
+
+P1_07_Principles_of_Programming_Languages
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           9 chapters
+    - Chapter_01_Introduction_and_Paradigms.md
+    - Chapter_02_Syntax_Semantics_Grammars.md
+    - Chapter_03_Names_Binding_Type_Systems.md
+    - Chapter_04_Expressions_Statements_Control.md
+    - Chapter_05_Subprograms_Parameters_Scope.md
+    - Chapter_06_Object_Oriented_Programming.md
+    - Chapter_07_Functional_Programming.md
+    - Chapter_08_Logic_Programming.md
+    - Chapter_09_Memory_Management_Concurrency.md
+  02_MCQs/             10 chapter files → 200 total questions
+    - Chapter_01_Introduction_MCQs.md
+    - Chapter_02_Syntax_and_Semantics_MCQs.md
+    - Chapter_03_Data_Types_and_Expressions_MCQs.md
+    - Chapter_04_Control_Structures_MCQs.md
+    - Chapter_05_Subprograms_and_Implementations_MCQs.md
+    - Chapter_06_Data_Abstraction_and_Encapsulation_MCQs.md
+    - Chapter_07_Concurrency_MCQs.md
+    - Chapter_08_Exception_Handling_MCQs.md
+    - Chapter_09_Paradigms_OOP_Functional_Logic_MCQs.md
+    - Chapter_10_Programming_Language_Design_Trends_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 200
+
+P1_08_Software_Project_Management
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           8 chapters
+    - Chapter_01_Introduction_and_Life_Cycle.md
+    - Chapter_02_Estimation_and_COCOMO.md
+    - Chapter_03_Scheduling_PERT_CPM.md
+    - Chapter_04_Risk_Management.md
+    - Chapter_05_Quality_and_Metrics.md
+    - Chapter_06_Configuration_and_Change_Management.md
+    - Chapter_07_Team_and_Communication.md
+    - Chapter_08_Monitoring_EVM_and_Closure.md
+  02_MCQs/             8 chapter files → 160 total questions
+    - Chapter_01_Introduction_and_Life_Cycle_MCQs.md
+    - Chapter_02_Estimation_and_COCOMO_MCQs.md
+    - Chapter_03_Scheduling_PERT_CPM_MCQs.md
+    - Chapter_04_Risk_Management_MCQs.md
+    - Chapter_05_Quality_and_Metrics_MCQs.md
+    - Chapter_06_Configuration_and_Change_Management_MCQs.md
+    - Chapter_07_Team_and_Communication_MCQs.md
+    - Chapter_08_Monitoring_EVM_and_Closure_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 160
+
+P1_09_Cyber_Security
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           8 chapters
+    - Chapter_01_Fundamentals_and_Threat_Landscape.md
+    - Chapter_02_Cryptography_Basics.md
+    - Chapter_03_Symmetric_and_Asymmetric_Cryptography.md
+    - Chapter_04_Hashing_Integrity_and_Authentication.md
+    - Chapter_05_Network_Security_Firewalls_IDS_IPS_VPNs.md
+    - Chapter_06_Application_and_Web_Security_OWASP.md
+    - Chapter_07_Malware_Vulnerability_Management_and_Secure_OS.md
+    - Chapter_08_Policies_Risk_and_Incident_Response.md
+  02_MCQs/             8 chapter files → 160 total questions
+    - Chapter_01_Fundamentals_and_Threat_Landscape_MCQs.md
+    - Chapter_02_Cryptography_Basics_MCQs.md
+    - Chapter_03_Symmetric_and_Asymmetric_Cryptography_MCQs.md
+    - Chapter_04_Hashing_Integrity_and_Authentication_MCQs.md
+    - Chapter_05_Network_Security_Firewalls_IDS_IPS_VPNs_MCQs.md
+    - Chapter_06_Application_and_Web_Security_OWASP_MCQs.md
+    - Chapter_07_Malware_Vulnerability_Management_and_Secure_OS_MCQs.md
+    - Chapter_08_Policies_Risk_and_Incident_Response_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 160
+
+PAPER 1 TOTAL MCQs: 3437
+====================================================================================================
+
+PAPER 2 SUBJECTS
+----------------------------------------------------------------------------------------------------
+
+P2_01_Operating_Systems
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           8 chapters
+    - Chapter_01_Introduction_and_Structure.md
+    - Chapter_02_System_Calls_and_Programs.md
+    - Chapter_03_Processes_and_Threads.md
+    - Chapter_04_Process_Synchronization.md
+    - Chapter_05_CPU_Scheduling.md
+    - Chapter_06_Memory_Management.md
+    - Chapter_07_File_and_Device_Management.md
+    - Chapter_08_UNIX_and_Linux_Commands.md
+  02_MCQs/             9 chapter files → 180 total questions
+    - Chapter_01_Introduction_and_Structure_MCQs.md
+    - Chapter_02_System_Calls_and_Programs_MCQs.md
+    - Chapter_03_Processes_and_Threads_MCQs.md
+    - Chapter_04_Process_Synchronization_MCQs.md
+    - Chapter_05_CPU_Scheduling_MCQs.md
+    - Chapter_06_Memory_Management_MCQs.md
+    - Chapter_07_File_and_Device_Management_MCQs.md
+    - Chapter_08_UNIX_and_Linux_Commands_MCQs.md
+    - Chapter_09_Networking_and_Security_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 180
+
+P2_02_Computer_Graphics
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           7 chapters
+    - Chapter_01_Types_and_Displays.md
+    - Chapter_02_Drawing_Algorithms.md
+    - Chapter_03_Transformations.md
+    - Chapter_04_Windowing_and_Clipping.md
+    - Chapter_05_3D_Geometry_and_Projections.md
+    - Chapter_06_Curves_and_Surfaces.md
+    - Chapter_07_Hidden_Lines_and_Surfaces.md
+  02_MCQs/             7 chapter files → 517 total questions
+    - Chapter_01_Types_and_Displays_MCQs.md
+    - Chapter_02_Drawing_Algorithms_MCQs.md
+    - Chapter_03_Transformations_MCQs.md
+    - Chapter_04_Windowing_and_Clipping_MCQs.md
+    - Chapter_05_3D_Geometry_and_Projections_MCQs.md
+    - Chapter_06_Curves_and_Surfaces_MCQs.md
+    - Chapter_07_Hidden_Lines_and_Surfaces_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 517
+
+P2_03_Artificial_Intelligence
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           6 chapters
+    - Chapter_01_Introduction_and_History.md
+    - Chapter_02_Intelligent_Agents.md
+    - Chapter_03_Computer_Vision_and_NLP.md
+    - Chapter_04_Search_Strategies.md
+    - Chapter_05_Knowledge_Representation.md
+    - Chapter_06_Machine_Learning_and_Pattern_Recognition.md
+  02_MCQs/             6 chapter files → 120 total questions
+    - Chapter_01_Introduction_and_History_MCQs.md
+    - Chapter_02_Intelligent_Agents_MCQs.md
+    - Chapter_03_Computer_Vision_and_NLP_MCQs.md
+    - Chapter_04_Search_Strategies_MCQs.md
+    - Chapter_05_Knowledge_Representation_MCQs.md
+    - Chapter_06_Machine_Learning_and_Pattern_Recognition_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 120
+
+P2_04_Compiler_Design
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           7 chapters
+    - Chapter_01_Introduction_Phases_Passes.md
+    - Chapter_02_Lexical_Analysis.md
+    - Chapter_03_Syntax_Analysis.md
+    - Chapter_04_Parsing_Techniques.md
+    - Chapter_05_Syntax_Directed_Translation.md
+    - Chapter_06_Symbol_Tables_and_Runtime.md
+    - Chapter_07_Error_Handling_and_Optimization.md
+  02_MCQs/             7 chapter files → 140 total questions
+    - Chapter_01_Introduction_Phases_Passes_MCQs.md
+    - Chapter_02_Lexical_Analysis_MCQs.md
+    - Chapter_03_Syntax_Analysis_MCQs.md
+    - Chapter_04_Parsing_Techniques_MCQs.md
+    - Chapter_05_Syntax_Directed_Translation_MCQs.md
+    - Chapter_06_Symbol_Tables_and_Runtime_MCQs.md
+    - Chapter_07_Error_Handling_and_Optimization_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+  04_Numericals/       1 chapters
+    - Chapter_Wise_Numericals.md
+
+  Subject Total MCQs: 140
+
+P2_05_Software_Engineering
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           7 chapters
+    - Chapter_01_Introduction_and_Life_Cycle_Models.md
+    - Chapter_02_Requirements_and_Specification.md
+    - Chapter_03_Design_and_UI.md
+    - Chapter_04_Coding_and_Integration.md
+    - Chapter_05_Testing_and_Quality.md
+    - Chapter_06_Maintenance_and_Reuse.md
+    - Chapter_07_Software_Testing_and_Audit.md
+  02_MCQs/             7 chapter files → 625 total questions
+    - Chapter_01_Introduction_and_Life_Cycle_Models_MCQs.md
+    - Chapter_02_Requirements_and_Specification_MCQs.md
+    - Chapter_03_Design_and_UI_MCQs.md
+    - Chapter_04_Coding_and_Integration_MCQs.md
+    - Chapter_05_Testing_and_Quality_MCQs.md
+    - Chapter_06_Maintenance_and_Reuse_MCQs.md
+    - Chapter_07_Software_Testing_and_Audit_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 625
+
+P2_06_Distributed_System
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           6 chapters
+    - Chapter_01_Characterization_and_Theory.md
+    - Chapter_02_Mutual_Exclusion_and_Deadlock.md
+    - Chapter_03_Agreement_Protocols.md
+    - Chapter_04_Resource_Management.md
+    - Chapter_05_Failure_Recovery.md
+    - Chapter_06_Transactions_and_Concurrency.md
+  02_MCQs/             6 chapter files → 540 total questions
+    - Chapter_01_Characterization_and_Theory_MCQs.md
+    - Chapter_02_Mutual_Exclusion_and_Deadlock_MCQs.md
+    - Chapter_03_Agreement_Protocols_MCQs.md
+    - Chapter_04_Resource_Management_MCQs.md
+    - Chapter_05_Failure_Recovery_MCQs.md
+    - Chapter_06_Transactions_and_Concurrency_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 540
+
+P2_07_Web_Technologies
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           6 chapters
+    - Chapter_01_Introduction_and_Protocols.md
+    - Chapter_02_Web_Development_and_Projects.md
+    - Chapter_03_Java_and_Scripting.md
+    - Chapter_04_XML_and_DHTML.md
+    - Chapter_05_Servlets_and_JSP.md
+    - Chapter_06_Session_Tracking_and_Cookies.md
+  02_MCQs/             6 chapter files → 540 total questions
+    - Chapter_01_Introduction_and_Protocols_MCQs.md
+    - Chapter_02_Web_Development_and_Projects_MCQs.md
+    - Chapter_03_Java_and_Scripting_MCQs.md
+    - Chapter_04_XML_and_DHTML_MCQs.md
+    - Chapter_05_Servlets_and_JSP_MCQs.md
+    - Chapter_06_Session_Tracking_and_Cookies_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 540
+
+P2_08_Image_Processing
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           5 chapters
+    - Chapter_01_Digital_Image_Fundamentals.md
+    - Chapter_02_Image_Enhancement.md
+    - Chapter_03_Image_Restoration.md
+    - Chapter_04_Image_Segmentation.md
+    - Chapter_05_Image_Compression_and_Recognition.md
+  02_MCQs/             5 chapter files → 450 total questions
+    - Chapter_01_Digital_Image_Fundamentals_MCQs.md
+    - Chapter_02_Image_Enhancement_MCQs.md
+    - Chapter_03_Image_Restoration_MCQs.md
+    - Chapter_04_Image_Segmentation_MCQs.md
+    - Chapter_05_Image_Compression_and_Recognition_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 450
+
+P2_09_Soft_Computing
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           5 chapters
+    - Chapter_01_Introduction_to_Soft_Computing.md
+    - Chapter_02_Fuzzy_Logic_and_Systems.md
+    - Chapter_03_Artificial_Neural_Networks.md
+    - Chapter_04_Genetic_Algorithms.md
+    - Chapter_05_Applications_and_Recent_Trends.md
+  02_MCQs/             5 chapter files → 450 total questions
+    - Chapter_01_Introduction_to_Soft_Computing_MCQs.md
+    - Chapter_02_Fuzzy_Logic_and_Systems_MCQs.md
+    - Chapter_03_Artificial_Neural_Networks_MCQs.md
+    - Chapter_04_Genetic_Algorithms_MCQs.md
+    - Chapter_05_Applications_and_Recent_Trends_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 450
+
+P2_10_High_Performance_Computing
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           5 chapters
+    - Chapter_01_Introduction_to_HPC.md
+    - Chapter_02_Parallel_Architectures.md
+    - Chapter_03_Parallel_Programming_Models.md
+    - Chapter_04_Performance_Measures_and_Optimization.md
+    - Chapter_05_HPC_Applications_and_Trends.md
+  02_MCQs/             5 chapter files → 450 total questions
+    - Chapter_01_Introduction_to_HPC_MCQs.md
+    - Chapter_02_Parallel_Architectures_MCQs.md
+    - Chapter_03_Parallel_Programming_Models_MCQs.md
+    - Chapter_04_Performance_Measures_and_Optimization_MCQs.md
+    - Chapter_05_HPC_Applications_and_Trends_MCQs.md
+  03_Revision/         5 files
+    - At_a_Glance.md
+    - Diagram_Descriptions_Summary.md
+    - Flowcharts_Summary.md
+    - Quick_Revision_Notes.md
+    - Tables_Summary.md
+
+  Subject Total MCQs: 450
+
+PAPER 2 TOTAL MCQs: 4012
+====================================================================================================
+
+GRAND SUMMARY
+====================================================================================================
+Total Subjects:          19
+  Paper 1 Subjects:      9
+  Paper 2 Subjects:      10
+
+Total Theory Chapters:   209
+Total MCQ Questions:     7449
+  Paper 1 MCQs:          3437
+  Paper 2 MCQs:          4012
+Total Revision Files:    95
+Total Numericals:        9
+====================================================================================================

@@ -50,5 +50,27 @@
 | x      | int    | local   | 1000    | 10    |
 | sum    | float  | global  | 2000    | 0.0   |
 
+## 7. Modern Compiler Tools
+| Tool/Technique | Purpose                              | Example/Use                        |
+|---------------|--------------------------------------|-------------------------------------|
+| LLVM          | Modular compiler infrastructure      | Clang, Rust, Swift compilers        |
+| GCC           | GNU Compiler Collection              | Multi-language support              |
+| ANTLR         | LL(*) parser generator               | Rich error reporting                |
+| Bison/YACC    | LALR parser generator                | Widely used in production           |
+| Lex/Flex      | Lexical analyzer generator           | Regular expression to DFA           |
+| CompCert      | Verified C compiler                  | Formal proof of correctness         |
+| ASan/TSan     | Sanitizers                           | Memory/threading error detection    |
+
+## 8. Advanced Optimization Comparison
+| Optimization          | Scope            | Benefit                           |
+|----------------------|------------------|-----------------------------------|
+| Constant Propagation  | Local/Global     | Replace variables with constants  |
+| Copy Propagation      | Local/Global     | Replace copies with sources       |
+| CSE                   | Local/Global     | Eliminate redundant computations  |
+| Loop Unrolling        | Loop             | Reduce iteration overhead         |
+| Inlining              | Inter-procedural | Eliminate function call overhead  |
+| Vectorization         | Machine-specific | Use SIMD for parallel operations  |
+| PGO                   | Whole-program    | Optimize based on profiling data  |
+
 ---
 **Tip:** Use these tables for quick comparison and memorization of key concepts.

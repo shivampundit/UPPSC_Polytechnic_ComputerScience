@@ -48,6 +48,13 @@ Knowledge representation (KR) is a foundational area of AI concerned with how to
 - **Scripts:** Represent sequences of events in stereotyped situations (e.g., restaurant script).
 
 ## Reasoning Techniques
+
+## Advanced Topics
+- **Description Logics & OWL:** Foundations of semantic web; class/property reasoning.
+- **Knowledge Graphs:** Entities and relations at web scale; link prediction.
+- **Probabilistic KR:** Bayesian networks, Markov logic networks; combining logic and probability.
+- **Non-Monotonic & Default Reasoning:** Handle exceptions; answer set programming.
+- **Ontology Engineering:** Alignment, mapping, and schema evolution; interoperability.
 Reasoning is the process of deriving new knowledge from existing knowledge. Major reasoning types include:
 - **Deductive Reasoning:** Drawing specific conclusions from general rules or facts. (e.g., All birds fly. Tweety is a bird. → Tweety flies.)
 - **Inductive Reasoning:** Inferring general rules from specific examples. (e.g., Observing that many swans are white, inferring all swans are white.)

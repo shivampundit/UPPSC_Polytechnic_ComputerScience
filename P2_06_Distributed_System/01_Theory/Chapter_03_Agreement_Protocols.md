@@ -31,10 +31,26 @@
 - 2PC blocks; Raft/Paxos use quorums for safety.
 - Byzantine tolerance needs larger node counts.
 
-## Exam Tips
-- Draw 2PC sequence and identify blocking points.
-- Explain Raft leader election and commit conditions.
+## Advanced Topics
 
-## Practice Questions
-1. Compare 2PC vs 3PC in terms of blocking and assumptions.
-2. Outline Paxos roles and a typical proposal/accept/learn cycle.
+### Consensus Protocol Comparison
+- **Raft:** Leader-based, log replication, term-based elections; easier to understand than Paxos; used in etcd, Consul.
+- **Paxos (Multi-Paxos):** Classic consensus; proposers, acceptors, learners; Google Chubby, Apache ZooKeeper (Zab).
+- **Viewstamped Replication:** Primary-backup with view changes; precursor to PBFT.
+- **EPaxos (Egalitarian Paxos):** No leader bottleneck; better load distribution; complex implementation.
+
+### Byzantine Fault Tolerance
+- **PBFT (Practical Byzantine Fault Tolerance):** Tolerates f byzantine nodes in 3f+1 system; message complexity O(n²).
+- **HotStuff:** Optimized PBFT variant; linear view change; used in Libra/Diem blockchain.
+- **Tendermint:** BFT consensus for blockchains; 2/3+ quorum; instant finality.
+- **Byzantine Agreement:** FLP impossibility (asynchronous consensus impossible with one crash failure); workarounds with randomness or partial synchrony.
+
+### Atomic Commitment Protocols
+- **2PC (Two-Phase Commit):** Coordinator-based; prepare/commit phases; blocking on coordinator failure.
+- **3PC (Three-Phase Commit):** Add pre-commit phase; non-blocking but requires bounded message delays.
+- **Paxos Commit:** Use Paxos for coordinator role; non-blocking, fault-tolerant.
+
+### Modern Distributed Consensus Applications
+- **Blockchain Consensus:** Proof-of-Work (Bitcoin), Proof-of-Stake (Ethereum 2.0), BFT variants.
+- **Distributed Databases:** Google Spanner (TrueTime + Paxos), CockroachDB (Raft), YugabyteDB.
+- **Service Coordination:** Leader election for distributed services; configuration management; membership protocols.

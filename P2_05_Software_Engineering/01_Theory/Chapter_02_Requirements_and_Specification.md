@@ -32,10 +32,29 @@
 - SRS must be verifiable and unambiguous.
 - Prioritize requirements and maintain traceability.
 
-## Exam Tips
-- Provide 5 non-functional examples with measurable criteria.
-- Sketch a small use case diagram and a traceability matrix.
+## Advanced Topics
 
-## Practice Questions
-1. Draft SRS sections for an online exam system.
-2. Convert user stories to use cases and list acceptance criteria.
+### Requirements Engineering Process
+- **Elicitation Techniques:** Interviews, surveys, observation, prototyping, workshops, ethnography, personas, user journey mapping.
+- **Requirements Modeling:** Use cases, user stories, scenarios, prototypes, storyboards.
+- **Requirements Specification:** Formal (Z, VDM), semi-formal (UML), informal (natural language + templates).
+
+### Non-Functional Requirements (NFRs)
+- **Performance:** Response time, throughput, latency (measurable thresholds).
+- **Scalability:** Horizontal (more instances) vs. vertical (bigger instances).
+- **Security:** Authentication, authorization, encryption, audit trails.
+- **Usability:** Learnability, efficiency, error rate, satisfaction (ISO 9241).
+- **Maintainability:** Modularity, testability, documentation quality.
+- **Reliability:** MTBF (Mean Time Between Failures), MTTR (Mean Time To Repair).
+
+### Requirements Management
+- **Traceability Matrices:** Link requirements to design, implementation, test cases.
+- **Change Management:** Impact analysis, approval workflows, version control.
+- **Requirements Prioritization:** MoSCoW (Must/Should/Could/Won't), Kano model, cost-benefit analysis.
+- **Tools:** JIRA, Azure DevOps, Confluence, Doors, ReqView.
+
+### Modern Requirements Practices
+- **Behavior-Driven Development (BDD):** Gherkin syntax (Given-When-Then); Cucumber, SpecFlow.
+- **Acceptance Test-Driven Development (ATDD):** Write acceptance tests before implementation.
+- **Continuous Requirements:** Agile-friendly; evolve requirements incrementally.
+- **Requirements Volatility:** Manage changing requirements with flexibility and clear communication.

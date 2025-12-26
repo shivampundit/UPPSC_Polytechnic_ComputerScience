@@ -81,3 +81,83 @@ C. macOS
 D. GCC
 Answer: D
 Explanation: GCC is a compiler, not an operating system.
+
+11) Which is a key advantage of a modular kernel?
+A. Easier to extend with loadable modules
+B. No need for device drivers
+C. Eliminates kernel mode entirely
+D. Only supports batch processing
+Answer: A
+Explanation: Modular kernels can add/remove functionality via modules.
+
+12) The command interpreter that provides a CLI is called the:
+A. Kernel
+B. Shell
+C. Scheduler
+D. MMU
+Answer: B
+Explanation: The shell interprets user commands to interact with the OS.
+
+13) Which is TRUE about GUI vs CLI?
+A. GUI is always faster than CLI
+B. CLI enables scripting and automation; GUI is visual and interactive
+C. CLI cannot manage files
+D. GUI cannot run system programs
+Answer: B
+Explanation: CLI is scriptable; GUI provides visual interaction.
+
+14) A Type-1 (bare-metal) hypervisor runs:
+A. On top of an existing OS
+B. Directly on hardware without a host OS
+C. Only in user space
+D. Only in firmware
+Answer: B
+Explanation: Type-1 hypervisors run on hardware and host guest OSes.
+
+15) Typical device drivers run in:
+A. User space only
+B. Kernel space
+C. BIOS only
+D. Hypervisor only
+Answer: B
+Explanation: Drivers commonly run in kernel space for privileged hardware access.
+
+16) Distributed OS aims to:
+A. Minimize networking
+B. Present multiple machines as a single coherent system
+C. Replace file systems
+D. Remove processes entirely
+Answer: B
+Explanation: Distributed OS abstracts a cluster as one system.
+
+17) Embedded OS constraints usually include:
+A. Unlimited memory and CPU
+B. Tight memory/CPU budgets and real-time needs
+C. No hardware interaction
+D. Only batch processing
+Answer: B
+Explanation: Embedded systems have limited resources and timing constraints.
+
+18) The bootloader’s primary role is to:
+A. Manage user accounts
+B. Initialize hardware and load the kernel
+C. Mount network file systems
+D. Provide GUI
+Answer: B
+Explanation: Bootloaders initialize hardware and hand off control to the kernel.
+
+19) Library call vs system call:
+A. Both enter kernel mode
+B. Library calls run in user mode; system calls enter kernel mode
+C. System calls run in user mode only
+D. Library calls always do I/O
+Answer: B
+Explanation: System calls trap to kernel; library calls stay in user space.
+
+20) An OS service that enforces access to resources is:
+A. Compiler
+B. Authorization
+C. Spreadsheet
+D. Text editor
+Answer: B
+Explanation: Authorization determines permitted actions on resources.

@@ -70,3 +70,73 @@ B) A grammar with attributes and rules for computing them
 C) A grammar with no semantic rules  
 D) A grammar used only for parsing  
 **Answer:** B) A grammar with attributes and rules for computing them
+
+### 11. Dependency graphs in attribute evaluation are used to:
+A) Represent token sequences  
+B) Show dependencies between attributes for evaluation order  
+C) Generate machine code  
+D) Handle lexical errors  
+**Answer:** B) Show dependencies between attributes for evaluation order
+
+### 12. Circular attributes occur when:
+A) Attributes have no dependencies  
+B) Attribute dependencies form cycles requiring iterative evaluation  
+C) All attributes are synthesized  
+D) Parsing fails  
+**Answer:** B) Attribute dependencies form cycles requiring iterative evaluation
+
+### 13. Type inference in compilers refers to:
+A) Explicitly declaring all types  
+B) Automatically deducing types without explicit annotations  
+C) Ignoring types  
+D) Runtime type checking only  
+**Answer:** B) Automatically deducing types without explicit annotations
+
+### 14. The Hindley-Milner algorithm is used for:
+A) Lexical analysis  
+B) Type inference in functional languages  
+C) Code optimization  
+D) Error recovery  
+**Answer:** B) Type inference in functional languages
+
+### 15. Three-Address Code (TAC) has the property that:
+A) Each statement has at most three operands  
+B) Each statement has exactly three lines  
+C) It is machine code  
+D) It contains no variables  
+**Answer:** A) Each statement has at most three operands
+
+### 16. Static Single Assignment (SSA) form requires that:
+A) Variables can be assigned multiple times  
+B) Each variable is assigned exactly once  
+C) No variables are used  
+D) All assignments are dynamic  
+**Answer:** B) Each variable is assigned exactly once
+
+### 17. Quadruples and triples are:
+A) Types of parse trees  
+B) Representations for intermediate code  
+C) Lexical tokens  
+D) Error messages  
+**Answer:** B) Representations for intermediate code
+
+### 18. Semantic actions in translation schemes are executed:
+A) Before parsing  
+B) During parsing when productions are matched  
+C) Only after parsing completes  
+D) Never  
+**Answer:** B) During parsing when productions are matched
+
+### 19. Parametric polymorphism refers to:
+A) Functions working with multiple unrelated types  
+B) Generic types allowing code to work with any type  
+C) Dynamic typing  
+D) No type checking  
+**Answer:** B) Generic types allowing code to work with any type
+
+### 20. Which of the following is an application of syntax-directed translation?
+A) Lexical tokenization  
+B) Intermediate code generation  
+C) Linking object files  
+D) Memory allocation during runtime  
+**Answer:** B) Intermediate code generation

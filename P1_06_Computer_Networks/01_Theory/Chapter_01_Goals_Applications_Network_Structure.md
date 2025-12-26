@@ -98,15 +98,25 @@ Internet ──[ISP]── FW/NAT ── Core L3 Switch ── Access L2 Switche
 - Topologies: star, mesh, leaf‑spine; pros/cons.
 - QoS and security basics: why and how.
 
-## 15. Exam Tips
-- Be able to map real protocols to OSI/TCP/IP layers.
-- Contrast switching vs routing; explain when each is used.
-- Draw and label a small LAN with VLANs, NAT, and routing.
-- Define throughput vs latency vs jitter; relate to application QoS.
+## 15. Advanced Notes: Latency, Throughput, and BDP
+- Total one‑way latency ≈ processing + queuing + transmission + propagation.
+- Transmission delay (s) = size (bits) / bandwidth (bits/s). Propagation ≈ distance / (2×10^8 m/s in fiber).
+- Bandwidth–Delay Product (BDP) = bandwidth × RTT quantifies in‑flight data needed for full utilization.
+- Goodput < throughput when headers, handshakes, retransmissions, or encryption overheads dominate; structure apps to minimize round trips and batch small objects.
 
-## 16. Practice Questions
-1. Explain the need for layered architectures in networking with examples.
-2. Compare star, ring, mesh, and leaf‑spine topologies for scalability and resilience.
-3. Describe the role of routers and switches in a campus network and how they interact.
-4. What mechanisms provide QoS for voice traffic on a converged network?
-5. How do DNS and NAT differ in purpose and operation?
+### 15.1 Queueing Behavior (Intuition)
+- As utilization ρ approaches 1, average queuing delay increases rapidly (e.g., M/M/1). Keep headroom and use active queue management (AQM) to curb bufferbloat.
+- Latency‑sensitive apps prefer shallow buffers + AQMs; bulk transfers prefer larger BDP‑matching windows.
+
+### 15.2 Topologies for Scale
+- Leaf–spine/Clos provides predictable bisection bandwidth; ECMP hashes flows across equal‑cost paths; beware of polarization with few elephant flows.
+- Multi‑homing and anycast improve resilience and latency for public services (e.g., DNS, CDN POPs).
+
+## 16. Advanced Notes: Naming, Addressing, and Resolution
+- Names (DNS) map to addresses (IP); ARP/ND bind IP→MAC; routing maps prefix→next hop.
+- Caches at each step (resolver/host ARP cache/router FIB) reduce latency and chatter; stale entries affect reachability and performance.
+
+## 17. Measurement & Observability Essentials
+- Measure DNS, TCP connect, TLS handshake, TTFB, download, render; correlate client and server traces.
+- RED/USE: Rate/Errors/Duration and Utilization/Saturation/Errors guide capacity planning and bottleneck triage.
+

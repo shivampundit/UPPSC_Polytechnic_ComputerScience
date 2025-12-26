@@ -77,16 +77,12 @@ Master network layer concepts: IP addressing/subnetting/CIDR, forwarding vs rout
 - Congestion management: AQM, ECN, queuing disciplines.
 - NAT and ICMP roles; summarization for scale.
 
-## 13. Exam Tips
-- Compute a subnetting plan given host and subnet requirements.
-- Explain Bellman‑Ford vs Dijkstra; when each is used in practice.
-- Draw a router performing LPM across conflicting prefixes.
-- Describe RED/ECN and how they affect TCP behavior.
-- Show a summarization example that reduces routing entries.
+## 13. Advanced Notes: Routing and Congestion
+- OSPF: link‑state with areas; LSAs flood within scope; ABRs summarize between areas; SPF (Dijkstra) builds shortest‑path tree; ECMP used for multiple equal costs.
+- BGP: path‑vector; attributes (AS‑PATH, LOCAL_PREF, MED, communities) drive policy; iBGP full‑mesh mitigated by route reflectors; prefer shortest AS‑PATH then tie‑breakers.
+- Prefix planning: summarize to reduce FIB/RIB sizes; avoid overlapping ambiguous routes—LPM resolves conflicts deterministically.
 
-## 14. Practice Questions
-1. Given 172.16.0.0/16, design 6 subnets with ≥ 400 hosts each and provide CIDR blocks.
-2. Show Dijkstra’s steps on a 6‑node graph and compute shortest paths.
-3. Explain count‑to‑infinity in RIP and how split horizon/poison reverse help.
-4. Compare RED vs CoDel; when would you prefer each?
-5. Describe how ECN is signaled and reacted to by TCP endpoints.
+### 13.1 QoS and AQM Pipeline
+- Classification/marking at ingress (DSCP); metering/policing; shaping; scheduling (WFQ/DRR/PQ); AQM (RED/CoDel/PIE) to signal congestion early.
+- ECN bits (ECT(0/1), CE) in IP: routers mark CE instead of dropping; TCP echoes ECN and reduces cwnd; improves latency under load.
+

@@ -55,3 +55,35 @@ Parsers must detect and recover from syntax errors. Common strategies include:
 - Top-down and bottom-up are the two main parsing approaches.
 - LL and LR parsers are widely used in compiler construction.
 - Error handling is essential for robust parsing.
+
+## Advanced Topics
+
+### Modern LL Parsing Variants
+- **LL(k):** Uses k tokens of lookahead; more powerful but complex.
+- **LL(*):** Adaptive lookahead (ANTLR); uses regular lookahead for decisions.
+- **Predictive Parsing:** Uses FIRST and FOLLOW sets to construct parsing tables.
+
+### LR Parsing in Depth
+- **Item Sets:** Core concept in LR parsing; track parser state.
+- **Action-Goto Tables:** Drive LR parsers; generated from grammar.
+- **Conflicts:** Shift-reduce and reduce-reduce conflicts indicate grammar ambiguities.
+
+### Generalized Parsing
+- **GLR (Generalized LR):** Handles ambiguous grammars; maintains multiple parse stacks in parallel.
+- **Earley Parser:** Handles any context-free grammar; useful for natural language processing.
+- **CYK Algorithm:** Bottom-up parsing for grammars in Chomsky Normal Form.
+
+### Operator Precedence Parsing
+- Specialized for expression grammars; uses precedence relations between operators.
+- Simpler than general LR but limited in applicability.
+
+### Error Recovery Techniques in Detail
+- **Panic Mode:** Skip to synchronizing tokens (semicolon, closing brace).
+- **Error Productions:** Add explicit error-handling rules to grammar.
+- **Burke-Fisher Recovery:** Insert/delete/replace tokens to find nearest correct parse.
+- **Minimum Distance Correction:** Find minimal edit distance to valid input.
+
+### Parsing Performance
+- **Linear Time Parsing:** Most practical parsers (LL, LR) run in O(n) time.
+- **Parser Combinators:** Functional programming approach; compose small parsers into larger ones.
+- **Parallel Parsing:** Split input and parse sections concurrently (speculative parsing).

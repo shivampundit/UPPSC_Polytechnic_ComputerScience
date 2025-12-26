@@ -56,3 +56,37 @@ T → num      { print(num.lexval) }
 **Key Points:**
 - SDT enables translation and semantic analysis during parsing.
 - SDDs and translation schemes are essential for compiler implementation.
+
+## Advanced Topics
+
+### Attribute Grammar Evaluation
+- **Dependency Graphs:** Represent dependencies between attributes; enable parallel evaluation.
+- **Evaluation Orders:** Topological sort of dependency graph determines evaluation sequence.
+- **Circular Attributes:** Some attributes may have circular dependencies; require iterative evaluation (e.g., type inference with recursive types).
+
+### Type Checking and Inference
+- **Type Systems:** Static (compile-time) vs. dynamic (runtime) typing.
+- **Type Inference:** Automatically deduce types without explicit annotations (Hindley-Milner algorithm in ML/Haskell).
+- **Polymorphism:** Generic types, parametric polymorphism, ad-hoc polymorphism (overloading).
+- **Subtyping:** Inheritance hierarchies and subtype relations.
+
+### Intermediate Code Generation
+- **Three-Address Code (TAC):** Statements like `t1 = a + b`, `t2 = t1 * c`; at most three operands.
+- **Quadruples:** Four-field records (operator, arg1, arg2, result); compact representation.
+- **Triples:** Three-field records omit result; use implicit positions.
+- **SSA Form:** Each variable assigned exactly once; facilitates optimization.
+
+### Code Generation for Expressions
+- **Postfix Notation:** Evaluate expressions using a stack.
+- **Register Allocation:** Assign temporary variables to registers; minimize memory access.
+- **Instruction Selection:** Choose efficient instruction sequences for target architecture.
+
+### Semantic Actions and Side Effects
+- **Symbol Table Management:** Insert/lookup identifiers during semantic analysis.
+- **Error Reporting:** Generate meaningful error messages for semantic violations.
+- **Code Emission:** Generate IR or target code incrementally during parsing.
+
+### Advanced SDT Applications
+- **Just-In-Time (JIT) Compilation:** Emit machine code directly during parsing/interpretation.
+- **Incremental Compilation:** Update only affected parts when code changes.
+- **Language-Integrated Queries (LINQ):** Translate embedded queries into database or data structure operations.

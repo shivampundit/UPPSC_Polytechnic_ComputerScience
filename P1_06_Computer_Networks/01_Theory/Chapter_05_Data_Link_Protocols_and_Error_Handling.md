@@ -40,6 +40,14 @@ Frames delineate where a packet starts and ends on a link.
 - Add redundant parity bits enabling single‑bit error correction and double‑bit error detection.
 - For data length $m$ and parity bits $r$, choose $r$ such that $2^r \ge m + r + 1$.
 
+### 3.5 CRC Generator Polynomials (Practical Choices)
+- Common generators: CRC‑16 (X25), CRC‑32 (Ethernet), CRC‑32C (Castagnoli), CRC‑64 for large blocks.
+- Detection capabilities (with proper framing):
+	- Detects all single‑bit errors and all double‑bit errors provided $G(x)$ has at least three terms.
+	- Detects all odd‑numbered bit errors if $(x+1)$ is a factor of $G(x)$.
+	- Detects all burst errors shorter than the degree of $G(x)$; for longer bursts, undetected probability ≈ $2^{-r}$ where $r$ is CRC length.
+- Polynomial selection balances hardware efficiency and burst protection typical to the medium.
+
 ## 4. ARQ Protocols (Acknowledgments & Retransmissions)
 Provide reliability using feedback (ACK/NACK) and timeouts.
 
@@ -77,6 +85,11 @@ Provide reliability using feedback (ACK/NACK) and timeouts.
 - HDLC‑like framing with byte stuffing; uses **LCP** (Link Control Protocol) for setup and **NCP** (Network Control Protocol) for network layer configuration (e.g., IPCP for IP).
 - Authentication: PAP/CHAP; supports multiple network protocols.
 
+### 6.3 Ethernet, Link Aggregation, and MACsec (Highlights)
+- Ethernet FCS uses CRC‑32 on each frame; corrupted frames are dropped at L2.
+- Link Aggregation (IEEE 802.1AX/LACP) bonds multiple physical links into one logical link for redundancy and throughput; per‑flow hashing preserves order.
+- MACsec (IEEE 802.1AE) provides L2 confidentiality/integrity on wired Ethernet using AES‑GCM; complements but does not replace higher‑layer security.
+
 ## 7. Error Handling Strategies
 - **Timeouts:** Detect lost frames; choose based on RTT estimates.
 - **ACK/NACK:** Positive acknowledgment (ACK) or explicit negative acknowledgment (NAK/NACK).
@@ -88,21 +101,25 @@ Provide reliability using feedback (ACK/NACK) and timeouts.
 	- $\text{BDP} = R \cdot RTT = 10^7 \cdot 0.02 = 2 \times 10^5\,\text{bits} \approx 25\,\text{kB}$.
 	- Frames in flight to fill pipe $\approx \frac{25\,\text{kB}}{1.5\,\text{kB}} \approx 17$; choose $W \approx 16\text{–}32$.
 
+### 8.1 Stop‑and‑Wait Utilization
+- Utilization (ignoring processing): $U \approx \frac{T_{tx}}{T_{tx} + 2 T_{prop}}$.
+- With $T_{tx} = 1.2\,\text{ms}$ and $T_{prop} = 10\,\text{ms}$, $U \approx \frac{1.2}{1.2+20} \approx 5.6\%$ (very poor on long‑delay links).
+
+### 8.2 Go‑Back‑N Throughput Approximation
+- Let window size $W$, loss probability $p$, and transmission time per frame $T_{tx}$.
+- Effective throughput roughly decreases with burst losses, since timeouts trigger retransmission of $\mathcal{O}(W)$ frames; selective repeat mitigates this.
+
+### 8.3 Timer Sizing and RTT Estimation
+- Choose retransmission timeout $RTO$ slightly above RTT estimate to avoid premature retransmissions; if RTT varies, use smoothed estimates (e.g., EWMA) and variance.
+- Per‑link L2 protocols may adopt conservative $RTO$ to account for contention backoff (e.g., on wireless).
+
+### 8.4 Wireless Link Peculiarities
+- 802.11 uses per‑frame ACKs, exponential backoff, and optional RTS/CTS to avoid hidden terminals; burst ACKs and aggregation (A‑MPDU) improve efficiency.
+- Residual loss after link‑layer retries still surfaces to transport; SR performs better than GBN in such environments.
+
 ## 9. Quick Revision
 - Framing: byte vs bit stuffing; why flags need stuffing.
 - Error detection: parity vs checksum vs CRC; FEC with Hamming.
 - ARQ: Stop‑and‑Wait vs GBN vs SR; trade‑offs and window sizing.
 - HDLC/PPP basics and their use cases.
 
-## 10. Exam Tips
-- Draw bit‑stuffing example around `01111110` and show sender/receiver behavior.
-- Compute BDP and pick appropriate window size for a given link.
-- Explain difference between cumulative ACKs and selective ACKs.
-- Compare Go‑Back‑N and Selective Repeat for lossy channels.
-
-## 11. Practice Questions
-1. Show how CRC detects burst errors and outline sender/receiver computations using $G(x)$. Why is CRC stronger than checksums?
-2. For Stop‑and‑Wait, derive utilization given $T_{tx}$ and $T_{prop}$, and explain when it becomes unacceptable.
-3. In GBN with window size $W=8$, what happens when frame 3 is lost? Detail retransmission and ACK behavior.
-4. In SR with $n=3$ sequence bits, what is the maximum safe window size? Explain ambiguity issues.
-5. Compare PPP and HDLC framing; when would you prefer PPP for IP links?

@@ -30,10 +30,29 @@
 - 2PL ensures serializability; MVCC improves read concurrency.
 - Sagas handle long workflows with compensations.
 
-## Exam Tips
-- Draw 2PC message flow and discuss failure handling.
-- Provide examples of isolation anomalies and fixes.
+## Advanced Topics
 
-## Practice Questions
-1. Compare 2PL vs MVCC for a mixed read/write workload.
-2. Design a saga for an e‑commerce order with compensations.
+### Concurrency Control Mechanisms
+- **Two-Phase Locking (2PL):** Growing/shrinking phases; strict 2PL holds locks until commit; prevents all anomalies but may deadlock.
+- **Multi-Version Concurrency Control (MVCC):** Multiple versions; readers don't block writers; snapshot isolation; PostgreSQL, MySQL InnoDB.
+- **Optimistic Concurrency Control (OCC):** Validate at commit; abort on conflicts; good for low-contention workloads.
+- **Timestamp Ordering:** Assign timestamps to transactions; enforce serial order; may cause starvation.
+
+### Distributed Transactions
+- **Two-Phase Commit (2PC):** Coordinator + participants; prepare/commit; blocking on coordinator failure.
+- **Three-Phase Commit (3PC):** Non-blocking variant; requires bounded message delays and failure detection.
+- **Sagas:** Long-lived transactions split into steps; each step with compensation; eventual consistency; Choreography vs Orchestration.
+- **Consensus-Based Commit:** Use Paxos/Raft for coordinator; fault-tolerant, non-blocking.
+
+### Isolation Levels
+- **Read Uncommitted:** Dirty reads possible; lowest isolation.
+- **Read Committed:** No dirty reads; default in many DBs.
+- **Repeatable Read:** No non-repeatable reads; PostgreSQL default.
+- **Serializable:** Strongest; prevents all anomalies; SSI (Serializable Snapshot Isolation) in PostgreSQL.
+- **Snapshot Isolation:** Read from consistent snapshot; write skew possible; weaker than serializable.
+
+### Modern Distributed Databases
+- **Google Spanner:** Global strong consistency; TrueTime API; external consistency.
+- **CockroachDB:** Distributed SQL; Raft replication; serializable isolation.
+- **Cassandra/DynamoDB:** Eventual consistency; tunable consistency levels; leaderless replication.
+- **NewSQL:** Combine ACID guarantees with horizontal scalability; VoltDB, NuoDB.

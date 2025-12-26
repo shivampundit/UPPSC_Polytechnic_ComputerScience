@@ -48,6 +48,13 @@ Informed search strategies use problem-specific knowledge (heuristics) to guide 
 
 - **Best-First Search:**
 	- Selects the most promising node based on a heuristic function h(n).
+
+## Advanced Topics
+- **Heuristics:** Admissibility vs consistency; dominance relations; pattern databases.
+- **Memory-Bounded Search:** IDA*, SMA* to handle large state spaces.
+- **Constraint Satisfaction Problems (CSPs):** Backtracking, arc consistency (AC-3), heuristics (MRV, LCV), local search.
+- **Local Search:** Simulated annealing, tabu search; handling large combinatorial landscapes.
+- **SAT & Planning:** Reduction to SAT/SMT; heuristic-guided plan synthesis.
 	- **Example:** Greedy search for the closest city in a route-planning problem.
 
 - **Greedy Search:**

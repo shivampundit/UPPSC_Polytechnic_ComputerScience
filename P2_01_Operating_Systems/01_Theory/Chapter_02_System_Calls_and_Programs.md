@@ -35,7 +35,14 @@ System calls are the primary way for user programs to interact with the operatin
 - **Utility Programs:** Perform common tasks like file manipulation, status information, and system monitoring (e.g., cp, mv, top, ps).
 
 ---
-**Exam Tips:**
-- Be able to explain the purpose and types of system calls with examples.
-- Understand the difference between user mode and kernel mode.
-- Know common UNIX/Linux system calls and their uses.
+## Advanced Topics
+- **ABI vs API:** The binary interface (calling convention, registers) vs source-level API; syscall numbers and stubs.
+- **Syscall Overhead:** Mode switches, TLB/branch predictor impacts; mitigations via VDSO and batching.
+- **Seccomp:** Filter syscalls with BPF to reduce attack surface; per-process sandboxing.
+- **Capabilities:** Fine-grained privileges replacing full root; `CAP_NET_ADMIN`, `CAP_SYS_ADMIN`, etc.
+- **eBPF Hooks:** Tracepoints/kprobes for syscall analysis and performance tuning.
+- **Async I/O (AIO/io_uring):** Low-overhead submission/completion queues for high-performance IO.
+- **Signals & Reentrancy:** Async signals, sigaction, SA_RESTART; writing reentrant handlers safely.
+- **FUSE:** Filesystems in user space via `/dev/fuse`; implementing custom FS without kernel code.
+- **Memory-Mapped I/O:** Shared mappings, copy-on-write semantics, page cache interactions.
+- **Namespace Isolation:** `clone()` flags for PID, mount, net namespaces; foundation of containers.

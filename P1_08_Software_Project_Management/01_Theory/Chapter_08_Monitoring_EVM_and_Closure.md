@@ -35,14 +35,50 @@
 - CPI/SPI guide corrective actions and forecasts
 - Closure consolidates knowledge and formalizes completion
 
-## Exam Tips
-- Compute EVM metrics with a small dataset
-- Explain CPI/SPI implications and recommended actions
-- Outline a closure checklist with lessons learned
+## Advanced Topics
 
-## Practice Questions
-1. Calculate EV, PV, AC, CPI, SPI for a given scenario.
-2. Forecast EAC using different formulas (CPI-based, atypical variance).
-3. Draft a status report highlighting variances and actions.
-4. Create a closure plan checklist.
-5. Compare fixed-price vs T&M contracts and risks.
+### EVM Formulas & Forecasting
+- **Basic**: PV (Planned Value), EV (Earned Value), AC (Actual Cost)
+- **Variances**: CV = EV − AC (cost variance); SV = EV − PV (schedule variance)
+- **Indices**: CPI = EV/AC (cost performance); SPI = EV/PV (schedule performance)
+- **Forecasts**:
+  - EAC (Estimate At Completion): BAC/CPI (assumes current performance continues); AC + (BAC − EV) (atypical variance); AC + [(BAC − EV)/(CPI × SPI)] (both factors)
+  - ETC (Estimate To Complete) = EAC − AC
+  - VAC (Variance At Completion) = BAC − EAC
+  - TCPI (To-Complete Performance Index): (BAC − EV)/(BAC − AC) or (BAC − EV)/(EAC − AC)
+- **Interpretation**: CPI/SPI > 1 ahead; < 1 behind; = 1 on target
+
+### Performance Baselines
+- **Scope baseline**: WBS + WBS dictionary + scope statement
+- **Schedule baseline**: approved project schedule with start/finish dates
+- **Cost baseline**: time-phased budget (S-curve); used for EV measurement
+- **Change control**: Integrated Change Control Process; CCB approves baseline changes
+
+### Agile Metrics
+- **Velocity**: story points completed per sprint; trend over time; capacity planning
+- **Burn-down**: remaining work vs time; sprint burn-down, release burn-down
+- **Burn-up**: completed work vs total scope; tracks scope changes
+- **Cumulative Flow Diagram (CFD)**: work in each state over time; identifies bottlenecks
+- **Cycle time & Lead time**: Cycle = start work → done; Lead = request → done
+- **Throughput**: items completed per time period; stability indicates predictability
+- **Escaped defects**: bugs found post-release; quality metric
+
+### Dashboards & Reporting
+- **Executive dashboard**: high-level KPIs (RAG status, CPI/SPI, top risks); trend arrows
+- **Team dashboard**: detailed metrics (velocity, burn-down, defect counts, build status)
+- **Stakeholder-specific**: tailor frequency, detail, and medium to audience needs
+- **Automated reporting**: extract from tools (Jira, Git, CI/CD); reduce manual overhead
+
+### Closure Activities
+- **Deliverable acceptance**: formal sign-off from customer/sponsor; acceptance criteria validated
+- **Administrative closure**: archive documents, update knowledge bases, release resources
+- **Financial closure**: final invoices, cost reconciliation, close purchase orders
+- **Contract closure**: vendor performance evaluation, warranty terms, lessons for future procurements
+- **Post-mortem / Retrospective**: what went well, what didn't, action items for next project
+- **Lessons learned database**: capture wins, pitfalls, estimations accuracy, risks materialized; organizational process assets
+
+### Procurement Closure
+- **Contract types recap**: Fixed-price (FP; vendor risk), Cost-reimbursable (CR; buyer risk), Time & Materials (T&M; hybrid)
+- **Performance reviews**: SLA compliance, quality, responsiveness
+- **Close-out report**: deliverables received, payments made, disputes resolved
+- **Warranty/support period**: transition to operations; handover documentation

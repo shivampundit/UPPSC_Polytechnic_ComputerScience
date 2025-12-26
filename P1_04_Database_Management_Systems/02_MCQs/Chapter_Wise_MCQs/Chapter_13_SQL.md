@@ -147,18 +147,18 @@ SUM(gpa) OVER (PARTITION BY dept ORDER BY studentid ROWS UNBOUNDED PRECEDING)
 	Answer: B
 	Explanation: CHECK validates per-row conditions.
 
-2) A foreign key enforces:
+26) A foreign key enforces:
 A. Uniqueness B. Referential integrity C. Null checks D. Index requirement
 Answer: B
 
-3) SERIALIZABLE isolation prevents:
+27) SERIALIZABLE isolation prevents:
 A. Dirty reads only B. Non-repeatable reads C. Phantoms as well D. None of the above
 Answer: C
 
-4) Window function example:
+28)Window function example:
 A. SUM() OVER (PARTITION BY dept) B. SUM() GROUP BY dept C. EXISTS D. CREATE VIEW
 Answer: A
 
-5) Updatable view requires:
+29) Updatable view requires:
 A. Aggregations B. DISTINCT C. Single base table or simple joins D. UNION
 Answer: C

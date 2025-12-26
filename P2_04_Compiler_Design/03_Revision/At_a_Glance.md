@@ -34,5 +34,19 @@
 - **IR (Intermediate Representation):** Easier to optimize and translate.
 - **Global vs Local Optimization:** Global considers whole program, local is within basic blocks.
 
+## Modern Compiler Essentials
+- **LLVM:** Modular infrastructure; separates front-end, optimizer, back-end.
+- **SSA Form:** Variables assigned once; powerful for optimizations.
+- **CFG:** Control Flow Graph represents program flow; used in optimization.
+- **AST vs Parse Tree:** AST is simplified, omits syntactic sugar.
+- **GLR:** Generalized LR handles ambiguous grammars with multiple parse stacks.
+- **Packrat Parsing:** Memoization-based, linear time for PEGs.
+- **Incremental Parsing:** Update parse tree as code changes (IDEs).
+- **Closures:** Capture lexical environment; require heap allocation.
+- **Tail Call Optimization:** Reuse activation records for recursion.
+- **LTO:** Link-Time Optimization across compilation units.
+- **PGO:** Profile-Guided Optimization uses runtime data.
+- **Sanitizers:** AddressSanitizer, ThreadSanitizer detect bugs at runtime.
+
 ---
 **Tip:** Review these points before the exam for a quick and effective revision.

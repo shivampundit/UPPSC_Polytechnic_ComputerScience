@@ -33,10 +33,28 @@
 - Use black-box for inputs; white-box for code paths.
 - QA ensures process quality; testing ensures product quality.
 
-## Exam Tips
-- Write sample test cases using boundary analysis.
-- Explain configuration management’s role in reproducible builds.
+## Advanced Topics
 
-## Practice Questions
-1. Create a test plan with levels and techniques for a payment module.
-2. Compute cyclomatic complexity for a given control flow graph.
+### Advanced Testing Techniques
+- **Mutation Testing:** Introduce code mutations; verify tests detect them; measure test effectiveness.
+- **Fuzz Testing:** Generate random/malformed inputs to find crashes and security vulnerabilities.
+- **Property-Based Testing:** Define properties; framework generates test cases (QuickCheck, Hypothesis).
+- **Metamorphic Testing:** Test without oracle; verify relationships between inputs/outputs.
+
+### Test Automation and Frameworks
+- **Unit Testing:** JUnit, NUnit, pytest, Jest; mock dependencies, test in isolation.
+- **Integration Testing:** Test API contracts, database interactions, message queues.
+- **End-to-End Testing:** Selenium, Cypress, Playwright; simulate user workflows.
+- **Performance Testing:** Load (JMeter, Gatling), stress, spike, endurance tests.
+
+### Shift-Left Testing
+- **Early Testing:** Test requirements and design; catch defects early (cheaper to fix).
+- **Test-Driven Development (TDD):** Write tests before code; ensures testability.
+- **Behavior-Driven Development (BDD):** Gherkin scenarios; business-readable tests.
+- **Static Application Security Testing (SAST):** Analyze source code for vulnerabilities.
+
+### Quality Assurance and Process Models
+- **CMMI (Capability Maturity Model Integration):** Process maturity levels (Initial, Managed, Defined, Quantitatively Managed, Optimizing).
+- **ISO 9001:** Quality management system standards.
+- **Six Sigma:** Reduce defects to 3.4 per million; DMAIC (Define, Measure, Analyze, Improve, Control).
+- **Test Metrics:** Defect density, test coverage, defect removal efficiency, mean time to detect/fix.

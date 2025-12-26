@@ -79,3 +79,83 @@ C. ln
 D. stat
 Answer: B
 Explanation: chown changes user/group ownership.
+
+11) Which command shows running processes with full details?
+A. ls
+B. ps aux
+C. rm -rf
+D. chmod 755
+Answer: B
+Explanation: ps aux lists all processes with user, CPU, memory usage.
+
+12) To view real-time system resource usage:
+A. echo
+B. top/htop
+C. grep
+D. ln
+Answer: B
+Explanation: top/htop display CPU, memory, processes dynamically.
+
+13) Which command displays disk usage by directory?
+A. df -h
+B. du -h
+C. free -m
+D. ip a
+Answer: B
+Explanation: du shows directory/file sizes; df shows filesystem space.
+
+14) To search text patterns in files:
+A. cat
+B. grep
+C. head
+D. tail
+Answer: B
+Explanation: grep searches using regular expressions.
+
+15) To change file permissions:
+A. chmod
+B. chown
+C. uname
+D. which
+Answer: A
+Explanation: chmod sets rwx bits for user/group/others.
+
+16) To create a pipeline between commands:
+A. Use `|`
+B. Use `;`
+C. Use `&&`
+D. Use `||` only
+Answer: A
+Explanation: Pipe sends stdout of one command to stdin of another.
+
+17) To display last 100 lines of a log:
+A. head -100
+B. tail -100
+C. cat -100
+D. less -100
+Answer: B
+Explanation: tail prints the end of files.
+
+18) To monitor a file as it grows:
+A. tail -f
+B. head -f
+C. ps -f
+D. watch -f
+Answer: A
+Explanation: tail -f follows appended data in real-time.
+
+19) To show network interfaces and IPs:
+A. uname -a
+B. ip a
+C. lsblk
+D. whoami
+Answer: B
+Explanation: `ip a` displays network addresses and interface states.
+
+20) To edit files in terminal:
+A. sed only
+B. vi/vim/nano
+C. ps only
+D. dd only
+Answer: B
+Explanation: vi/vim/nano are text editors for interactive editing.

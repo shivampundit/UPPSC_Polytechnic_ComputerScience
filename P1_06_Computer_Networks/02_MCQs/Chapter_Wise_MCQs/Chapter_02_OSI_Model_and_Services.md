@@ -97,3 +97,103 @@ C. Data → Packet → Segment → Frame → Bits
 D. Bits → Frame → Packet → Segment → Data
 Answer: B
 Explanation: Data is encapsulated as Segment (Transport), Packet (Network), Frame (Data Link), then Bits (Physical).
+
+**Q13. Which statement best distinguishes service vs protocol?**
+
+A. Service is on-the-wire bits; protocol is the API  
+B. Service is what is offered upward; protocol is how peers cooperate  
+C. Service is addressing; protocol is routing  
+D. Service is encryption; protocol is compression
+
+**Correct Answer:** B  
+**Explanation:** Service defines functionality; protocol defines peer rules/format.
+
+**Q14. The PDU names by layer (L2/L3/L4) are respectively:**
+
+A. Segment/Packet/Frame  
+B. Frame/Packet/Segment  
+C. Packet/Frame/Segment  
+D. Datagram/Frame/Packet
+
+**Correct Answer:** B  
+**Explanation:** L2=Frame, L3=Packet, L4=Segment (TCP) or Datagram (UDP).
+
+**Q15. A zero TTL at a router causes:**
+
+A. Silent drop  
+B. ICMP Time Exceeded and drop  
+C. Frame retransmission at L2  
+D. TCP RST injection
+
+**Correct Answer:** B  
+**Explanation:** Routers decrement TTL; 0 triggers ICMP Time Exceeded.
+
+**Q16. Which best describes a SAP (Service Access Point)?**
+
+A. A physical connector pin  
+B. A named interface boundary where SDUs are handed over  
+C. A routing metric  
+D. A checksum field
+
+**Correct Answer:** B  
+**Explanation:** SAPs identify the interface through which services are accessed.
+
+**Q17. Selecting MSS appropriately primarily avoids:**
+
+A. TCP handshake  
+B. IP fragmentation  
+C. MAC address learning  
+D. TLS handshakes
+
+**Correct Answer:** B  
+**Explanation:** MSS sized to path MTU prevents packet fragmentation.
+
+**Q18. End-to-end argument suggests integrity checks should:**
+
+A. Only be at L2  
+B. Only be at L3  
+C. Exist at endpoints even if hop-by-hop checks exist  
+D. Not be used due to overhead
+
+**Correct Answer:** C  
+**Explanation:** Lower layers can’t ensure application correctness; endpoints must validate.
+
+**Q19. Which is most likely an L4 symptom in troubleshooting?**
+
+A. FCS errors  
+B. No link light  
+C. Retransmission spikes and dupACKs  
+D. TTL exceeded
+
+**Correct Answer:** C  
+**Explanation:** Retransmissions/dupACKs are transport behavior.
+
+**Q20. Presentation-layer responsibilities include:**
+
+A. IP addressing  
+B. Data representation, compression, and encryption  
+C. Port demux  
+D. MAC learning
+
+**Correct Answer:** B  
+**Explanation:** Encoding and security transformations occur here or in app libraries.
+
+**Q21. Which pair is correctly mapped?**
+
+A. HTTP→L4, TCP→L3  
+B. TLS→L6/L7, IP→L3  
+C. ARP→L3, Ethernet→L1  
+D. OSPF→L2
+
+**Correct Answer:** B  
+**Explanation:** TLS sits above transport; IP is network layer.
+
+**Q22. Which factor most increases encapsulation overhead fraction?**
+
+A. Larger payload objects  
+B. Fewer RTTs  
+C. Many small objects  
+D. Higher bandwidth
+
+**Correct Answer:** C  
+**Explanation:** Small objects have proportionally more header/handshake overhead.

@@ -36,14 +36,44 @@
 - COCOMO II: Effort = A × Size^B × product of EMs; B from SFs
 - Modes and drivers significantly affect estimates
 
-## Exam Tips
-- Show a small FP count and adjust with TDI
-- Compute COCOMO I effort/time for given KLOC and mode
-- List COCOMO II SFs and explain their impact
+## Advanced Topics
 
-## Practice Questions
-1. Calculate Function Points for a given system snapshot.
-2. Estimate effort using COCOMO I (organic) for 10 KLOC.
-3. Apply COCOMO II with given EMs and SFs for provided size.
-4. Contrast LOC vs Function Points and when to use each.
-5. Explain Putnam’s staffing curve implications.
+### Function Point Analysis Deep Dive
+- **Transaction types**: External Input (EI), External Output (EO), External Inquiry (EQ)
+- **File types**: Internal Logical File (ILF), External Interface File (EIF)
+- **Complexity weighting**: Simple/Average/Complex → different FP counts
+- **Adjusted FP**: Unadjusted FP × Value Adjustment Factor (VAF); VAF = 0.65 + 0.01 × TDI
+- **TDI (Total Degree of Influence)**: 14 General System Characteristics (0-5 each) → max 70
+
+### COCOMO II Model Details
+- **Application Composition**: Object Points for prototyping/4GL
+- **Early Design**: 7 drivers; rough sizing; Pre-Architecture stage
+- **Post-Architecture**: 17 cost drivers + 5 scale factors; detailed estimates
+- **Size**: KLOC or Function Points converted; reuse adjustments
+- **Scale Factors (SF)**: PREC (precedentedness), FLEX (development flexibility), RESL (risk resolution), TEAM (team cohesion), PMAT (process maturity)
+- **Effort Multipliers (EM)**: categories: Product (RELY, DATA, CPLX, RUSE, DOCU), Platform (TIME, STOR, PVOL), Personnel (ACAP, PCAP, PCON, APEX, PLEX, LTEX), Project (TOOL, SITE, SCED)
+- **Reuse model**: adjust for Design Modification (DM), Code Modification (CM), Integration (IM)
+
+### Other Estimation Models
+- **Putnam (SLIM)**: Effort = (Size / C_K)^3 / t_d^4; Rayleigh staffing curve; Manpower Buildup Index (MBI)
+- **Checkpoint (SPR)**: data-driven; large historical database; multivariate regression
+- **SEER-SEM**: simulation-based; Monte Carlo for uncertainty
+
+### Estimation Techniques Comparison
+- **Expert Judgment**: fast; subject to bias; Delphi method mitigates
+- **Analogy**: compare to past projects; similarity metrics
+- **Bottom-up**: WBS → estimate each task → roll up; accurate but time-consuming
+- **Top-down**: high-level apportionment; faster but less accurate
+- **Parametric (algorithmic)**: COCOMO, FP-based; repeatable, calibrated
+
+### Uncertainty & Contingency
+- **Cone of Uncertainty**: estimate accuracy improves as project progresses (±4x early → ±1.25x post-arch)
+- **Three-point estimates**: Optimistic, Most Likely, Pessimistic; PERT mean = (O + 4M + P)/6
+- **Monte Carlo simulation**: probability distributions for inputs; simulate to get effort/schedule distribution
+- **Contingency reserves**: buffer for known-unknowns; management reserves for unknown-unknowns
+
+### Velocity & Story Points (Agile)
+- **Story Points**: relative sizing (Fibonacci sequence); effort + complexity + uncertainty
+- **Velocity**: SP completed per sprint; historical average guides capacity
+- **Burn-down/Burn-up charts**: track remaining/completed work over time
+- **Release planning**: velocity × sprints → scope feasible for target date

@@ -79,3 +79,83 @@ C. Response + waiting
 D. Burst only
 Answer: B
 Explanation: Turnaround spans full lifecycle from arrival to completion.
+
+11) FCFS tends to suffer from:
+A. Convoy effect (short jobs stuck behind long jobs)
+B. Preemption overhead
+C. Starvation only
+D. No variability in waiting time
+Answer: A
+Explanation: Long jobs delay shorter ones in FCFS.
+
+12) RR (Round Robin) time quantum too large approximates:
+A. SJF
+B. FCFS
+C. Priority scheduling
+D. EDF
+Answer: B
+Explanation: Large quantum behaves like FCFS; small quantum increases context switches.
+
+13) SJF optimality applies to:
+A. Minimizing average waiting time when burst times are known
+B. Minimizing turnaround always
+C. Real-time deadlines only
+D. IO-bound processes only
+Answer: A
+Explanation: SJF minimizes average waiting given perfect knowledge.
+
+14) Multilevel queues separate processes by:
+A. Arrival time
+B. Foreground/background, system/user, or type (interactive/batch)
+C. Username only
+D. File size
+Answer: B
+Explanation: Queues categorize processes with distinct scheduling policies.
+
+15) Linux Completely Fair Scheduler (CFS) uses:
+A. Priority-only queue
+B. Red-black tree of runnable tasks with virtual runtime
+C. FCFS list
+D. EDF only
+Answer: B
+Explanation: CFS ensures fairness via vruntime and RB-tree structure.
+
+16) Real-time scheduling can use:
+A. Rate Monotonic (RM) and Earliest Deadline First (EDF)
+B. FCFS only
+C. Round Robin only
+D. SJF only
+Answer: A
+Explanation: RM (fixed priority) and EDF (dynamic priority) are classic RT algorithms.
+
+17) Aging helps by:
+A. Lowering burst time
+B. Gradually increasing priority of waiting processes to prevent starvation
+C. Reducing IO
+D. Increasing context switches
+Answer: B
+Explanation: Aging raises priority of long-waiting tasks.
+
+18) Throughput measures:
+A. Number of processes completed per time unit
+B. Average response time
+C. Memory usage
+D. Disk bandwidth only
+Answer: A
+Explanation: Throughput indicates system productivity.
+
+19) Response time is:
+A. Time from arrival to first CPU allocation
+B. Total execution time
+C. IO time only
+D. Time to termination
+Answer: A
+Explanation: Response time focuses on initial CPU service delay.
+
+20) Preemptive scheduling allows:
+A. Running process to be interrupted for a higher priority or shorter job
+B. No interruptions
+C. Only one process in system
+D. FIFO device access
+Answer: A
+Explanation: Preemption improves responsiveness and fairness.

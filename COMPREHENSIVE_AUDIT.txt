@@ -1,0 +1,200 @@
+====================================================================================================
+COMPREHENSIVE DIRECTORY AUDIT
+UPPSC Polytechnic Lecturer Computer Science Preparation Material
+====================================================================================================
+
+FOLDER STRUCTURE OVERVIEW:
+  Subject/
+    ├── 01_Theory/           (Theory chapters)
+    ├── 02_MCQs/             (Multiple choice questions)
+    ├── 03_Revision/         (Quick revision materials)
+    └── 04_Numericals/       (Numerical problems - if applicable)
+
+====================================================================================================
+
+GRAND SUMMARY
+====================================================================================================
+Total Subjects:          19
+  Paper 1 Subjects:      9
+  Paper 2 Subjects:      10
+
+Total Theory Chapters:   209
+Total MCQ Questions:     7449
+  Paper 1 MCQs:          3437
+  Paper 2 MCQs:          4012
+Total Revision Files:    95
+Total Numericals:        9
+====================================================================================================
+
+PAPER 1 SUBJECTS
+----------------------------------------------------------------------------------------------------
+
+P1_01_Computer_Organization_and_Architecture
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           21 chapters
+  02_MCQs/             21 chapter files → 197 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 197
+
+P1_02_Data_Structures
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           17 chapters
+  02_MCQs/             17 chapter files → 490 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 490
+
+P1_03_Discrete_Structures_and_Theory_of_Logic
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           13 chapters
+  02_MCQs/             13 chapter files → 340 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 340
+
+P1_04_Database_Management_Systems
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           20 chapters
+  02_MCQs/             20 chapter files → 458 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 458
+
+P1_05_Design_and_Analysis_of_Algorithms
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           41 chapters
+  02_MCQs/             41 chapter files → 1230 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 1230
+
+P1_06_Computer_Networks
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           10 chapters
+  02_MCQs/             10 chapter files → 202 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 202
+
+P1_07_Principles_of_Programming_Languages
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           9 chapters
+  02_MCQs/             10 chapter files → 200 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 200
+
+P1_08_Software_Project_Management
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           8 chapters
+  02_MCQs/             8 chapter files → 160 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 160
+
+P1_09_Cyber_Security
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           8 chapters
+  02_MCQs/             8 chapter files → 160 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 160
+
+PAPER 1 TOTAL MCQs: 3437
+====================================================================================================
+
+PAPER 2 SUBJECTS
+----------------------------------------------------------------------------------------------------
+
+P2_01_Operating_Systems
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           8 chapters
+  02_MCQs/             9 chapter files → 180 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 180
+
+P2_02_Computer_Graphics
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           7 chapters
+  02_MCQs/             7 chapter files → 517 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 517
+
+P2_03_Artificial_Intelligence
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           6 chapters
+  02_MCQs/             6 chapter files → 120 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 120
+
+P2_04_Compiler_Design
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           7 chapters
+  02_MCQs/             7 chapter files → 140 total questions
+  03_Revision/         5 files
+  04_Numericals/       1 chapters
+
+  Subject Total MCQs: 140
+
+P2_05_Software_Engineering
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           7 chapters
+  02_MCQs/             7 chapter files → 625 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 625
+
+P2_06_Distributed_System
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           6 chapters
+  02_MCQs/             6 chapter files → 540 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 540
+
+P2_07_Web_Technologies
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           6 chapters
+  02_MCQs/             6 chapter files → 540 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 540
+
+P2_08_Image_Processing
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           5 chapters
+  02_MCQs/             5 chapter files → 450 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 450
+
+P2_09_Soft_Computing
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           5 chapters
+  02_MCQs/             5 chapter files → 450 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 450
+
+P2_10_High_Performance_Computing
+  ───────────────────────────────────────────────────────────────────────────────────────────────
+  01_Theory/           5 chapters
+  02_MCQs/             5 chapter files → 450 total questions
+  03_Revision/         5 files
+
+  Subject Total MCQs: 450
+
+PAPER 2 TOTAL MCQs: 4012
+====================================================================================================

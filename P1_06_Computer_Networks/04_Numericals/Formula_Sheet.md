@@ -8,19 +8,25 @@
   - Transmission delay: t_tx = L / R (seconds); L: bits, R: bps
   - Propagation delay: t_prop = d / v; d: distance (m), v: propagation speed (~2×10^8 m/s in copper, ~2×10^8–3×10^8 in fiber)
   - End-to-end delay ≈ t_queue + t_proc + t_tx + t_prop
+  - Serialization examples: 1500 B @1 Gbps → 12 µs; 64 B @10 Gbps → ~51.2 ns
 - Bit Error & CRC:
   - BER = errors / bits transmitted (context-specific)
 - ARQ Efficiency:
   - Stop-and-Wait efficiency η ≈ 1 / (1 + 2a), where a = t_prop / t_tx
   - Window size (Go-Back-N): W ≤ 2^k − 1 (k: bits in sequence number)
   - Selective Repeat: W ≤ 2^(k−1)
+  - Utilization (Stop-and-Wait): U = t_tx / (t_tx + 2×RTT)
 - Throughput:
   - Effective rate with overhead: R_eff = R × (Payload / (Payload + Headers))
 - TCP/Flow:
   - Bandwidth-Delay Product: BDP = R × RTT (bits); Window ≥ BDP for full link utilization
   - Approx TCP throughput (simplified): T ≈ (MSS / RTT) × (1 / sqrt(p)) (p: loss prob)
+  - RTO (RFC 6298): RTO ≈ SRTT + max(4×RTTVAR, G)
+  - Goodput ≈ Throughput × (Payload / (Payload + Headers + Retrans))
+  - ECN marks vs drops: Prefer marking to signal incipient congestion
 - IP Addressing:
   - Usable hosts per subnet: 2^(32 − m) − 2 (IPv4, mask m)
   - CIDR aggregation: summarize consecutive networks if they align on boundary
+  - PMTUD: Path MTU discovery to avoid fragmentation (IPv6 routers do not fragment)
 - Queuing (M/M/1):
   - ρ = λ / μ < 1; Wq = ρ / (μ − λ); W = 1 / (μ − λ); Lq = ρ^2 / (1 − ρ); L = ρ / (1 − ρ)

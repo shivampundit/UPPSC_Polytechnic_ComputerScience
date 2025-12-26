@@ -83,14 +83,3 @@ Understand the roles of OSI Session and Presentation layers and how modern netwo
 - Presentation: encoding/compression/encryption; formats like JSON/Protobuf and TLS.
 - Security: CIA, TLS vs IPsec vs WPA3; AAA basics.
 
-## 13. Exam Tips
-- Draw TLS 1.3 handshake phases and explain forward secrecy.
-- Compare IPsec transport vs tunnel with example deployments.
-- Explain WPA2 vs WPA3 security differences and when to prefer 802.1X.
-- Map security controls to OSI layers (L2 Wi‑Fi, L3 IPsec, L7 TLS).
-
-## 14. Practice Questions
-1. Outline an RPC call lifecycle with serialization, authentication, and error handling.
-2. Given an HTTP API, select an encoding (JSON vs Protobuf) and compression; justify trade‑offs.
-3. Design a site‑to‑site VPN with IPsec: choose mode, protocols, and key exchange; discuss routing.
-4. Propose a Wi‑Fi security design for a campus using WPA3‑Enterprise and explain the 802.1X flow.

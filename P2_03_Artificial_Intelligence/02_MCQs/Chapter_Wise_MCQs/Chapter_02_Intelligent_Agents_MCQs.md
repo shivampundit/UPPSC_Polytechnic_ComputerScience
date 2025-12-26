@@ -71,3 +71,111 @@
    
 	**Answer:** b) They can compare different desirable states and choose the best one
 	**Explanation:** Utility-based agents use a utility function to evaluate and compare the desirability of different states, allowing for more nuanced decision-making than simply achieving a goal.
+
+9. A rational agent is one that:
+	a) Always follows fixed rules only
+	b) Chooses actions that maximize expected performance given the information
+	c) Ignores uncertainty
+	d) Never learns
+   
+	**Answer:** b) Chooses actions that maximize expected performance given the information
+	**Explanation:** Rationality uses available knowledge and expected outcomes to select actions.
+
+10. Fully observable environments mean:
+	a) Agent perceives the complete state at each step
+	b) Agent perceives random noise only
+	c) Sensor data is never useful
+	d) The environment is static
+   
+	**Answer:** a) Agent perceives the complete state at each step
+	**Explanation:** Full observability simplifies decision-making; partial observability requires belief states.
+
+11. PEAS stands for:
+	a) Performance, Environment, Actuators, Sensors
+	b) Program, Execution, AI, Systems
+	c) Perception, Evaluation, Actions, States
+	d) Planning, Exploration, Agents, Sensors
+   
+	**Answer:** a) Performance, Environment, Actuators, Sensors
+	**Explanation:** PEAS defines agent task environments.
+
+12. Stochastic environments:
+	a) Are deterministic
+	b) Include randomness in state transitions or outcomes
+	c) Do not support learning
+	d) Require only reflex policies
+   
+	**Answer:** b) Include randomness in state transitions or outcomes
+	**Explanation:** Uncertainty requires probabilistic reasoning or robust policies.
+
+13. A discrete environment has:
+	a) A finite set of distinct states and actions
+	b) Continuous state variables only
+	c) No actions
+	d) Infinite real-valued states only
+   
+	**Answer:** a) A finite set of distinct states and actions
+	**Explanation:** Discrete vs continuous affects representation and algorithms.
+
+14. Multi-agent environments introduce:
+	a) No complexity
+	b) Cooperation/competition dynamics among agents
+	c) Only single-agent behavior
+	d) Purely reflex actions
+   
+	**Answer:** b) Cooperation/competition dynamics among agents
+	**Explanation:** Agents may coordinate or compete; game-theoretic reasoning may apply.
+
+15. A learning agent contains a:
+	a) Critic, learning element, performance element, problem generator
+	b) Single fixed rule set only
+	c) Sensor array only
+	d) GUI
+   
+	**Answer:** a) Critic, learning element, performance element, problem generator
+	**Explanation:** Components enable evaluation and improvement over time.
+
+16. Real-time environments require:
+	a) Batch decision-making
+	b) Timely responses under time constraints
+	c) No deadlines
+	d) Infinite computation
+   
+	**Answer:** b) Timely responses under time constraints
+	**Explanation:** Control systems and robotics demand bounded-latency decisions.
+
+17. Utility functions map:
+	a) States to real-valued desirability scores
+	b) Actions to rules only
+	c) Inputs to labels exclusively
+	d) Sensors to actuators
+   
+	**Answer:** a) States to real-valued desirability scores
+	**Explanation:** Utility quantifies preferences in uncertain settings.
+
+18. A reflex policy based solely on current percept may fail when:
+	a) Environment is fully observable
+	b) Hidden state matters for correct action selection
+	c) The agent has a perfect model
+	d) There is no noise
+   
+	**Answer:** b) Hidden state matters for correct action selection
+	**Explanation:** Without internal state, reflex agents cannot account for unobserved variables.
+
+19. Goal-based planning often uses:
+	a) State-space search with heuristics
+	b) Random actions
+	c) Static tables only
+	d) No modeling
+   
+	**Answer:** a) State-space search with heuristics
+	**Explanation:** Planning algorithms explore action sequences toward goals.
+
+20. Partially observable environments often require:
+	a) Belief state tracking (e.g., POMDPs)
+	b) Only BFS
+	c) Purely deterministic policies
+	d) No sensors
+   
+	**Answer:** a) Belief state tracking (e.g., POMDPs)
+	**Explanation:** Probabilistic beliefs over hidden states guide action selection.

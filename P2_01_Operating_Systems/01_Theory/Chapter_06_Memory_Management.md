@@ -83,9 +83,11 @@ Virtual memory allows execution of processes that may not be completely loaded i
 - Defines the set of pages a process is currently using. Helps in managing thrashing and optimizing memory allocation.
 
 ---
-**Exam Tips:**
-- Draw diagrams for paging, segmentation, and address translation.
-- Compare page replacement algorithms with step-by-step examples.
-- Explain fragmentation and its solutions with illustrations.
-- Practice calculating page faults for different algorithms.
-- Understand the role of TLB and working set in performance.
+## Advanced Topics
+- **Page Tables:** Multi-level vs inverted; huge pages; TLB shootdown costs on SMP.
+- **NUMA:** Memory locality, interconnects; first-touch allocation; balancing remote vs local access.
+- **Allocators:** Slab/slub/slob for kernel objects; buddy system for page allocation.
+- **Copy-on-Write:** Fork optimization, shared page management, dirty page tracking.
+- **Memory Pressure:** OOM killer heuristics; cgroups memory limits, PSI (Pressure Stall Information).
+- **Caching:** Page cache, buffer cache; write-back vs write-through policies.
+- **ASLR & Security:** Randomization of address space to mitigate exploitation.

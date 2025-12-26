@@ -32,14 +32,37 @@
 - Pattern matching simplifies complex conditionals
 - Tail recursion can be optimized to loops by compilers
 
-## Exam Tips
-- Be explicit about evaluation order and side effects
-- Show examples of exceptions vs error codes
-- Explain continuations/coroutines with simple flow diagrams
+## Advanced Topics
 
-## Practice Questions
-1. Demonstrate short-circuit evaluation preventing a null dereference.
-2. Write and analyze a tail-recursive factorial and its loop equivalent.
-3. Compare exceptions and return-code error handling.
-4. Explain pattern matching with an example of variant/union types.
-5. Describe continuations and a use-case for CPS.
+### Expression Evaluation Strategies
+- **Eager (strict)**: evaluate arguments before function call (C, Java)
+- **Lazy (non-strict)**: delay evaluation until needed; thunks (Haskell)
+- **Call-by-need**: lazy + memoization; evaluate once, cache result
+
+### Operator Overloading & User-Defined Operators
+- C++: overload via member/friend functions; constrained by arity/precedence
+- Haskell: define custom infix operators with fixity declarations
+- Trade-off: flexibility vs readability (can obscure semantics)
+
+### Pattern Matching Deep Dive
+- **Exhaustiveness checking**: compiler ensures all cases covered
+- **Guards**: additional boolean conditions on patterns
+- **As-patterns**: bind whole and parts (e.g., `x@(Cons y ys)`)
+- **Nested patterns**: destructure deeply in one clause
+- **Active patterns (F#)**: custom extractors for richer matching
+
+### Control Abstractions
+- **First-class continuations**: call/cc (call-with-current-continuation); enables complex control (exceptions, backtracking, coroutines)
+- **Delimited continuations**: shift/reset; more disciplined than call/cc
+- **Algebraic effects & handlers**: generalization of exceptions for effects like state, nondeterminism
+
+### Generators & Iterators
+- **Generators (Python, JS)**: yield keyword; suspension points
+- **Iterators**: protocol for traversal (next, hasNext)
+- **Coroutines (C++20, Kotlin)**: suspend/resume; async without callbacks
+
+### Exception Handling Design
+- **Checked vs Unchecked**: Java checked forces declaration; C# only unchecked
+- **Result types (Rust, Haskell Either)**: explicit error in type; no implicit control flow
+- **Panic vs recoverable errors**: unwind stack vs return error value
+- **Finally/defer/RAII**: ensure cleanup regardless of exception

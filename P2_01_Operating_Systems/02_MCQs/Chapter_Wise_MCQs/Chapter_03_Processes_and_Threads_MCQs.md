@@ -79,3 +79,83 @@ C. Require separate address spaces
 D. Cannot share open files
 Answer: B
 Explanation: Threads are lightweight; they share process resources.
+
+11) A process’s PCB stores:
+A. Only source code
+B. CPU registers, state, memory info, I/O status
+C. Only file names
+D. GPU settings
+Answer: B
+Explanation: PCB holds process execution context and management info.
+
+12) In UNIX, `fork()` returns:
+A. 0 to parent, child PID to child
+B. Child PID to parent, 0 to child
+C. -1 to both
+D. 1 to parent only
+Answer: B
+Explanation: Parent gets child PID; child gets 0.
+
+13) Context switch saves and restores:
+A. Only the stack pointer
+B. CPU registers and program counter
+C. File system metadata
+D. Network packets
+Answer: B
+Explanation: The scheduler saves/restores CPU state when switching.
+
+14) User-level threads disadvantage:
+A. No portability
+B. Blocking a thread on I/O can block the entire process
+C. Requires kernel modules
+D. Slow creation
+Answer: B
+Explanation: Kernel sees one entity; blocking affects all user threads.
+
+15) Benefit of kernel threads:
+A. None
+B. Kernel can schedule threads independently on multiple CPUs
+C. Always faster than user threads
+D. Eliminates locking needs
+Answer: B
+Explanation: Kernel threads enable true parallelism and fair scheduling.
+
+16) Thread-safe functions:
+A. Modify global state without locks
+B. Avoid shared mutable state or use proper synchronization
+C. Always slower
+D. Use signals only
+Answer: B
+Explanation: Thread safety requires avoiding races via design or locking.
+
+17) Zombie process is:
+A. Still running compute-intensive job
+B. Process that has terminated but not yet reaped by parent
+C. Kernel thread
+D. Daemon
+Answer: B
+Explanation: Zombie remains in process table until parent calls wait.
+
+18) Orphan process occurs when:
+A. Parent terminates before child and init/adoptive process re-parents
+B. Child kills parent
+C. Signals are blocked
+D. File closed
+Answer: A
+Explanation: Orphans get adopted by init/systemd.
+
+19) `exec()` after `fork()` is commonly used to:
+A. Clone memory only
+B. Spawn a new program in the child process
+C. Resize the stack
+D. Mount devices
+Answer: B
+Explanation: fork creates a copy; exec replaces child with target program.
+
+20) Thread synchronization primitive typically used for mutual exclusion:
+A. Semaphore (counting only)
+B. Mutex (binary lock)
+C. printf
+D. sleep
+Answer: B
+Explanation: Mutex provides exclusive access to critical sections.

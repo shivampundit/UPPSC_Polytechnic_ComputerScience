@@ -52,6 +52,19 @@ Understand transport services and mechanisms with a practical focus on TCP: segm
 - **Fast Retransmit/Recovery:** Triggered by duplicate ACKs; retransmit lost segment, adjust `cwnd` without full slow start.
 - **Modern variants:** CUBIC, BBR (model‑based), adapt growth based on RTT/throughput.
 
+### 7.1 ECN and AQM Interaction
+- **Explicit Congestion Notification (ECN):** Routers using AQM (e.g., RED/CoDel/PIE) can mark packets instead of dropping.
+- **Endpoint behavior:** On ECN‑Echo feedback, the sender reduces `cwnd` similarly to loss response, avoiding drops and reducing latency.
+
+### 7.2 Reno/CUBIC/BBR at a Glance
+- **Reno:** Linear increase by roughly 1 MSS per RTT; halve `cwnd` on loss.
+- **CUBIC:** `cwnd` follows a cubic function of time since last loss, improving performance on high‑BDP paths and reducing RTT bias.
+- **BBR:** Builds a model of bottleneck bandwidth and RTT; paces at estimated bandwidth and maintains small queues; sensitive to accurate measurements.
+
+### 7.3 Head‑of‑Line (HoL) Blocking and QUIC
+- TCP delivers a single ordered bytestream per connection; loss stalls subsequent data (HoL) even across independent app messages.
+- **QUIC streams** provide independent flow control/ordering atop UDP, reducing HoL at the application layer while still applying congestion control per connection.
+
 ## 8. Timers & RTT Estimation
 - **RTO calculation:** Smoothed RTT (SRTT) and RTT variance (RTTVAR) per Jacobson/Karels.
 - **Timestamps option:** Improve RTT measurement and PAWS protection.
@@ -78,14 +91,3 @@ Understand transport services and mechanisms with a practical focus on TCP: segm
 - Flow (rwnd) vs congestion (`cwnd`) control; fast retransmit/recovery.
 - Tuning knobs: MSS, Nagle, delayed ACKs, scaling.
 
-## 13. Exam Tips
-- Draw TCP 3‑way handshake and annotate seq/ack values and MSS.
-- Explain difference between flow and congestion control with examples.
-- Compute BDP and justify buffer/window configurations for a target link.
-- Describe fast retransmit/recovery and the role of duplicate ACKs.
-
-## 14. Practice Questions
-1. A 100 Mbps link with 40 ms RTT and MSS 1460 bytes: estimate window size needed to saturate and discuss window scaling.
-2. Show teardown sequence with half‑close and explain TIME_WAIT purpose.
-3. Compare Nagle’s algorithm and delayed ACKs; when should they be disabled?
-4. Describe how SACK improves recovery vs cumulative ACKs and outline sender behavior on receipt of SACK blocks.

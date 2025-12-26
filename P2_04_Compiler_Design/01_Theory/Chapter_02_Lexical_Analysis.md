@@ -62,3 +62,32 @@ If two states behave identically for all possible inputs, they can be merged int
 **Key Points:**
 - Lexical analysis uses FSMs and regular expressions to identify tokens.
 - DFAs are optimized for speed and space in real-world lexers.
+
+## Advanced Topics
+
+### Lexer Generators and Tools
+- **Lex/Flex:** Tools that generate lexical analyzers from regular expression specifications; widely used in Unix/Linux environments.
+- **Hand-Written Lexers:** For performance-critical applications, hand-coded lexers can be faster and more flexible than generated ones.
+
+### Unicode and Multibyte Character Handling
+- Modern lexers must handle UTF-8, UTF-16, and other multibyte encodings.
+- **Grapheme Clusters:** Treating combined characters (e.g., emojis, accented letters) as single tokens.
+- **Normalization:** Ensuring equivalent representations (e.g., é as single character vs. e + combining accent) are treated consistently.
+
+### Context-Sensitive Lexing
+- Some languages require context to tokenize correctly (e.g., distinguishing `>>` as right shift vs. two closing angle brackets in C++ templates).
+- **Lexical Feedback:** Parser provides context to lexer for disambiguation.
+
+### Performance Optimizations
+- **Direct-Coded DFA:** Generate efficient C/assembly code directly from DFA transitions; eliminates table lookups.
+- **Buffering Strategies:** Double buffering, sentinel characters for efficient input reading.
+- **SIMD Instructions:** Use vector instructions (SSE, AVX) for parallel character classification and scanning.
+
+### Error Handling in Lexing
+- **Error Reporting:** Provide precise line/column numbers and helpful messages for invalid tokens.
+- **Recovery:** Skip invalid characters and continue tokenizing to report multiple errors.
+
+### Tokenization Challenges
+- **Nested Comments:** Require stack-based tracking (not regular).
+- **String Interpolation:** Embedded expressions within strings (complex state management).
+- **Macro Expansion:** Preprocessor directives expand before lexing (C/C++).

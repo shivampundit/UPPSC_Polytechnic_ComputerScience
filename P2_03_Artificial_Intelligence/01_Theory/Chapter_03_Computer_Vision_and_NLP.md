@@ -76,3 +76,9 @@ In customer service, NLP-powered chatbots can understand user queries, provide i
 ---
 
 Both computer vision and NLP are rapidly evolving fields, driving innovation in AI and enabling smarter, more interactive, and context-aware systems across industries.
+
+## Advanced Topics
+- **Vision:** Self-supervised learning (SimCLR, BYOL), transformers (ViT), multi-modal models (CLIP).
+- **NLP:** Large language models, instruction tuning, retrieval-augmented generation; evaluation beyond accuracy (toxicity, bias).
+- **Efficiency:** Quantization, pruning, distillation; edge deployment constraints.
+- **Datasets & Evaluation:** Benchmarks (ImageNet, GLUE, SuperGLUE); robust evaluation under domain shifts.

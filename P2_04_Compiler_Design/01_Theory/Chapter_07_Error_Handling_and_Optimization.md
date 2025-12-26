@@ -47,3 +47,42 @@ Code optimization improves the intermediate or final code to make it run faster 
 **Key Points:**
 - Error handling ensures robust compilation.
 - Code generation and optimization are crucial for efficient executables.
+
+## Advanced Topics
+
+### Advanced Optimization Techniques
+- **Data Flow Analysis:** Reaching definitions, available expressions, live variable analysis; foundation for many optimizations.
+- **Constant Propagation:** Replace variables with known constant values.
+- **Copy Propagation:** Replace copied variables with their source.
+- **Common Subexpression Elimination (CSE):** Reuse computed values instead of recomputing.
+- **Dead Code Elimination:** Remove unreachable or unused code.
+- **Loop Optimizations:**
+  - **Loop Invariant Code Motion:** Move computations outside loops.
+  - **Loop Unrolling:** Duplicate loop body; reduce iteration overhead.
+  - **Loop Fusion:** Combine adjacent loops; improve cache locality.
+  - **Strength Reduction:** Replace expensive operations (e.g., multiplication) with cheaper ones (e.g., addition).
+
+### Inter-Procedural Optimization (IPO)
+- **Inlining:** Replace function calls with function body; eliminates call overhead.
+- **Cloning:** Create specialized versions of functions for specific call contexts.
+- **Whole-Program Optimization (WPO):** Optimize across entire program; requires full visibility.
+
+### Machine-Dependent Optimizations
+- **Instruction Scheduling:** Reorder instructions to avoid pipeline stalls and maximize CPU throughput.
+- **Register Allocation:** Assign variables to limited CPU registers; spill to memory when needed (graph coloring, linear scan algorithms).
+- **Peephole Optimization:** Local improvements in small instruction windows.
+- **Branch Prediction:** Optimize for likely branch outcomes; use profile-guided optimization (PGO).
+- **Vectorization:** Use SIMD instructions (SSE, AVX, NEON) for parallel data processing.
+
+### Profile-Guided Optimization (PGO)
+- Collect runtime profiling data; use it to guide optimization decisions (hot paths, branch likelihoods).
+- Improves real-world performance significantly.
+
+### Link-Time Optimization (LTO)
+- Perform optimizations across compilation units at link time; enables whole-program analysis.
+- LLVM's LTO and GCC's LTO are widely used.
+
+### Advanced Error Diagnostics
+- **Static Analysis Tools:** Detect bugs without running code (Clang Static Analyzer, Coverity).
+- **Sanitizers:** Runtime tools detecting memory errors (AddressSanitizer), data races (ThreadSanitizer), undefined behavior (UBSanitizer).
+- **Linters:** Code quality and style checkers integrated into compilation pipelines.

@@ -83,3 +83,67 @@
 - C. Hidden from team
 - D. Focused on outputs only
 - Answer: B — SMART criteria align expectations.
+
+**Q13.** SAFe (Scaled Agile Framework) introduces:
+- A. Single Scrum team structure only
+- B. Portfolio, Program, and Team levels with PI planning
+- C. Waterfall planning only
+- D. No planning cadence
+- **Correct Answer:** B  
+- **Explanation:** SAFe scales Agile to large enterprises via multiple organizational levels and Program Increments (PIs).
+
+**Q14.** LeSS (Large-Scale Scrum) is characterized by:
+- A. No Scrum principles
+- B. Single Product Owner, single Product Backlog for all teams
+- C. Multiple Product Owners per team
+- D. No sprints
+- **Correct Answer:** B  
+- **Explanation:** LeSS scales Scrum minimally by coordinating multiple teams on one backlog.
+
+**Q15.** Spotify model emphasizes:
+- A. Strict hierarchies and no autonomy
+- B. Squads (cross-functional teams), Tribes, Chapters, Guilds
+- C. Waterfall phases
+- D. No collaboration
+- **Correct Answer:** B  
+- **Explanation:** Spotify model organizes teams into autonomous squads grouped by mission (tribes), with chapters (similar roles) and guilds (interest groups) for knowledge sharing.
+
+**Q16.** PMO (Project Management Office) primary functions include:
+- A. Writing code
+- B. Governance, standards, training, resource management, portfolio oversight
+- C. Only hiring developers
+- D. Eliminating all projects
+- **Correct Answer:** B  
+- **Explanation:** PMO provides centralized PM support, best practices, and strategic alignment.
+
+**Q17.** Agile daily standup should:
+- A. Last > 30 minutes with detailed status reports
+- B. Be 15 minutes max; team shares what was done, what's planned, and blockers
+- C. Replace sprint planning
+- D. Happen once per sprint
+- **Correct Answer:** B  
+- **Explanation:** Daily Scrum/standup is a quick sync to maintain transparency and identify impediments.
+
+**Q18.** Kanban WIP (Work In Progress) limits are used to:
+- A. Increase multitasking
+- B. Reduce bottlenecks, improve flow, surface capacity issues
+- C. Eliminate all tasks
+- D. Extend lead times
+- **Correct Answer:** B  
+- **Explanation:** WIP limits prevent overload and enable pull-based workflow.
+
+**Q19.** Lean principle of "eliminate waste" includes removing:
+- A. Essential testing
+- B. Unnecessary features, waiting time, defects, over-production
+- C. All documentation
+- D. Customer feedback
+- **Correct Answer:** B  
+- **Explanation:** Lean focuses on value delivery by eliminating non-value-adding activities (7 wastes: transport, inventory, motion, waiting, over-processing, over-production, defects).
+
+**Q20.** DevOps emphasizes:
+- A. Separation of Dev and Ops teams
+- B. Collaboration, automation (CI/CD), infrastructure as code, monitoring
+- C. Manual deployments
+- D. No testing
+- **Correct Answer:** B  
+- **Explanation:** DevOps bridges development and operations for faster, reliable delivery through automation and shared responsibility.

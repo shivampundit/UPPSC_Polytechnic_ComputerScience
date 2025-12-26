@@ -90,9 +90,11 @@ Given requests at tracks: 98, 183, 37, 122, 14, 124, 65, 67 (head at 53)
 - Device drivers and OS must handle errors (e.g., bad sectors, device failures) gracefully.
 
 ---
-**Exam Tips:**
-- Draw and explain directory structure diagrams.
-- Compare file allocation and disk scheduling methods with calculations.
-- Explain the role and structure of device drivers.
-- Practice solving disk scheduling problems with sample data.
-- Understand journaling and file system consistency mechanisms.
+## Advanced Topics
+- **Journaling Modes:** Writeback vs ordered vs data journaling; crash consistency trade-offs.
+- **Checksums & Integrity:** End-to-end checksumming (Btrfs/ZFS); scrubbing, self-healing.
+- **Snapshots & Clones:** Copy-on-write snapshots for backups and testing; reflinks.
+- **I/O Schedulers:** deadline, noop, BFQ; tuning for HDD vs SSD; NVMe characteristics.
+- **Direct I/O vs Buffered I/O:** Bypass page cache for specific workloads; alignment concerns.
+- **DMA & Zero-Copy:** Reduce CPU overhead via scatter-gather, `sendfile`, `splice`.
+- **Device Drivers:** Char vs block vs network; kernel interfaces, udev; hotplug and power management.

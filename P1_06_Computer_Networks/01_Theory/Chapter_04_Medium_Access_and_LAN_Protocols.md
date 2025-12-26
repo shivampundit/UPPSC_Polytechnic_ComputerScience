@@ -75,15 +75,3 @@ Understand how multiple stations share a common medium (MAC), compare key medium
 - CSMA/CA timing (DIFS/SIFS, backoff) and RTS/CTS use cases.
 - Ethernet and Wi‑Fi framing highlights; VLANs and broadcast domains.
 
-## 10. Exam Tips
-- Draw contention timelines for CSMA/CA with backoff and ACK.
-- Explain binary exponential backoff and minimum Ethernet frame size rationale.
-- Compare collision and broadcast domains and how VLANs constrain broadcast.
-- Show RTS/CTS sequence and explain hidden/exposed node problems.
-
-## 11. Practice Questions
-1. Derive maximum throughput for Pure ALOHA and Slotted ALOHA and explain the vulnerable period.
-2. Describe CSMA/CD operation and the role of exponential backoff; why is CD impractical in Wi‑Fi?
-3. Outline Wi‑Fi medium access including DIFS/SIFS, contention window, and ACK timing.
-4. List Ethernet frame fields and explain when 802.1Q tagging is used; how do trunk ports operate?
-5. Contrast FDDI token passing with Ethernet contention; what are the reliability trade‑offs?

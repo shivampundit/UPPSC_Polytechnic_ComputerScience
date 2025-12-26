@@ -32,10 +32,28 @@
 - High cohesion, low coupling.
 - Use appropriate UML diagrams for behavior vs structure.
 
-## Exam Tips
-- Draw a DFD for a library system and a class diagram for its core.
-- Map an architecture (layered) to responsibilities.
+## Advanced Topics
 
-## Practice Questions
-1. Identify violations of SOLID in a given design and refactor.
-2. Create a sequence diagram for a login flow with error handling.
+### Architectural Patterns and Styles
+- **Microservices:** Decompose into independently deployable services; API gateways, service mesh (Istio), circuit breakers.
+- **Event-Driven Architecture:** Publish-subscribe, message queues (Kafka, RabbitMQ), CQRS (Command Query Responsibility Segregation).
+- **Serverless:** Function-as-a-Service (AWS Lambda, Azure Functions); event-triggered, auto-scaling.
+- **Hexagonal Architecture (Ports and Adapters):** Core domain isolated from external concerns via interfaces.
+
+### Design Patterns (GoF and Beyond)
+- **Creational:** Singleton, Factory, Builder, Prototype, Dependency Injection.
+- **Structural:** Adapter, Decorator, Proxy, Facade, Composite.
+- **Behavioral:** Observer, Strategy, Command, State, Chain of Responsibility.
+- **Concurrency:** Active Object, Monitor, Thread Pool, Producer-Consumer.
+
+### Domain-Driven Design (DDD)
+- **Bounded Contexts:** Explicit boundaries for models; ubiquitous language within context.
+- **Aggregates:** Consistency boundaries; root entity controls access.
+- **Entities vs Value Objects:** Identity vs equality by attributes.
+- **Repositories and Services:** Data access abstraction, business logic orchestration.
+
+### UI/UX Design Principles
+- **Accessibility (WCAG):** ARIA labels, keyboard navigation, screen reader support, color contrast.
+- **Responsive Design:** Mobile-first, fluid grids, media queries, progressive enhancement.
+- **Design Systems:** Reusable components, style guides (Material Design, Fluent, Ant Design).
+- **Usability Heuristics (Nielsen):** Visibility, feedback, consistency, error prevention, recognition over recall.
