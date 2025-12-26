@@ -276,7 +276,7 @@ THEORY: 43 files
 TOTAL: 6233 lines
 
 MCQs:
-  README: 105 lines, 9 questions
+  README: 105 lines
   Chapter_Wise_MCQs\Chapter_01_Introduction_to_Algorithms: 283 lines, 30 questions
   Chapter_Wise_MCQs\Chapter_02_Algorithm_Specification_and_Pseudocode: 283 lines, 30 questions
   Chapter_Wise_MCQs\Chapter_03_Algorithms_and_Analysis: 324 lines, 30 questions
@@ -345,7 +345,7 @@ THEORY: 10 files
 TOTAL: 836 lines
 
 MCQs:
-  README: 2 lines, 0 questions
+  README: 2 lines
   Chapter_Wise_MCQs\Chapter_01_Goals_Applications_Network_Structure: 71 lines, 10 questions
   Chapter_Wise_MCQs\Chapter_02_OSI_Model_and_Services: 86 lines, 12 questions
   Chapter_Wise_MCQs\Chapter_03_Transmission_Media_and_Switching: 71 lines, 10 questions
@@ -382,7 +382,7 @@ THEORY: 9 files
 TOTAL: 358 lines
 
 MCQs:
-  README: 2 lines, 0 questions
+  README: 2 lines
   Chapter_Wise_MCQs\Chapter_01_Introduction_MCQs: 73 lines, 12 questions
   Chapter_Wise_MCQs\Chapter_02_Syntax_and_Semantics_MCQs: 73 lines, 12 questions
   Chapter_Wise_MCQs\Chapter_03_Data_Types_and_Expressions_MCQs: 61 lines, 10 questions
@@ -418,7 +418,7 @@ THEORY: 13 files
 TOTAL: 324 lines
 
 MCQs:
-  README: 2 lines, 0 questions
+  README: 2 lines
   Chapter_Wise_MCQs\Chapter_01_Introduction_and_Life_Cycle_MCQs: 73 lines, 12 questions
   Chapter_Wise_MCQs\Chapter_02_Estimation_and_COCOMO_MCQs: 61 lines, 10 questions
   Chapter_Wise_MCQs\Chapter_03_Scheduling_PERT_CPM_MCQs: 61 lines, 10 questions
@@ -452,16 +452,16 @@ THEORY: 8 files
 TOTAL: 317 lines
 
 MCQs:
-  README: 2 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_01_Fundamentals_and_Threat_Landscape_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_02_Cryptography_Basics_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_03_Symmetric_and_Asymmetric_Cryptography_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_04_Hashing_Integrity_and_Authentication_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_05_Network_Security_Firewalls_IDS_IPS_VPNs_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_06_Application_and_Web_Security_OWASP_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_07_Malware_Vulnerability_Management_and_Secure_OS_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_08_Policies_Risk_and_Incident_Response_MCQs: 61 lines, 0 questions
-MCQ TOTAL: 9 files, 490 lines, 0 questions
+  README: 2 lines
+  Chapter_Wise_MCQs\Chapter_01_Fundamentals_and_Threat_Landscape_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_02_Cryptography_Basics_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_03_Symmetric_and_Asymmetric_Cryptography_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_04_Hashing_Integrity_and_Authentication_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_05_Network_Security_Firewalls_IDS_IPS_VPNs_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_06_Application_and_Web_Security_OWASP_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_07_Malware_Vulnerability_Management_and_Secure_OS_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_08_Policies_Risk_and_Incident_Response_MCQs: 61 lines, 10 questions
+MCQ TOTAL: 9 files, 490 lines, 80 questions
 
 REVISION: 5 files
   At_a_Glance: 2 lines
@@ -486,17 +486,17 @@ THEORY: 8 files
 TOTAL: 612 lines
 
 MCQs:
-  README: 3 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_01_Introduction_and_Structure_MCQs: 72 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_02_System_Calls_and_Programs_MCQs: 71 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_03_Processes_and_Threads_MCQs: 71 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_04_Process_Synchronization_MCQs: 71 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_05_CPU_Scheduling_MCQs: 71 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_06_Memory_Management_MCQs: 71 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_07_File_and_Device_Management_MCQs: 71 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_08_UNIX_and_Linux_Commands_MCQs: 71 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_09_Networking_and_Security_MCQs: 71 lines, 0 questions
-MCQ TOTAL: 10 files, 643 lines, 0 questions
+  README: 3 lines
+  Chapter_Wise_MCQs\Chapter_01_Introduction_and_Structure_MCQs: 72 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_02_System_Calls_and_Programs_MCQs: 71 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_03_Processes_and_Threads_MCQs: 71 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_04_Process_Synchronization_MCQs: 71 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_05_CPU_Scheduling_MCQs: 71 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_06_Memory_Management_MCQs: 71 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_07_File_and_Device_Management_MCQs: 71 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_08_UNIX_and_Linux_Commands_MCQs: 71 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_09_Networking_and_Security_MCQs: 71 lines, 10 questions
+MCQ TOTAL: 10 files, 643 lines, 90 questions
 
 REVISION: 5 files
   At_a_Glance: 2 lines
@@ -551,14 +551,14 @@ THEORY: 6 files
 TOTAL: 381 lines
 
 MCQs:
-  README: 3 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_01_Introduction_and_History_MCQs: 65 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_02_Intelligent_Agents_MCQs: 65 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_03_Computer_Vision_and_NLP_MCQs: 65 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_04_Search_Strategies_MCQs: 65 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_05_Knowledge_Representation_MCQs: 65 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_06_Machine_Learning_and_Pattern_Recognition_MCQs: 65 lines, 0 questions
-MCQ TOTAL: 7 files, 393 lines, 0 questions
+  README: 3 lines
+  Chapter_Wise_MCQs\Chapter_01_Introduction_and_History_MCQs: 65 lines, 8 questions
+  Chapter_Wise_MCQs\Chapter_02_Intelligent_Agents_MCQs: 65 lines, 8 questions
+  Chapter_Wise_MCQs\Chapter_03_Computer_Vision_and_NLP_MCQs: 65 lines, 8 questions
+  Chapter_Wise_MCQs\Chapter_04_Search_Strategies_MCQs: 65 lines, 8 questions
+  Chapter_Wise_MCQs\Chapter_05_Knowledge_Representation_MCQs: 65 lines, 8 questions
+  Chapter_Wise_MCQs\Chapter_06_Machine_Learning_and_Pattern_Recognition_MCQs: 65 lines, 8 questions
+MCQ TOTAL: 7 files, 393 lines, 48 questions
 
 REVISION: 5 files
   At_a_Glance: 35 lines
@@ -583,14 +583,14 @@ TOTAL: 297 lines
 
 MCQs:
   README: 17 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_01_Introduction_Phases_Passes_MCQs: 31 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_02_Lexical_Analysis_MCQs: 31 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_03_Syntax_Analysis_MCQs: 31 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_04_Parsing_Techniques_MCQs: 43 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_05_Syntax_Directed_Translation_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_06_Symbol_Tables_and_Runtime_MCQs: 61 lines, 0 questions
-  Chapter_Wise_MCQs\Chapter_07_Error_Handling_and_Optimization_MCQs: 91 lines, 0 questions
-MCQ TOTAL: 8 files, 366 lines, 0 questions
+  Chapter_Wise_MCQs\Chapter_01_Introduction_Phases_Passes_MCQs: 31 lines, 5 questions
+  Chapter_Wise_MCQs\Chapter_02_Lexical_Analysis_MCQs: 31 lines, 5 questions
+  Chapter_Wise_MCQs\Chapter_03_Syntax_Analysis_MCQs: 31 lines, 5 questions
+  Chapter_Wise_MCQs\Chapter_04_Parsing_Techniques_MCQs: 43 lines, 7 questions
+  Chapter_Wise_MCQs\Chapter_05_Syntax_Directed_Translation_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_06_Symbol_Tables_and_Runtime_MCQs: 61 lines, 10 questions
+  Chapter_Wise_MCQs\Chapter_07_Error_Handling_and_Optimization_MCQs: 91 lines, 15 questions
+MCQ TOTAL: 8 files, 366 lines, 57 questions
 
 REVISION: 5 files
   At_a_Glance: 34 lines
