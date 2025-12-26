@@ -1,108 +1,12 @@
 # Design and Analysis of Algorithms
 
-## Theory Modules & Chapters
-- **Module 1: Algorithm Fundamentals**
-  - [Course Overview](01_Theory/01_Course_Overview.md)
-  - [Syllabus Mapping](01_Theory/02_Syllabus_Mapping.md)
-  - [Chapter 03: Algorithms and Analysis](01_Theory/Module_01_Algorithm_Fundamentals/Chapter_03_Algorithms_and_Analysis.md)
-  - [Chapter 04: Complexity of Algorithms](01_Theory/Module_01_Algorithm_Fundamentals/Chapter_04_Complexity_of_Algorithms.md)
-  - [Chapter 05: Growth of Functions](01_Theory/Module_01_Algorithm_Fundamentals/Chapter_05_Growth_of_Functions.md)
-  - [Chapter 06: Performance Measurements](01_Theory/Module_01_Algorithm_Fundamentals/Chapter_06_Performance_Measurements.md)
-- **Module 2: Advanced Data Structures**
-  - [Chapter 07: Sorting and Order Statistics](01_Theory/Module_02_Advanced_Data_Structures/Chapter_07_Sorting_and_Order_Statistics.md)
-  - [Chapter 08: Red-Black Trees](01_Theory/Module_02_Advanced_Data_Structures/Chapter_08_Red_Black_Trees.md)
-  - [Chapter 09: B-Trees](01_Theory/Module_02_Advanced_Data_Structures/Chapter_09_B_Trees.md)
-  - [Chapter 10: Binomial Heaps](01_Theory/Module_02_Advanced_Data_Structures/Chapter_10_Binomial_Heaps.md)
-  - [Chapter 11: Fibonacci Heaps](01_Theory/Module_02_Advanced_Data_Structures/Chapter_11_Fibonacci_Heaps.md)
-  - [Chapter 12: Tries](01_Theory/Module_02_Advanced_Data_Structures/Chapter_12_Tries.md)
-  - [Chapter 13: Skip List](01_Theory/Module_02_Advanced_Data_Structures/Chapter_13_Skip_List.md)
-- **Module 3: Divide and Conquer**
-  - [Chapter 14: Divide and Conquer Introduction](01_Theory/Module_03_Divide_and_Conquer/Chapter_14_Divide_and_Conquer_Introduction.md)
-  - [Chapter 15: Sorting Algorithms](01_Theory/Module_03_Divide_and_Conquer/Chapter_15_Sorting_Algorithms.md)
-  - [Chapter 16: Matrix Multiplication](01_Theory/Module_03_Divide_and_Conquer/Chapter_16_Matrix_Multiplication.md)
-  - [Chapter 17: Convex Hull](01_Theory/Module_03_Divide_and_Conquer/Chapter_17_Convex_Hull.md)
-  - [Chapter 18: Searching Algorithms](01_Theory/Module_03_Divide_and_Conquer/Chapter_18_Searching_Algorithms.md)
-- **Module 4: Greedy Algorithms**
-  - [Chapter 19: Greedy Method Introduction](01_Theory/Module_04_Greedy_Algorithms/Chapter_19_Greedy_Method_Introduction.md)
-  - [Chapter 20: Optimal Reliability Allocation](01_Theory/Module_04_Greedy_Algorithms/Chapter_20_Optimal_Reliability_Allocation.md)
-  - [Chapter 21: Knapsack Problem (Greedy)](01_Theory/Module_04_Greedy_Algorithms/Chapter_21_Knapsack_Problem_Greedy.md)
-  - [Chapter 22: Minimum Spanning Trees](01_Theory/Module_04_Greedy_Algorithms/Chapter_22_Minimum_Spanning_Trees.md)
-  - [Chapter 23: Dijkstra's Algorithm](01_Theory/Module_04_Greedy_Algorithms/Chapter_23_Dijkstras_Algorithm.md)
-  - [Chapter 24: Bellman Ford Algorithm](01_Theory/Module_04_Greedy_Algorithms/Chapter_24_Bellman_Ford_Algorithm.md)
-- **Module 5: Dynamic Programming**
-  - [Chapter 25: Dynamic Programming Introduction](01_Theory/Module_05_Dynamic_Programming/Chapter_25_Dynamic_Programming_Introduction.md)
-  - [Chapter 26: Knapsack Problem (DP)](01_Theory/Module_05_Dynamic_Programming/Chapter_26_Knapsack_Problem_DP.md)
-  - [Chapter 27: All Pair Shortest Paths](01_Theory/Module_05_Dynamic_Programming/Chapter_27_All_Pair_Shortest_Paths.md)
-  - [Chapter 28: Resource Allocation Problem](01_Theory/Module_05_Dynamic_Programming/Chapter_28_Resource_Allocation_Problem.md)
-- **Module 6: Backtracking and Branch & Bound**
-  - [Chapter 29: Backtracking Introduction](01_Theory/Module_06_Backtracking_and_Branch_Bound/Chapter_29_Backtracking_Introduction.md)
-  - [Chapter 30: Branch and Bound Introduction](01_Theory/Module_06_Backtracking_and_Branch_Bound/Chapter_30_Branch_and_Bound_Introduction.md)
-  - [Chapter 31: Travelling Salesman Problem](01_Theory/Module_06_Backtracking_and_Branch_Bound/Chapter_31_Travelling_Salesman_Problem.md)
-  - [Chapter 32: Graph Coloring](01_Theory/Module_06_Backtracking_and_Branch_Bound/Chapter_32_Graph_Coloring.md)
-  - [Chapter 33: n-Queen Problem](01_Theory/Module_06_Backtracking_and_Branch_Bound/Chapter_33_n_Queen_Problem.md)
-  - [Chapter 34: Hamiltonian Cycles](01_Theory/Module_06_Backtracking_and_Branch_Bound/Chapter_34_Hamiltonian_Cycles.md)
-  - [Chapter 35: Sum of Subsets](01_Theory/Module_06_Backtracking_and_Branch_Bound/Chapter_35_Sum_of_Subsets.md)
-- **Module 7: Advanced Topics**
-  - [Chapter 36: Algebraic Computation](01_Theory/Module_07_Advanced_Topics/Chapter_36_Algebraic_Computation.md)
-  - [Chapter 37: Fast Fourier Transform](01_Theory/Module_07_Advanced_Topics/Chapter_37_Fast_Fourier_Transform.md)
-  - [Chapter 38: String Matching](01_Theory/Module_07_Advanced_Topics/Chapter_38_String_Matching.md)
-  - [Chapter 39: NP-Completeness Theory](01_Theory/Module_07_Advanced_Topics/Chapter_39_NP_Completeness_Theory.md)
-  - [Chapter 40: Approximation Algorithms](01_Theory/Module_07_Advanced_Topics/Chapter_40_Approximation_Algorithms.md)
-  - [Chapter 41: Randomized Algorithms](01_Theory/Module_07_Advanced_Topics/Chapter_41_Randomized_Algorithms.md)
+## 📚 Quick Navigation
 
-## MCQs
-- [MCQs Overview](02_MCQs/README.md)
-- [Chapter 01 MCQs: Introduction to Algorithms](02_MCQs/Chapter_Wise_MCQs/Chapter_01_Introduction_to_Algorithms.md)
-- [Chapter 02 MCQs: Algorithm Specification and Pseudocode](02_MCQs/Chapter_Wise_MCQs/Chapter_02_Algorithm_Specification_and_Pseudocode.md)
-- [Chapter 03 MCQs: Algorithms and Analysis](02_MCQs/Chapter_Wise_MCQs/Chapter_03_Algorithms_and_Analysis.md)
-- [Chapter 04 MCQs: Complexity of Algorithms](02_MCQs/Chapter_Wise_MCQs/Chapter_04_Complexity_of_Algorithms.md)
-- [Chapter 05 MCQs: Growth of Functions](02_MCQs/Chapter_Wise_MCQs/Chapter_05_Growth_of_Functions.md)
-- [Chapter 06 MCQs: Performance Measurements](02_MCQs/Chapter_Wise_MCQs/Chapter_06_Performance_Measurements.md)
-- [Chapter 07 MCQs: Sorting and Order Statistics](02_MCQs/Chapter_Wise_MCQs/Chapter_07_Sorting_and_Order_Statistics.md)
-- [Chapter 08 MCQs: Red-Black Trees](02_MCQs/Chapter_Wise_MCQs/Chapter_08_Red_Black_Trees.md)
-- [Chapter 09 MCQs: B-Trees](02_MCQs/Chapter_Wise_MCQs/Chapter_09_B_Trees.md)
-- [Chapter 10 MCQs: Binomial Heaps](02_MCQs/Chapter_Wise_MCQs/Chapter_10_Binomial_Heaps.md)
-- [Chapter 11 MCQs: Fibonacci Heaps](02_MCQs/Chapter_Wise_MCQs/Chapter_11_Fibonacci_Heaps.md)
-- [Chapter 12 MCQs: Tries](02_MCQs/Chapter_Wise_MCQs/Chapter_12_Tries.md)
-- [Chapter 13 MCQs: Skip List](02_MCQs/Chapter_Wise_MCQs/Chapter_13_Skip_List.md)
-- [Chapter 14 MCQs: Divide and Conquer Introduction](02_MCQs/Chapter_Wise_MCQs/Chapter_14_Divide_and_Conquer_Introduction.md)
-- [Chapter 15 MCQs: Sorting Algorithms](02_MCQs/Chapter_Wise_MCQs/Chapter_15_Sorting_Algorithms.md)
-- [Chapter 16 MCQs: Matrix Multiplication](02_MCQs/Chapter_Wise_MCQs/Chapter_16_Matrix_Multiplication.md)
-- [Chapter 17 MCQs: Convex Hull](02_MCQs/Chapter_Wise_MCQs/Chapter_17_Convex_Hull.md)
-- [Chapter 18 MCQs: Searching Algorithms](02_MCQs/Chapter_Wise_MCQs/Chapter_18_Searching_Algorithms.md)
-- [Chapter 19 MCQs: Greedy Method Introduction](02_MCQs/Chapter_Wise_MCQs/Chapter_19_Greedy_Method_Introduction.md)
-- [Chapter 20 MCQs: Optimal Reliability Allocation](02_MCQs/Chapter_Wise_MCQs/Chapter_20_Optimal_Reliability_Allocation.md)
-- [Chapter 21 MCQs: Knapsack Problem (Greedy)](02_MCQs/Chapter_Wise_MCQs/Chapter_21_Knapsack_Problem_Greedy.md)
-- [Chapter 22 MCQs: Minimum Spanning Trees](02_MCQs/Chapter_Wise_MCQs/Chapter_22_Minimum_Spanning_Trees.md)
-- [Chapter 23 MCQs: Dijkstra's Algorithm](02_MCQs/Chapter_Wise_MCQs/Chapter_23_Dijkstras_Algorithm.md)
-- [Chapter 24 MCQs: Bellman Ford Algorithm](02_MCQs/Chapter_Wise_MCQs/Chapter_24_Bellman_Ford_Algorithm.md)
-- [Chapter 25 MCQs: Dynamic Programming Introduction](02_MCQs/Chapter_Wise_MCQs/Chapter_25_Dynamic_Programming_Introduction.md)
-- [Chapter 26 MCQs: Knapsack Problem (DP)](02_MCQs/Chapter_Wise_MCQs/Chapter_26_Knapsack_Problem_DP.md)
-- [Chapter 27 MCQs: All Pair Shortest Paths](02_MCQs/Chapter_Wise_MCQs/Chapter_27_All_Pair_Shortest_Paths.md)
-- [Chapter 28 MCQs: Resource Allocation Problem](02_MCQs/Chapter_Wise_MCQs/Chapter_28_Resource_Allocation_Problem.md)
-- [Chapter 29 MCQs: Backtracking Introduction](02_MCQs/Chapter_Wise_MCQs/Chapter_29_Backtracking_Introduction.md)
-- [Chapter 30 MCQs: Branch and Bound Introduction](02_MCQs/Chapter_Wise_MCQs/Chapter_30_Branch_and_Bound_Introduction.md)
-- [Chapter 31 MCQs: Travelling Salesman Problem](02_MCQs/Chapter_Wise_MCQs/Chapter_31_Travelling_Salesman_Problem.md)
-- [Chapter 32 MCQs: Graph Coloring](02_MCQs/Chapter_Wise_MCQs/Chapter_32_Graph_Coloring.md)
-- [Chapter 33 MCQs: n-Queen Problem](02_MCQs/Chapter_Wise_MCQs/Chapter_33_n_Queen_Problem.md)
-- [Chapter 34 MCQs: Hamiltonian Cycles](02_MCQs/Chapter_Wise_MCQs/Chapter_34_Hamiltonian_Cycles.md)
-- [Chapter 35 MCQs: Sum of Subsets](02_MCQs/Chapter_Wise_MCQs/Chapter_35_Sum_of_Subsets.md)
-- [Chapter 36 MCQs: Algebraic Computation](02_MCQs/Chapter_Wise_MCQs/Chapter_36_Algebraic_Computation.md)
-- [Chapter 37 MCQs: Fast Fourier Transform](02_MCQs/Chapter_Wise_MCQs/Chapter_37_Fast_Fourier_Transform.md)
-- [Chapter 38 MCQs: String Matching](02_MCQs/Chapter_Wise_MCQs/Chapter_38_String_Matching.md)
-- [Chapter 39 MCQs: NP-Completeness Theory](02_MCQs/Chapter_Wise_MCQs/Chapter_39_NP_Completeness_Theory.md)
-- [Chapter 40 MCQs: Approximation Algorithms](02_MCQs/Chapter_Wise_MCQs/Chapter_40_Approximation_Algorithms.md)
-- [Chapter 41 MCQs: Randomized Algorithms](02_MCQs/Chapter_Wise_MCQs/Chapter_41_Randomized_Algorithms.md)
+| Resource | Link |
+|----------|------|
+| Theory Chapters | [01_Theory](01_Theory/) |
+| MCQs | [02_MCQs](02_MCQs/) (41 chapters, 1230 questions) |
+| Revision Notes | [03_Revision](03_Revision/) |
+| Numerical Problems | [04_Numericals](04_Numericals/) |
 
-## Revision
-- [Quick Revision Notes](03_Revision/Quick_Revision_Notes.md)
-- [Tables Summary](03_Revision/Tables_Summary.md)
-- [Flowcharts Summary](03_Revision/Flowcharts_Summary.md)
-- [Diagram Descriptions Summary](03_Revision/Diagram_Descriptions_Summary.md)
-- [At a Glance](03_Revision/At_a_Glance.md) – Rapid tips, traps, and navigation for quick exam prep
-
-## Numericals
-- [Formula Sheet](04_Numericals/Formula_Sheet.md)
-- [Chapter-Wise Numerical Problems](04_Numericals/Chapter_Wise_Numericals.md)
-- [Solved Numerical Problems](04_Numericals/Solved_Numerical_Problems.md)
-- [Tricks, Tips and Common Mistakes](04_Numericals/Tricks_Tips_and_Common_Mistakes.md)
+See [SYLLABUS.md](../../SYLLABUS.md) for the full syllabus.
