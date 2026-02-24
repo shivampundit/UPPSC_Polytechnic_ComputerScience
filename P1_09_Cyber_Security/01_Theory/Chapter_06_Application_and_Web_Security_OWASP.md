@@ -113,3 +113,219 @@
 - **Referrer-Policy**: control Referer header (no-referrer, strict-origin-when-cross-origin)
 - **Permissions-Policy (formerly Feature-Policy)**: control browser features (geolocation, camera)
 
+
+### Dependency Management & Software Bill of Materials (SBOM)
+- **SCA Tools**: Snyk, Dependabot, OWASP Dependency-Check, Black Duck
+- **SBOM**: Inventory of components (name, version, license, dependencies); formats: SPDX, CycloneDX
+- **Transitive Dependencies**: Indirect dependencies (A depends on B, B depends on vulnerable C)
+- **Auto-Updates**: Renovate, Dependabot; automated PR creation
+- **Vulnerability Databases**: NVD (National Vulnerability Database), GitHub Advisory Database
+- **License Compliance**: GPL, MIT, Apache; ensure compatibility
+
+### Container Security Best Practices
+- **Base Images**: Use minimal (Alpine, Distroless); avoid latest tag; pin versions
+- **Image Scanning**: Trivy, Clair, Anchore; scan in CI/CD; block high/critical vulnerabilities
+- **Non-Root User**: Run containers as non-root (USER directive in Dockerfile)
+- **Read-Only Filesystem**: `--read-only` flag; mount volumes for writable paths
+- **Resource Limits**: CPU/memory limits prevent DoS
+- **Secrets Management**: Never in Dockerfile/image; use Kubernetes secrets, Vault
+- **Network Policies**: Kubernetes network policies; deny-by-default; allow specific communication
+
+### Kubernetes Security
+- **RBAC**: Role-Based Access Control; least privilege; namespaces isolation
+- **Pod Security Standards**: Baseline (minimal restrictions), Restricted (hardened)
+- **Admission Controllers**: Validate/mutate resources; OPA (Open Policy Agent) Gatekeeper
+- **Secrets Management**: Encrypt at rest; external secrets (Vault, AWS Secrets Manager)
+- **Network Policies**: Control pod-to-pod traffic; Calico, Cilium
+- **Service Mesh**: Istio, Linkerd; mTLS between services; traffic policies
+
+### CI/CD Security Pipeline
+**Security Gates**
+1. **Commit Stage**:
+   - Secrets scanning (GitGuardian, TruffleHog)
+   - Pre-commit hooks (detect sensitive data)
+   
+2. **Build Stage**:
+   - SAST (Static Analysis): SonarQube, Checkmarx, Semgrep
+   - SCA (Dependency Scan): Snyk, OWASP Dependency-Check
+   - Container image scan: Trivy, Aqua
+   
+3. **Test Stage**:
+   - DAST (Dynamic Analysis): OWASP ZAP, Burp Suite API
+   - IAST (Interactive): Contrast Security, Seeker
+   
+4. **Deploy Stage**:
+   - Configuration validation: Terraform plan, CloudFormation drift
+   - Infrastructure scanning: Checkov, tfsec (IaC security)
+   - Runtime protection: RASP (Runtime Application Self-Protection)
+
+**Breaking the Build**
+- Critical vulnerabilities: Block deployment
+- High vulnerabilities: Warning + manual approval
+- Medium/Low: Log for remediation backlog
+
+### API Security Best Practices (OWASP API Security Top 10)
+
+**A01: Broken Object Level Authorization (BOLA/IDOR)**
+- **Problem**: User can access another user's objects (e.g., `/api/users/123/orders` → change to 124)
+- **Mitigation**: Verify user owns object; use UUIDs instead of sequential IDs; implement authorization checks
+
+**A02: Broken Authentication**
+- **Problem**: Weak password policies, no rate limiting, predictable tokens
+- **Mitigation**: MFA, strong password requirements, rate limiting, JWT best practices
+
+**A03: Broken Object Property Level Authorization**
+- **Problem**: Mass assignment; user can modify fields they shouldn't (e.g., `isAdmin` in profile update)
+- **Mitigation**: Whitelist allowed fields; use DTOs; separate read/write models
+
+**A04: Unrestricted Resource Consumption**
+- **Problem**: No rate limiting, timeout, pagination
+- **Mitigation**: Rate limiting (per-user/IP), pagination (max 100 items), timeout (30s), size limits
+
+**A05: Broken Function Level Authorization**
+- **Problem**: Regular user can call admin functions
+- **Mitigation**: Check authorization for every endpoint; deny-by-default; RBAC/ABAC
+
+**A06: Unrestricted Access to Sensitive Business Flows**
+- **Problem**: Automated attacks on booking, purchasing, voting
+- **Mitigation**: CAPTCHA, device fingerprinting, anomaly detection, rate limiting
+
+**A07: Server Side Request Forgery (SSRF)**
+- **Problem**: API makes requests to attacker-controlled URLs (access internal resources)
+- **Mitigation**: Whitelist URLs, disable redirects, network segmentation, validate URL scheme
+
+**A08: Security Misconfiguration**
+- **Problem**: Default credentials, verbose errors, CORS misconfiguration
+- **Mitigation**: Secure defaults, disable debugging in production, restrict CORS origins
+
+**A09: Improper Inventory Management**
+- **Problem**: Shadow APIs, outdated API versions, missing documentation
+- **Mitigation**: API gateway, versioning strategy, deprecation policy, documentation
+
+**A10: Unsafe Consumption of APIs**
+- **Problem**: Trust third-party APIs without validation
+- **Mitigation**: Validate responses, timeout, TLS for external calls, least privilege for API keys
+
+### GraphQL Security
+- **Introspection**: Disable in production (leaks schema)
+- **Query Complexity**: Limit depth, node count (prevent expensive queries)
+- **Batching Attacks**: Limit batch size (prevent brute-force)
+- **Authorization**: Field-level authorization; not just query-level
+- **N+1 Problem**: Use DataLoader; batch/cache database queries
+- **Example Attack**: Deeply nested query consuming resources
+  ```graphql
+  query {
+    users {
+      posts { comments { author { posts { comments { ... } } } } }
+    }
+  }
+  ```
+
+### Indian Context & Regulations
+- **IT Act 2000, Section 43**: Unauthorized access; damages; compensation
+- **IT Act 2000, Section 66**: Hacking; imprisonment + fine
+- **IT (Intermediary Guidelines) Rules 2021**: Content moderation, traceability, grievance redressal
+- **Personal Data Protection Bill (PDPR)**: Similar to GDPR; consent, data localization, penalties
+- **RBI Guidelines**: Payment security, two-factor authentication, fraud monitoring
+- **CERT-In Directions (2022)**: Incident reporting (6 hours), log retention (180 days), KYC for VPN providers
+
+## Exam Tips for Government Exams
+- **OWASP Top 10**: Memorize 2021 list; know mitigation for each
+- **SQL Injection**: Always use prepared statements/parameterized queries
+- **XSS Types**: Reflected (URL), Stored (DB), DOM-based (client-side)
+- **CSRF vs XSS**: CSRF uses victim's auth; XSS executes attacker's code
+- **CSP**: Content-Security-Policy header; script-src, default-src
+- **Security Headers**: HSTS, X-Frame-Options, X-Content-Type-Options
+- **API Security**: Rate limiting, input validation, authentication/authorization
+- **SDLC**: Shift-left security; SAST/DAST/SCA in CI/CD
+
+## Practice Questions for Government Exams
+
+1. **SQL Injection Mitigation**: Rewrite vulnerable code to use prepared statements (Java/Python/PHP).
+   ```python
+   # Vulnerable
+   query = "SELECT * FROM users WHERE username='" + username + "'"
+   
+   # Secure (parameterized)
+   query = "SELECT * FROM users WHERE username=?"
+   cursor.execute(query, (username,))
+   ```
+
+2. **XSS Defense**: HTML form accepts user comment. Show output encoding to prevent XSS.
+   ```python
+   import html
+   safe_comment = html.escape(user_comment)  # < becomes &lt;
+   ```
+
+3. **CSRF Token**: Implement CSRF protection in form submission. Show token generation, embedding, and validation.
+   - Server: Generate token, store in session
+   - Form: Include hidden field `<input type="hidden" name="csrf_token" value="...">`
+   - Validation: Compare submitted token with session token
+
+4. **CSP Header**: Write CSP header to allow scripts only from same origin and cdn.example.com; block inline scripts.
+   ```
+   Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.example.com; object-src 'none'
+   ```
+
+5. **JWT Validation**: List steps to validate JWT token.
+   1. Check signature (verify with public key/secret)
+   2. Check expiration (exp > current_time)
+   3. Check issuer (iss matches expected)
+   4. Check audience (aud contains client_id)
+   5. Check not-before (nbf < current_time)
+
+6. **IDOR Prevention**: API endpoint `/api/orders/{orderId}` vulnerable to IDOR. How to fix?
+   - Query: `SELECT * FROM orders WHERE id=? AND user_id=?`
+   - Check: Verify logged-in user owns the order
+
+7. **Rate Limiting**: Design rate limiting for login endpoint (5 attempts per 5 minutes per IP).
+   - Redis: Store counter per IP; increment on attempt; expire after 5 minutes
+   - Check: If counter > 5, return 429 Too Many Requests
+
+8. **Dependency Vulnerability**: npm audit shows critical vulnerability in package X. Steps to remediate?
+   1. Check if exploitable in your usage
+   2. npm audit fix (auto-update)
+   3. If no fix available, find alternative package or apply workaround
+   4. Update SBOM; document risk acceptance if no fix
+
+9. **Container Security**: Dockerfile uses `FROM ubuntu:latest` and runs as root. List 3 security improvements.
+   - Use specific version: `FROM ubuntu:22.04`
+   - Add non-root user: `RUN useradd -m appuser` then `USER appuser`
+   - Scan image: `trivy image myapp:latest`
+
+10. **OWASP Top 10 Classification**: Classify these vulnerabilities:
+    - User can change `user_id` in POST body to access other accounts: **A01 Broken Object Level Authorization (BOLA)**
+    - No limit on API requests; attacker floods endpoint: **A04 Unrestricted Resource Consumption**
+    - Application shows database error with table name: **A05 Security Misconfiguration**
+
+11. **Indian IT Act**: Web application defaced; attacker modified content. Which IT Act section applies?
+    - **Section 43(b)**: Unauthorized download, copying, extraction of data
+    - **Section 66**: Hacking; imprisonment up to 3 years
+
+12. **CERT-In Reporting**: Security vulnerability discovered in web application affecting user data. What are CERT-In obligations?
+    - Report within 6 hours of awareness
+    - Maintain logs for 180 days (rolling)
+    - Include: vulnerability details, affected systems, impact, mitigation
+
+13. **Secure SDLC**: Map security activities to SDLC phases.
+    - **Requirements**: Security requirements, compliance mapping
+    - **Design**: Threat modeling (STRIDE), secure architecture
+    - **Development**: Secure coding, code review, SAST
+    - **Testing**: DAST, penetration testing, security testing
+    - **Deployment**: Hardening, configuration management
+    - **Maintenance**: Patching, monitoring, incident response
+
+14. **API Authentication**: Design authentication for public REST API. Include rate limiting.
+    - **Method**: API keys (header: `X-API-Key`)
+    - **Storage**: Hash in database (like password)
+    - **Rate Limiting**: 1000 requests/hour per API key
+    - **Rotation**: Support multiple keys; allow rotation without downtime
+
+15. **GraphQL Query Depth**: Prevent expensive nested queries. Set max depth to 5 levels.
+    ```javascript
+    const depthLimit = require('graphql-depth-limit');
+    const server = new ApolloServer({
+      schema,
+      validationRules: [depthLimit(5)]
+    });
+    ```
