@@ -85,3 +85,117 @@
 - **Insider Threats**: malicious (sabotage, data theft) vs negligent (phishing victim); UEBA (User Behavior Analytics) for detection
 - **Social Engineering**: Pretexting (fake identity), Baiting (malicious USB), Quid Pro Quo (fake tech support), Tailgating (physical)
 
+### Information Systems and Development
+- **Types of Information Systems**:
+  - **TPS (Transaction Processing Systems)**: Handle daily transactions (e.g., ATM, POS systems); require high availability and data integrity
+  - **MIS (Management Information Systems)**: Support tactical decisions with reports and dashboards; aggregated data
+  - **DSS (Decision Support Systems)**: Analytical tools for strategic decisions; what-if analysis, simulations
+  - **EIS (Executive Information Systems)**: High-level summaries for executives; KPIs, trends, competitive intelligence
+  - **ESS (Expert Systems)**: AI-based reasoning; rule engines for specialized domains (medical diagnosis, financial analysis)
+  
+- **System Development Lifecycle (SDLC) Security**:
+  - **Planning**: Risk assessment, security requirements gathering, compliance mapping
+  - **Design**: Threat modeling (STRIDE, DREAD), secure architecture patterns, data flow diagrams
+  - **Development**: Secure coding standards (OWASP), code reviews, static analysis (SAST)
+  - **Testing**: Security testing (DAST, penetration testing), vulnerability scanning
+  - **Deployment**: Hardening, configuration management, security baselines
+  - **Maintenance**: Patch management, monitoring, incident response, periodic audits
+
+### Information Security Need and Evolution
+- **Historical Context**: Early networks (ARPANET) had minimal security; trust-based model
+- **Modern Threats**: Ransomware (WannaCry, NotPetya), APTs (Stuxnet, Flame), Nation-state attacks
+- **Business Impact**:
+  - **Financial**: Average data breach cost $4.45M (IBM 2023); ransomware payments, regulatory fines
+  - **Reputational**: Customer trust loss; brand damage (Equifax breach affected 147M people)
+  - **Operational**: Downtime costs; Colonial Pipeline shutdown caused fuel shortage
+  - **Legal**: GDPR fines up to 4% revenue or €20M; class-action lawsuits
+
+### Information Assurance (IA)
+- **Definition**: Measures that protect and defend information and information systems
+- **Five Pillars**:
+  1. **Integrity**: Data accuracy, consistency; prevent unauthorized modification
+  2. **Availability**: Systems accessible when needed; uptime targets (99.9%, 99.99%)
+  3. **Authentication**: Verify identity; MFA, biometrics, certificates
+  4. **Confidentiality**: Protect sensitive data; encryption, access controls
+  5. **Non-repudiation**: Prove actions occurred; digital signatures, audit logs
+
+### Security Risk Analysis Methods
+- **Qualitative Analysis**:
+  - **Risk Matrix**: Likelihood (Low/Med/High) × Impact (Low/Med/High) = Risk Score
+  - **FAIR (Factor Analysis of Information Risk)**: Structured taxonomy; loss event frequency, loss magnitude
+  - **Scenario-based**: Develop attack scenarios; estimate probability and impact
+  - **Delphi Method**: Expert consensus; iterative questionnaires
+
+- **Quantitative Analysis**:
+  - **ALE (Annual Loss Expectancy)**: ALE = SLE × ARO
+    - SLE (Single Loss Expectancy): Cost of single incident
+    - ARO (Annual Rate of Occurrence): Frequency per year
+    - Example: SLE=$50,000, ARO=0.1 → ALE=$5,000
+  - **ROI on Security Controls**: (ALE before - ALE after - Cost of control) / Cost of control
+  - **Monte Carlo Simulation**: Run thousands of scenarios; probability distributions
+
+- **Risk Treatment Strategies**:
+  - **Avoidance**: Eliminate activity causing risk (e.g., don't store credit cards)
+  - **Mitigation**: Implement controls to reduce likelihood or impact (firewalls, encryption)
+  - **Transfer**: Shift risk to third party (cyber insurance, outsourcing)
+  - **Acceptance**: Accept residual risk; document decision; management approval required
+
+### Cyber Security Domains (CISSP/CEH Perspective)
+- **Security and Risk Management**: Policies, compliance, BCP/DR
+- **Asset Security**: Data classification, handling, destruction
+- **Security Architecture and Engineering**: Secure design, cryptography
+- **Communication and Network Security**: Protocols, firewalls, VPNs
+- **Identity and Access Management (IAM)**: Authentication, authorization, provisioning
+- **Security Assessment and Testing**: Audits, penetration testing, vulnerability scanning
+- **Security Operations**: Monitoring, incident response, forensics
+- **Software Development Security**: SDLC, secure coding, DevSecOps
+
+### Emerging Threats and Trends
+- **Cloud Security Challenges**: Shared responsibility model; misconfigured S3 buckets; container escape
+- **IoT Vulnerabilities**: Weak default passwords; unpatched firmware; Mirai botnet
+- **AI/ML in Security**: Threat detection, anomaly analysis; but also adversarial ML (poisoning, evasion)
+- **5G Security**: Network slicing; edge computing; expanded attack surface
+- **Quantum Computing Threat**: Post-quantum cryptography migration; harvest now, decrypt later attacks
+
+### Government Exam Focus Areas
+- **Indian IT Act 2000 and Amendments**: Cyber crimes, electronic governance, digital signatures
+- **CERT-In (Indian Computer Emergency Response Team)**: Incident reporting, advisories
+- **National Cyber Security Policy 2013**: Objectives, strategies, implementation
+- **Information Technology (Reasonable Security Practices) Rules 2011**: Body Corporate obligations
+- **ISO 27001 Implementation**: ISMS framework, risk treatment, audits
+- **Critical Infrastructure Protection**: SCADA security, sectoral regulations
+
+## Exam Tips for Government Exams
+- **Memorize**: CIA, AAA triads; NIST CSF five functions; ISO 27001 PDCA cycle
+- **Examples**: Real incidents (WannaCry, Equifax, Aadhaar leak) for case studies
+- **Formulas**: ALE = SLE × ARO; always show calculation steps
+- **Frameworks**: Compare NIST vs ISO 27001 vs CIS Controls; know key differences
+- **Indian Context**: IT Act sections, CERT-In role, Digital India initiatives
+
+## Practice Questions for Government Exams
+1. **Calculate ALE**: Organization has laptops worth $1,500 each (100 laptops). Theft probability: 5 per year. Calculate ALE and justify $10,000 investment in laptop locks (reduces theft to 1/year).
+   - Current ALE = $1,500 × 5 = $7,500
+   - New ALE = $1,500 × 1 = $1,500
+   - Savings = $7,500 - $1,500 = $6,000
+   - ROI = ($6,000 - $10,000) / $10,000 = -40% (Not justified)
+
+2. **Compare Frameworks**: Explain three differences between NIST CSF and ISO 27001. Which is mandatory for government organizations in India?
+   
+3. **Zero Trust Scenario**: Design a Zero Trust architecture for a bank's internal network with 500 employees accessing customer database. Include identity verification, network segmentation, and monitoring.
+
+4. **Threat Classification**: Categorize the following as threat, vulnerability, or risk:
+   - Unpatched Apache server (Vulnerability)
+   - SQL injection attack (Threat)
+   - 30% chance of data breach costing $1M (Risk)
+
+5. **MITRE ATT&CK**: Attacker uses spear-phishing email with malicious attachment, executes PowerShell to download malware, and establishes C2 connection. Map to MITRE ATT&CK tactics and techniques.
+   - Tactic: Initial Access → Technique: T1566 Phishing
+   - Tactic: Execution → Technique: T1059.001 PowerShell
+   - Tactic: Command and Control → Technique: T1071 Application Layer Protocol
+
+6. **Risk Treatment**: Organization faces ransomware risk (ALE=$100,000). Compare these options:
+   - Option A: Backup solution ($20,000/year; reduces ALE to $10,000)
+   - Option B: Cyber insurance ($15,000/year; covers 80% of loss)
+   - Option C: Do nothing (accept risk)
+   Which option provides best ROI?
+
