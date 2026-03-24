@@ -1,4 +1,4 @@
-# Chapter 11: Relational Calculus
+﻿# Chapter 11: Relational Calculus
 
 ## 1. Chapter Objective
 Master the declarative foundations of databases via Tuple Relational Calculus (TRC) and Domain Relational Calculus (DRC), understand safety/range restrictions, and translate to/from Relational Algebra and SQL.
@@ -87,7 +87,6 @@ Use ¬ and ∀ carefully to keep expressions safe. Universal quantification can 
 - Range-restricted: Variable values constrained to finite relation domains
 - Domain independence: Result depends only on relation contents, not infinite domains
 
-## 6. Visual Learning
 ```
  Calculus (Predicates)  ─── logical equivalence ───  Algebra (Operators)
 			 ∃, ∀, ∧, ¬                                  σ, π, ⨝, −, ÷
@@ -144,21 +143,10 @@ Unsafe DRC:
 ```
 Make safe by binding x to known domains or reframe as set difference of finite relations.
 
-## 8. Practice Questions
-- Write safe TRC/DRC for: students without enrollments; students whose GPA ranks top-10 (hint: use NOT EXISTS)
-- Convert a universal DRC query to RA and SQL using double NOT EXISTS
-- Identify free vs bound variables in given calculus expressions
-- Discuss safety of expressions and propose safe rewrites
-
 ## 9. Common Misconceptions
 - “Calculus is impractical” → It’s the formal basis of SQL semantics
 - “Negation is always unsafe” → Unbounded negation is unsafe; range restriction enables safe negation
 - “Universal quantifiers can’t be done in SQL” → Use NOT EXISTS pattern to emulate universals
-
-## 10. Quick Revision
-- TRC/DRC declare desired results with predicates and quantifiers
-- Safety ensures finiteness; SQL aligns with safe calculus
-- RA and safe RC are equivalent in expressive power
 
 ## 11. Resources
 - Classic DB texts on Relational Calculus; safety and domain independence

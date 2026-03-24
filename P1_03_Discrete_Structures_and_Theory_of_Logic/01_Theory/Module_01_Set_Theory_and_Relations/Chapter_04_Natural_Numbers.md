@@ -1,4 +1,4 @@
-# Chapter 04: Natural Numbers
+﻿# Chapter 04: Natural Numbers
 
 ## 1. Chapter Objective
 To understand the natural number system, mathematical induction, recursion, and the well-ordering principle as fundamental tools for proof and computation.
@@ -111,7 +111,6 @@ S = {n ∈ ℕ | n is even} has least element 2
 | Direction | Build up from base case | Assume failure, find minimal counterexample |
 | Typical use | Proving formulas, algorithms | Existence proofs, fundamental theorems |
 
-## 6. Visual Learning
 
 **DIAGRAM DESCRIPTION: Domino Effect (Induction)**
 ```
@@ -189,17 +188,6 @@ F(5) = F(4) + F(3) = 3 + 2 = 5
 4. **Data Structures:** Proving properties of trees, lists
 5. **Compilers:** Proving parser correctness
 6. **Formal Verification:** Proving program specifications
-
-## 9. Lecturer Notes
-
-* **Analogy:**
-  - **Induction:** Like climbing stairs—reach first step, each step leads to next
-  - **Well-ordering:** Like finding the shortest person in a group—there's always one
-  - **Recursion:** Like Russian nesting dolls—big doll contains smaller doll
-
-* **Common Mistake:** Students forget to use inductive hypothesis in the inductive step. Emphasize that P(k) must be used to prove P(k+1).
-
-* **Teaching Tip:** Work through 2-3 complete induction proofs on the board with clear labeling of base case and inductive step.
 
 ## 10. Exam-Oriented Highlights
 

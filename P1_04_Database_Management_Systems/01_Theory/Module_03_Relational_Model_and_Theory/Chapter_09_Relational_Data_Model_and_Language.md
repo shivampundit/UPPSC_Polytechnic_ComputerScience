@@ -1,4 +1,4 @@
-# Chapter 09: Relational Data Model and Language
+﻿# Chapter 09: Relational Data Model and Language
 
 ## 1. Chapter Objective
 Formalize the relational model: relations, tuples, attributes, keys, and constraints; understand the theoretical languages (Relational Algebra and Calculus) that underpin SQL and reason about correctness and optimization.
@@ -97,7 +97,6 @@ WHERE e.CourseID = 'DBMS';
 - RA operators: σ, π, ρ, ∪, −, ∩, ×, ⨝, ÷
 - Safety in calculus, declarative vs procedural languages
 
-## 6. Visual Learning
 ```
 	 STUDENT(StudentID, Name, Dept, GPA)
 						▲
@@ -136,21 +135,10 @@ ALTER TABLE ENROLLMENT
 	REFERENCES COURSE(CourseID) ON DELETE CASCADE;
 ```
 
-## 8. Practice Questions
-- Identify superkeys and candidate keys for a given schema
-- Express queries in RA and convert to SQL
-- Show a DRC expression for “students not enrolled in any course” and discuss safety
-- Add appropriate constraints to enforce domain and referential rules
-
 ## 9. Common Misconceptions
 - “Primary key must be a single attribute” → Composite keys are common
 - “NULLs are allowed in primary key” → Violates entity integrity
 - “Set semantics always hold in SQL” → SQL allows bags/multisets; use DISTINCT when needed
-
-## 10. Quick Revision
-- Relation basics, keys, and integrity constraints
-- RA operators and intuition; RC safety
-- SQL mirrors RA/RC semantics with practical extensions
 
 ## 11. Resources
 - Codd’s relational model papers; standard DB textbooks

@@ -1,4 +1,4 @@
-# Chapter 12: Control Unit
+﻿# Chapter 12: Control Unit
 
 ## Conceptual Introduction
 The Control Unit (CU) is the "conductor" of the CPU orchestra. It doesn't process data but tells the ALU, Memory, and Registers *when* to process it.
@@ -27,7 +27,6 @@ There are two design philosophies:
 | **Micro-program** | A sequence of micro-instructions that implements a single machine instruction. |
 | **Control Store** | The fast internal memory (ROM) holding the micro-programs. |
 
-## Visual Learning 🎨
 
 ### 📊 Comparison Table: Hardwired vs Microprogrammed Control
 

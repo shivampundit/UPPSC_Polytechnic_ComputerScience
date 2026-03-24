@@ -1,56 +1,203 @@
 # Chapter 03: Agreement Protocols
 
-## Objectives
-- Achieve agreement/consensus among distributed processes tolerating failures.
-- Differentiate crash vs Byzantine fault models and protocols.
+## 1. The Consensus Problem
 
-## Theory
+**Consensus** is the fundamental problem in distributed computing: getting a group of processes to agree on a single value, even when some processes may fail.
 
-### Consensus & Agreement
-- Agreement: all non‑faulty processes decide the same value; validity and termination properties.
-- Fault models: crash (stop), omission (lost messages), Byzantine (arbitrary/malicious behavior).
+**Formal Properties:**
+| Property | Definition |
+|:---------|:----------|
+| **Agreement** | All correct processes decide the same value |
+| **Validity** | The decided value was proposed by some process |
+| **Termination** | Every correct process eventually decides |
+| **Integrity** | Each process decides at most once |
 
-### Two‑Phase Commit (2PC)
-- Coordinator asks participants to prepare; if all vote yes → commit; otherwise abort.
-- Blocks on coordinator or participant failures; requires logs and recovery.
+---
 
-### Three‑Phase Commit (3PC)
-- Adds an extra phase to avoid blocking; assumptions (bounded delays, fail‑stop).
+## 2. Two-Phase Commit (2PC)
 
-### Leader‑based Consensus (Paxos/Raft overview)
-- Paxos: proposer/acceptor/learner roles; majority quorums; safety under asynchrony with partial failures.
-- Raft: leader election, log replication, commit rules; focuses on understandability and implementation.
+The simplest atomic commit protocol — ensures all participants either **commit** or **abort** a distributed transaction.
 
-### Byzantine Agreement (Brief)
-- Requires ≥ 3f + 1 nodes to tolerate f Byzantine faults; protocols like PBFT achieve practical consensus with authenticated messages.
+### 2.1 Protocol Steps
 
-## Key Terms
-- 2PC, 3PC, Paxos, Raft, PBFT, Quorum, Crash vs Byzantine.
+```
+         Coordinator                    Participants (P1, P2, P3)
+              │                              │    │    │
+   Phase 1:   │──── VOTE-REQUEST ──────────→ │    │    │
+  (Voting)    │                              │    │    │
+              │←─── VOTE-COMMIT ─────────────│    │    │
+              │←─── VOTE-COMMIT ──────────────────│    │
+              │←─── VOTE-ABORT ────────────────────────│
+              │                              │    │    │
+   Phase 2:   │──── GLOBAL-ABORT ──────────→ │    │    │
+  (Decision)  │     (because P3 voted abort) │    │    │
+              │←─── ACK ────────────────────│    │    │
+              │←─── ACK ─────────────────────────│    │
+              │←─── ACK ──────────────────────────────│
+```
 
-## Quick Revision
-- 2PC blocks; Raft/Paxos use quorums for safety.
-- Byzantine tolerance needs larger node counts.
+### 2.2 Decision Rules
 
-## Advanced Topics
+| All votes | Decision |
+|:---------|:---------|
+| All COMMIT | GLOBAL-COMMIT |
+| Any ABORT | GLOBAL-ABORT |
 
-### Consensus Protocol Comparison
-- **Raft:** Leader-based, log replication, term-based elections; easier to understand than Paxos; used in etcd, Consul.
-- **Paxos (Multi-Paxos):** Classic consensus; proposers, acceptors, learners; Google Chubby, Apache ZooKeeper (Zab).
-- **Viewstamped Replication:** Primary-backup with view changes; precursor to PBFT.
-- **EPaxos (Egalitarian Paxos):** No leader bottleneck; better load distribution; complex implementation.
+### 2.3 Failure Scenarios
 
-### Byzantine Fault Tolerance
-- **PBFT (Practical Byzantine Fault Tolerance):** Tolerates f byzantine nodes in 3f+1 system; message complexity O(n²).
-- **HotStuff:** Optimized PBFT variant; linear view change; used in Libra/Diem blockchain.
-- **Tendermint:** BFT consensus for blockchains; 2/3+ quorum; instant finality.
-- **Byzantine Agreement:** FLP impossibility (asynchronous consensus impossible with one crash failure); workarounds with randomness or partial synchrony.
+| Failure | Phase | Consequence |
+|:--------|:------|:-----------|
+| Participant crash before vote | Phase 1 | Coordinator times out → ABORT |
+| Coordinator crash after collecting votes | Phase 2 | **Blocking!** Participants uncertain, must wait |
+| Network partition | Any | Participants may be stuck in uncertain state |
 
-### Atomic Commitment Protocols
-- **2PC (Two-Phase Commit):** Coordinator-based; prepare/commit phases; blocking on coordinator failure.
-- **3PC (Three-Phase Commit):** Add pre-commit phase; non-blocking but requires bounded message delays.
-- **Paxos Commit:** Use Paxos for coordinator role; non-blocking, fault-tolerant.
+**Critical Limitation:** 2PC is a **blocking protocol** — if the coordinator crashes after sending VOTE-REQUEST but before sending the GLOBAL decision, participants who voted COMMIT are **blocked** indefinitely.
 
-### Modern Distributed Consensus Applications
-- **Blockchain Consensus:** Proof-of-Work (Bitcoin), Proof-of-Stake (Ethereum 2.0), BFT variants.
-- **Distributed Databases:** Google Spanner (TrueTime + Paxos), CockroachDB (Raft), YugabyteDB.
-- **Service Coordination:** Leader election for distributed services; configuration management; membership protocols.
+---
+
+## 3. Three-Phase Commit (3PC)
+
+Adds a **pre-commit phase** to avoid the blocking problem of 2PC.
+
+```
+Phase 1 (Voting):     Coordinator sends VOTE-REQUEST; participants reply
+Phase 2 (Pre-Commit): Coordinator sends PRE-COMMIT to all who voted COMMIT
+Phase 3 (Commit):     Coordinator sends GLOBAL-COMMIT after receiving all ACKs
+```
+
+| Property | 2PC | 3PC |
+|:---------|:---:|:---:|
+| Blocking | **Yes** (coordinator failure) | **No** (in synchronous model) |
+| Messages | 3N | 4N |
+| Rounds | 2 | 3 |
+| Handles async failures | No | Only synchronous model |
+
+> **Note:** 3PC avoids blocking only under the **synchronous model** (bounded message delays). In asynchronous systems, 3PC can still block.
+
+---
+
+## 4. Paxos Consensus Protocol
+
+Designed by Leslie Lamport (1998). Achieves consensus in **asynchronous systems** with crash failures (but not Byzantine).
+
+### 4.1 Roles
+
+| Role | Function |
+|:-----|:---------|
+| **Proposer** | Proposes values; drives the protocol |
+| **Acceptor** | Votes on proposals; stores accepted values |
+| **Learner** | Learns the decided value |
+
+A single node can play multiple roles.
+
+### 4.2 Protocol Phases
+
+**Phase 1: Prepare**
+
+```
+Proposer                          Acceptors
+   │                              │    │    │
+   │── PREPARE(n) ──────────────→ │    │    │  (n = unique proposal number)
+   │                              │    │    │
+   │←─ PROMISE(n, accepted?) ────│    │    │  Accept promises not to accept
+   │←─ PROMISE(n, accepted?) ─────────│    │  proposals with number < n
+   │←─ PROMISE(n, accepted?) ──────────────│
+```
+
+**Phase 2: Accept**
+
+```
+Proposer                          Acceptors
+   │                              │    │    │
+   │── ACCEPT(n, value) ────────→ │    │    │  (if no higher-numbered promise)
+   │                              │    │    │
+   │←─ ACCEPTED(n, value) ──────│    │    │  Majority accepted → decided!
+   │←─ ACCEPTED(n, value) ───────────│    │
+   │←─ NACK ─────────────────────────────│  (already promised higher n)
+```
+
+### 4.3 Key Insights
+
+- Requires **majority quorum** (⌊N/2⌋ + 1) for both phases
+- If a proposer's Prepare is rejected, it retries with a **higher proposal number**
+- **Safety** is always guaranteed; **liveness** requires a single distinguished proposer (leader)
+- Multiple proposers can cause **dueling** (livelock) — solved by leader election
+
+---
+
+## 5. Raft Consensus Protocol
+
+Designed to be **understandable** (2014, Ongaro & Ousterhout). Equivalent to Multi-Paxos in power but simpler to implement.
+
+### 5.1 Node States
+
+```
+                   timeout,
+                  start election
+  ┌─────────┐  ──────────────→  ┌───────────┐  wins election  ┌────────┐
+  │ Follower │                   │ Candidate │ ──────────────→ │ Leader │
+  └─────────┘  ←────────────── └───────────┘                  └────────┘
+                discovers leader      │           ↑               │
+                or higher term     loses       step down      discovers
+                                  election     (higher term)  higher term
+                                     │           │               │
+                                     └───────────┘ ←─────────────┘
+                                      back to Follower
+```
+
+### 5.2 Mechanisms
+
+| Mechanism | Description |
+|:----------|:-----------|
+| **Leader Election** | Followers become candidates after timeout; request votes; majority wins |
+| **Log Replication** | Leader receives client requests; appends to log; replicates to followers |
+| **Safety** | Committed entries are durable; leader completeness ensures no committed entry is lost |
+| **Terms** | Monotonically increasing term numbers; each term has at most one leader |
+
+### 5.3 Log Replication
+
+```
+Leader log:     [T1:x←1] [T1:y←2] [T2:x←3] [T3:z←5]
+                                    ↑ committed (majority replicated)
+Follower 1:     [T1:x←1] [T1:y←2] [T2:x←3]  ✓
+Follower 2:     [T1:x←1] [T1:y←2]            (catching up)
+```
+
+---
+
+## 6. Byzantine Fault Tolerance (BFT)
+
+Handles **arbitrary (malicious) failures** — a Byzantine process can send conflicting messages, lie, or collude.
+
+### 6.1 Byzantine Generals Problem
+
+N generals must agree on attack/retreat. f generals are traitors sending conflicting orders.
+
+**Result:** Consensus is possible if and only if **N ≥ 3f + 1** (more than 2/3 of nodes are honest).
+
+| Total Nodes (N) | Max Faulty (f) | Honest Required |
+|:---------------:|:--------------:|:---------------:|
+| 4 | 1 | 3 |
+| 7 | 2 | 5 |
+| 10 | 3 | 7 |
+| 3f+1 | f | 2f+1 |
+
+### 6.2 PBFT (Practical Byzantine Fault Tolerance)
+
+| Phase | Description |
+|:------|:-----------|
+| **Pre-prepare** | Primary assigns sequence number to client request |
+| **Prepare** | Replicas broadcast PREPARE messages; wait for 2f matching |
+| **Commit** | Replicas broadcast COMMIT; wait for 2f+1 matching → execute |
+
+**Message complexity:** O(N²) per request (expensive).
+
+### 6.3 Consensus Protocols Comparison
+
+| Protocol | Fault Model | Tolerance | Messages | Rounds | Use Case |
+|:---------|:-----------|:---------:|:--------:|:------:|:---------|
+| 2PC | Crash | Coordinator only | 3N | 2 | Database transactions |
+| 3PC | Crash (sync) | Coordinator | 4N | 3 | Rarely used in practice |
+| Paxos | Crash | f < N/2 | ~4N | 2-3 | Chubby, ZooKeeper |
+| Raft | Crash | f < N/2 | ~4N | 2-3 | etcd, Consul, TiKV |
+| PBFT | Byzantine | f < N/3 | O(N²) | 3 | Permissioned blockchains |

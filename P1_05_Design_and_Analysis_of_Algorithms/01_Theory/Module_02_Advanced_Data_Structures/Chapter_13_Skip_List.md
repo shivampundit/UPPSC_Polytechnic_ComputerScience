@@ -1,4 +1,4 @@
-# Chapter 13: Skip List
+﻿# Chapter 13: Skip List
 
 ## 1. Chapter Objective
 Understand skip list structure (multi-level sorted linked lists), randomized insert algorithm (coin-flip level promotion), search/insert/delete with expected O(log n) time, and compare to balanced search trees.
@@ -43,7 +43,6 @@ Expected time: O(log n).
 * Update array: Stores predecessors at each level during search; used for insert/delete.  
 * Randomized promotion: Coin-flip process determining node's level; keeps expected structure balanced.
 
-## 6. Visual Learning (Descriptions)
 * Multi-level diagram: Horizontal lanes; higher levels have fewer nodes; arrows show forward pointers; search path descends like stairs.  
 * Insertion: Show coin flips determining node height; link insertion at each level.
 
@@ -60,11 +59,6 @@ Insert 3,7,12,19 with p=0.5:
 - Insert 7: coin flip gives level 0 → place at L0 only.  
 - Insert 12: coin flips give level 2 → place at L0,L1,L2.  
 Search 10: Start L2 → see 12 > 10, drop to L1 → see 12 > 10, drop to L0 → see 12 > 10, see 7 < 10 → position between 7 and 12.
-
-## 9. Lecturer Notes
-* Emphasize randomization as substitute for balancing.  
-* Show probability analysis: expected max level ≈ log n.  
-* Compare to deterministic structures: skip lists simpler but probabilistic guarantees; trees have worst-case guarantees.
 
 ## 10. Exam-Oriented Highlights
 * Prove expected search time O(log n) via backward analysis (analogous to binary search).  

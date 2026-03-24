@@ -1,4 +1,4 @@
-# Chapter 11: Fibonacci Heaps
+﻿# Chapter 11: Fibonacci Heaps
 
 ## 1. Chapter Objective
 Understand Fibonacci heap structure (collection of heap-ordered trees with lazy merging), operations (insert, find-min, union, decrease-key, delete-min), amortized analysis proving O(1) amortized for most operations, and applications to Dijkstra and Prim algorithms.
@@ -47,7 +47,6 @@ After removing min, root list may have many trees. Consolidate merges trees of e
 * Potential function: Φ(H) = t + 2m (trees + 2×marked nodes).  
 * Max degree bound: D(n) ≤ log_φ n where φ=(1+√5)/2 (golden ratio).
 
-## 6. Visual Learning (Descriptions)
 * Root list diagram: Circular linked list of tree roots; min pointer highlights smallest.  
 * Decrease-key cascade: Node cut from parent → parent marked (if not root) → if parent already marked, cascade cut upward.
 
@@ -59,11 +58,6 @@ After removing min, root list may have many trees. Consolidate merges trees of e
 
 ## 8. Worked Example (Brief)
 Insert keys 10,5,3,15; union two heaps; decrease-key 15→1 (cuts and cascades if needed); delete-min (consolidate by degree). Track potential changes and amortized cost at each step.
-
-## 9. Lecturer Notes
-* Emphasize lazy operations: work deferred until delete-min.  
-* Potential method is key to amortized analysis—review with students.  
-* Compare to binomial heaps (strict structure) vs Fibonacci (looser, better amortized bounds).
 
 ## 10. Exam-Oriented Highlights
 * Define potential Φ(H) and use it to prove decrease-key is O(1) amortized.  

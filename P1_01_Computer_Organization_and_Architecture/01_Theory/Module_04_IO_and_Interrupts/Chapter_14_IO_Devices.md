@@ -1,4 +1,4 @@
-# Chapter 14: Input/Output Devices and Organization
+﻿# Chapter 14: Input/Output Devices and Organization
 
 ## Conceptual Introduction
 A computer must communicate with the outside world. I/O devices (peripherals) vary widely in speed and data format—a keyboard types at 10 bytes/sec, while a disk drive reads at 500 MB/sec.
@@ -40,7 +40,6 @@ How does the CPU send data to a specific printer? It uses an address. There are 
 | **Control Register** | A register in the I/O interface where the CPU writes commands (e.g., "Start Printing"). |
 | **Status Register** | A register where the CPU reads the device state (e.g., "Paper Jam", "Ready"). |
 
-## Visual Learning 🎨
 
 ### 📊 Comparison Table: Memory-Mapped vs Isolated I/O
 

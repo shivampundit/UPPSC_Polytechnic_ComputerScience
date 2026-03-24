@@ -1,4 +1,4 @@
-# Chapter 09: B-Trees
+﻿# Chapter 09: B-Trees
 
 ## 1. Chapter Objective
 Understand B-tree structure and operations: search, insertion (splitting), deletion (borrowing/merging), height analysis, and practical use in disk-based indices.
@@ -52,7 +52,6 @@ Correctness: maintains order and occupancy invariants; height changes only when 
 * Separator key: key in parent dividing child ranges.  
 * Borrow/Merge: rebalancing actions during deletion.
 
-## 6. Visual Learning (Descriptions)
 * Split diagram: full node split with median promotion.  
 * Borrow vs merge: show flows for maintaining occupancy.  
 * Height vs n: logarithmic relation via degree.
@@ -112,7 +111,6 @@ Output: Solution
 | **Key Term 2** | Important property or characteristic |
 | **Key Term 3** | Related algorithmic concept |
 
-## 6. Visual Learning
 
 **TABLE: Complexity Analysis**
 | Operation | Time Complexity | Space Complexity |
@@ -158,16 +156,6 @@ More complex scenario requiring deep understanding.
 
 **Solution:**
 Detailed step-by-step solution with analysis.
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
 
 ## 10. Exam-Oriented Highlights
 

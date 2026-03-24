@@ -1,188 +1,208 @@
-# Chapter 04: Process Synchronization
+# Chapter 4: Process Synchronization
 
-## 1. Introduction to Process Synchronization
-Process synchronization is a fundamental concept in operating systems, ensuring that multiple processes or threads can operate concurrently without interfering with each other or corrupting shared data. It is especially important in systems with shared resources, such as memory, files, or devices.
+## The Critical Section Problem
 
-### Why Synchronization is Needed
-- **Race Condition:** Occurs when multiple processes access and manipulate shared data concurrently, and the outcome depends on the order of execution.
-- **Data Consistency:** Synchronization ensures that only one process at a time can access critical data, maintaining consistency.
-- **Cooperation and Competition:** Processes may need to cooperate (share data) or compete (exclusive access) for resources.
+When multiple processes access shared data concurrently, race conditions can occur. The **critical section** is the code segment accessing shared resources.
 
-## 2. The Critical Section Problem
-A **critical section** is a segment of code where a process accesses shared resources. The main challenge is to design a protocol that ensures:
-- No two processes are in their critical sections at the same time (mutual exclusion).
-- If no process is in the critical section, any process that requests entry is allowed to enter (progress).
-- After a process requests entry, there is a bound on the number of times other processes can enter before it does (bounded waiting).
+### Requirements for Solution
 
-### Example: Critical Section Problem
-Suppose two processes, P1 and P2, want to update a shared variable `counter`:
-```c
-// P1
-counter = counter + 1;
+| Requirement | Description |
+|---|---|
+| **Mutual exclusion** | Only one process in its critical section at a time |
+| **Progress** | If no process is in CS, one waiting process must be allowed to enter |
+| **Bounded waiting** | A bound on how many times other processes enter CS before a waiting process |
 
-// P2
-counter = counter + 1;
+---
+
+## Synchronization Mechanisms
+
+### Peterson's Solution (2 processes)
+
 ```
-If both execute simultaneously, the final value may be incorrect due to a race condition.
+flag[0] = flag[1] = false
+turn = 0
 
-### Software Solutions
-- **Peterson’s Algorithm:**
-  - For two processes. Uses two shared variables: `flag[2]` and `turn`.
-  - Ensures mutual exclusion, progress, and bounded waiting.
-  - Example code:
-    ```c
-    // For process Pi (i = 0 or 1)
-    flag[i] = true;
-    turn = j;
-    while (flag[j] && turn == j);
-    // critical section
-    flag[i] = false;
-    ```
-- **Bakery Algorithm:**
-  - For n processes. Each process takes a number (like a bakery ticket) and waits for its turn.
+Process i (i = 0 or 1, j = 1-i):
+  flag[i] = true
+  turn = j         // give turn to other
+  while (flag[j] && turn == j)
+      ; // busy wait
+  // CRITICAL SECTION
+  flag[i] = false
+```
 
-## 3. Synchronization Hardware
-Modern CPUs provide atomic instructions to help implement synchronization efficiently:
-- **Test-and-Set:**
-  - Atomically sets a variable and returns its old value.
-  - Used to implement simple locks (spinlocks).
-  - Example:
-    ```c
-    boolean TestAndSet(boolean *target) {
-      boolean rv = *target;
-      *target = true;
-      return rv;
-    }
-    ```
-- **Compare-and-Swap (CAS):**
-  - Compares the contents of a memory location to a given value and, if they are the same, modifies the memory location to a new value.
-  - Example:
-    ```c
-    int CompareAndSwap(int *value, int expected, int new_value) {
-      int temp = *value;
-      if (*value == expected) *value = new_value;
-      return temp;
-    }
-    ```
-- **Exchange Instruction:**
-  - Swaps the contents of a register and a memory location atomically.
-
-### Hardware Solution Example: Spinlocks
-A spinlock is a lock where a process repeatedly checks if the lock is available, spinning in a loop. Efficient for short critical sections but wastes CPU cycles if held for long.
-
-## 4. Semaphores, Mutexes, and Monitors
+Satisfies all three requirements but works only for 2 processes and requires busy waiting.
 
 ### Semaphores
-A **semaphore** is a synchronization tool represented by an integer variable. It is accessed only through two atomic operations:
-- `wait(S)` or `P(S)`: Decrements S. If S < 0, the process is blocked.
-- `signal(S)` or `V(S)`: Increments S. If S ≤ 0, a blocked process is unblocked.
 
-#### Types of Semaphores
-- **Counting Semaphore:** Can take any integer value. Used for managing a resource with a limited number of instances.
-- **Binary Semaphore (Mutex):** Takes only 0 or 1. Used for mutual exclusion.
+| Type | Values | Use |
+|---|---|---|
+| **Binary (mutex)** | 0 or 1 | Mutual exclusion |
+| **Counting** | 0 to N | Control access to N instances of a resource |
 
-#### Example: Semaphore for Mutual Exclusion
-```c
-semaphore mutex = 1;
+**Operations (atomic):**
+- `wait(S)` / `P(S)`: if S > 0, decrement S; else block
+- `signal(S)` / `V(S)`: increment S; wake one blocked process
 
-// Process
-wait(mutex);
-// critical section
-signal(mutex);
+### Mutex vs. Semaphore
+
+| Feature | Mutex | Semaphore |
+|---|---|---|
+| Values | 0 or 1 | 0 to N |
+| Ownership | Lock owner must unlock | Any process can signal |
+| Purpose | Mutual exclusion only | Counting + signaling |
+
+---
+
+## Classical Synchronization Problems
+
+### 1. Producer-Consumer (Bounded Buffer)
+
+```
+Shared: buffer[N], in=0, out=0
+Semaphores: empty=N, full=0, mutex=1
+
+Producer:                    Consumer:
+  produce item               wait(full)
+  wait(empty)                wait(mutex)
+  wait(mutex)                item = buffer[out]
+  buffer[in] = item          out = (out+1) % N
+  in = (in+1) % N            signal(mutex)
+  signal(mutex)              signal(empty)
+  signal(full)               consume item
 ```
 
-### Mutexes
-A **mutex** (mutual exclusion object) is a lock that provides exclusive access to a resource. Only the process that locked the mutex can unlock it. Used for protecting critical sections in multithreaded programs.
+### 2. Readers-Writers Problem
 
-### Monitors
-A **monitor** is a high-level synchronization construct that encapsulates shared variables, operations, and synchronization. Only one process can be active in a monitor at a time. Monitors use condition variables and operations like `wait()` and `signal()`.
+Multiple readers can read simultaneously; writers need exclusive access.
 
-#### Example: Monitor in Pseudocode
-```text
-monitor Example {
-  int shared;
-  condition cond;
+```
+Semaphores: rw_mutex=1, mutex=1
+Variable: read_count=0
 
-  procedure update() {
-    // ...
-    wait(cond);
-    // ...
-    signal(cond);
-  }
-}
+Writer:                      Reader:
+  wait(rw_mutex)               wait(mutex)
+  // write                     read_count++
+  signal(rw_mutex)             if (read_count == 1)
+                                   wait(rw_mutex)
+                               signal(mutex)
+                               // read
+                               wait(mutex)
+                               read_count--
+                               if (read_count == 0)
+                                   signal(rw_mutex)
+                               signal(mutex)
 ```
 
-## 5. Classical Synchronization Problems
+First readers-writers: readers have priority (may starve writers).
 
-### Producer-Consumer (Bounded Buffer) Problem
-- **Goal:** Synchronize producer (adds items) and consumer (removes items) processes sharing a fixed-size buffer.
-- **Semaphore Solution:**
-  - Use three semaphores: `empty` (counts empty slots), `full` (counts filled slots), and `mutex` (ensures mutual exclusion).
-  - Example code:
-    ```c
-    semaphore empty = N, full = 0, mutex = 1;
-    // Producer
-    wait(empty); wait(mutex);
-    // add item
-    signal(mutex); signal(full);
-    // Consumer
-    wait(full); wait(mutex);
-    // remove item
-    signal(mutex); signal(empty);
-    ```
+### 3. Dining Philosophers
 
-### Readers-Writers Problem
-- **Goal:** Allow multiple readers or one writer to access shared data.
-- **First Readers-Writers Problem:** No reader is kept waiting unless a writer has acquired the resource.
-- **Second Readers-Writers Problem:** Once a writer is ready, it performs the write as soon as possible.
-- **Semaphore Solution:** Use semaphores to track readers and writers, ensuring correct access.
-- **Starvation:** Can occur if readers or writers are continuously favored.
+Five philosophers sit around a table with 5 forks. Each needs 2 forks to eat.
 
-### Dining Philosophers Problem
-- **Goal:** Model resource sharing and avoid deadlock/starvation.
-- **Solution:** Use semaphores or monitors to ensure that no two adjacent philosophers eat at the same time.
-- **Deadlock Avoidance:** Pick up both forks or none; use an arbitrator; limit the number of philosophers at the table.
+```
+        [P0]
+       /    \
+    fork0  fork4
+     /        \
+  [P1]      [P4]
+     \        /
+    fork1  fork3
+       \    /
+        [P2]---fork2---[P3]
+```
 
-## 6. Deadlock
+**Naive solution** (deadlock-prone):
+```
+wait(fork[i])
+wait(fork[(i+1)%5])
+eat()
+signal(fork[(i+1)%5])
+signal(fork[i])
+```
 
-### Deadlock Definition
-A deadlock is a situation where a set of processes are blocked, each waiting for a resource held by another process in the set.
+**Deadlock prevention solutions:**
+- Allow at most 4 philosophers to sit simultaneously
+- Odd philosophers pick left fork first, even pick right first
+- Use a mutex to make picking up both forks atomic
 
-### Necessary Conditions (Coffman Conditions)
-1. **Mutual Exclusion:** At least one resource must be held in a non-sharable mode.
-2. **Hold and Wait:** A process is holding at least one resource and waiting to acquire additional resources held by others.
-3. **No Preemption:** Resources cannot be forcibly removed from a process.
-4. **Circular Wait:** A closed chain of processes exists, each waiting for a resource held by the next process in the chain.
+---
 
-### Deadlock Handling Strategies
-- **Prevention:** Ensure at least one Coffman condition cannot hold (e.g., request all resources at once, no hold and wait).
-- **Avoidance:** Dynamically examine resource allocation to ensure a safe state (e.g., Banker’s Algorithm).
-- **Detection:** Allow deadlocks to occur, then detect and recover (e.g., resource allocation graphs, detection algorithms).
-- **Recovery:** Terminate processes or preempt resources to break the deadlock.
+## Deadlock
 
-#### Example: Banker’s Algorithm
-- Used for deadlock avoidance.
-- Each process must declare the maximum number of resources it may need.
-- The system grants resources only if it leaves the system in a safe state.
+### Necessary Conditions (Coffman)
 
-#### Resource Allocation Graph
-- Nodes represent processes and resources.
-- Edges represent allocation and request.
-- A cycle in the graph may indicate a deadlock.
+All four must hold simultaneously:
 
-## 7. Starvation and Fairness
-- **Starvation:** A process waits indefinitely due to scheduling or resource allocation policies.
-- **Fairness:** Algorithms should ensure that every process eventually gets a chance to proceed.
-- **Aging:** Gradually increase the priority of waiting processes to prevent starvation.
+| Condition | Description |
+|---|---|
+| **Mutual exclusion** | Resource held in non-sharable mode |
+| **Hold and wait** | Process holds resources while waiting for more |
+| **No preemption** | Resources cannot be forcibly taken |
+| **Circular wait** | Circular chain of processes waiting for each other's resources |
 
-## 8. Synchronization in Modern Systems
+### Resource Allocation Graph
 
-## Advanced Topics
-- **Memory Models:** Sequential consistency vs relaxed models; acquire/release semantics.
-- **Atomic Ops & Barriers:** `atomic_*` primitives, `mfence/sfence/lfence`; avoiding reordering bugs.
-- **Lock Contention:** Backoff strategies, queue locks (MCS), split locking, NUMA-aware locking.
-- **Transactional Memory:** Hardware/Software TM (HTM/STM) for speculative concurrency.
-- **Priority Inversion:** Inheritance and ceiling protocols; real-time constraints.
-- **Deadlock Handling:** Detection vs avoidance (Banker’s algorithm) vs prevention strategies.
-- **Wait-Free Progress:** Guarantees across threads; starvation-free algorithms.
-- **Producer-Consumer:** Bounded buffers with semaphores/condvars; throughput vs latency tradeoffs.
+```
+Process P1 holds R1, requests R2
+Process P2 holds R2, requests R1
+
+  P1 ──request──→ R2 ──held──→ P2
+   ↑                            │
+   └──held── R1 ←─request──────┘
+
+Cycle exists → possible deadlock
+(Deadlock if each resource has single instance)
+```
+
+### Deadlock Handling
+
+| Approach | Method |
+|---|---|
+| **Prevention** | Negate one of the four conditions |
+| **Avoidance** | Dynamically check if allocation is safe (Banker's algorithm) |
+| **Detection** | Allow deadlock, detect cycle, recover |
+| **Ignorance** | Ostrich algorithm — pretend it won't happen (used in practice) |
+
+### Banker's Algorithm (Avoidance)
+
+Data structures for $n$ processes, $m$ resource types:
+- `Available[m]`: available instances of each type
+- `Max[n][m]`: maximum demand of each process
+- `Allocation[n][m]`: currently allocated
+- `Need[n][m]`: remaining need = Max - Allocation
+
+**Safety Check:**
+```
+Work = Available
+Finish[i] = false for all i
+
+Find i where Finish[i]==false and Need[i] ≤ Work
+  Work = Work + Allocation[i]
+  Finish[i] = true
+Repeat until all finished (safe) or none found (unsafe)
+```
+
+**Worked Example:**
+
+| Process | Allocation (A B C) | Max (A B C) | Need (A B C) |
+|---|---|---|---|
+| P0 | 0 1 0 | 7 5 3 | 7 4 3 |
+| P1 | 2 0 0 | 3 2 2 | 1 2 2 |
+| P2 | 3 0 2 | 9 0 2 | 6 0 0 |
+| P3 | 2 1 1 | 2 2 2 | 0 1 1 |
+| P4 | 0 0 2 | 4 3 3 | 4 3 1 |
+
+Available: (3, 3, 2)
+
+Safe sequence: P1 → P3 → P4 → P2 → P0
+
+Verification:
+```
+Work=(3,3,2) → P1: Need(1,2,2)≤(3,3,2)✓ → Work=(5,3,2)
+             → P3: Need(0,1,1)≤(5,3,2)✓ → Work=(7,4,3)
+             → P4: Need(4,3,1)≤(7,4,3)✓ → Work=(7,4,5)
+             → P2: Need(6,0,0)≤(7,4,5)✓ → Work=(10,4,7)
+             → P0: Need(7,4,3)≤(10,4,7)✓ → Work=(10,5,7)
+All finished → System is in SAFE state.
+```

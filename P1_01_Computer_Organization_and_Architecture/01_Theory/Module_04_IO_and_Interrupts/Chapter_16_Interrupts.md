@@ -1,4 +1,4 @@
-# Chapter 16: Interrupts
+﻿# Chapter 16: Interrupts
 
 ## Conceptual Introduction
 An **Interrupt** is a signal that demands immediate attention. It forces the CPU to stop its current program, save its state, handle the urgent event, and then resume exactly where it left off.
@@ -34,7 +34,6 @@ What if 3 devices interrupt at once? Who goes first?
 | **Non-Vectored Interrupt** | The CPU jumps to a fixed default address and polls to find the source. |
 | **Maskable Interrupt** | Can be disabled (ignored) by the CPU. |
 
-## Visual Learning 🎨
 
 ### 📊 Diagram 1: Daisy Chain Priority System
 

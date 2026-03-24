@@ -1,4 +1,4 @@
-# Chapter 16: Matrix Multiplication
+﻿# Chapter 16: Matrix Multiplication
 
 ## 1. Chapter Objective
 Learn classical and fast matrix multiplication algorithms, analyze their complexities (including Strassen’s), and understand practical considerations like cache-friendly blocking and sparsity.
@@ -49,7 +49,6 @@ Trade-offs: higher constant factors, more additions, potential numerical stabili
 * nnz: number of nonzero entries in sparse matrices.  
 * Recursion threshold: base size where algorithm switches to classical MM.
 
-## 6. Visual Learning (Descriptions)
 * Block MM diagram: partition A, B into quadrants; compute submatrix products and sums to assemble C.  
 * Strassen flow: show P1..P7 computation and recombination into C11, C12, C21, C22.
 
@@ -60,11 +59,6 @@ Trade-offs: higher constant factors, more additions, potential numerical stabili
 
 ## 8. Worked Example (Strassen, Outline)
 Given A, B partitioned into 2×2 blocks, compute intermediate matrices (P1..P7), then combine; analyze overhead and choose cutoff.
-
-## 9. Lecturer Notes
-* Emphasize cache-aware algorithms and practical library usage (BLAS).  
-* Warn about precision issues with aggressive re-association.  
-* Discuss when to prefer Strassen (very large n) vs classical (typical n).
 
 ## 10. Exam-Oriented Highlights
 * Derive and solve T(n) = 7·T(n/2) + n² via Master Theorem.  

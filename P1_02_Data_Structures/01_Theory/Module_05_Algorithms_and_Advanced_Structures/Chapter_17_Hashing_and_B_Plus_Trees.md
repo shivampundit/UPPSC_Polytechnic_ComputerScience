@@ -1,4 +1,4 @@
-# Chapter 17: Hashing and B+ Trees
+﻿# Chapter 17: Hashing and B+ Trees
 
 ## 1. Chapter Objective
 To understand hashing techniques for constant-time data access and B+ trees for efficient database indexing and range queries.
@@ -377,7 +377,6 @@ void rangeQuery(BPlusNode* root, int start, int end) {
 | **B+ Tree** | Balanced tree with data in leaves and internal routing. |
 | **Order** | Maximum number of children per node in B+ tree. |
 
-## 7. Visual Learning 🎨
 
 ### 📊 Diagram 1: Hash Table with Chaining
 
@@ -552,30 +551,6 @@ int main() {
 2. **File Systems:** File allocation tables
 3. **Big Data:** Indexing large datasets
 4. **Range Queries:** Log analysis, time-series data
-
-## 10. Lecturer Notes 💡
-
-### Teaching Tips:
-
-**1. Hash Functions:**
-- Show bad hash functions causing collisions
-- Demonstrate good distribution
-- Use simple examples (student IDs)
-
-**2. Collision Resolution:**
-- Draw pictures for chaining
-- Trace linear probing step-by-step
-- Emphasize when each method is better
-
-**3. B+ Trees:**
-- Compare to file cabinets
-- Show disk access advantage
-- Draw complete insertion example
-
-**4. Common Mistakes:**
-- Choosing poor table size
-- Not handling collisions properly
-- Confusing B-tree with B+ tree
 
 ## 11. Exam-Oriented Highlights ⭐
 

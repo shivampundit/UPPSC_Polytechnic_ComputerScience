@@ -1,104 +1,170 @@
-# Chapter 07: TCP/IP, IPv4, IPv6 & Internetworking
+# Chapter 7: TCP/IP, IPv4, IPv6, and Internetworking
 
-## 1. Chapter Objective
-Explain the TCP/IP stack, IPv4 and IPv6 headers and addressing, fragmentation vs Path MTU Discovery (PMTUD), Neighbor Discovery (ND) and ICMP/ICMPv6, address allocation (DHCPv4/DHCPv6/SLAAC), and IPv6 transition mechanisms (dual‑stack, tunneling, NAT64/DNS64). Cover internetworking concepts: autonomous systems (AS), peering vs transit.
+## TCP/IP Protocol Suite
 
-## 2. TCP/IP Stack Refresher
-- **Link:** Physical/Data Link technologies (Ethernet, Wi‑Fi).
-- **Internet:** IP (IPv4/IPv6), ICMP.
-- **Transport:** TCP (reliable), UDP (best‑effort), QUIC (modern transport over UDP).
-- **Application:** HTTP/HTTPS, DNS, SMTP, SSH, SNMP.
+### Architecture Layers
 
-## 3. IPv4 Fundamentals
+```
+┌────────────────────────────────────────────┐
+│ Application Layer (HTTP, FTP, SMTP, DNS)   │
+├────────────────────────────────────────────┤
+│ Transport Layer (TCP, UDP)                 │
+├────────────────────────────────────────────┤
+│ Internet Layer (IP, ICMP, ARP, RARP)       │
+├────────────────────────────────────────────┤
+│ Network Access Layer (Ethernet, Wi-Fi)     │
+└────────────────────────────────────────────┘
+```
 
-### 3.1 IPv4 Header (common fields)
-- **Version (4), IHL:** Header length.
-- **DSCP/ECN:** QoS marking and explicit congestion notification.
-- **Total Length:** Bytes including header + payload.
-- **Identification, Flags, Fragment Offset:** Fragmentation support.
-- **TTL:** Prevents loops; decremented each hop.
-- **Protocol:** Upper‑layer (TCP=6, UDP=17, ICMP=1).
-- **Header Checksum:** Validates header only.
-- **Src/Dst Address:** 32‑bit addresses.
+---
 
-### 3.2 Fragmentation vs PMTUD
-- **Fragmentation (IPv4):** Routers may fragment if packet > link MTU and DF=0.
-- **Issues:** Reassembly overhead, loss sensitivity; often avoided.
-- **PMTUD:** Sender discovers end‑to‑end MTU by probing with DF=1 and reacting to ICMP "Fragmentation Needed"; modern **PLPMTUD** works without ICMP.
+## IPv4
 
-### 3.3 Addressing
-- **CIDR:** Prefix notation (e.g., 192.0.2.10/24).
-- **Private space:** 10/8, 172.16/12, 192.168/16.
-- **Allocation:** Static/manual or dynamic via **DHCPv4** (address, mask, gateway, DNS).
+### IPv4 Packet Header
 
-## 4. IPv6 Fundamentals
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+├─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┼─┤
+│Version│  IHL  │    ToS    │         Total Length              │
+├───────┴───────┼───────────┼───────────────────────────────────┤
+│  Identification           │Flags│    Fragment Offset          │
+├───────────────┼───────────┼─────┴─────────────────────────────┤
+│     TTL       │  Protocol │       Header Checksum             │
+├───────────────┴───────────┼───────────────────────────────────┤
+│              Source IP Address                                 │
+├───────────────────────────────────────────────────────────────┤
+│           Destination IP Address                               │
+├───────────────────────────────────────────────────────────────┤
+│              Options (if any)               │    Padding      │
+└───────────────────────────────────────────────────────────────┘
+```
 
-### 4.1 IPv6 Header (high‑level)
-- **Version (6).**
-- **Traffic Class, Flow Label:** QoS and flow identification.
-- **Payload Length:** Bytes after header.
-- **Next Header:** Indicates upper‑layer or extension header.
-- **Hop Limit:** Analog of TTL.
-- **Src/Dst Address:** 128‑bit addresses.
-- **No header checksum** (relies on L2 and L4).
+| Field | Size | Purpose |
+|---|---|---|
+| Version | 4 bits | IP version (4) |
+| IHL | 4 bits | Header length in 32-bit words (min 5 = 20 bytes) |
+| ToS / DSCP | 8 bits | Type of service / differentiated services |
+| Total Length | 16 bits | Entire packet size (max 65535 bytes) |
+| Identification | 16 bits | Fragment identification |
+| Flags | 3 bits | DF (Don't Fragment), MF (More Fragments) |
+| Fragment Offset | 13 bits | Position in original datagram (units of 8 bytes) |
+| TTL | 8 bits | Hop limit (decremented at each router) |
+| Protocol | 8 bits | Upper layer protocol (6=TCP, 17=UDP, 1=ICMP) |
+| Header Checksum | 16 bits | Error detection for header |
 
-### 4.2 Extension Headers
-- **Hop‑by‑Hop Options:** Processed by each hop (used sparingly).
-- **Routing:** Source routing info.
-- **Fragment:** End hosts fragment (routers do not fragment IPv6); reassembly at destination.
-- **Destination Options, AH/ESP:** Options and IPsec security.
+### IPv4 Address Classes
 
-### 4.3 Addressing & Allocation
-- **Notation:** Hex colon format (e.g., 2001:db8:1::1234/64); zero compression and :: rules.
-- **Types:** Global unicast, link‑local (fe80::/10), unique local (fc00::/7), multicast.
-- **Interface ID:** Often 64‑bit; formed via EUI‑64 or random.
-- **DHCPv6:** Stateful allocation; **SLAAC:** Stateless autoconfiguration via Router Advertisements.
-- **ICMPv6 & ND:** Neighbor Discovery replaces ARP; uses **Router Solicitation/Advertisement**, **Neighbor Solicitation/Advertisement**.
+| Class | First Bits | Range | Network/Host | Default Mask | Networks | Hosts/Network |
+|---|---|---|---|---|---|---|
+| A | 0 | 1.0.0.0 – 126.255.255.255 | N.H.H.H | 255.0.0.0 (/8) | 126 | ~16.7M |
+| B | 10 | 128.0.0.0 – 191.255.255.255 | N.N.H.H | 255.255.0.0 (/16) | ~16K | ~65K |
+| C | 110 | 192.0.0.0 – 223.255.255.255 | N.N.N.H | 255.255.255.0 (/24) | ~2M | 254 |
+| D | 1110 | 224.0.0.0 – 239.255.255.255 | Multicast | — | — | — |
+| E | 1111 | 240.0.0.0 – 255.255.255.255 | Reserved | — | — | — |
 
-### 4.4 MTU & PMTUD
-- **Min link MTU:** IPv6 requires ≥ 1280 bytes.
-- **PMTUD/PLPMTUD:** Discover path MTU; packets larger than path MTU must be fragmented at source or adjusted.
+### Special Addresses
 
-## 5. ICMP & ICMPv6
-- **ICMP (v4):** Error and control messaging (echo, time exceeded, destination unreachable).
-- **ICMPv6:** Required for IPv6 operation (ND, RA/RS, MLD for multicast), plus echo and errors.
-- **Security note:** Filtering all ICMP breaks PMTUD and ND; allow essential types.
+| Address | Purpose |
+|---|---|
+| 127.0.0.0/8 | Loopback |
+| 10.0.0.0/8 | Private (Class A) |
+| 172.16.0.0/12 | Private (Class B range) |
+| 192.168.0.0/16 | Private (Class C range) |
+| 0.0.0.0 | This host |
+| 255.255.255.255 | Limited broadcast |
 
-## 6. Internetworking Concepts
-- **Autonomous System (AS):** Administrative domain running an IGP internally and BGP externally.
-- **Peering vs Transit:**
-	- **Peering:** ASes exchange traffic between their customers without payment.
-	- **Transit:** One AS pays another to reach parts of the Internet it cannot reach directly.
-- **Anycast:** Multiple servers share the same IP announced in BGP; clients reach nearest instance.
+### Subnetting Example
 
-## 7. IPv6 Transition Mechanisms
-- **Dual‑Stack:** Run IPv4 and IPv6 simultaneously; preferred for gradual migration.
-- **Tunneling:** Encapsulate IPv6 over IPv4 (or vice‑versa); examples include GRE/IP‑in‑IP.
-- **Translation:** **NAT64/DNS64** allow IPv6‑only clients to reach IPv4 services; DNS64 synthesizes AAAA records; NAT64 translates at gateway.
-- **Other historical:** 6to4/Teredo (largely deprecated/legacy).
+Given: 192.168.1.0/24, need 4 subnets.
 
-## 8. DHCP & SLAAC Details
-- **DHCPv4:** DORA (Discover‑Offer‑Request‑ACK) sequence; options for gateway/DNS.
-- **DHCPv6:** Solicit‑Advertise‑Request‑Reply; can deliver prefixes and options.
-- **SLAAC:** Hosts build addresses from RA prefixes; privacy extensions randomize interface IDs.
+Borrow 2 bits from host → /26 (subnet mask 255.255.255.192)
 
-## 9. Example Walkthroughs
-- **IPv4 client on LAN:** DHCPv4 assigns 10.10.1.23/24, default gateway 10.10.1.1; ARP resolves gateway MAC; IP forwards and NATs at edge.
-- **IPv6 client (dual‑stack):** Receives RA with prefix 2001:db8:10:1::/64; forms address via SLAAC; ND resolves router’s link‑local; upstream routed natively, no NAT.
-- **PMTUD blackhole:** Firewalls dropping ICMP cause DF=1 probes to fail silently; PLPMTUD compensates by probing with different sizes within transport.
+| Subnet | Network Address | Host Range | Broadcast |
+|---|---|---|---|
+| 0 | 192.168.1.0/26 | .1 – .62 | 192.168.1.63 |
+| 1 | 192.168.1.64/26 | .65 – .126 | 192.168.1.127 |
+| 2 | 192.168.1.128/26 | .129 – .190 | 192.168.1.191 |
+| 3 | 192.168.1.192/26 | .193 – .254 | 192.168.1.255 |
 
-## 10. Key Terms
-- **IHL, DSCP/ECN, TTL/Hop Limit, PMTUD/PLPMTUD, ND, RA/RS, DHCPv4/DHCPv6, SLAAC, AS, peering, transit, anycast, NAT64/DNS64, extension headers**
+Hosts per subnet: $2^6 - 2 = 62$
 
-## 11. Quick Revision
-- IPv4 vs IPv6 header differences (checksum, fragmentation behavior, extension headers).
-- Addressing and allocation: DHCPv4 vs DHCPv6 vs SLAAC.
-- ICMP/ICMPv6 roles and why blocking harms network operation.
-- Transition: dual‑stack vs tunneling vs translation; when to use each.
+### CIDR (Classless Inter-Domain Routing)
 
-## 12. Advanced Notes: PMTUD, Extension Headers, and ND Security
-- PMTUD relies on ICMP unreachable (Frag Needed) messages; PLPMTUD probes with growing sizes to avoid ICMP dependence.
-- IPv6 routers never fragment; sources must segment to path MTU; use Fragment extension header only at hosts.
-- Extension headers: Hop‑by‑Hop (rarely used, may be rate‑limited), Routing, Fragment, Destination Options; middleboxes may mishandle—prefer minimal EH chains.
-- ND security: RA Guard on switches; SEND (CGA/RSA) offers cryptographic protection but limited deployment; avoid rogue RAs via port security/802.1X.
+Replaces classful addressing. Notation: address/prefix-length (e.g., 10.0.0.0/20).
 
+Enables route aggregation (supernetting): multiple networks summarized by one routing entry.
+
+---
+
+## IPv6
+
+### Why IPv6?
+
+| Problem (IPv4) | Solution (IPv6) |
+|---|---|
+| Address exhaustion (32-bit → ~4.3 billion) | 128-bit addresses → $3.4 \times 10^{38}$ addresses |
+| Complex header | Simplified fixed 40-byte header |
+| No built-in security | IPsec mandatory (in specification) |
+| Limited QoS | Flow label field for QoS |
+
+### IPv6 Header
+
+```
+┌───────────┬──────────┬────────────────────────┐
+│Version (4)│Traffic(8)│     Flow Label (20)     │  ← 40 bytes fixed
+├───────────┴──────────┴────────────────────────┤
+│  Payload Length (16)  │Next Header(8)│Hop Limit│
+├────────────────────────────────────────────────┤
+│              Source Address (128 bits)          │
+│                                                │
+├────────────────────────────────────────────────┤
+│          Destination Address (128 bits)         │
+│                                                │
+└────────────────────────────────────────────────┘
+```
+
+### IPv4 vs. IPv6
+
+| Feature | IPv4 | IPv6 |
+|---|---|---|
+| Address size | 32 bits | 128 bits |
+| Notation | Dotted decimal (192.168.1.1) | Hexadecimal colon (2001:db8::1) |
+| Header size | 20–60 bytes (variable) | 40 bytes (fixed) |
+| Fragmentation | Routers and sender | Sender only |
+| Checksum | In header | Removed (handled by upper layers) |
+| Broadcast | Yes | No (replaced by multicast/anycast) |
+| IPsec | Optional | Mandatory (specification) |
+| Auto-configuration | DHCP | SLAAC (Stateless Address Autoconfiguration) + DHCPv6 |
+
+### Transition Mechanisms
+
+| Method | Description |
+|---|---|
+| **Dual stack** | Nodes run both IPv4 and IPv6 simultaneously |
+| **Tunneling** | Encapsulate IPv6 packet inside IPv4 packet (6to4, Teredo) |
+| **Translation (NAT64)** | Translate between IPv4 and IPv6 headers |
+
+---
+
+## Internetworking
+
+### Key Protocols
+
+| Protocol | Layer | Function |
+|---|---|---|
+| **ARP** | Network/Link | Resolve IP address → MAC address |
+| **RARP** | Network/Link | Resolve MAC address → IP address |
+| **ICMP** | Network | Error reporting (e.g., destination unreachable, TTL exceeded), ping |
+| **IGMP** | Network | Multicast group management |
+| **DHCP** | Application | Dynamic IP address assignment |
+| **NAT** | Network | Translate private IP addresses to public |
+
+### ARP Operation
+
+```
+1. Host A wants MAC of IP 192.168.1.5
+2. A broadcasts ARP Request: "Who has 192.168.1.5?"
+3. Host with 192.168.1.5 replies (unicast): "My MAC is AA:BB:CC:DD:EE:FF"
+4. A caches the mapping in ARP table
+```

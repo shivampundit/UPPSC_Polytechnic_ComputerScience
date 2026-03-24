@@ -1,88 +1,190 @@
-# Chapter 06: Network Layer, Routing & Congestion
+# Chapter 6: Network Layer — Routing and Congestion Control
 
-## 1. Chapter Objective
-Master network layer concepts: IP addressing/subnetting/CIDR, forwarding vs routing (longest‑prefix match), core routing algorithms (distance‑vector and link‑state), interior vs exterior routing (RIP/OSPF/BGP), ICMP and NAT, and congestion control (queue management, ECN, QoS).
+## Network Layer Functions
 
-## 2. Forwarding vs Routing
-- **Forwarding:** Per‑packet decision at routers using FIB (Forwarding Information Base) via longest‑prefix match.
-- **Routing:** Protocols compute paths and populate RIB/FIB by exchanging topology or distance information.
+| Function | Description |
+|---|---|
+| **Routing** | Determine the best path from source to destination |
+| **Forwarding** | Move packets from input to correct output port based on routing table |
+| **Logical addressing** | IP addressing — unique identification across networks |
+| **Fragmentation/Reassembly** | Split large packets to fit link MTU |
+| **Congestion control** | Prevent network overload |
 
-## 3. IP Addressing & Subnetting
-- **IPv4:** 32‑bit addresses, written as dotted decimal (e.g., 10.1.2.3/24).
-- **Subnet mask & CIDR:** Prefix length denotes network bits; `/24` → mask 255.255.255.0.
-- **Private ranges:** 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; used behind NAT.
-- **IPv6:** 128‑bit addresses (e.g., 2001:db8::/32); simplified aggregation; no NAT needed but often used.
+---
 
-### 3.1 Subnetting Example
-- Given 192.168.10.0/24, need 4 subnets with ≥ 50 hosts.
-	- Host bits: 8 → need ≥ 6 bits (2^6−2=62 hosts). Subnet bits = 2 (4 subnets).
-	- New prefix: `/26` → subnets: 192.168.10.0/26, .64/26, .128/26, .192/26.
+## Routing Algorithms
 
-## 4. Longest‑Prefix Match (LPM)
-- Router chooses the route with the most specific prefix that matches destination.
-- Example order: match `/32` over `/24` over `/16`; default route `0.0.0.0/0` used when no specific match.
+### Classification
 
-## 5. Routing Algorithms
+| Type | Description | Examples |
+|---|---|---|
+| **Static (non-adaptive)** | Routes computed offline, do not change | Shortest path, flooding |
+| **Dynamic (adaptive)** | Routes updated based on current network state | Distance vector, link state |
+| **Centralized** | Single node computes all routes | SDN controller |
+| **Distributed** | Each router computes its own routes | RIP, OSPF |
 
-### 5.1 Distance‑Vector (Bellman‑Ford)
-- Each router maintains a vector of distances to all destinations; exchanges with neighbors periodically.
-- **Update rule:** $D(i, x) = \min_j\{ c(i,j) + D(j,x) \}$ where $c(i,j)$ is link cost to neighbor $j$.
-- **Features:** Simple; count‑to‑infinity problem; uses split horizon/poison reverse to mitigate loops.
-- **Protocol:** RIP (hop count metric, max 15 hops).
+---
 
-### 5.2 Link‑State (Dijkstra)
-- Routers flood link‑state advertisements (LSAs) to build a full topology; then compute shortest paths.
-- **Dijkstra’s algorithm:** Repeatedly pick unvisited node with lowest tentative distance; update neighbors.
-- **Complexity:** $O(E \log V)$ with binary heap.
-- **Protocol:** OSPF/IS‑IS; supports areas, hierarchical design, multiple metrics.
+### Distance Vector Routing (Bellman-Ford)
 
-## 6. Interior vs Exterior Routing
-- **IGP (Interior Gateway Protocol):** Within an AS (RIP, OSPF, IS‑IS).
-- **EGP (Exterior Gateway Protocol):** Between ASes; **BGP** is path‑vector (policy‑based) carrying AS‑paths and attributes.
-- **BGP highlights:** Best‑path selection uses attributes (LOCAL_PREF, AS_PATH, MED, ORIGIN, eBGP/iBGP). Implements policy, not shortest metric.
+Each router maintains a **distance vector** — estimated cost to every destination.
 
-## 7. Congestion & Queue Management
-- **Congestion:** Too much traffic for available resources → queue buildup, delay, loss.
-- **Buffers & queues:** Output queues per interface; scheduling determines which packet is sent next.
+**Algorithm:**
+1. Initialize: distance to self = 0, all others = ∞
+2. Periodically send distance vector to neighbors
+3. On receiving neighbor's vector, update:
 
-### 7.1 AQM (Active Queue Management)
-- **Tail‑drop:** Drops when buffer full → global synchronization in TCP.
-- **RED (Random Early Detection):** Probabilistic early drops based on average queue length to signal congestion before full.
-- **CoDel:** Time‑based control to combat bufferbloat, dropping when sojourn times exceed a target.
-- **ECN:** Explicit Congestion Notification marks packets instead of dropping; endpoints react by reducing rate.
+$$D_x(y) = \min_v \{ c(x,v) + D_v(y) \}$$
 
-### 7.2 Scheduling & QoS
-- **Queuing disciplines:** FIFO, priority, WFQ/CBWFQ, DRR.
-- **Classification/marking:** DSCP/CoS tags; policy decides priority/handling.
-- **Shaping vs policing:** Shaping smooths bursts; policing drops/exceeds or marks.
+where $c(x,v)$ = cost of link from x to neighbor v, $D_v(y)$ = neighbor v's distance to y.
 
-## 8. NAT & ICMP
-- **NAT/PAT:** Translate private IPs to public; preserves IPv4 space; complicates end‑to‑end connectivity.
-- **ICMP:** Control messages (echo request/reply, destination unreachable, time exceeded); used for diagnostics (ping, traceroute).
+**Worked Example:**
 
-## 9. Route Summarization & Hierarchy
-- Aggregate prefixes (e.g., summarize 10.1.0.0/16 and 10.2.0.0/16 as 10.0.0.0/14) to reduce routing table size.
-- OSPF areas (backbone area 0) enable hierarchical scaling; ABRs summarize between areas.
+```
+Network:  A --1-- B --2-- C
+          |               |
+          4               1
+          |               |
+          D ------3------ E
+```
 
-## 10. Example Walkthrough
-- **Enterprise edge:** Default route to ISP; internal OSPF across core/distribution; summarize remote site prefixes; NAT at firewall for Internet access.
-- **Traffic flow:** Host → default gateway → LPM across core → NAT/firewall → upstream ISP → Internet.
+Router A's table after convergence:
 
-## 11. Key Terms
-- **FIB/RIB, LPM, RIP, OSPF, BGP, LSA, AS‑PATH, ECN, RED, CoDel, DSCP, NAT, PAT, ICMP, ABR, summarization**
+| Dest | Cost | Next Hop |
+|---|---|---|
+| B | 1 | B |
+| C | 3 | B |
+| D | 4 | D |
+| E | 4 | B |
 
-## 12. Quick Revision
-- Forwarding vs routing; LPM selection.
-- Distance‑vector vs link‑state; pros/cons and typical protocols.
-- Congestion management: AQM, ECN, queuing disciplines.
-- NAT and ICMP roles; summarization for scale.
+**Count-to-infinity problem:** When a link goes down, routers may slowly increment distances. Solutions:
+- **Split horizon:** Don't advertise route back to the router it was learned from
+- **Poison reverse:** Advertise the route back with cost ∞
+- **Triggered updates:** Send update immediately when table changes
 
-## 13. Advanced Notes: Routing and Congestion
-- OSPF: link‑state with areas; LSAs flood within scope; ABRs summarize between areas; SPF (Dijkstra) builds shortest‑path tree; ECMP used for multiple equal costs.
-- BGP: path‑vector; attributes (AS‑PATH, LOCAL_PREF, MED, communities) drive policy; iBGP full‑mesh mitigated by route reflectors; prefer shortest AS‑PATH then tie‑breakers.
-- Prefix planning: summarize to reduce FIB/RIB sizes; avoid overlapping ambiguous routes—LPM resolves conflicts deterministically.
+### Link State Routing (Dijkstra's Algorithm)
 
-### 13.1 QoS and AQM Pipeline
-- Classification/marking at ingress (DSCP); metering/policing; shaping; scheduling (WFQ/DRR/PQ); AQM (RED/CoDel/PIE) to signal congestion early.
-- ECN bits (ECT(0/1), CE) in IP: routers mark CE instead of dropping; TCP echoes ECN and reduces cwnd; improves latency under load.
+Each router:
+1. Discovers neighbors using HELLO packets
+2. Measures link costs (delay, bandwidth)
+3. Builds **Link State Packet (LSP)** with neighbor info
+4. Floods LSP to all routers (reliable flooding)
+5. Each router constructs complete network topology graph
+6. Runs **Dijkstra's shortest path** algorithm
 
+**Dijkstra's Algorithm:**
+
+```
+S = {source}
+D[source] = 0, D[all others] = ∞
+
+While S ≠ all nodes:
+    u = node not in S with minimum D[u]
+    Add u to S
+    For each neighbor v of u not in S:
+        if D[u] + cost(u,v) < D[v]:
+            D[v] = D[u] + cost(u,v)
+            Next[v] = u
+```
+
+### Routing Protocol Comparison
+
+| Feature | Distance Vector | Link State |
+|---|---|---|
+| Algorithm | Bellman-Ford | Dijkstra |
+| Knowledge | Only neighbors' distances | Full topology |
+| Updates sent to | Neighbors only | All routers (flooding) |
+| Update content | Entire routing table | Link state packets |
+| Convergence | Slow | Fast |
+| CPU/Memory | Low | Higher |
+| Count-to-infinity | Yes (requires mitigation) | No |
+| Protocols | RIP, BGP (path vector) | OSPF, IS-IS |
+
+### Routing Protocols
+
+| Protocol | Type | Metric | Scope |
+|---|---|---|---|
+| **RIP** | Distance vector | Hop count (max 15) | Intra-domain (small networks) |
+| **OSPF** | Link state | Cost (bandwidth-based) | Intra-domain (large networks) |
+| **BGP** | Path vector | AS path attributes, policies | Inter-domain (Internet backbone) |
+| **EIGRP** | Hybrid (advanced DV) | Composite (bandwidth, delay) | Intra-domain (Cisco) |
+
+---
+
+## Congestion Control
+
+### Causes and Effects
+
+```
+                   ← Congestion region →
+  Throughput  │         ___________
+              │        /           \  ← Collapse
+              │       /             \
+              │      /               \
+              │     /                 \
+              │    /   Ideal: throughput
+              │   /    = offered load
+              └──/─────────────────────── Offered Load
+```
+
+Congestion occurs when offered load exceeds network capacity → increased delay, packet loss, retransmissions create positive feedback loop.
+
+### Congestion Control Approaches
+
+| Approach | Layer | Description |
+|---|---|---|
+| **Open-loop** | Prevention | Design to prevent congestion (admission control, traffic shaping) |
+| **Closed-loop** | Reaction | Detect and respond to congestion |
+
+### Traffic Shaping
+
+| Technique | Description |
+|---|---|
+| **Leaky Bucket** | Packets enter bucket; drain at constant rate. Smooths bursty traffic. Bucket overflow = packet drop |
+| **Token Bucket** | Tokens generated at rate $r$; bucket holds up to $b$ tokens. Packet transmission consumes a token. Allows bursts up to $b$ |
+
+```
+Leaky Bucket:               Token Bucket:
+  Packets in                  Tokens generated at rate r
+      ↓                            ↓
+  ┌─────────┐               ┌─────────────┐
+  │ Bucket  │               │Token Bucket │
+  │(buffer) │               │ (max b)     │
+  └────┬────┘               └──────┬──────┘
+       │                           │
+  Constant rate out          Tokens consumed when
+                             packets transmitted
+```
+
+| Feature | Leaky Bucket | Token Bucket |
+|---|---|---|
+| Output rate | Constant | Variable (up to burst) |
+| Burst handling | No bursts allowed | Allows burst up to $b$ |
+| Idle accumulation | No | Yes (saves tokens) |
+| Max burst size | — | $b$ tokens |
+
+### Congestion Control in TCP
+
+TCP uses end-to-end congestion control:
+
+| Phase | Description | Window Growth |
+|---|---|---|
+| **Slow Start** | Start with cwnd = 1 MSS; double each RTT | Exponential |
+| **Congestion Avoidance** | After reaching ssthresh; increment by 1 MSS per RTT | Linear |
+| **Fast Retransmit** | On 3 duplicate ACKs, retransmit without waiting for timeout | — |
+| **Fast Recovery** | After fast retransmit, set ssthresh = cwnd/2, cwnd = ssthresh | — |
+
+```
+cwnd (MSS)
+  16 |              *
+     |            *   *
+   8 |          *       *
+     |        *           * ← Timeout: ssthresh = cwnd/2
+   4 |      *               *      cwnd = 1
+     |    *                   *
+   2 |  *                       *
+     |*                           *
+   1 |*─────────────────────────────*──→
+     └──────────────────────────────── RTT
+      Slow Start │ Cong. Avoidance │ SS
+```

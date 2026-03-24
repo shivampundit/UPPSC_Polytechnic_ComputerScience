@@ -1,4 +1,4 @@
-# Chapter 16: Object-Oriented Databases (OODBMS)
+﻿# Chapter 16: Object-Oriented Databases (OODBMS)
 
 ## 1. Chapter Objective
 Understand object identity, persistence, inheritance, and query models in OODBMS, compare with relational/ORDBMS, and evaluate when OODBs are preferable to ORMs over RDBMS.
@@ -42,7 +42,6 @@ SELECT s.name FROM students s WHERE s.gpa >= 9.0;
 - Orthogonal persistence: persistence independent of program reachability
 - Navigational access: follow object references directly rather than joining
 
-## 6. Visual Learning
 ```
 Class: Person
 	fields: name, dept
@@ -64,18 +63,9 @@ CREATE TYPE point_2d AS (x float, y float);
 CREATE TABLE shape (id int primary key, center point_2d);
 ```
 
-## 8. Practice Questions
-- Choose between OODBMS and ORM for a game engine asset graph; justify
-- Discuss OID vs surrogate keys; pros/cons for caching and equality
-- Model polymorphic queries across class hierarchies
-
 ## 9. Common Misconceptions
 - “OODBMS remove all complexity” → They shift complexity; standard SQL ecosystem is vast
 - “ORMs are equivalent to OODBMS” → ORMs cannot provide OIDs or navigational storage semantics
-
-## 10. Quick Revision
-- OIDs, persistence models, navigational vs declarative access
-- ORDBMS and ORMs bridge gaps but with different trade-offs
 
 ## 11. Resources
 - ODMG standards, object database literature, vendor docs

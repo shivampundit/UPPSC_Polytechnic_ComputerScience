@@ -1,77 +1,160 @@
-# Chapter 04: Medium Access & LAN Protocols
+# Chapter 4: Medium Access Sub-Layer and LAN Protocols
 
-## 1. Chapter Objective
-Understand how multiple stations share a common medium (MAC), compare key medium access methods (ALOHA family, CSMA/CD, CSMA/CA), and learn core LAN protocol behaviors and framing (IEEE 802.3 Ethernet, IEEE 802.11 Wi‑Fi, FDDI). Apply concepts to LAN design: collision/broadcast domains, VLANs, duplexing, and backoff.
+## Channel Allocation Problem
 
-## 2. MAC Layer Motivation
-- **Shared medium problem:** Many hosts want to transmit; collisions corrupt frames and waste capacity.
-- **Goals:** Efficient utilization, fairness, low delay/jitter for time‑sensitive traffic, scalability.
+When multiple stations share a broadcast channel, collisions occur if two transmit simultaneously. The MAC sub-layer manages access to the shared medium.
 
-## 3. Channel Allocation Approaches
-- **Static (fixed assignment):** Time/Frequency/Code division; predictable QoS; less flexible.
-- **Dynamic (contention based):** Stations compete to send when they have data; higher efficiency for bursty traffic.
+### Static vs. Dynamic Allocation
 
-## 4. ALOHA Family (Historical Foundations)
-- **Pure ALOHA:** Transmit anytime; if collision, wait random time (backoff) and retransmit.
-	- Vulnerable period = 2× frame time; max throughput ≈ 18%.
-- **Slotted ALOHA:** Time divided into slots; send only at slot boundaries.
-	- Vulnerable period = 1× frame time; max throughput ≈ 36%.
-- **Takeaway:** Simple but inefficient; inspires modern contention methods.
+| Approach | Method | Problem |
+|---|---|---|
+| **Static (FDM/TDM)** | Divide channel into fixed slots | Wasted capacity when a station has nothing to send |
+| **Dynamic** | Stations contend for channel | Need protocol to manage collisions |
 
-## 5. CSMA (Carrier Sense Multiple Access)
-- **Carrier sense:** Listen before talking; reduce collisions by detecting busy medium.
-- **Persistence:** How aggressively a node transmits after the medium becomes idle.
-	- 1‑persistent, p‑persistent, non‑persistent variants.
+---
 
-### 5.1 CSMA/CD (Ethernet, half‑duplex legacy)
-- **CD = Collision Detection:** Transmit while monitoring medium; if collision detected, stop and send jam signal.
-- **Binary exponential backoff:** After k collisions, pick random slot in [0..(2^k−1)] up to max; reduces repeated collisions.
-- **Constraints:** Minimum frame size (64 bytes) and maximum network diameter ensure collisions are detected during transmission.
-- **Collision domains:** Each shared segment (hub/half‑duplex) is a collision domain.
-- **Today:** Full‑duplex switched Ethernet eliminates collisions; CSMA/CD largely historical but important conceptually.
+## Random Access Protocols
 
-### 5.2 CSMA/CA (Wi‑Fi)
-- **CA = Collision Avoidance:** Cannot detect collisions on RF; avoid them via randomized access.
-- **DIFS/SIFS:** Inter‑frame spaces; control timing priorities (ACKs/RTS/CTS vs data).
-- **Backoff:** Pick random number of time slots (contention window); decrement only when medium idle.
-- **RTS/CTS (optional):** Help mitigate hidden node problem; overhead vs benefit trade‑off.
-- **ACKs:** Each frame acknowledged to provide reliability at MAC level.
+### Pure ALOHA
 
-## 6. LAN Protocols & Framing
+- Station transmits whenever it has data
+- If collision (no ACK), wait random time and retransmit
 
-### 6.1 IEEE 802.3 Ethernet
-- **Frame fields:** Dest MAC, Src MAC, 802.1Q tag (optional), EtherType/Length, Payload, FCS.
-- **Speeds & media:** 10/100/1G/10G/25G/40G/100G+ over copper/fiber; auto‑negotiation selects speed/duplex.
-- **Full vs half duplex:** Full‑duplex on switches (no collisions); half‑duplex on hubs (legacy).
-- **Broadcast domains:** All stations in same VLAN see broadcasts (ARP, DHCP).
-- **VLANs (802.1Q):** Tag frames to segment L2; trunk ports carry multiple VLANs.
+**Throughput:** $S = G \cdot e^{-2G}$
 
-### 6.2 IEEE 802.11 Wi‑Fi
-- **MAC features:** CSMA/CA, ACKs, optional RTS/CTS, aggregation (A‑MPDU), QoS (EDCA/WMM).
-- **Frame types:** Management (beacons/assoc), control (RTS/CTS/ACK), data.
-- **BSS/ESS:** Basic Service Set (AP + stations), Extended Service Set (multiple APs with roaming).
-- **Security:** WPA2/WPA3, 802.1X; encryption at MAC.
+Maximum throughput: **18.4%** at $G = 0.5$
 
-### 6.3 FDDI (Fiber Distributed Data Interface)
-- **Token ring over dual fiber rings:** Deterministic access; high reliability via counter‑rotating rings.
-- **Legacy:** Superseded by switched Ethernet; understand as deterministic MAC design.
+**Vulnerable period:** $2T$ (frame time) — any transmission within this window causes collision.
 
-## 7. LAN Design Concepts
-- **Collision vs broadcast domains:**
-	- Collision (legacy): segments with hubs/half‑duplex; avoided with switches.
-	- Broadcast: VLAN scope; routers/L3 switches bound broadcasts.
-- **Spanning Tree (STP/RSTP/MSTP):** Loop avoidance in L2; ensures a tree topology.
-- **Link Aggregation (LACP):** Bundle links for capacity and redundancy.
-- **QoS:** 802.1p class of service; prioritize voice/video.
+### Slotted ALOHA
 
-## 8. Performance Considerations
-- **MTU/MSS:** Frame size impacts efficiency; fragmentation hurts performance.
-- **Backoff tuning:** Wi‑Fi contention windows impact fairness and throughput.
-- **Hidden/exposed nodes:** Topological RF issues; mitigate via RTS/CTS and channel planning.
+- Time divided into slots equal to one frame time
+- Station can only transmit at the start of a slot
 
-## 9. Quick Revision
-- ALOHA vs Slotted ALOHA throughput bounds.
-- CSMA/CD behavior and why it’s obsolete in full‑duplex switched Ethernet.
-- CSMA/CA timing (DIFS/SIFS, backoff) and RTS/CTS use cases.
-- Ethernet and Wi‑Fi framing highlights; VLANs and broadcast domains.
+**Throughput:** $S = G \cdot e^{-G}$
 
+Maximum throughput: **36.8%** at $G = 1$
+
+**Vulnerable period:** $T$ (halved compared to pure ALOHA).
+
+### ALOHA Comparison
+
+| Feature | Pure ALOHA | Slotted ALOHA |
+|---|---|---|
+| Synchronization | None | Slot boundaries required |
+| Vulnerable period | $2T$ | $T$ |
+| Max throughput | 18.4% | 36.8% |
+| Max at G = | 0.5 | 1.0 |
+
+### CSMA (Carrier Sense Multiple Access)
+
+Listen before transmitting.
+
+| Variant | Rule | Efficiency |
+|---|---|---|
+| **1-persistent** | If idle, transmit immediately; if busy, wait and transmit when idle | High collision rate |
+| **Non-persistent** | If idle, transmit; if busy, wait random time then sense again | Lower collision rate, higher delay |
+| **p-persistent** | If idle, transmit with probability $p$; defer with probability $1-p$ | Compromise |
+
+### CSMA/CD (Collision Detection)
+
+Used in **Ethernet (IEEE 802.3)**. Listen while transmitting; detect collision and abort.
+
+```
+1. Sense channel
+2. If idle → transmit
+3. If collision detected → send JAM signal → abort
+4. Wait random time (binary exponential backoff) → retry
+
+Binary Exponential Backoff:
+  After i-th collision, wait random k × slot_time
+  where k ∈ {0, 1, ..., 2^min(i,10) - 1}
+```
+
+**Minimum frame size:** Must be large enough for sender to detect collision before finishing transmission.
+
+$T_{frame} \geq 2 \times T_{propagation}$
+
+For Ethernet: minimum frame = **64 bytes** (at 10 Mbps over max 2500 m).
+
+### CSMA/CA (Collision Avoidance)
+
+Used in **Wi-Fi (IEEE 802.11)**. Cannot detect collisions in wireless, so tries to avoid them.
+
+```
+1. Sense channel; if idle, wait DIFS period
+2. If still idle → transmit
+3. If busy → wait until idle + DIFS + random backoff
+4. Receiver sends ACK after SIFS
+5. Optional: RTS/CTS handshake to reserve channel
+```
+
+---
+
+## IEEE 802 Standards
+
+| Standard | Name | Medium | Speed | Description |
+|---|---|---|---|---|
+| **802.3** | Ethernet | Copper/Fiber | 10 Mbps – 400 Gbps | CSMA/CD (wired LAN) |
+| **802.5** | Token Ring | Copper | 4/16 Mbps | Token passing on ring |
+| **802.11** | Wi-Fi | Radio | Up to 9.6 Gbps (Wi-Fi 6) | Wireless LAN (CSMA/CA) |
+| **802.15** | WPAN | Radio | 1–3 Mbps | Bluetooth, ZigBee |
+| **802.16** | WiMAX | Radio | Up to 1 Gbps | Metropolitan wireless |
+
+### Ethernet Frame Format (802.3)
+
+```
+┌──────────┬──────┬──────┬──────┬────────────┬─────┐
+│ Preamble │ Dest │ Src  │Type/ │   Payload  │ FCS │
+│ (8 bytes)│ MAC  │ MAC  │Length│(46-1500 B) │(4 B)│
+│          │(6 B) │(6 B) │(2 B) │            │     │
+└──────────┴──────┴──────┴──────┴────────────┴─────┘
+  Total (excluding preamble): 64 – 1518 bytes
+```
+
+---
+
+## Token-Based Protocols
+
+### Token Ring (IEEE 802.5)
+
+A special **token** frame circulates on the ring. Only the station holding the token may transmit.
+
+```
+  [A] → [B] → [C] → [D] → [A]
+        ←  Token circulates  →
+
+1. Station captures token
+2. Transmits data frame(s)
+3. Waits for frame to return (confirms delivery)
+4. Releases token
+```
+
+| Pros | Cons |
+|---|---|
+| Deterministic access time | Token management overhead |
+| Fair (guaranteed access) | Complex recovery if token lost |
+| Efficient at high load | Latency at low load (waiting for token) |
+
+---
+
+## FDDI (Fiber Distributed Data Interface)
+
+| Feature | Value |
+|---|---|
+| Medium | Dual counter-rotating fiber rings |
+| Speed | 100 Mbps |
+| Topology | Ring (dual ring for fault tolerance) |
+| Access | Timed token rotation |
+| Frame size | Up to 4500 bytes |
+| Distance | Up to 200 km (ring circumference) |
+| Standard | ANSI X3T9.5 |
+
+```
+Primary Ring:    [A] →→→ [B] →→→ [C] →→→ [D] →→→ [A]
+Secondary Ring:  [A] ←←← [B] ←←← [C] ←←← [D] ←←← [A]
+
+If primary breaks between B and C:
+  Traffic wraps to secondary ring at B and C
+  → maintains connectivity
+```

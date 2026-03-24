@@ -1,4 +1,4 @@
-# Chapter 08: General Register Organization
+﻿# Chapter 08: General Register Organization
 
 ## Conceptual Introduction
 In a CPU with 7, 16, or 32 registers, how do we control which two go to the ALU and where the result returns? We use a binary code called the **Control Word**.
@@ -29,7 +29,6 @@ The control signals are grouped into fields to form a **Control Word**.
 | **SELA / SELB** | Select fields for the Multiplexers feeding the ALU. |
 | **SELD** | Select field for the Decoder feeding the Register inputs. |
 
-## Visual Learning 🎨
 
 ### 📊 Diagram: General Register Organization with Control Word
 

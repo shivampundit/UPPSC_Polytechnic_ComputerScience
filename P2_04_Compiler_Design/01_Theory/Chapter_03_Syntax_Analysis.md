@@ -1,106 +1,232 @@
+# Chapter 3: Syntax Analysis — Context-Free Grammars
 
-# Chapter 03: Syntax Analysis
+## Context-Free Grammars (CFGs)
 
-## Introduction
+A CFG is defined as $G = (V, T, P, S)$:
 
-Syntax analysis, or parsing, is the process of analyzing a sequence of tokens to determine its grammatical structure according to a given formal grammar. The output is typically a parse tree or syntax tree.
+| Component | Description | Example |
+|---|---|---|
+| $V$ | Set of non-terminals | $\{E, T, F\}$ |
+| $T$ | Set of terminals | $\{+, *, (, ), id\}$ |
+| $P$ | Set of productions | $E \to E+T \mid T$ |
+| $S$ | Start symbol | $E$ |
 
-## Formal Grammars
+### Expression Grammar (Standard)
 
-A **formal grammar** is a set of rules for generating strings in a language. Grammars are used to define the syntax of programming languages.
-
-### Backus-Naur Form (BNF)
-BNF is a notation for expressing the grammar of a language in terms of production rules.
-
-**Example:**
 ```
-<expr> ::= <expr> + <term> | <term>
-<term> ::= <term> * <factor> | <factor>
-<factor> ::= ( <expr> ) | number
+E → E + T | T
+T → T * F | F
+F → ( E ) | id
 ```
 
-## Ambiguity in Grammars
-
-A grammar is **ambiguous** if there exists a string that can have more than one parse tree (i.e., more than one leftmost or rightmost derivation).
-
-**Example:** The classic dangling else problem in if-else statements.
-
-## YACC (Yet Another Compiler Compiler)
-
-YACC is a tool used to generate parsers. It takes a formal grammar as input and produces source code for a parser, typically in C.
-
-## Context-Free Grammars (CFG)
-
-A **context-free grammar** is a formal grammar where every production rule is of the form:
-```
-A → α
-```
-where A is a non-terminal and α is a string of terminals and/or non-terminals.
-
-### Derivation
-Derivation is the process of applying production rules to generate strings from the start symbol.
-
-### Parse Trees
-A **parse tree** is a tree representation of the syntactic structure of a string according to a grammar.
-
-**Example:**
-For the expression `3 + 4 * 5`, the parse tree shows the hierarchical structure of operations.
-
-## Capabilities of CFG
-
-Context-free grammars can describe:
-- Nested structures (e.g., parentheses, blocks)
-- Arithmetic expressions
-- Most programming language constructs
-
-However, CFGs cannot describe context-sensitive features like variable declarations before use.
-
-## Summary Table
-
-| Concept         | Description                                      |
-|-----------------|--------------------------------------------------|
-| BNF             | Notation for writing grammar rules               |
-| Ambiguity       | Multiple parse trees for the same string         |
-| YACC            | Tool for generating parsers                      |
-| CFG             | Grammar with single non-terminal on LHS          |
-| Parse Tree      | Tree showing syntactic structure                 |
+This encodes: `*` has higher precedence than `+`; both are left-associative.
 
 ---
-**Key Points:**
-- Syntax analysis checks the structure of code using grammars.
-- BNF and CFGs are fundamental for language definition.
-- Ambiguity must be avoided for deterministic parsing.
 
-## Advanced Topics
+## Derivations
 
-### Parser Generators and Tooling
-- **Bison/YACC:** Generate LALR parsers from grammar specifications; widely used in production compilers.
-- **ANTLR:** Modern LL(*) parser generator supporting multiple target languages; provides rich error reporting and tree construction.
-- **Hand-Written Parsers:** Recursive descent parsers are common in production compilers (Clang uses hand-written parser for C++).
+A **derivation** replaces a non-terminal with the right side of one of its productions.
 
-### Ambiguity Resolution Techniques
-- **Precedence and Associativity:** Operator precedence rules resolve expression ambiguities (e.g., `2 + 3 * 4`).
-- **Longest Match:** Prefer longer token matches (e.g., `<=` over `<` and `=`).
-- **Context-Sensitive Parsing:** Use symbol table lookups to distinguish between types and variables.
+### Leftmost Derivation
 
-### Error Recovery and Diagnostics
-- **Error Messages:** Modern compilers provide rich, actionable error messages with code snippets and fix suggestions.
-- **Error Cascading:** Avoid reporting spurious errors caused by a single mistake.
-- **Incremental Parsing:** Update parse tree incrementally as code changes (IDEs, language servers).
+Always expand the leftmost non-terminal:
 
-### Extended BNF (EBNF)
-- Adds convenience operators: `{ }` (repetition), `[ ]` (optional), `|` (alternation).
-- More concise grammar specifications.
+For input `id + id * id`:
+```
+E ⇒ E + T ⇒ T + T ⇒ F + T ⇒ id + T ⇒ id + T * F ⇒ id + F * F ⇒ id + id * F ⇒ id + id * id
+```
 
-### Packrat Parsing (PEG)
-- **Parsing Expression Grammars (PEGs):** Alternative to CFGs; ordered choice (first match wins), no ambiguity by design.
-- **Packrat Parsing:** Memoization-based parsing for PEGs; guarantees linear time but high memory usage.
+### Rightmost Derivation (Canonical)
 
-### Abstract Syntax Trees (AST) vs. Parse Trees
-- **Parse Tree:** Detailed tree showing all grammar derivations.
-- **AST:** Simplified tree capturing program structure; omits syntactic details (parentheses, punctuation).
-- Compilers typically build ASTs for semantic analysis and code generation.
+Always expand the rightmost non-terminal:
+```
+E ⇒ E + T ⇒ E + T * F ⇒ E + T * id ⇒ E + F * id ⇒ E + id * id ⇒ T + id * id ⇒ F + id * id ⇒ id + id * id
+```
 
-### Grammar Transformations
-- **Left Recursion Elimination:** Transform left-recursive grammars for top-down parsers.
-- **Left Factoring:** Remove common prefixes to enable LL(1) parsing.
+---
+
+## Parse Trees
+
+A parse tree graphically represents a derivation:
+
+```
+For id + id * id:
+
+           E
+         / | \
+        E  +  T
+        |    / | \
+        T   T  *  F
+        |   |     |
+        F   F    id
+        |   |
+       id  id
+```
+
+The parse tree shows that `id * id` is grouped first (lower in the tree), reflecting operator precedence.
+
+---
+
+## Ambiguity
+
+A grammar is **ambiguous** if some string has two or more different parse trees.
+
+### Ambiguous Expression Grammar
+
+```
+E → E + E | E * E | ( E ) | id
+```
+
+For `id + id * id`, two parse trees exist:
+
+```
+Tree 1 (+ first):        Tree 2 (* first):
+      E                        E
+    / | \                    / | \
+   E  +  E                 E  *  E
+   |    / | \             / | \    |
+  id   E  *  E          E  +  E  id
+       |     |          |     |
+      id    id         id    id
+```
+
+**Resolution:** Rewrite grammar with separate non-terminals per precedence level (as in the standard expression grammar above).
+
+### Dangling Else Ambiguity
+
+```
+S → if E then S
+  | if E then S else S
+  | other
+```
+
+The string `if E then if E then S else S` has two parse trees. **Resolution:** "Match else with nearest unmatched then" rule, or explicit grammar rewriting.
+
+---
+
+## Capabilities and Limitations of CFGs
+
+### What CFGs Can Express
+
+| Capability | Example |
+|---|---|
+| Balanced parentheses | $S \to (S) \mid SS \mid \epsilon$ |
+| Nested structures | If-then-else, blocks, function calls |
+| Operator precedence | Multi-level grammar |
+| Recursive definitions | $L \to L, id \mid id$ |
+
+### What CFGs Cannot Express
+
+| Limitation | Example | Why |
+|---|---|---|
+| Declare-before-use | Variable must be declared before use | Requires symbol table (context-sensitive) |
+| Type matching | Parameters must match formal types | Needs semantic checks |
+| $\{a^n b^n c^n\}$ | Three matched counts | Context-sensitive language |
+
+These require **semantic analysis** beyond context-free parsing.
+
+---
+
+## BNF and EBNF Notation
+
+| BNF | EBNF | Meaning |
+|---|---|---|
+| $A \to \alpha \mid \beta$ | $A \to \alpha \mid \beta$ | Alternation |
+| (recursive) | $\{ \alpha \}$ | Repetition (zero or more) |
+| (recursive with $\epsilon$) | $[ \alpha ]$ | Optional (zero or one) |
+
+**BNF:**
+```
+<stmt_list> → <stmt> | <stmt_list> ; <stmt>
+```
+
+**EBNF:**
+```
+<stmt_list> → <stmt> { ; <stmt> }
+```
+
+---
+
+## Grammar Transformations
+
+### Eliminating Left Recursion
+
+A grammar $A \to A\alpha \mid \beta$ is **left recursive** (problematic for top-down parsers).
+
+**Transformation:**
+```
+A → Aα | β    becomes    A  → β A'
+                          A' → α A' | ε
+```
+
+**Example:**
+```
+E → E + T | T    becomes    E  → T E'
+                             E' → + T E' | ε
+T → T * F | F    becomes    T  → F T'
+                             T' → * F T' | ε
+F → ( E ) | id              F  → ( E ) | id
+```
+
+### Left Factoring
+
+When two productions share a common prefix:
+
+```
+S → if E then S else S | if E then S
+
+After left factoring:
+S  → if E then S S'
+S' → else S | ε
+```
+
+---
+
+## FIRST and FOLLOW Sets
+
+Essential for constructing predictive parsing tables.
+
+### FIRST(α)
+
+Set of terminals that can begin strings derived from $\alpha$. If $\alpha \Rightarrow^* \epsilon$, then $\epsilon \in FIRST(\alpha)$.
+
+**Rules:**
+1. If $X$ is terminal: $FIRST(X) = \{X\}$
+2. If $X \to \epsilon$: add $\epsilon$ to $FIRST(X)$
+3. If $X \to Y_1 Y_2 ... Y_k$: add $FIRST(Y_1)$ (minus $\epsilon$); if $\epsilon \in FIRST(Y_1)$, add $FIRST(Y_2)$ (minus $\epsilon$), and so on
+
+### FOLLOW(A)
+
+Set of terminals that can appear immediately to the right of non-terminal $A$.
+
+**Rules:**
+1. $\$ \in FOLLOW(S)$ where $S$ is start symbol
+2. If $A \to \alpha B \beta$: add $FIRST(\beta) - \{\epsilon\}$ to $FOLLOW(B)$
+3. If $A \to \alpha B$ or $A \to \alpha B \beta$ where $\epsilon \in FIRST(\beta)$: add $FOLLOW(A)$ to $FOLLOW(B)$
+
+### Worked Example
+
+Grammar: $E \to TE'$, $E' \to +TE' \mid \epsilon$, $T \to FT'$, $T' \to *FT' \mid \epsilon$, $F \to (E) \mid id$
+
+| Non-terminal | FIRST | FOLLOW |
+|---|---|---|
+| $E$ | $\{(, id\}$ | $\{\$, )\}$ |
+| $E'$ | $\{+, \epsilon\}$ | $\{\$, )\}$ |
+| $T$ | $\{(, id\}$ | $\{+, \$, )\}$ |
+| $T'$ | $\{*, \epsilon\}$ | $\{+, \$, )\}$ |
+| $F$ | $\{(, id\}$ | $\{*, +, \$, )\}$ |
+
+---
+
+## Chomsky Hierarchy
+
+| Type | Grammar | Automaton | Languages |
+|---|---|---|---|
+| **Type 0** | Unrestricted | Turing machine | Recursively enumerable |
+| **Type 1** | Context-sensitive ($|\alpha| \leq |\beta|$) | Linear-bounded automaton | Context-sensitive |
+| **Type 2** | Context-free ($A \to \alpha$) | Pushdown automaton | Context-free |
+| **Type 3** | Regular ($A \to aB$ or $A \to a$) | Finite automaton | Regular |
+
+```
+Regular ⊂ Context-Free ⊂ Context-Sensitive ⊂ Recursively Enumerable
+```

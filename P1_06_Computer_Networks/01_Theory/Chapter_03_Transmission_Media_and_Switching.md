@@ -1,119 +1,136 @@
-# Chapter 03: Transmission Media & Switching
+# Chapter 3: Transmission Media and Switching
 
-## 1. Chapter Objective
-Explain physical transmission media (copper, fiber, wireless) with properties and impairments, and compare switching methods (circuit, packet, message). Cover practical L2 switching (MAC learning, VLANs, STP) and introduce ISDN briefly.
+## Transmission Media
 
-## 2. Transmission Media Overview
-Media carry bits as signals. Choice depends on distance, bandwidth, environment, and cost.
+### Guided (Wired) Media
 
-### 2.1 Copper (Electrical)
-- **Twisted Pair (TP):**
-	- **UTP/STP:** Unshielded/Shielded; categories Cat5e/Cat6/Cat6a/Cat7.
-	- **Bandwidth & Distance:** Up to 1–10 Gbps on short runs (≈100 m). Higher categories support higher frequencies.
-	- **Pros:** Cheap, easy to install, PoE support.
-	- **Cons:** Susceptible to EMI, limited distance, crosstalk.
-- **Coaxial:**
-	- Used in cable TV, older Ethernet (10BASE2/5), RF links.
-	- Better shielding than UTP; moderate distances.
+| Medium | Bandwidth | Distance | Cost | Use |
+|---|---|---|---|---|
+| **Twisted Pair (UTP)** | Up to 10 Gbps (Cat 6a) | ~100 m | Low | LANs, telephone lines |
+| **Twisted Pair (STP)** | Up to 10 Gbps | ~100 m | Medium | Noisy environments |
+| **Coaxial Cable** | Up to 10 Gbps | ~500 m (thick), ~185 m (thin) | Medium | Cable TV, older LANs |
+| **Fiber Optic** | >100 Tbps (theoretical) | Up to 100+ km | High | Backbone, WAN, data centers |
 
-### 2.2 Fiber Optic (Optical)
-- **Single‑Mode Fiber (SMF):**
-	- Narrow core (~9 μm), laser light; long distances (10–80+ km), high bandwidth.
-	- Lower attenuation and dispersion; expensive optics.
-- **Multi‑Mode Fiber (MMF):**
-	- Larger core (~50/62.5 μm), LED/VCSEL sources; shorter distances (up to 300–550 m for 10G).
-	- Modal dispersion limits distance; cheaper than SMF.
-- **Pros:** Immune to EMI, secure (harder to tap), ultra‑high speeds.
-- **Cons:** Higher install cost; precise termination and cleanliness required.
+### Twisted Pair Categories
 
-### 2.3 Wireless & Radio
-- **Wi‑Fi (802.11):** 2.4 GHz (longer range, more interference), 5 GHz (higher throughput, shorter range), 6 GHz (Wi‑Fi 6E/7).
-- **Cellular:** 4G/5G for wide‑area mobile connectivity; licensed spectrum.
-- **Microwave & Satellite:** Long‑distance backhaul; higher latency (satellite) and weather sensitivity.
-- **Pros:** Mobility, flexible deployment.
-- **Cons:** Interference, multipath fading, security considerations.
+| Category | Max Speed | Bandwidth | Application |
+|---|---|---|---|
+| Cat 3 | 10 Mbps | 16 MHz | 10BASE-T Ethernet |
+| Cat 5 | 100 Mbps | 100 MHz | Fast Ethernet |
+| Cat 5e | 1 Gbps | 100 MHz | Gigabit Ethernet |
+| Cat 6 | 10 Gbps (55 m) | 250 MHz | 10 Gigabit Ethernet |
+| Cat 6a | 10 Gbps (100 m) | 500 MHz | Data centers |
 
-## 3. Signal Properties & Impairments
-- **Bandwidth:** Frequency range a medium can carry; higher bandwidth → higher data rate.
-- **Attenuation:** Signal power loss over distance; measured in dB; requires amplification/repeaters.
-- **Noise & SNR:** Unwanted signals reduce reliability; higher SNR → better bit error rates.
-- **Delay Components:**
-	- **Propagation delay:** Distance / signal speed (~2×10^8 m/s in copper/fiber; speed of light adjusted for medium).
-	- **Transmission delay:** Packet size / link rate.
-	- **Queueing/processing delay:** Congestion & device handling.
-- **Dispersion (Fiber):** Pulse spreading causing intersymbol interference (chromatic/modal).
-- **Interference (Copper/Wireless):** EMI, crosstalk, multipath; mitigated by twisting, shielding, diversity.
+### Fiber Optic Types
 
-### Line Coding & Modulation (Glance)
-- **Line coding:** NRZ, Manchester, 4B/5B; ensure clock recovery and DC balance.
-- **Modulation:** ASK/FSK/PSK/QAM in wireless; maps bits to signal changes.
+| Type | Core Diameter | Light Source | Distance | Use |
+|---|---|---|---|---|
+| **Single-mode** | 8–10 μm | Laser | Up to 100 km | Long-haul, WAN |
+| **Multi-mode** | 50–62.5 μm | LED | Up to 2 km | LAN, short distances |
 
-## 4. Switching Fundamentals
-Switching decides how data traverses a network fabric.
+```
+Fiber Optic Cable Cross-Section:
+  ┌─────────────────────────────────┐
+  │  Jacket (protective sheath)     │
+  │  ┌─────────────────────────┐    │
+  │  │  Cladding (lower n)     │    │
+  │  │  ┌─────────────────┐    │    │
+  │  │  │   Core (higher n)│    │    │
+  │  │  │   Light travels  │    │    │
+  │  │  │   via TIR         │    │    │
+  │  │  └─────────────────┘    │    │
+  │  └─────────────────────────┘    │
+  └─────────────────────────────────┘
+  n = refractive index, TIR = Total Internal Reflection
+```
 
-### 4.1 Circuit Switching
-- **Concept:** Dedicated path established for call duration; constant bandwidth.
-- **Pros:** Predictable latency and QoS; no congestion once circuit is set.
-- **Cons:** Inefficient for bursty traffic; setup time; underutilized capacity.
-- **Examples:** PSTN, early telephony exchanges.
+### Unguided (Wireless) Media
 
-### 4.2 Packet Switching
-- **Datagram model:** Each packet routed independently; best‑effort delivery.
-- **Virtual circuit (VC):** Logical connection with label/ID; maintains path state (e.g., MPLS LSPs).
-- **Pros:** Efficient sharing; resilient; scales to Internet.
-- **Cons:** Variable delay; potential loss; needs congestion control.
+| Type | Frequency | Range | Use |
+|---|---|---|---|
+| **Radio waves** | 3 kHz – 1 GHz | Long range | AM/FM radio, cellular |
+| **Microwaves** | 1 GHz – 300 GHz | Line of sight | Satellite, point-to-point links |
+| **Infrared** | 300 GHz – 400 THz | Short, same room | Remote controls, IrDA |
 
-### 4.3 Message Switching (Historical)
-- Entire message stored and forwarded; large delays; precursor to packet switching.
+---
 
-## 5. Practical L2 Switching (Bridging)
-Modern Ethernet switches operate at Layer‑2.
+## Switching Methods
 
-- **MAC Learning:** Switch builds CAM table by observing source MACs; forwards frames based on destination MAC.
-- **Flooding & Broadcast:** Unknown unicasts and broadcasts flooded within VLAN; ARP uses broadcast.
-- **Broadcast Domains:** Defined by VLANs; routers/L3 switches separate domains.
-- **Switch vs Hub:** Hub repeats bits (shared collision domain); switch isolates ports (full‑duplex, no collisions).
+### Circuit Switching
 
-### 5.1 Spanning Tree Protocol (STP/RSTP)
-- Prevents Layer‑2 loops by calculating a loop‑free tree.
-- **Root bridge** selection via bridge priority; **port roles** (root, designated, alternate).
-- **RSTP (802.1w)** converges faster than STP; variants MSTP for multiple trees.
+Dedicated physical path established for entire duration of communication.
 
-### 5.2 VLANs & Trunking
-- **VLAN (802.1Q):** Logical segmentation; tag frames with VLAN IDs to isolate traffic.
-- **Access vs Trunk ports:** Access carries one VLAN; trunk carries multiple VLANs (tagged).
-- **Design:** Separate `Users`, `Servers`, `Voice` VLANs; apply ACLs at L3 for segmentation.
+```
+Phase 1: Connection setup → dedicated path established
+Phase 2: Data transfer → full bandwidth reserved
+Phase 3: Connection teardown → resources released
 
-### 5.3 Link Aggregation (LACP)
-- Bundle multiple physical links into one logical link for higher bandwidth and redundancy.
+Example: Traditional telephone network (PSTN)
+```
 
-### 5.4 QoS at Layer‑2
-- **802.1p CoS:** Priority tagging inside 802.1Q; queuing and scheduling (WFQ/CBWFQ) prioritize voice/video.
+| Pros | Cons |
+|---|---|
+| Guaranteed bandwidth | Wasteful if traffic is bursty |
+| No congestion during transfer | Setup delay |
+| Constant delay | Entire path blocked for duration |
 
-## 6. Data Center Switching Patterns
-- **Leaf‑Spine:** All leafs connect to all spines; predictable latency; ECMP across multiple paths.
-- **East–West traffic:** Microservices communicate within data center; design favors low‑latency fabrics.
+### Packet Switching
 
-## 7. ISDN Overview (Brief)
-- **Integrated Services Digital Network:** Digital telephony/signaling; BRI (2B+D), PRI (23B/30B + D) channels.
-- Provided early digital access for voice/data; largely superseded by broadband/VoIP.
+Data divided into packets; each packet routed independently.
 
-## 8. Key Terms
-- **Attenuation, SNR, bandwidth, propagation delay, dispersion, NRZ, Manchester, QAM, circuit switching, packet switching, CAM table, STP/RSTP, VLAN (802.1Q), trunk, LACP, 802.1p**
+**Datagram (Connectionless):**
+- Each packet carries full destination address
+- Packets may follow different routes, arrive out of order
+- Example: IP
 
-## 9. Quick Revision
-- Copper vs fiber vs wireless trade‑offs.
-- Delay components and their impact on performance.
-- Circuit vs packet switching differences.
-- L2 switch behavior: MAC learning, STP, VLAN tagging.
+**Virtual Circuit (Connection-Oriented):**
+- Path established first; packets follow same route
+- Each packet carries a short virtual circuit identifier (VCI)
+- Example: ATM, MPLS, X.25
 
-## 10. Advanced Notes: PHY/Link and Switching Details
-- PAM‑4 in high‑speed Ethernet encodes 2 bits/symbol; raises SNR requirements—FEC on the link mitigates residual errors.
-- 802.1p PCP (priority code point) enables per‑class queuing/scheduling; combine with DSCP at L3 for end‑to‑end QoS.
-- Cut‑through vs store‑and‑forward latency: for small frames and low BER environments, cut‑through can save several µs per hop; store‑and‑forward contains errors and supports speed changes.
-- VOQ on crossbar switches prevents HoL blocking; schedulers (iSLIP/DRR/WFQ) arbitrate output fairly.
+### Message Switching
 
-### 10.1 Wireless Specifics
-- OFDMA (11ax/be) allows parallel subcarrier scheduling; BSS coloring reduces co‑channel contention; TWT (Target Wake Time) reduces power consumption on clients.
-- Rate adaptation selects MCS based on SNR/packet error rate; aggregation increases efficiency but can increase latency under loss.
+Entire message stored at each intermediate node (store-and-forward), then forwarded. No dedicated path. Higher latency than packet switching.
 
+### Switching Comparison
+
+| Feature | Circuit | Packet (Datagram) | Packet (VC) | Message |
+|---|---|---|---|---|
+| Setup | Required | None | Required | None |
+| Dedicated path | Yes | No | Logical path | No |
+| Bandwidth | Reserved | Shared | Shared | Shared |
+| Congestion | At setup | In network | In network | At nodes |
+| Overhead | Per-call setup | Per-packet header | Per-packet VC header | Per-message header |
+| Delay | Fixed (propagation) | Variable (queuing) | Low variable | High (store-and-forward) |
+| Example | PSTN | IP Internet | ATM, MPLS | Early telegraph |
+
+---
+
+## ISDN (Integrated Services Digital Network)
+
+End-to-end digital connectivity for voice, data, and video over the telephone network.
+
+### ISDN Interfaces
+
+| Interface | Channels | Total Rate | Use |
+|---|---|---|---|
+| **BRI** (Basic Rate) | 2B + 1D (2×64 + 16 kbps) | 144 kbps | Home/small office |
+| **PRI** (Primary Rate) | 30B + 1D (E1) or 23B + 1D (T1) | 2.048 Mbps or 1.544 Mbps | Enterprise |
+
+- **B channel**: 64 kbps — carries user data (voice or data)
+- **D channel**: 16 or 64 kbps — carries signaling and control
+
+### Broadband ISDN (B-ISDN)
+
+Extended ISDN concept using ATM as transport; supports high-speed services up to 155/622 Mbps. Superseded by modern broadband technologies (DSL, fiber).
+
+---
+
+## Terminal Handling
+
+| Concept | Description |
+|---|---|
+| **Terminal** | End-user device for network access (originally dumb terminals) |
+| **Terminal emulation** | Software that emulates terminal behavior (Telnet, SSH) |
+| **PAD (Packet Assembler/Disassembler)** | Converts between character-mode terminal data and packet format (X.25 PADs) |
+| **Multiplexing at terminal handler** | Combines multiple terminal sessions over a single link |

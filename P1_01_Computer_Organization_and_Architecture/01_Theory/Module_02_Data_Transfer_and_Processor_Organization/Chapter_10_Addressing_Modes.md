@@ -1,4 +1,4 @@
-# Chapter 10: Addressing Modes
+﻿# Chapter 10: Addressing Modes
 
 ## Conceptual Introduction
 An instruction consists of an **Opcode** (what to do) and an **Operand** (data). Addressing Modes are the "rules" for interpreting the Operand field.
@@ -46,7 +46,6 @@ An instruction consists of an **Opcode** (what to do) and an **Operand** (data).
 | **Opcode** | The part of instruction specifying the operation (ADD, MOV). |
 | **Program Counter (PC)** | Holds the address of the next instruction. |
 
-## Visual Learning 🎨
 
 ### 📊 Comprehensive Addressing Modes Summary Table
 

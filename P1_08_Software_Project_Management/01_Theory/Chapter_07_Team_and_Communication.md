@@ -1,79 +1,180 @@
-# Chapter 07: Team & Communication
+# Chapter 7: Team Management and Communication
 
-## Objectives
-- Manage teams, motivation, and leadership in projects
-- Plan stakeholder communication and collaboration
-- Handle conflicts, negotiations, and cultural aspects
+## Team Organization for Software Projects
 
-## Theory
-### People Management
-- Team structures: functional, projectized, matrix
-- Motivation theories: Maslow, Herzberg, McClelland
-- Leadership styles: autocratic, democratic, laissez-faire, servant leadership
+Effective team organization and communication are critical success factors — most project failures are people problems, not technical problems.
 
-### Communication Planning
-- Stakeholder analysis: influence/interest grid; engagement strategies
-- Communication plan: channels, frequency, audience, artifacts
-- Information radiators: dashboards, burndown, Kanban boards
+### Team Structures
 
-### Collaboration & Conflict
-- Collaboration tools: issue trackers, chat, docs, wikis
-- Conflict resolution: confront, compromise, accommodate, avoid, collaborate
-- Negotiation: BATNA, win-win; manage expectations
+| Structure | Description | Best For |
+|---|---|---|
+| **Chief Programmer Team** (Mills, 1971) | One senior programmer leads; supported by backup programmer, librarian, and specialists | Small projects requiring high productivity |
+| **Egoless/Democratic** (Weinberg) | All members equal, collective code ownership | Research, innovative work |
+| **Hierarchical** | Traditional management layers | Large teams, regulated environments |
+| **Agile/Self-Organizing** | Cross-functional, self-managed, no assigned hierarchy | Dynamic requirements, iterative development |
 
-### Culture & Remote Work
-- Cultural dimensions; time zones; asynchronous practices; psychological safety
+### Chief Programmer Team Structure
 
-## Key Terms
-- Matrix organization, Motivation, Leadership
-- Stakeholder, Communication plan, Information radiator
-- Conflict resolution, BATNA, Psychological safety
+```
+                Chief Programmer
+               /       |        \
+          Backup    Librarian    Admin
+         Programmer  (config,    Support
+              |      docs)
+         ┌────┼────┐
+         │    │    │
+        Dev  Dev  Dev
+         1    2    3
+```
 
-## Quick Revision
-- Match communication style to stakeholder needs
-- Use visual management for transparency and alignment
-- Choose conflict resolution approach contextually
+### Communication Patterns
 
-## Advanced Topics
+| Pattern | Description | Team Size Fit |
+|---|---|---|
+| **Hub (Star)** | One person coordinates all communication | Small (3–5 people) |
+| **Network (Full mesh)** | Everyone communicates directly with everyone | Very small (< 5) |
+| **Hierarchy** | Communication flows up/down the chain | Large teams |
+| **Circle** | Sequential communication in a ring | Committee-style decisions |
 
-### Team Development Models
-- **Tuckman's stages**: Forming → Storming → Norming → Performing → Adjourning
-- **Characteristics**: Forming (polite, uncertain); Storming (conflict, clarity on roles); Norming (cohesion, agreements); Performing (autonomous, high output)
-- **PM role**: facilitate through stages; conflict resolution in Storming; empowerment in Performing
+### Communication Channels Formula
 
-### Motivation Theories Deep Dive
-- **Maslow's Hierarchy**: Physiological → Safety → Social → Esteem → Self-Actualization; address lower needs first
-- **Herzberg's Two-Factor**: Hygiene factors (salary, conditions; dissatisfaction if absent) vs Motivators (achievement, recognition; satisfaction if present)
-- **McClelland's Three Needs**: Achievement (nAch; challenge, feedback), Affiliation (nAff; belonging), Power (nPow; influence)
-- **Theory X/Y (McGregor)**: X assumes workers lazy, need control; Y assumes workers self-motivated, seek responsibility
-- **Expectancy Theory (Vroom)**: Motivation = Expectancy × Instrumentality × Valence; effort → performance → reward → value
+$$Channels = \frac{n(n-1)}{2}$$
 
-### Leadership Styles & Situational Leadership
-- **Autocratic**: leader decides; fast but low buy-in
-- **Democratic**: participative; higher buy-in but slower
-- **Laissez-faire**: hands-off; high autonomy; requires mature team
-- **Servant leadership**: leader serves team; removes blockers; Agile-friendly
-- **Situational Leadership (Hersey-Blanchard)**: adapt style to team maturity (Directing → Coaching → Supporting → Delegating)
+| Team Size | Channels | Implication |
+|---|---|---|
+| 4 | 6 | Manageable |
+| 7 | 21 | Effective maximum for Agile team |
+| 10 | 45 | Need structured communication |
+| 15 | 105 | Must sub-divide into smaller teams |
+| 25 | 300 | Complex; need multiple coordination layers |
+| 50 | 1,225 | Communication overhead dominates |
 
-### Communication Models & Channels
-- **Sender-Receiver model**: encode → transmit → decode; feedback loop; noise interference
-- **Communication channels**: N(N−1)/2 for N people; complexity grows quadratically
-- **Push (email, reports) vs Pull (wiki, dashboard) vs Interactive (meetings, chat)**
-- **Formal (status reports, CCB meetings) vs Informal (hallway conversations, Slack channels)**
+---
 
-### Stakeholder Management
-- **Power/Interest grid**: High power/High interest (Manage Closely); High power/Low interest (Keep Satisfied); Low power/High interest (Keep Informed); Low power/Low interest (Monitor)
-- **Salience model**: Power, Legitimacy, Urgency; prioritize stakeholders with all three
-- **Engagement strategies**: Unaware → Resistant → Neutral → Supportive → Leading; tailor communication to move stakeholders right
+## Communication Planning
 
-### Conflict Resolution Modes (Thomas-Kilmann)
-- **Competing (Forcing)**: assertive, uncooperative; win-lose; use for critical decisions
-- **Collaborating (Problem-Solving)**: assertive, cooperative; win-win; best for lasting solutions
-- **Compromising**: middle ground; lose-lose; acceptable for time constraints
-- **Avoiding**: withdraw; use when issue trivial or cooling-off needed
-- **Accommodating**: yield; preserve relationships; use when wrong or issue minor
+### Communication Plan Components
 
-### Distributed & Remote Teams
-- **Challenges**: time zones, cultural differences, lack of informal interaction, communication lags
-- **Best practices**: overlap hours, video-first meetings, async docs, explicit norms, virtual coffee, regular retrospectives
-- **Tools**: Zoom/Teams (sync), Slack/Discord (chat), Miro/Mural (whiteboarding), Confluence/Notion (docs), Jira (tracking)
+| Element | Description |
+|---|---|
+| Stakeholder list | All people who need information |
+| Information needs | What each stakeholder needs to know |
+| Frequency | How often (daily, weekly, monthly) |
+| Method | Meeting, email, report, dashboard |
+| Responsible | Who provides the information |
+| Escalation path | How to raise issues that can't be resolved at team level |
+
+### Communication Methods
+
+| Method | Richness | Best For |
+|---|---|---|
+| Face-to-face meeting | Highest | Complex discussions, conflict resolution |
+| Video conference | High | Distributed team collaboration |
+| Phone call | Medium-High | Quick decisions, urgent matters |
+| Instant messaging | Medium | Quick questions, status updates |
+| Email | Medium-Low | Non-urgent information, documentation |
+| Written report | Low-Medium | Formal status, decisions, audit trail |
+| Dashboard/Wiki | Low | Passive information radiator |
+
+### Agile Communication Practices
+
+| Practice | Frequency | Duration | Purpose |
+|---|---|---|---|
+| Daily standup | Daily | 15 minutes max | What did I do? What will I do? Blockers? |
+| Sprint planning | Per sprint start | 2–4 hours | Commit to sprint work |
+| Sprint review | Per sprint end | 1–2 hours | Demo working software to stakeholders |
+| Sprint retrospective | Per sprint end | 1–1.5 hours | Process improvement |
+| Backlog refinement | Weekly | 1 hour | Clarify and estimate upcoming items |
+
+---
+
+## Personnel Management
+
+### Staffing and Ramp-Up
+
+**Rayleigh Curve:** Staff level typically follows a Rayleigh distribution — starts low, peaks during coding/integration, then decreases during testing/deployment.
+
+```
+Staff
+Level     
+│       ╱╲
+│      ╱  ╲
+│     ╱    ╲
+│    ╱      ╲
+│   ╱        ╲
+│  ╱          ╲
+│ ╱            ╲
+│╱______________╲____
+└──────────────────── Time
+ Plan  Design  Code  Test  Deploy
+       & Req         & Int
+```
+
+### Motivation Theories Applied to Software Teams
+
+| Theory | Key Idea | Application |
+|---|---|---|
+| **Maslow's Hierarchy** | Meet basic needs before higher needs | Ensure job security, then provide challenging work |
+| **Herzberg's Two-Factor** | Hygiene factors prevent dissatisfaction; motivators create satisfaction | Good salary/workplace (hygiene) + recognition/growth (motivators) |
+| **McClelland's Needs** | Achievement, affiliation, power needs | Assign challenging tasks to achievement-oriented developers |
+| **Theory X/Y (McGregor)** | X: people need coercion; Y: people are self-motivated | Software teams generally respond to Theory Y management |
+| **Self-determination** | Autonomy, mastery, purpose | Agile emphasizes all three |
+
+### Peopleware Principles (DeMarco & Lister)
+
+- Quiet, private workspaces boost productivity (vs. open offices)
+- Teams gel through shared values and trust — don't break up effective teams
+- Overtime produces diminishing returns and increases defect rates
+- Turnover is far more expensive than most managers realize
+- Best productivity gains come from getting the right people, not better processes
+
+---
+
+## Conflict Management
+
+### Sources of Conflict in Software Projects
+
+| Source | Example |
+|---|---|
+| Technical disagreements | Architecture decisions, tool choices |
+| Schedule pressure | Unrealistic deadlines |
+| Resource competition | Shared developers across projects |
+| Personality clashes | Different working styles |
+| Priority conflicts | Conflicting stakeholder demands |
+| Scope disputes | What's in/out of scope |
+
+### Conflict Resolution Strategies
+
+| Strategy | Description | When Appropriate |
+|---|---|---|
+| **Collaborating** (Win-Win) | Find solution satisfying all parties | Important issues; time available |
+| **Compromising** | Each party gives up something | Equal power; need quick resolution |
+| **Accommodating** | One party yields to the other | Issue more important to the other party |
+| **Competing** (Forcing) | One party wins at other's expense | Emergency; clear right/wrong |
+| **Avoiding** (Withdrawing) | Postpone or sidestep the conflict | Trivial issue; cooling-off needed |
+
+---
+
+## Distributed Team Management
+
+### Challenges of Distributed Teams
+
+| Challenge | Mitigation |
+|---|---|
+| Time zone differences | Define overlap hours; rotate meeting times |
+| Cultural differences | Cultural awareness training; explicit communication norms |
+| Communication barriers | Use video; over-communicate; document decisions |
+| Trust building | Face-to-face kickoff; regular video calls; social activities |
+| Coordination overhead | Clear processes, shared tools, defined responsibilities |
+| Knowledge sharing | Wiki, recorded meetings, pair programming sessions |
+
+### Tools for Distributed Teams
+
+| Category | Examples |
+|---|---|
+| Communication | Slack, Microsoft Teams, Zoom |
+| Project management | Jira, Azure DevOps, Trello |
+| Code collaboration | GitHub, GitLab, Bitbucket |
+| Documentation | Confluence, Notion, SharePoint |
+| CI/CD | Jenkins, GitHub Actions, Azure Pipelines |
+| Design collaboration | Figma, Miro |

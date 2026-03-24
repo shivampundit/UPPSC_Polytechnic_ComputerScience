@@ -1,4 +1,4 @@
-# Chapter 01: Functional Units
+﻿# Chapter 01: Functional Units
 
 ## Introduction — Imp
 A computer is not a single device but a system of cooperating units. Just as a human body has organs for specific tasks (eyes to see, brain to think, hands to act), a computer has "Functional Units".
@@ -42,7 +42,6 @@ The five independent functional units are:
 | **Word** | The number of bits the CPU can process in one go (e.g., 32-bit, 64-bit). |
 | **I/O Subsystem** | The collective term for Input and Output units and their interface logic. |
 
-## Visual Learning — Imp
 
 ### Diagram: Von Neumann Architecture — V. Imp
 

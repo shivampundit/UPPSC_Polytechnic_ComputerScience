@@ -1,4 +1,4 @@
-# Chapter 08: Enhanced ER (EER) Modeling
+﻿# Chapter 08: Enhanced ER (EER) Modeling
 
 ## 1. Chapter Objective
 Model complex domains using Enhanced Entity-Relationship constructs: specialization/generalization, inheritance constraints (disjoint/overlapping, total/partial), categories (union types), and aggregation; then map these designs to relational schemas effectively.
@@ -81,7 +81,6 @@ Student ── Teaches ── Course   )─┐
 - Aggregation: Abstract a relationship into a higher-level entity for modeling
 - Weak Entity: Entity that cannot be identified without another (owner) entity
 
-## 6. Visual Learning
 ```
 							Vehicle {total, disjoint}
 										 │
@@ -233,21 +232,10 @@ CREATE TABLE COVERED_IN (
 );
 ```
 
-## 9. Practice Questions
-- Level 1: Identify whether scenarios are disjoint/overlapping or total/partial
-- Level 2: Map a given EER (with category) to relational using class-table inheritance
-- Level 3: Enforce “total participation” without triggers in PostgreSQL (deferred constraints/RI tricks)
-
 ## 10. Common Misconceptions
 - “Disjoint always equals total” → Orthogonal; a hierarchy can be disjoint and partial
 - “Single table inheritance is always simpler” → Constraints and NULLs can complicate
 - “Categories are just many-to-many” → Categories model union-of-entities; semantics differ
-
-## 11. Quick Revision
-- EER adds ISA, categories, aggregation
-- Disjoint/overlapping and total/partial define subclass membership rules
-- Three primary mapping strategies: single, class, concrete table inheritance
-- Categories need extra enforcement (type-based FKs/checks)
 
 ## 12. Resources
 - Elmasri & Navathe — EER modeling chapters

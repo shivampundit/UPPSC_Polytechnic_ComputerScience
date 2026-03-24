@@ -1,4 +1,4 @@
-# Chapter 03: Functions
+﻿# Chapter 03: Functions
 
 ## 1. Chapter Objective
 To understand functions as special relations, their types, composition, inverse, and applications in mathematics and computer science.
@@ -136,7 +136,6 @@ f(f⁻¹(y)) = 2((y-3)/2) + 3 = y - 3 + 3 = y ✓
 | **Identity** | f(x) = x | I(5) = 5 |
 | **Constant** | f(x) = c | f(x) = 7 for all x |
 
-## 6. Visual Learning
 
 **DIAGRAM DESCRIPTION: Injective Function**
 ```
@@ -211,18 +210,6 @@ f⁻¹(x) = (x + 3)/5
 4. **Databases:** Functions in SQL queries, stored procedures
 5. **Compilers:** Translation functions from source to machine code
 6. **Graphics:** Transformation functions for rendering
-
-## 9. Lecturer Notes
-
-* **Analogy:**
-  - **Function:** Like a vending machine - insert coin (input), get specific item (output)
-  - **Injective:** Different buttons give different items (no duplicates)
-  - **Surjective:** Every item in machine can be obtained by some button
-  - **Bijective:** Each button gives unique item, all items available
-
-* **Common Mistake:** Students think all functions have inverses. Emphasize that only bijective functions have inverses.
-
-* **Teaching Tip:** Use arrow diagrams for small finite sets to visualize different function types.
 
 ## 10. Exam-Oriented Highlights
 

@@ -1,4 +1,4 @@
-# Chapter 15: Sorting Algorithms
+﻿# Chapter 15: Sorting Algorithms
 
 ## Objectives
 - Master comparison and non-comparison sorting algorithms, their properties, and complexities.
@@ -88,28 +88,6 @@ Optimizations:
 
 ## Key Terms
 - Stability, In-place, AE (auxiliary space), Partition, Pivot, Heap, Bucket, Decision tree.
-
-## Quick Revision
-- Mergesort: stable, Θ(n log n) time, Θ(n) space.
-- Quicksort: in-place, avg Θ(n log n), worst Θ(n²) if pivot poor; randomize.
-- Heapsort: Θ(n log n), in-place, not stable.
-- Counting/Radix: beat comparison lower bound under assumptions.
-
-## Exam Tips
-- Write mergesort and quicksort pseudo-code; explain stability/in-place.
-- Compare Lomuto vs Hoare partition; when to prefer each.
-- Prove Ω(n log n) lower bound via decision tree argument.
-- Choose appropriate sort given constraints (key range, need stability, memory limits).
-
-## Practice Questions
-1. Implement mergesort and analyze time/space; show a merge trace.
-2. Implement quicksort with median-of-three; explain worst-case avoidance.
-3. Design counting sort for keys in [0..k]; analyze Θ(n + k) behavior.
-4. Explain why stable sorting matters with a two-key dataset example.
-5. Derive the decision tree lower bound and interpret implications.
-
-
----
 
 ## 📑 Navigation
 

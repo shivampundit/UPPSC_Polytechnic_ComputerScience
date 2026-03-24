@@ -1,84 +1,233 @@
+# Chapter 5: Knowledge Representation and Reasoning
 
-# Chapter 05: Knowledge Representation
+## Why Knowledge Representation?
 
-## Introduction
-Knowledge representation (KR) is a foundational area of AI concerned with how to formally encode information about the world so that a computer system can reason, learn, and solve complex tasks. Effective KR enables machines to simulate human understanding, draw inferences, and interact intelligently with their environment.
+AI systems need to store facts about the world and reason over them to draw conclusions, make decisions, and answer queries.
 
-### Why is Knowledge Representation Important?
-- **Expressiveness:** Ability to represent a wide variety of knowledge (facts, concepts, relationships, rules, uncertainty).
-- **Reasoning:** Enables automated deduction, planning, and learning.
-- **Efficiency:** Supports fast retrieval and manipulation of knowledge.
-- **Interoperability:** Facilitates knowledge sharing between systems (e.g., semantic web).
+### Requirements
 
-## Methods of Knowledge Representation
-### 1. Logic-Based Representation
-- **Propositional Logic:**
-  - Represents facts as atomic statements (propositions) that are either true or false.
-  - Example: "It is raining" (P), "The ground is wet" (Q).
-  - Limitations: Cannot express relationships between objects.
-- **First-Order Predicate Logic (FOPL):**
-  - Extends propositional logic with quantifiers, predicates, and variables.
-  - Example: "All humans are mortal" → ∀x (Human(x) → Mortal(x))
-  - Powerful for representing structured knowledge and relationships.
-
-### 2. Semantic Networks
-- Graph-based structures where nodes represent concepts and edges represent relationships.
-- Example: Dog —is a→ Animal; Dog —has→ Tail
-- Useful for visualizing and traversing relationships.
-
-### 3. Frames
-- Data structures for representing stereotyped situations (objects, events, or scenarios).
-- Each frame has slots (attributes) and slot values (can be default, specific, or computed).
-- Example: Frame for "Car" with slots for make, model, color, owner.
-
-### 4. Production Rules
-- IF-THEN rules used for decision making and inference in expert systems.
-- Example: IF patient has fever AND cough THEN suspect flu.
-- Rule-based systems are transparent and easy to update.
-
-### 5. Ontologies
-- Formal, explicit specifications of shared conceptualizations within a domain.
-- Define classes, properties, relationships, and constraints.
-- Example: Medical ontology with concepts like Disease, Symptom, Treatment.
-- Used in the semantic web for knowledge sharing and integration.
-
-### 6. Other Approaches
-- **Bayesian Networks:** Probabilistic graphical models for representing uncertainty.
-- **Conceptual Graphs:** Graphical representation of logical relationships.
-- **Scripts:** Represent sequences of events in stereotyped situations (e.g., restaurant script).
-
-## Reasoning Techniques
-
-## Advanced Topics
-- **Description Logics & OWL:** Foundations of semantic web; class/property reasoning.
-- **Knowledge Graphs:** Entities and relations at web scale; link prediction.
-- **Probabilistic KR:** Bayesian networks, Markov logic networks; combining logic and probability.
-- **Non-Monotonic & Default Reasoning:** Handle exceptions; answer set programming.
-- **Ontology Engineering:** Alignment, mapping, and schema evolution; interoperability.
-Reasoning is the process of deriving new knowledge from existing knowledge. Major reasoning types include:
-- **Deductive Reasoning:** Drawing specific conclusions from general rules or facts. (e.g., All birds fly. Tweety is a bird. → Tweety flies.)
-- **Inductive Reasoning:** Inferring general rules from specific examples. (e.g., Observing that many swans are white, inferring all swans are white.)
-- **Abductive Reasoning:** Inferring the most likely explanation for observed facts. (e.g., The grass is wet. It probably rained.)
-- **Non-monotonic Reasoning:** Allows for the withdrawal of inferences as new information becomes available. (e.g., Default reasoning, handling exceptions.)
-- **Probabilistic Reasoning:** Deals with uncertainty using probabilities (e.g., Bayesian inference).
-
-## Applications
-- **Expert Systems:** Medical diagnosis (MYCIN), legal reasoning, technical troubleshooting.
-- **Natural Language Understanding:** Parsing, semantic analysis, question answering.
-- **Robotics:** World modeling, planning, and navigation.
-- **Semantic Web:** Knowledge sharing and integration across the internet.
-- **Recommendation Systems:** Representing user preferences and item features.
-
-## Advanced Concepts
-- **Knowledge Acquisition:** The process of extracting, structuring, and organizing knowledge from experts or data.
-- **Knowledge Engineering:** Designing and building knowledge-based systems.
-- **Common Sense Reasoning:** Encoding everyday knowledge (e.g., Cyc project).
-- **Open World Assumption:** The knowledge base may be incomplete; absence of information does not imply falsity.
-- **Closed World Assumption:** Anything not known to be true is assumed false.
-
-## Real-World Example
-In healthcare, an expert system uses production rules and ontologies to diagnose diseases based on symptoms, patient history, and test results, providing explanations and recommendations to doctors.
+| Requirement | Description |
+|---|---|
+| **Representational adequacy** | Ability to represent all required knowledge |
+| **Inferential adequacy** | Ability to derive new knowledge from stored knowledge |
+| **Inferential efficiency** | Ability to do so efficiently |
+| **Acquisitional efficiency** | Ease of adding new knowledge |
 
 ---
 
-Effective knowledge representation and reasoning are essential for building intelligent systems that can understand, explain, and act in complex, real-world environments.
+## Propositional Logic
+
+### Syntax
+
+| Symbol | Meaning | Example |
+|---|---|---|
+| $P, Q, R$ | Propositional variables | "It is raining" |
+| $\neg$ | NOT | $\neg P$ |
+| $\wedge$ | AND | $P \wedge Q$ |
+| $\vee$ | OR | $P \vee Q$ |
+| $\Rightarrow$ | Implication | $P \Rightarrow Q$ |
+| $\Leftrightarrow$ | Biconditional | $P \Leftrightarrow Q$ |
+
+### Truth Table for Implication
+
+| $P$ | $Q$ | $P \Rightarrow Q$ |
+|---|---|---|
+| T | T | T |
+| T | F | F |
+| F | T | T |
+| F | F | T |
+
+### Equivalences
+
+| Name | Equivalence |
+|---|---|
+| De Morgan's | $\neg(P \wedge Q) \equiv \neg P \vee \neg Q$ |
+| De Morgan's | $\neg(P \vee Q) \equiv \neg P \wedge \neg Q$ |
+| Implication | $P \Rightarrow Q \equiv \neg P \vee Q$ |
+| Contrapositive | $P \Rightarrow Q \equiv \neg Q \Rightarrow \neg P$ |
+| Double negation | $\neg \neg P \equiv P$ |
+| Distribution | $P \wedge (Q \vee R) \equiv (P \wedge Q) \vee (P \wedge R)$ |
+
+### Inference Rules
+
+| Rule | Schema |
+|---|---|
+| **Modus Ponens** | $P, \quad P \Rightarrow Q \quad \vdash \quad Q$ |
+| **Modus Tollens** | $\neg Q, \quad P \Rightarrow Q \quad \vdash \quad \neg P$ |
+| **Resolution** | $P \vee Q, \quad \neg P \vee R \quad \vdash \quad Q \vee R$ |
+| **And-Elimination** | $P \wedge Q \quad \vdash \quad P$ |
+
+### Limitations of Propositional Logic
+
+- Cannot represent objects, properties, or relations
+- Cannot express "for all" or "there exists"
+- Requires separate proposition for each ground fact
+
+---
+
+## First-Order Logic (FOL)
+
+Extends propositional logic with objects, predicates, functions, and quantifiers.
+
+### Syntax Elements
+
+| Element | Description | Example |
+|---|---|---|
+| **Constants** | Specific objects | `John`, `2`, `CSE101` |
+| **Variables** | Range over objects | `x`, `y` |
+| **Predicates** | Relations/properties | `Student(x)`, `Teaches(x, y)` |
+| **Functions** | Mappings to objects | `father(x)`, `plus(x, y)` |
+| **Connectives** | $\neg, \wedge, \vee, \Rightarrow, \Leftrightarrow$ | Same as propositional |
+| **Quantifiers** | $\forall$ (universal), $\exists$ (existential) | $\forall x \; Student(x) \Rightarrow Smart(x)$ |
+
+### Quantifier Semantics
+
+| Statement | FOL | Meaning |
+|---|---|---|
+| All students are smart | $\forall x \; Student(x) \Rightarrow Smart(x)$ | For every x, if x is a student then x is smart |
+| Some student likes math | $\exists x \; Student(x) \wedge Likes(x, Math)$ | There exists an x such that x is a student and x likes math |
+| Everyone has a parent | $\forall x \; \exists y \; Parent(y, x)$ | For every x there is some y who is parent of x |
+
+### Quantifier Equivalences
+
+| Equivalence |
+|---|
+| $\neg \forall x \; P(x) \equiv \exists x \; \neg P(x)$ |
+| $\neg \exists x \; P(x) \equiv \forall x \; \neg P(x)$ |
+| $\forall x \; P(x) \wedge Q(x) \equiv \forall x \; P(x) \wedge \forall x \; Q(x)$ |
+| $\exists x \; P(x) \vee Q(x) \equiv \exists x \; P(x) \vee \exists x \; Q(x)$ |
+
+### Unification
+
+Finding a substitution $\theta$ that makes two expressions identical:
+
+| Expression 1 | Expression 2 | Unifier $\theta$ |
+|---|---|---|
+| `Knows(John, x)` | `Knows(John, Jane)` | `{x/Jane}` |
+| `Knows(John, x)` | `Knows(y, Jane)` | `{x/Jane, y/John}` |
+| `Knows(John, x)` | `Knows(x, Jane)` | Fail (x cannot be both John and Jane) |
+
+### Resolution in FOL
+
+1. Convert to **Clausal Normal Form** (CNF): Eliminate implications → Move NOT inward → Standardize variables → Skolemize (remove ∃) → Drop universal quantifiers → Distribute ∨ over ∧
+2. Apply resolution rule to complementary literals
+3. Derive empty clause to prove by refutation
+
+---
+
+## Other Knowledge Representation Schemes
+
+### Semantic Networks
+
+Graph-based: nodes = concepts, edges = relationships.
+
+```
+      ┌─────────┐  is-a   ┌──────────┐  is-a   ┌────────┐
+      │  Tweety  │────────→│   Bird   │────────→│ Animal │
+      └─────────┘         └──────────┘         └────────┘
+           │                    │                    │
+        color              has-part              has-part
+           ↓                    ↓                    ↓
+       ┌───────┐          ┌─────────┐          ┌──────┐
+       │Yellow │          │  Wings  │          │ Skin │
+       └───────┘          └─────────┘          └──────┘
+```
+
+**Inheritance**: Tweety inherits "has Wings" from Bird and "has Skin" from Animal.
+
+### Frames
+
+Structured representation inspired by Minsky (1975). A frame = collection of slots (attributes) with values and defaults.
+
+```
+Frame: Bird
+  is-a: Animal
+  has-part: Wings (default)
+  can: Fly (default)
+  coverage: Feathers
+
+Frame: Penguin
+  is-a: Bird
+  can: Swim
+  can: Fly → NO (override default)
+  habitat: Antarctic
+```
+
+### Production Rules (Rule-Based Systems)
+
+```
+IF <condition> THEN <action>
+
+Example:
+  IF temperature > 100 AND pressure > 50 THEN alarm = ON
+  IF patient has fever AND patient has spots THEN diagnose = measles
+```
+
+| Component | Role |
+|---|---|
+| **Working memory** | Current facts |
+| **Rule base** | Set of IF-THEN rules |
+| **Inference engine** | Matches rules to facts, resolves conflicts, fires rules |
+
+**Conflict resolution:** Specificity, recency, priority, refractoriness (don't fire same rule on same data twice).
+
+### Comparison of KR Schemes
+
+| Scheme | Strengths | Weaknesses |
+|---|---|---|
+| Propositional logic | Simple, decidable | Cannot represent objects or quantify |
+| First-order logic | Expressive, formal semantics | Semi-decidable, can be slow |
+| Semantic networks | Intuitive visualization, inheritance | No standard semantics, limited inference |
+| Frames | Structured, defaults, inheritance | No formal theory, frame problem |
+| Production rules | Modular, easy to add rules | Hard to verify, no learning |
+| Bayesian networks | Handle uncertainty, principled | Need probability data, scalability |
+
+---
+
+## Reasoning Under Uncertainty
+
+### Probabilistic Reasoning
+
+When knowledge is uncertain, use probability theory.
+
+**Bayes' Theorem:**
+
+$$P(H|E) = \frac{P(E|H) \cdot P(H)}{P(E)}$$
+
+| Term | Meaning |
+|---|---|
+| $P(H)$ | Prior probability of hypothesis |
+| $P(E \mid H)$ | Likelihood of evidence given hypothesis |
+| $P(H \mid E)$ | Posterior probability (what we want) |
+| $P(E)$ | Evidence probability (normalizing constant) |
+
+### Bayesian Networks
+
+Directed acyclic graph where:
+- Nodes = random variables
+- Edges = direct probabilistic dependencies
+- Each node has a conditional probability table (CPT)
+
+```
+  Burglary   Earthquake
+      \        /
+       ↓      ↓
+       Alarm
+      /     \
+     ↓       ↓
+  JohnCalls  MaryCalls
+```
+
+Key property: A node is conditionally independent of its non-descendants given its parents.
+
+### Fuzzy Logic
+
+Handles degrees of truth (values between 0 and 1) rather than binary true/false.
+
+| Concept | Description | Example |
+|---|---|---|
+| **Fuzzy set** | Membership function $\mu(x) \in [0, 1]$ | "tall": $\mu(180cm) = 0.8$ |
+| **Fuzzy AND** | $\min(\mu_A, \mu_B)$ | |
+| **Fuzzy OR** | $\max(\mu_A, \mu_B)$ | |
+| **Fuzzy NOT** | $1 - \mu_A$ | |
+| **Defuzzification** | Convert fuzzy output to crisp value | Centroid method |

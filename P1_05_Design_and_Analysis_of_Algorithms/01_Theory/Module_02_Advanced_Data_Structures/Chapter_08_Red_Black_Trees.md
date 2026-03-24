@@ -1,4 +1,4 @@
-# Chapter 08: Red-Black Trees
+﻿# Chapter 08: Red-Black Trees
 
 ## 1. Chapter Objective
 Learn the structure, invariants, and operations of red-black trees (RBTs), including rotations, insertion fix-ups, deletion fix-ups, and height guarantees that enable O(log n) ordered operations.
@@ -56,7 +56,6 @@ Let `bh(x)` be the black-height of node `x`. With properties above, the shortest
 * NIL leaf: sentinel leaf used to simplify invariants.  
 * Uncle: sibling of parent in fix-up logic.
 
-## 6. Visual Learning (Descriptions)
 * Rotations: diagrams showing left/right rotation pointer changes.  
 * Insert fix-up: color changes and rotations for the three main cases.  
 * Delete fix-up: double-black propagation and resolution.
@@ -86,12 +85,6 @@ Red-black trees maintain balanced height with simple coloring rules and localize
 
 **Solution:**
 Step-by-step solution
-
-## 9. Lecturer Notes
-
-* **Analogy:** Real-world analogy
-* **Common Mistakes:** List of common mistakes
-* **Teaching Tip:** How to teach this effectively
 
 ## 10. Exam-Oriented Highlights
 

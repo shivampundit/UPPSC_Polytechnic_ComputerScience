@@ -1,4 +1,4 @@
-# Chapter 26: Knapsack Problem (Dynamic Programming)
+﻿# Chapter 26: Knapsack Problem (Dynamic Programming)
 
 ## 1. Chapter Objective
 To master the 0/1 Knapsack problem using dynamic programming, understand its DP formulation, analyze complexity, implement optimized solutions, and apply it to resource allocation and optimization problems.
@@ -225,7 +225,6 @@ return dp[W]
 | **Optimal Substructure** | Optimal solution contains optimal solutions to subproblems |
 | **Overlapping Subproblems** | Same subproblems computed multiple times in recursion |
 
-## 6. Visual Learning
 
 **TABLE: Knapsack Variants**
 | Variant | Each Item | Method | Complexity |
@@ -276,15 +275,6 @@ W = 7
 \`\`\`
 
 **Optimal:** Items 2,3 (w=4+3=7, v=40+30=70)
-
-## 9. Lecturer Notes
-
-* **Analogy:** Packing a suitcase for vacation - maximize value of items within weight limit
-* **Common Mistakes:**
-  - Thinking greedy works (it doesn't!)
-  - Wrong loop direction in space-optimized version
-  - Off-by-one errors in array indexing (dp[i] refers to first i items)
-* **Teaching Tip:** Show DP table filling live to demonstrate how subproblems combine
 
 ## 10. Exam-Oriented Highlights
 

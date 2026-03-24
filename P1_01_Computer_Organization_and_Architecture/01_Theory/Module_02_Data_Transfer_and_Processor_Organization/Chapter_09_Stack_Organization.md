@@ -1,4 +1,4 @@
-# Chapter 09: Stack Organization
+﻿# Chapter 09: Stack Organization
 
 ## Conceptual Introduction
 A **Stack** is a storage structure that follows the **LIFO** principle. The last item put in is the first one taken out.
@@ -32,7 +32,6 @@ There are two ways to implement a stack in a computer:
 | **Stack Overflow** | Trying to PUSH when the stack is full. |
 | **Stack Underflow** | Trying to POP when the stack is empty. |
 
-## Visual Learning 🎨
 
 ### 📊 Diagram 1: Memory Stack Operation (Downward Growth)
 

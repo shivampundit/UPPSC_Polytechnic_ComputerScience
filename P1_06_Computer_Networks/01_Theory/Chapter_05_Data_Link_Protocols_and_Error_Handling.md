@@ -1,125 +1,214 @@
-# Chapter 05: Data Link Protocols & Error Handling
+# Chapter 5: Data Link Layer Protocols and Error Handling
 
-## 1. Chapter Objective
-Learn how the data link layer provides reliable transmission over unreliable media: framing, error detection/correction, and Automatic Repeat reQuest (ARQ) protocols (Stop‑and‑Wait, Go‑Back‑N, Selective Repeat). Understand sliding windows, throughput, and practical link protocols (HDLC/PPP).
+## Data Link Layer Functions
 
-## 2. Framing Methods
-Frames delineate where a packet starts and ends on a link.
+| Function | Description |
+|---|---|
+| **Framing** | Divide bit stream into frames |
+| **Error control** | Detect and correct transmission errors |
+| **Flow control** | Prevent fast sender from overwhelming slow receiver |
+| **Access control** | Determine which device controls the link (for shared media) |
+| **Addressing** | Physical (MAC) addressing |
 
-### 2.1 Character/Byte Count
-- Frame begins with a length field indicating payload size.
-- Simple but vulnerable if length field corrupted.
+---
 
-### 2.2 Byte Stuffing (Character‑oriented)
-- Use special flag byte (e.g., `0x7E`). If flag appears in payload, insert escape byte (e.g., `0x7D`).
-- Receiver removes escape before delivering data.
-- Common in protocols like PPP (with HDLC‑like framing).
+## Framing Methods
 
-### 2.3 Bit Stuffing (Bit‑oriented)
-- Flag pattern `01111110` marks frame boundaries.
-- Sender inserts a `0` after any run of five consecutive `1`s in payload to avoid mimicking the flag.
-- Receiver removes stuffed `0`s when decoding.
+| Method | Description | Issue |
+|---|---|---|
+| **Character count** | Header field specifies frame length | If count is corrupted, all subsequent frames misread |
+| **Flag bytes with byte stuffing** | Start/end flags (e.g., 0x7E); escape flag bytes in data | Overhead from stuffing |
+| **Flag bits with bit stuffing** | Flag = `01111110`; stuff a 0 after five consecutive 1s in data | Standard in HDLC |
+| **Physical layer coding violations** | Use invalid signal patterns as delimiters | Only for specific encodings |
 
-## 3. Error Control: Detection & Correction
+### Bit Stuffing Example
 
-### 3.1 Parity Checks
-- **Even/odd parity** adds one bit to ensure total `1`s count parity.
-- Detects single‑bit errors, not robust for multiple errors.
+```
+Data:      011111101111110
+After:     0111110101111010   (0 inserted after every five 1s)
+Receiver removes the 0 after five 1s to recover original data.
+```
 
-### 3.2 Checksums
-- Sum words modulo $2^{16}$ or $2^{32}$; receiver recomputes and compares.
-- Simple and fast; weaker than CRC for burst errors.
+---
 
-### 3.3 Cyclic Redundancy Check (CRC)
-- Treat bitstream as coefficients of a polynomial over GF(2).
-- Sender computes remainder of $M(x) \cdot x^r$ divided by generator $G(x)$; appends remainder (CRC) to frame.
-- Receiver divides received polynomial by $G(x)$; remainder $= 0$ implies no detected error.
-- Burst error detection excellent with well‑chosen $G(x)$ (e.g., CRC‑32).
+## Error Detection and Correction
 
-### 3.4 Hamming Codes (Forward Error Correction)
-- Add redundant parity bits enabling single‑bit error correction and double‑bit error detection.
-- For data length $m$ and parity bits $r$, choose $r$ such that $2^r \ge m + r + 1$.
+### Error Types
 
-### 3.5 CRC Generator Polynomials (Practical Choices)
-- Common generators: CRC‑16 (X25), CRC‑32 (Ethernet), CRC‑32C (Castagnoli), CRC‑64 for large blocks.
-- Detection capabilities (with proper framing):
-	- Detects all single‑bit errors and all double‑bit errors provided $G(x)$ has at least three terms.
-	- Detects all odd‑numbered bit errors if $(x+1)$ is a factor of $G(x)$.
-	- Detects all burst errors shorter than the degree of $G(x)$; for longer bursts, undetected probability ≈ $2^{-r}$ where $r$ is CRC length.
-- Polynomial selection balances hardware efficiency and burst protection typical to the medium.
+| Type | Description |
+|---|---|
+| **Single-bit error** | One bit flipped |
+| **Burst error** | Multiple consecutive bits corrupted |
 
-## 4. ARQ Protocols (Acknowledgments & Retransmissions)
-Provide reliability using feedback (ACK/NACK) and timeouts.
+### Error Detection Codes
 
-### 4.1 Stop‑and‑Wait ARQ
-- Sender transmits one frame and waits for ACK.
-- If timeout before ACK, retransmit the frame.
-- **Sequence numbers:** 1‑bit (0/1) to detect duplicates.
-- **Efficiency:** Poor on long fat pipes; utilization $U \approx \frac{T_{tx}}{T_{tx} + 2\cdot T_{prop}}$ ignoring processing.
+| Code | Method | Detection Capability |
+|---|---|---|
+| **Parity (VRC)** | Add 1 bit: even or odd parity | Detects odd number of bit errors |
+| **2D Parity (LRC)** | Row + column parity | Detects and corrects single-bit errors |
+| **Checksum** | Sum of data words (1's complement) | Detects many errors; used in TCP/IP |
+| **CRC** | Polynomial division; remainder = check bits | Detects all single, double, odd errors; all bursts ≤ degree |
 
-### 4.2 Go‑Back‑N (GBN)
-- **Sliding window:** Sender maintains window of size $N$; can send up to $N$ unacknowledged frames.
-- Receiver typically only accepts in‑order frames; out‑of‑order are discarded.
-- On timeout for frame $k$, retransmit $k$ and all subsequent frames in window.
-- **Pros:** Simpler receiver; **Cons:** Wastes bandwidth on errors (many retransmissions).
+### CRC (Cyclic Redundancy Check)
 
-### 4.3 Selective Repeat (SR)
-- Sender also uses window; receiver buffers out‑of‑order frames and sends selective ACKs (SACKs).
-- On timeout, retransmit only missing frames.
-- **Pros:** More efficient on lossy links; **Cons:** More complex state at receiver; window sizing must avoid ambiguity (typically window size $\le 2^{n-1}$ for $n$‑bit sequence numbers).
+**Generator polynomial examples:**
 
-## 5. Sliding Window Fundamentals
-- **Window size (W):** Max outstanding (unacked) frames the sender may transmit.
-- **Throughput & Bandwidth‑Delay Product (BDP):** $\text{BDP} = R \cdot RTT$; to fully utilize link, choose $W \cdot \text{frame\_size} \approx \text{BDP}$.
-- **ACK strategies:** Cumulative ACKs, selective ACKs; piggybacking ACKs on reverse traffic.
+| Standard | Polynomial | Degree |
+|---|---|---|
+| CRC-8 | $x^8 + x^2 + x + 1$ | 8 |
+| CRC-16 | $x^{16} + x^{15} + x^2 + 1$ | 16 |
+| CRC-32 (Ethernet) | $x^{32} + x^{26} + ... + 1$ | 32 |
 
-## 6. Practical Link Protocols
+**CRC Calculation Example:**
 
-### 6.1 HDLC (High‑level Data Link Control)
-- Bit‑oriented, uses **flag** `01111110`, **bit stuffing**, and **CRC**.
-- Frame fields: Flag | Address | Control | Payload | FCS | Flag.
-- Modes: Normal Response Mode (NRM), Asynchronous Balanced Mode (ABM).
+```
+Data:       1101011011
+Generator:  10011 (degree 4 → append 4 zeros)
+Dividend:   11010110110000
 
-### 6.2 PPP (Point‑to‑Point Protocol)
-- Practical Internet link protocol (dial‑up, leased lines, tunnels).
-- HDLC‑like framing with byte stuffing; uses **LCP** (Link Control Protocol) for setup and **NCP** (Network Control Protocol) for network layer configuration (e.g., IPCP for IP).
-- Authentication: PAP/CHAP; supports multiple network protocols.
+Perform XOR division:
+  11010110110000 ÷ 10011
+  
+  Result remainder = 1110
 
-### 6.3 Ethernet, Link Aggregation, and MACsec (Highlights)
-- Ethernet FCS uses CRC‑32 on each frame; corrupted frames are dropped at L2.
-- Link Aggregation (IEEE 802.1AX/LACP) bonds multiple physical links into one logical link for redundancy and throughput; per‑flow hashing preserves order.
-- MACsec (IEEE 802.1AE) provides L2 confidentiality/integrity on wired Ethernet using AES‑GCM; complements but does not replace higher‑layer security.
+Transmitted: 11010110111110
 
-## 7. Error Handling Strategies
-- **Timeouts:** Detect lost frames; choose based on RTT estimates.
-- **ACK/NACK:** Positive acknowledgment (ACK) or explicit negative acknowledgment (NAK/NACK).
-- **Retransmission policies:** Exponential backoff on contention networks; per‑frame timers.
-- **Flow control:** Prevent receiver buffer overflow (window‑based, credit‑based).
+Receiver divides by 10011 → remainder = 0 means no error.
+```
 
-## 8. Performance Examples
-- Given link rate $R = 10\,\text{Mbps}$, frame size $S = 1500\,\text{bytes}$, and RTT $= 20\,\text{ms}$:
-	- $\text{BDP} = R \cdot RTT = 10^7 \cdot 0.02 = 2 \times 10^5\,\text{bits} \approx 25\,\text{kB}$.
-	- Frames in flight to fill pipe $\approx \frac{25\,\text{kB}}{1.5\,\text{kB}} \approx 17$; choose $W \approx 16\text{–}32$.
+### Error Correction — Hamming Code
 
-### 8.1 Stop‑and‑Wait Utilization
-- Utilization (ignoring processing): $U \approx \frac{T_{tx}}{T_{tx} + 2 T_{prop}}$.
-- With $T_{tx} = 1.2\,\text{ms}$ and $T_{prop} = 10\,\text{ms}$, $U \approx \frac{1.2}{1.2+20} \approx 5.6\%$ (very poor on long‑delay links).
+For single-bit error correction: need $2^r \geq m + r + 1$ where $m$ = data bits, $r$ = check bits.
 
-### 8.2 Go‑Back‑N Throughput Approximation
-- Let window size $W$, loss probability $p$, and transmission time per frame $T_{tx}$.
-- Effective throughput roughly decreases with burst losses, since timeouts trigger retransmission of $\mathcal{O}(W)$ frames; selective repeat mitigates this.
+| Data bits (m) | Check bits (r) | Total (m + r) | Code |
+|---|---|---|---|
+| 4 | 3 | 7 | Hamming(7,4) |
+| 8 | 4 | 12 | Hamming(12,8) |
+| 11 | 4 | 15 | Hamming(15,11) |
 
-### 8.3 Timer Sizing and RTT Estimation
-- Choose retransmission timeout $RTO$ slightly above RTT estimate to avoid premature retransmissions; if RTT varies, use smoothed estimates (e.g., EWMA) and variance.
-- Per‑link L2 protocols may adopt conservative $RTO$ to account for contention backoff (e.g., on wireless).
+Check bits are placed at positions $1, 2, 4, 8, ...$ (powers of 2).
 
-### 8.4 Wireless Link Peculiarities
-- 802.11 uses per‑frame ACKs, exponential backoff, and optional RTS/CTS to avoid hidden terminals; burst ACKs and aggregation (A‑MPDU) improve efficiency.
-- Residual loss after link‑layer retries still surfaces to transport; SR performs better than GBN in such environments.
+**Hamming distance:** Minimum number of bit positions in which two codewords differ.
 
-## 9. Quick Revision
-- Framing: byte vs bit stuffing; why flags need stuffing.
-- Error detection: parity vs checksum vs CRC; FEC with Hamming.
-- ARQ: Stop‑and‑Wait vs GBN vs SR; trade‑offs and window sizing.
-- HDLC/PPP basics and their use cases.
+- To detect $d$ errors: need distance ≥ $d + 1$
+- To correct $d$ errors: need distance ≥ $2d + 1$
 
+---
+
+## Elementary Data Link Protocols
+
+### Unrestricted Simplex Protocol
+
+- Assumption: error-free channel, receiver always ready
+- Sender transmits frames continuously without waiting
+- No flow control, no error control — **theoretical only**
+
+### Stop-and-Wait Protocol
+
+```
+Sender               Receiver
+  |── Frame 0 ──────→|
+  |                   |── ACK ──→
+  |← ACK ────────────|
+  |── Frame 1 ──────→|
+  |← ACK ────────────|
+```
+
+**Efficiency:** $\eta = \frac{T_{frame}}{T_{frame} + 2T_{prop} + T_{ack}}$
+
+For long-distance or high-bandwidth links, efficiency is very low.
+
+### Stop-and-Wait ARQ (Automatic Repeat reQuest)
+
+Adds error control to stop-and-wait:
+- Frames and ACKs numbered (0 and 1 alternating)
+- Timer for retransmission
+- Duplicate detection via sequence numbers
+
+---
+
+## Sliding Window Protocols
+
+Allow multiple frames in transit → higher utilization.
+
+### Window Concept
+
+```
+Sender window (size W):
+  ┌───┬───┬───┬───┬───┬───┬───┬───┐
+  │ 0 │ 1 │ 2 │ 3 │ 4 │ 5 │ 6 │ 7 │
+  └───┴───┴───┴───┴───┴───┴───┴───┘
+       ↑               ↑
+      base           base+W-1
+  Can send frames in this window without waiting for ACK.
+```
+
+### Go-Back-N (GBN)
+
+- Sender window: up to $N$ frames
+- Receiver window: 1 (only accepts in-order frames)
+- On error: receiver discards all subsequent frames; sender retransmits from error point
+
+| Parameter | Value |
+|---|---|
+| Sender window | $\leq 2^n - 1$ (n = bits for sequence number) |
+| Receiver window | 1 |
+| Retransmission | All frames from lost one onward |
+| ACK type | Cumulative |
+
+### Selective Repeat (SR)
+
+- Sender window: up to $N$ frames
+- Receiver window: up to $N$ frames (buffers out-of-order frames)
+- On error: only the erroneous frame is retransmitted
+
+| Parameter | Value |
+|---|---|
+| Sender window | $\leq 2^{n-1}$ |
+| Receiver window | $\leq 2^{n-1}$ |
+| Retransmission | Only erroneous frame |
+| ACK type | Individual |
+
+### Protocol Comparison
+
+| Feature | Stop-and-Wait | Go-Back-N | Selective Repeat |
+|---|---|---|---|
+| Sender window | 1 | $2^n - 1$ | $2^{n-1}$ |
+| Receiver window | 1 | 1 | $2^{n-1}$ |
+| Retransmission | Single frame | All from error | Only errored frame |
+| Efficiency | Low | Medium | High |
+| Receiver complexity | Simple | Simple | Complex (buffering) |
+| Bandwidth waste | High (idle time) | Medium (unnecessary retx) | Low |
+
+### Efficiency Formula (Sliding Window)
+
+$$\eta = \frac{W}{1 + 2a} \quad \text{if } W \leq 1 + 2a$$
+
+$$\eta = 1 \quad \text{if } W > 1 + 2a$$
+
+where $a = \frac{T_{prop}}{T_{frame}}$ (propagation-to-transmission ratio).
+
+---
+
+## Data Link Protocols
+
+### HDLC (High-Level Data Link Control)
+
+| Frame Type | Purpose |
+|---|---|
+| **I-frame** (Information) | Carries data + sequence numbers |
+| **S-frame** (Supervisory) | Flow/error control (RR, RNR, REJ, SREJ) |
+| **U-frame** (Unnumbered) | Connection management (SABM, DISC, UA) |
+
+### PPP (Point-to-Point Protocol)
+
+Used for direct links (dial-up, DSL). PPP frame:
+
+```
+┌──────┬─────────┬──────────┬──────────┬─────────┬───────┬──────┐
+│ Flag │ Address │ Control  │ Protocol │ Payload │  FCS  │ Flag │
+│ 7E   │   FF    │   03     │ (2 bytes)│(≤1500 B)│(2/4 B)│  7E  │
+└──────┴─────────┴──────────┴──────────┴─────────┴───────┴──────┘
+```
+
+PPP includes LCP (Link Control Protocol) for link setup and NCP (Network Control Protocol) for configuring network layer (e.g., IPCP for IP).

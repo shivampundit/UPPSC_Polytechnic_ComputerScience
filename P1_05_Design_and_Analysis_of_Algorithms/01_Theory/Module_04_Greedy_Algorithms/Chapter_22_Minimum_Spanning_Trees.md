@@ -1,4 +1,4 @@
-# Chapter 22: Minimum Spanning Trees
+﻿# Chapter 22: Minimum Spanning Trees
 
 ## 1. Chapter Objective
 To master Minimum Spanning Tree algorithms (Prim's and Kruskal's), understand their correctness proofs, analyze their complexities, and apply them to solve network optimization problems.
@@ -169,7 +169,6 @@ For any cycle, the heaviest edge in the cycle is not in any MST (can always repl
 | **Cycle Property** | Heaviest edge in cycle not in MST |
 | **Cut Property** | Lightest edge crossing cut is in some MST |
 
-## 6. Visual Learning
 
 **TABLE: MST Algorithm Comparison**
 | Property | Prim's | Kruskal's |
@@ -223,20 +222,6 @@ Start from A:
 - weight(T') = weight(T) - weight(f) + weight(e) < weight(T)
 - Contradiction! T was minimum
 - Therefore, e must be in T ∎
-
-## 9. Lecturer Notes
-
-* **Analogy:** Building a road network:
-  - **Prim's:** Start from one city, expand network by adding nearest city each time
-  - **Kruskal's:** List all possible roads by cost, build cheapest roads that don't create loops
-
-* **Common Mistakes:**
-  - Forgetting that MST may not be unique
-  - Using Prim's without priority queue (O(V²) instead of O(E log V))
-  - Not checking for cycles in Kruskal's (must use Union-Find properly)
-  - Confusing spanning tree with shortest path tree
-
-* **Teaching Tip:** Visualize with physical cities/roads, have students trace both algorithms on same graph to see they produce same total weight
 
 ## 10. Exam-Oriented Highlights
 

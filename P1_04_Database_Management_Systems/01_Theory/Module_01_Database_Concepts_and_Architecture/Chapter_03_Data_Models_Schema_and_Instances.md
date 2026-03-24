@@ -1,4 +1,4 @@
-# Chapter 03: Data Models, Schemas, and Instances
+﻿# Chapter 03: Data Models, Schemas, and Instances
 
 ## 1. Chapter Objective
 To understand various data models used in database systems, distinguish between schema and instance, and comprehend how different levels of abstraction provide flexibility in database design and management.
@@ -746,7 +746,6 @@ Result: New attributes added, but existing views unaffected
 | **Intension** | Another term for schema; the structural definition |
 | **Extension** | Another term for instance; the actual data content |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Data Model Classification
 
@@ -971,39 +970,6 @@ Values:
 - Tree hierarchy flattened into tables
 - Relationships maintained through keys
 
-## 8. Practice Questions
-
-### Conceptual Questions
-1. What is the main difference between a data model and a database schema?
-2. Explain why logical data independence is harder to achieve than physical data independence.
-3. Compare and contrast the relational model with the document-oriented model.
-4. Why is the three-level architecture important for database systems?
-5. Describe a scenario where a graph database would be preferable to a relational database.
-
-### Analytical Questions
-6. Given a university system, design schemas at all three levels (external, conceptual, internal) showing at least two views.
-7. Explain how adding a new attribute to a table might or might not violate logical data independence.
-8. Compare the representation of a many-to-many relationship in hierarchical vs. relational models.
-9. For an e-commerce application handling millions of products with varying attributes, justify your choice of data model.
-10. Describe how the same data could be represented differently in key-value, document, and relational models.
-
-### Application Questions
-11. Design an ER model for a library system and convert it to a relational schema.
-12. Show how a social network "friend" relationship would be stored in: (a) Relational DB, (b) Graph DB
-13. Given: `EMPLOYEE(EmpID, Name, Salary, DeptID)`, create three different external views for: Manager, HR staff, and Employees.
-14. Demonstrate physical data independence by showing internal schema changes that don't affect conceptual schema.
-15. Convert the following JSON document to a relational schema:
-```json
-{
-  "orderID": "O123",
-  "customer": "Alice",
-  "items": [
-    {"product": "Laptop", "price": 1000},
-    {"product": "Mouse", "price": 25}
-  ]
-}
-```
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "Schema and instance are the same thing"
@@ -1023,55 +989,6 @@ Values:
 
 ### ❌ Misconception 6: "The three-level architecture creates three physical copies of data"
 **✅ Reality:** It's a logical separation for abstraction and independence, not physical data duplication. Data exists once at the physical level.
-
-## 10. Quick Revision Notes
-
-### Key Points to Remember:
-
-1. **Data Models Hierarchy:**
-   - Record-based: Relational, Hierarchical, Network
-   - Object-based: OO, EER
-   - NoSQL: Key-Value, Document, Column, Graph
-
-2. **Schema vs Instance:**
-   - Schema = Structure (intension) → Stable
-   - Instance = Data (extension) → Dynamic
-   - Schema defines possibilities; instance shows reality
-
-3. **Three-Level Architecture:**
-   ```
-   External (Views) → User-specific
-   Conceptual (Logical) → Global structure
-   Internal (Physical) → Storage details
-   ```
-
-4. **Data Independence:**
-   - Physical: Change storage ≠ Change logic
-   - Logical: Change schema ≠ Change views (harder)
-
-5. **Model Selection Criteria:**
-   - Relational: ACID, structured, complex queries
-   - Hierarchical/Network: Legacy, fixed hierarchies
-   - Object-Oriented: Complex objects, inheritance
-   - NoSQL: Scale, flexibility, big data
-
-6. **NoSQL Models:**
-   - Key-Value: Fastest, simplest (Redis)
-   - Document: Flexible schema (MongoDB)
-   - Column-Family: Wide tables (Cassandra)
-   - Graph: Relationships (Neo4j)
-
-7. **Relational Model Essentials:**
-   - Tables (relations) with rows (tuples) and columns (attributes)
-   - Primary keys uniquely identify
-   - Foreign keys establish relationships
-   - SQL for querying
-
-8. **ER Model Components:**
-   - Entities (rectangles)
-   - Attributes (ovals)
-   - Relationships (diamonds)
-   - Cardinality: 1:1, 1:N, M:N
 
 ## 11. Further Reading
 

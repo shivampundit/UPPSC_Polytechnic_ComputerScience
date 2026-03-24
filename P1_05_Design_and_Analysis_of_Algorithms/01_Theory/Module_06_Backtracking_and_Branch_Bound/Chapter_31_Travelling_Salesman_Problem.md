@@ -1,4 +1,4 @@
-# Chapter 31: Travelling Salesman Problem
+﻿# Chapter 31: Travelling Salesman Problem
 
 ## 1. Chapter Objective
 To master travelling salesman problem and apply them effectively in algorithm design and competitive programming.
@@ -96,7 +96,6 @@ Output: Solution
 | **Key Term 2** | Important property or characteristic |
 | **Key Term 3** | Related algorithmic concept |
 
-## 6. Visual Learning
 
 **TABLE: Complexity Analysis**
 | Operation | Time Complexity | Space Complexity |
@@ -142,16 +141,6 @@ More complex scenario requiring deep understanding.
 
 **Solution:**
 Detailed step-by-step solution with analysis.
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
 
 ## 10. Exam-Oriented Highlights
 

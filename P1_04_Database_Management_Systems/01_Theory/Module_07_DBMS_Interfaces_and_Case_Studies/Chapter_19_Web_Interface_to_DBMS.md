@@ -1,4 +1,4 @@
-# Chapter 19: Web Interface to DBMS
+﻿# Chapter 19: Web Interface to DBMS
 
 ## 1. Chapter Objective
 Design and implement secure, performant web interfaces that connect applications to relational databases using drivers (JDBC/psycopg2), ORMs (Hibernate/SQLAlchemy), and RESTful patterns with correct handling of pooling, transactions, errors, and security.
@@ -77,7 +77,6 @@ Steps per request (typical):
 - N+1 Problem: Many small queries triggered by iterating parent results without batching
 - Keyset Pagination: Pagination via stable sort keys for consistent pages
 
-## 6. Visual Learning
 ```
 ┌──────────────┐   HTTP   ┌──────────────┐    SQL     ┌───────────────┐
 │   Browser    │ ───────▶ │   Web/API    │ ─────────▶ │     DBMS      │
@@ -186,33 +185,12 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE student, enrollment TO app_user;
 -- SELECT name FROM student WHERE dept = $1 AND gpa >= $2;
 ```
 
-## 8. Practice Questions
-- Level 1 (Basic)
-	- Explain why connection pooling is needed in web apps
-	- Show how prepared statements mitigate SQL injection
-	- Identify where to place COMMIT/ROLLBACK in a request lifecycle
-- Level 2 (Intermediate)
-	- Implement keyset pagination for `/students` sorted by `studentid`
-	- Add server-side sorting with whitelist and direction validation
-	- Compare ORM vs SQL for a complex join; measure and reason about plans
-- Level 3 (Advanced)
-	- Design idempotent endpoints for payment callbacks with transactional outbox
-	- Add caching for read-heavy endpoints (ETag, 304, Redis) and invalidation strategy
-	- Implement per-tenant schema with role-based isolation and secure search predicates
-
 ## 9. Common Misconceptions
 - “ORMs eliminate the need to learn SQL” → You still need SQL to reason about performance
 - “LIMIT/OFFSET is always fine” → Large offsets can be slow; prefer keyset pagination
 - “Using string concatenation is okay if I sanitize” → Use prepared statements exclusively
 - “Bigger pools are faster” → Oversized pools cause thrashing; size based on DB resources
 - “READ UNCOMMITTED is safe for reads” → Can see dirty data; prefer snapshot reads (MVCC)
-
-## 10. Quick Revision
-- HTTP is stateless; use a connection pool to the DBMS
-- Always parameterize queries; least-privilege DB roles
-- Choose ORM + SQL pragmatically; watch for N+1
-- Transactions per request as needed; commit/rollback paths
-- Use pagination, sorting, filtering with strict validation
 
 ## 11. Resources
 - OWASP Cheat Sheet: SQL Injection Prevention, API Security

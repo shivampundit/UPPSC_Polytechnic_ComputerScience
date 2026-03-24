@@ -1,4 +1,4 @@
-# Chapter 04: Data Independence and Database Languages
+﻿# Chapter 04: Data Independence and Database Languages
 
 ## 1. Chapter Objective
 To understand the concept of data independence as a cornerstone of database abstraction, and to master various database languages (DDL, DML, DCL, TCL) that enable schema definition, data manipulation, and database administration.
@@ -829,7 +829,6 @@ TABLESPACE users;
 | **Schema** | Overall database structure definition |
 | **Transaction** | Logical unit of work (all or nothing) |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Data Independence Layers
 
@@ -1160,29 +1159,6 @@ BEGIN
 END
 ```
 
-## 8. Practice Questions
-
-### Conceptual Questions
-1. Why is logical data independence harder to achieve than physical data independence?
-2. Explain the role of views in achieving data independence.
-3. What is the difference between DDL and DML? Provide examples.
-4. How does the three-level architecture support data independence?
-5. Compare TRUNCATE, DELETE, and DROP commands.
-
-### Analytical Questions
-6. Design a schema modification that demonstrates logical data independence: add columns without breaking existing views.
-7. Show how physical data independence allows database performance tuning.
-8. Explain the difference between a view and a materialized view. When would you use each?
-9. Why do DDL commands typically auto-commit while DML commands don't?
-10. How do CASCADE and RESTRICT options in foreign keys affect data independence?
-
-### Application Questions
-11. Write DDL to create an e-commerce schema (Customer, Product, Order, OrderDetails) with appropriate constraints.
-12. Write DML to find customers who spent more than $1000 in the last month.
-13. Create a view that hides employee salaries but shows all other information. How does this demonstrate security through views?
-14. Write a transaction to handle a flight booking: reserve seat, update inventory, process payment.
-15. Show how to modify a table structure (add columns) while preserving application compatibility using views.
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "Physical independence means application never needs changes"
@@ -1199,67 +1175,6 @@ END
 
 ### ❌ Misconception 5: "More indexes always improve performance"
 **✅ Reality:** Indexes speed reads but slow writes. Physical data independence allows adding/removing indexes, but judgment is needed.
-
-## 10. Quick Revision Notes
-
-### Key Points to Remember:
-
-1. **Data Independence:**
-   - Physical: Storage changes don't affect logic
-   - Logical: Schema changes don't affect apps (through views)
-   - Logical independence is harder to achieve
-
-2. **Database Languages:**
-   ```
-   DDL → Schema definition (CREATE, ALTER, DROP)
-   DML → Data manipulation (SELECT, INSERT, UPDATE, DELETE)
-   DCL → Access control (GRANT, REVOKE)
-   TCL → Transactions (COMMIT, ROLLBACK, SAVEPOINT)
-   ```
-
-3. **Key DDL Constraints:**
-   - PRIMARY KEY: Unique identifier
-   - FOREIGN KEY: Referential integrity
-   - UNIQUE: No duplicates allowed
-   - CHECK: Domain constraints
-   - NOT NULL: Mandatory values
-   - DEFAULT: Automatic values
-
-4. **DML Query Structure:**
-   ```sql
-   SELECT [columns]
-   FROM [tables]
-   WHERE [filter]
-   GROUP BY [grouping]
-   HAVING [group filter]
-   ORDER BY [sorting]
-   LIMIT [count]
-   ```
-
-5. **Transaction Properties (ACID):**
-   - Atomicity: All or nothing
-   - Consistency: Valid state transitions
-   - Isolation: Concurrent execution isolated
-   - Durability: Committed = permanent
-
-6. **Views for Independence:**
-   - Hide complexity
-   - Security layer
-   - Backward compatibility during schema evolution
-   - Simplify application code
-
-7. **Physical Independence Techniques:**
-   - Indexing strategies
-   - Storage reorganization
-   - Partitioning
-   - Compression
-   - Hardware changes
-
-8. **Logical Independence Techniques:**
-   - View layers
-   - Adding optional attributes
-   - Schema versioning
-   - Backward-compatible changes
 
 ## 11. Further Reading
 

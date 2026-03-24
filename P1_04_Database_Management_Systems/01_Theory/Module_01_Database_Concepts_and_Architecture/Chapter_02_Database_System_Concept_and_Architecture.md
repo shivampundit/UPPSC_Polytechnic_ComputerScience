@@ -1,4 +1,4 @@
-# Chapter 02: Database System Concept and Architecture
+﻿# Chapter 02: Database System Concept and Architecture
 
 ## 1. Chapter Objective
 To understand the internal architecture of DBMS, including its components, data abstraction levels, and client-server architectures.
@@ -421,7 +421,6 @@ Shared-Nothing Architecture (Most Scalable):
    +----------------+
 ```
 
-## 6. Visual Learning 🎨
 
 ### 📊 DBMS Component Interaction
 
@@ -500,19 +499,6 @@ SELECT Name FROM Employees WHERE EmployeeID = 1001;
 -- User query unchanged → Physical Independence!
 ```
 
-## 8. Practice Questions
-
-1. Explain three-level architecture with examples
-2. Differentiate between physical and logical data independence
-3. What is the role of buffer manager in DBMS?
-4. Compare two-tier and three-tier architectures
-5. Describe query processing steps from SQL to result
-6. How does transaction manager ensure ACID properties?
-7. What information is stored in data dictionary?
-8. Why is query optimization important?
-9. Explain the interaction between storage manager and buffer manager
-10. Design a three-tier architecture for an e-commerce system
-
 ## 9. Common Misconceptions
 
 ❌ **Myth:** "Users directly access database files"  
@@ -521,14 +507,3 @@ SELECT Name FROM Employees WHERE EmployeeID = 1001;
 ❌ **Myth:** "Indexes automatically created for all columns"  
 ✅ **Reality:** Indexes must be explicitly created by DBAs based on query patterns
 
-## 10. Quick Revision Notes
-
-✅ **Three Levels:** External (Views), Conceptual (Logical Schema), Internal (Physical)
-
-✅ **Key Components:** Storage Manager, Query Processor, Transaction Manager, Data Dictionary
-
-✅ **Architectures:** Centralized → Two-Tier → Three-Tier → Distributed
-
-✅ **Data Independence:** Physical (storage changes), Logical (schema changes)
-
-✅ **Query Flow:** Parse → Translate → Optimize → Execute → Results

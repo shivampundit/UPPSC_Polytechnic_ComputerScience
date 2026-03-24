@@ -1,4 +1,4 @@
-# Chapter 12: Tuple and Domain Calculus — Conversions and Equivalence
+﻿# Chapter 12: Tuple and Domain Calculus — Conversions and Equivalence
 
 ## 1. Chapter Objective
 Translate between TRC/DRC and Relational Algebra/SQL, understand patterns for joins, set difference, universal conditions (division), and reason about safety when rewriting.
@@ -83,7 +83,6 @@ HAVING COUNT(DISTINCT r.y) = (SELECT COUNT(*) FROM S);
 ## 5. Definitions & Key Terminology
 - Range restriction, domain independence, division, NOT EXISTS pattern
 
-## 6. Visual Learning
 ```
 	∃ joins  ───────────────▶  RA joins (⨝)
 	¬ exists ───────────────▶  set difference / NOT EXISTS
@@ -132,19 +131,9 @@ Safe rewrite if we restrict x to attrs:
 { ⟨x⟩ | ∃n ∃d ∃g ( STUDENT(x,n,d,g) ∧ ¬∃c ∃s ∃gr ENROLLMENT(x,c,s,gr) ) }
 ```
 
-## 8. Practice Questions
-- Translate DRC with universal condition to SQL using both NOT EXISTS and COUNT forms
-- Determine if given expressions are safe; justify and rewrite
-- Implement RA division using SQL group-by for a provided dataset
-
 ## 9. Common Misconceptions
 - “Division is mandatory for universals” → Often replaceable by NOT EXISTS
 - “Safety only matters theoretically” → Directly impacts whether SQL is finite and evaluable
-
-## 10. Quick Revision
-- ∃ maps to join; ¬ to set difference; ∀ to division/NOT EXISTS
-- Ensure range restriction for free variables in calculus
-- RA, TRC, DRC are equivalent in expressive power (under safety)
 
 ## 11. Resources
 - Textbook discussions on RA division and calculus safety

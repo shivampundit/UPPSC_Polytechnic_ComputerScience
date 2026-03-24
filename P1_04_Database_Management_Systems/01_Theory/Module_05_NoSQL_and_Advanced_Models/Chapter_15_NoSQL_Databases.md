@@ -1,4 +1,4 @@
-# Chapter 15: NoSQL Databases
+﻿# Chapter 15: NoSQL Databases
 
 ## 1. Chapter Objective
 Understand NoSQL data models (key-value, document, column-family, graph), CAP/BASE trade-offs, modeling strategies, and when to prefer NoSQL vs relational systems.
@@ -76,7 +76,6 @@ RETURN c.title
 - Tunable consistency (Cassandra): Read/write CLs controlling consistency/latency
 - Cypher: Declarative graph query language for Neo4j
 
-## 6. Visual Learning
 ```
 Relational (Tables)  |  Document (JSON)  |  Column (CF)  |  Graph (Nodes/Edges)
 ```
@@ -113,20 +112,10 @@ MATCH (a:User {id:1})-[:FOLLOWS*1..3]->(b)
 RETURN DISTINCT b LIMIT 50;
 ```
 
-## 8. Practice Questions
-- Pick embed vs reference for: orders with line items; users with addresses
-- Choose partition keys for: chat messages, IoT telemetry, clickstream
-- Design a graph for “recommendation by friends-of-friends”
-
 ## 9. Common Misconceptions
 - “NoSQL means no schema” → Schemas live in application/validation layers; design still matters
 - “Eventual consistency is always acceptable” → Some flows need transactions; use multi-document TX when available
 - “NoSQL is faster by default” → Depends on workload; poor modeling can be worse
-
-## 10. Quick Revision
-- NoSQL types: KV, document, column-family, graph
-- CAP/BASE trade-offs; pick per workload
-- Modeling patterns: embedding, partitioning, traversals
 
 ## 11. Resources
 - Designing Data-Intensive Applications (Kleppmann)

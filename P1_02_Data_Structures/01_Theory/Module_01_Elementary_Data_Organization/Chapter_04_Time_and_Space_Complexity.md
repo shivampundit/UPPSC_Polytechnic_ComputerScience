@@ -1,4 +1,4 @@
-# Chapter 04: Time and Space Complexity
+﻿# Chapter 04: Time and Space Complexity
 
 ## 1. Chapter Objective
 To understand how to analyze and express algorithm efficiency using time and space complexity, and to learn the mathematical foundations for comparing algorithms.
@@ -80,7 +80,6 @@ Time Complexity: T(n) = 2n = O(n)
 | **In-place Algorithm** | Algorithm that requires O(1) extra space (constant space). |
 | **Recursive Depth** | Maximum number of recursive calls in the call stack simultaneously. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Complexity Classes Comparison
 
@@ -283,19 +282,6 @@ for(int i=0; i<n; i++)      // O(n)
 
 // Total: O(n) + O(n²) = O(n²) - keep dominant term
 ```
-
-## 10. Lecturer Notes
-
-* **Analogy:** Think of complexity like reading a book:
-  - **O(1):** Reading title on cover (instant)
-  - **O(log n):** Using index to find page (very fast)
-  - **O(n):** Reading every page once (linear)
-  - **O(n²):** Reading every page for each page (very slow)
-  - **O(2ⁿ):** Reading every possible combination (impossible for large books)
-
-* **Teaching Tip:** Use visual graphs to show how different complexities grow with input size.
-
-* **Common Mistake:** Students often forget to consider recursion stack space in space complexity.
 
 ## 11. Exam-Oriented Highlights
 

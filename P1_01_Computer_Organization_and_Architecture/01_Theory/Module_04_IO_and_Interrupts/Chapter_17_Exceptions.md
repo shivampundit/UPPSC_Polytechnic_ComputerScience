@@ -1,4 +1,4 @@
-# Chapter 17: Exceptions
+﻿# Chapter 17: Exceptions
 
 ## Conceptual Introduction
 While Interrupts come from **outside** the CPU (Hardware), Exceptions come from **inside** (Software/Execution errors).
@@ -34,7 +34,6 @@ Similar to interrupts, but synchronous to the instruction clock.
 | **Trap Vector** | The address of the exception handler. |
 | **System Call** | A deliberate exception triggered by a user program to request OS services. |
 
-## Visual Learning
 
 ### 📊 Comparison Table: Interrupts vs Exceptions
 

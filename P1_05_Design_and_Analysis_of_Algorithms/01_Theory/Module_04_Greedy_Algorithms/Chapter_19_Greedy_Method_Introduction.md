@@ -1,4 +1,4 @@
-# Chapter 19: Greedy Method Introduction
+﻿# Chapter 19: Greedy Method Introduction
 
 ## 1. Chapter Objective
 Understand the greedy paradigm, the conditions under which it yields optimal solutions (greedy-choice property and optimal substructure), methods to prove correctness (exchange/cut arguments), classic greedy problems, and common counterexamples where greedy fails.
@@ -53,7 +53,6 @@ Common proof techniques:
 * Matroid (advanced): Abstract structure explaining when greedy is optimal.  
 * Priority queue: Data structure to repeatedly extract best element under a key.
 
-## 6. Visual Learning (Descriptions)
 * Interval scheduling timeline: Sorted by finish times; select non-overlapping intervals left-to-right.  
 * Huffman tree: Forest of nodes; repeated merge of two smallest weights forming a binary tree.  
 * MST cut: Graph partition; highlight lightest crossing edge added by Kruskal/Prim.
@@ -72,11 +71,6 @@ Correctness: If an optimal set starts with a later-finishing activity than the g
 ### B. Fractional Knapsack
 Sort items by value/weight; take whole items until full, then take fraction of next.  
 Correctness: Exchange argument—any optimal solution not respecting ratio order can be improved by swapping in higher-ratio weight at the margin.
-
-## 9. Lecturer Notes
-* Emphasize proof techniques; students often assume greedy correctness without proof.  
-* Contrast with DP: DP explores global structure; greedy bets on local optimality.  
-* Assign counterexamples to train detection when greedy fails.
 
 ## 10. Exam-Oriented Highlights
 * Define and distinguish greedy-choice vs optimal substructure.  

@@ -1,4 +1,4 @@
-# Chapter 14: Divide and Conquer — Introduction
+﻿# Chapter 14: Divide and Conquer — Introduction
 
 ## 1. Chapter Objective
 Understand the divide-and-conquer paradigm, model its running time using recurrences, solve them via the Master Theorem and recursion trees, and apply the paradigm to core algorithms like merge sort, quicksort, and binary search.
@@ -57,7 +57,6 @@ T(n) = 7·T(n/2) + Θ(n²) → Θ(n^{log_2 7}) ≈ Θ(n^{2.807}).
 * Regularity condition: Bound ensuring combine term dominates safely (case 3).  
 * Recursion tree: Visualization of work distribution across levels.
 
-## 6. Visual Learning (Descriptions)
 * Recursion tree: levels show `a^level` subproblems of size `n/b^level`; per-level combine work is `f(n/b^level)` aggregated across subproblems.  
 * Merge sort flow: split → recursively sort halves → linear-time merge yielding sorted output.
 
@@ -80,11 +79,6 @@ Example: Binary Search (Proof Sketch)
 * Invariant: target lies in [low..high].  
 * Each step halves interval; termination when `low > high`.  
 * Height: Θ(log n) comparisons.
-
-## 9. Lecturer Notes
-* Analogy: Divide tasks among teams, solve locally, then integrate results.  
-* Common Mistakes: ignoring worst-case quicksort; misapplying Master Theorem; forgetting base cases.  
-* Teaching Tip: Use recursion trees to build intuition before formal Master Theorem cases.
 
 ## 10. Exam-Oriented Highlights
 * Know the three Master Theorem cases and example mappings.  

@@ -1,4 +1,4 @@
-# Chapter 10: Linked Lists
+﻿# Chapter 10: Linked Lists
 
 ## 1. Chapter Objective
 To understand linked lists as a fundamental linear data structure, their types, operations, and implementations for dynamic memory management.
@@ -250,7 +250,6 @@ Node* findMiddle(Node* head) {
 | **Dynamic Memory** | Memory allocated at runtime (heap) rather than compile time (stack). |
 | **Dangling Pointer** | Pointer that references deallocated memory, causing undefined behavior. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Singly Linked List Structure
 
@@ -454,29 +453,6 @@ int main() {
    - Previous/Next image navigation
    - Circular linked list for slideshow
 
-## 9. Lecturer Notes 💡
-
-### Teaching Tips:
-
-**1. Start with Physical Demonstration:**
-- Use students standing in line, each holding a card with the "next person's name"
-- Show how inserting someone in the middle doesn't require moving everyone
-
-**2. Common Misconceptions:**
-- Students often confuse pointer values with data values
-- Emphasize that `next` stores an **address**, not data
-- Draw memory diagrams showing actual addresses
-
-**3. Practice Exercises:**
-- Start with paper-based pointer manipulation before coding
-- Have students trace through insertion/deletion step-by-step
-- Use visualization tools (e.g., VisuAlgo)
-
-**4. Key Analogies:**
-- **Train cars:** Each car is connected to the next
-- **Treasure hunt:** Follow clues to reach the next location
-- **Chain:** Links connected in sequence
-
 ## 10. Exam-Oriented Highlights ⭐
 
 ### Most Important Topics for Exams:
@@ -501,23 +477,6 @@ int main() {
 5. **Array vs. Linked List Comparison** ⭐⭐
    - Advantages and disadvantages
    - Time complexity comparisons
-
-### Expected Question Patterns:
-
-**Theoretical:**
-- Define linked list and its types
-- Advantages over arrays
-- Applications in real-world systems
-
-**Numerical:**
-- Calculate memory required for n nodes
-- Trace insertion/deletion operations
-- Find complexity of operations
-
-**Coding:**
-- Implement basic operations
-- Reverse a linked list
-- Detect and remove cycles
 
 ## 11. Common Problems and Solutions
 

@@ -1,4 +1,4 @@
-# Chapter 05: Register and Bus Transfer
+﻿# Chapter 05: Register and Bus Transfer
 
 ## Conceptual Introduction
 A computer consists of many registers (R1, R2, etc.). To connect them all to each other physically (Point-to-Point) is expensive. Instead, we use a **Common Bus System**.
@@ -35,7 +35,6 @@ There are two primary hardware methods to build a shared bus:
 | **High-Impedance (Hi-Z)** | An electrical state where the circuit acts like an open switch (disconnected), preventing short circuits. |
 | **Dest ← Src** | The standard RTL format where the arrow points to the destination. |
 
-## Visual Learning 🎨
 
 ### 📊 Diagram 1: Bus System Using 4×1 Multiplexers
 

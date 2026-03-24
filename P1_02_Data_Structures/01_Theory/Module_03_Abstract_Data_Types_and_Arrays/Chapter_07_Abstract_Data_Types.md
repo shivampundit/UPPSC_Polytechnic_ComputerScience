@@ -1,4 +1,4 @@
-# Chapter 07: Abstract Data Types (ADT)
+﻿# Chapter 07: Abstract Data Types (ADT)
 
 ## 1. Chapter Objective
 To understand the concept of Abstract Data Types, their importance in software design, and how they separate interface from implementation.
@@ -72,7 +72,6 @@ An Abstract Data Type (ADT) is a logical description of how we view data and the
 
 **Implementations:** Hash table, Binary Search Tree
 
-## 6. Visual Learning 🎨
 
 ### Diagram: ADT Abstraction Layers
 
@@ -143,15 +142,6 @@ public:
 4. **Maintainability:** Easier to update and fix
 5. **Flexibility:** Can swap implementations
 6. **Security:** Users can't access internal data directly
-
-## 9. Lecturer Notes
-
-* **Analogy:** ADT is like a TV remote:
-  - You know **what** buttons do (change channel, volume)
-  - You don't know **how** it communicates with TV
-  - Manufacturer can change internal mechanism without changing buttons
-
-* **Teaching Tip:** Compare ADT to a restaurant menu (interface) vs. kitchen recipes (implementation).
 
 ## 10. Exam-Oriented Highlights
 

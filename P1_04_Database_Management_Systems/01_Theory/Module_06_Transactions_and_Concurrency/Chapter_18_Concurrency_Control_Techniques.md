@@ -1,4 +1,4 @@
-# Chapter 18: Concurrency Control Techniques
+﻿# Chapter 18: Concurrency Control Techniques
 
 ## 1. Chapter Objective
 To master concurrency control mechanisms that ensure isolation property of transactions, including lock-based protocols, timestamp ordering, optimistic concurrency control, and multiversion techniques for managing concurrent database access.
@@ -326,22 +326,10 @@ T1: COMMIT;
 T2: still sees V1 until it ends; next txn sees V2
 ```
 
-### H. Practice Questions
-- Build waits-for graph for a given schedule; detect deadlocks
-- Explain write skew and propose fixes (constraints, SERIALIZABLE)
-- Compare Strict 2PL vs SI vs SSI on blocking/throughput and anomalies
-- Show how next-key locks prevent phantoms in a range UPDATE
-
 ### I. Common Misconceptions
 - “MVCC has no locks” → Locks still used for writes and metadata
 - “Serializable is always too slow” → Modern SSI can be efficient for many workloads
 - “RR eliminates phantoms everywhere” → Depends on DB; need predicate locks/next-key
-
-### J. Quick Revision
-- Locking: S/X, 2PL variants; deadlocks and handling
-- Non-locking: TO, OCC; pros/cons
-- MVCC: SI, anomalies (write skew), SSI for serializability
-- Isolation levels and practical DB differences
 
 ### K. Resources
 - PostgreSQL docs: MVCC, SSI; InnoDB locking and isolation; classic CC literature
@@ -349,7 +337,6 @@ T2: still sees V1 until it ends; next txn sees V2
 ## 5. Definitions & Key Terminology
 - 2PL (basic/strict/rigorous), deadlock, waits-for graph, TO, OCC, MVCC, SI, SSI, phantom
 
-## 6. Visual Learning
 ```
 Waits-for Graph:   T1 → T2 → T3 → T1  (cycle ⇒ deadlock)
 
@@ -378,17 +365,9 @@ SELECT SUM(balance) FROM accounts WHERE branch='X' FOR SHARE;
 COMMIT;
 ```
 
-## 8. Practice Questions
-- Level 1: Define strict 2PL; why no cascading rollbacks?
-- Level 2: Given a schedule, determine conflict-serializability and possible deadlock
-- Level 3: Design test to reveal write skew under SI; harden with constraints/SSI
-
 ## 9. Common Misconceptions
 - “Timestamp ordering never aborts” → Aborts are common under contention
 - “OCC is superior for all reads” → Validation can fail frequently; not free
-
-## 10. Quick Revision
-- Locks, timestamps, MVCC; deadlocks; SI vs SSI; isolation levels
 
 ## 11. Resources
 - ARIES/SSI papers; vendor isolation docs; concurrency control textbooks

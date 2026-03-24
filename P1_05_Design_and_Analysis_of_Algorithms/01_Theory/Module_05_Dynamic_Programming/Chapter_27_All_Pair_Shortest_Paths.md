@@ -1,4 +1,4 @@
-# Chapter 27: All Pair Shortest Paths - Warshall's and Floyd's Algorithms
+﻿# Chapter 27: All Pair Shortest Paths - Warshall's and Floyd's Algorithms
 
 ## 1. Chapter Objective
 To master all-pairs shortest path algorithms, specifically Warshall's algorithm for transitive closure and Floyd-Warshall algorithm for weighted shortest paths, understand their dynamic programming formulation, analyze complexity, and apply them to solve graph reachability and optimization problems.
@@ -230,7 +230,6 @@ After Floyd-Warshall, if D[i][i] < 0 for any i, graph contains negative cycle.
 | **Dense Graph** | Graph with E ≈ O(V²) edges |
 | **Path Reconstruction** | Building actual path from distance matrix |
 
-## 6. Visual Learning
 
 **TABLE: Algorithm Characteristics**
 | Property | Warshall's | Floyd-Warshall |
@@ -288,20 +287,6 @@ D[3][4] = min(4, D[3][1]+D[1][4]) = min(4, 3+∞) = 4
 **Example 2: Detect Negative Cycle**
 
 After Floyd-Warshall, if D[i][i] < 0 for any i, negative cycle exists.
-
-## 9. Lecturer Notes
-
-* **Analogy:** 
-  - **Warshall's:** "Can I reach city B from city A?" (yes/no)
-  - **Floyd-Warshall:** "What's the shortest route from A to B?" (distance)
-
-* **Common Mistakes:**
-  - Wrong loop order (k must be outermost!)
-  - Forgetting D[i][i] = 0 initialization
-  - Not handling ∞ properly in comparisons
-  - Confusing with Dijkstra (single-source vs all-pairs)
-
-* **Teaching Tip:** Draw intermediate matrices for each k to visualize how paths improve
 
 ## 10. Exam-Oriented Highlights
 

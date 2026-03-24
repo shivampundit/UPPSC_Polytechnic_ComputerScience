@@ -1,4 +1,4 @@
-# Chapter 13: SQL (Structured Query Language)
+﻿# Chapter 13: SQL (Structured Query Language)
 
 ## 1. Chapter Objective
 To master SQL—the standard language for relational database management systems—covering Data Definition Language (DDL), Data Manipulation Language (DML), Data Query Language (DQL), transaction control, and advanced features like joins, subqueries, views, and window functions.
@@ -1395,7 +1395,6 @@ COMMIT;
 | **Window Function** | Calculate across row set related to current row |
 | **Aggregate Function** | Compute single result from multiple rows |
 
-## 6. Visual Learning 🎨
 
 ### 📊 SQL Command Categories
 
@@ -1620,42 +1619,6 @@ FROM STUDENT
 ORDER BY GPA DESC;
 ```
 
-## 8. Practice Questions
-
-### Basic Level
-
-1. Write a query to select all students with GPA > 3.5.
-2. Create a table DEPARTMENT with columns: DeptID, DeptName, Building.
-3. Insert 3 rows into the DEPARTMENT table.
-4. Update the Building for DeptID = 1 to 'Engineering Hall'.
-5. Delete all students with GPA < 2.0.
-6. Write a query to count the number of students in each major.
-7. Find the average GPA of all students.
-8. List all distinct majors in the STUDENT table.
-9. Write a query to find students whose names start with 'A'.
-10. Select top 10 students by GPA.
-
-### Intermediate Level
-
-11. Join STUDENT and ENROLLMENT to show student names with their course IDs.
-12. Find students who have not enrolled in any course (using LEFT JOIN).
-13. Write a query to find majors with average GPA > 3.5.
-14. Find courses that no student has enrolled in.
-15. Create a view showing CS students with GPA > 3.7.
-16. Use a subquery to find students with above-average GPA.
-17. Find students enrolled in both CS101 and CS201.
-18. Write a query using EXISTS to find students with at least one enrollment.
-19. Find the second-highest GPA in each major.
-20. Create an index on STUDENT(Major, GPA).
-
-### Advanced Level
-
-21. Use window functions to calculate running total of credits per student.
-22. Write a recursive CTE to represent a course prerequisite hierarchy.
-23. Find students who have taken all CS courses (division-like query).
-24. Use CASE to assign letter grades based on GPA: A (>=3.7), B (3.0-3.7), C (<3.0).
-25. Write a transaction to transfer credits between students with proper error handling.
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "SELECT * is always fine"
@@ -1678,64 +1641,6 @@ ORDER BY GPA DESC;
 
 ### ❌ Misconception 7: "Views store data"
 **✅ Reality:** Views are virtual tables (stored queries). They don't store data (except materialized views).
-
-## 10. Quick Revision Notes
-
-### SQL Command Summary
-
-**DDL:**
-- `CREATE TABLE` - Define table
-- `ALTER TABLE` - Modify structure
-- `DROP TABLE` - Delete table
-- `CREATE INDEX` - Add index
-- `CREATE VIEW` - Define view
-
-**DML:**
-- `INSERT INTO` - Add rows
-- `UPDATE SET` - Modify rows
-- `DELETE FROM` - Remove rows
-
-**DQL:**
-- `SELECT` - Query data
-- `WHERE` - Filter rows
-- `GROUP BY` - Group for aggregation
-- `HAVING` - Filter groups
-- `ORDER BY` - Sort results
-- `LIMIT` - Restrict count
-
-**TCL:**
-- `START TRANSACTION` - Begin transaction
-- `COMMIT` - Save changes
-- `ROLLBACK` - Undo changes
-- `SAVEPOINT` - Intermediate checkpoint
-
-### Query Execution Order
-
-```
-SQL Written Order:
-SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY
-
-Actual Execution Order:
-FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
-```
-
-### JOIN Quick Reference
-
-- **INNER JOIN**: Only matches
-- **LEFT JOIN**: All from left + matches
-- **RIGHT JOIN**: All from right + matches
-- **FULL JOIN**: All from both
-- **CROSS JOIN**: All combinations
-
-### Window Function Template
-
-```sql
-FUNCTION() OVER (
-    PARTITION BY column  -- Group rows
-    ORDER BY column      -- Order within group
-    ROWS/RANGE spec      -- Frame specification
-)
-```
 
 ## 11. Further Reading
 

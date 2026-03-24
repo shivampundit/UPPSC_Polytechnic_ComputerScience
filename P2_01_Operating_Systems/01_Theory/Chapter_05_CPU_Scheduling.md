@@ -1,130 +1,170 @@
-# Chapter 05: CPU Scheduling
+# Chapter 5: CPU Scheduling
 
-## 1. Introduction to CPU Scheduling
-CPU scheduling is a core function of the operating system, responsible for deciding which process in the ready queue should be allocated the CPU next. The goal is to maximize CPU utilization, system throughput, and provide a responsive user experience.
+## Scheduling Concepts
 
-### Types of Scheduling
-- **Long-term (Job) Scheduling:** Decides which jobs are admitted to the system for processing.
-- **Medium-term Scheduling:** Swaps processes in and out of memory to control the degree of multiprogramming.
-- **Short-term (CPU) Scheduling:** Selects from among the ready processes in memory which one will be executed next by the CPU.
+### Scheduling Criteria
 
-## 2. Scheduling Concepts and Criteria
+| Criterion | Goal | Optimize |
+|---|---|---|
+| **CPU utilization** | Keep CPU busy | Maximize |
+| **Throughput** | Processes completed per time unit | Maximize |
+| **Turnaround time** | Total time from submission to completion | Minimize |
+| **Waiting time** | Time spent in ready queue | Minimize |
+| **Response time** | Time from submission to first response | Minimize |
 
-### Key Scheduling Criteria
-- **CPU Utilization:** Aim to keep the CPU as busy as possible (typically 40–90%).
-- **Throughput:** Number of processes completed per unit time.
-- **Turnaround Time:** Total time taken from process submission to completion (waiting + execution + I/O).
-- **Waiting Time:** Total time a process spends in the ready queue.
-- **Response Time:** Time from process submission to first response (important for interactive systems).
-- **Fairness:** Ensures all processes get a fair share of CPU.
-- **Predictability:** Consistent response and turnaround times.
+### Scheduler Types
 
-## 3. Scheduling Algorithms (with Examples)
+| Scheduler | Frequency | Decides |
+|---|---|---|
+| **Long-term (Job)** | Infrequent | Which jobs enter the ready queue from job pool |
+| **Short-term (CPU)** | Very frequent | Which ready process gets CPU next |
+| **Medium-term** | Occasional | Swap processes in/out of memory |
 
-### First-Come, First-Served (FCFS)
-- **Description:** Processes are scheduled in the order they arrive.
-- **Implementation:** Uses a FIFO queue.
-- **Advantages:** Simple, easy to implement.
-- **Disadvantages:** Can cause long waiting times (convoy effect), poor average turnaround time.
-- **Example:**
-  - Processes: P1 (24ms), P2 (3ms), P3 (3ms)
-  - Order: P1 → P2 → P3
-  - Gantt Chart: | P1 | P2 | P3 |
-  - Waiting times: P1=0, P2=24, P3=27
-  - Average waiting time: (0+24+27)/3 = 17ms
+### Preemptive vs. Non-Preemptive
 
-### Shortest Job First (SJF)
-- **Description:** Process with the shortest CPU burst is scheduled next.
-- **Types:**
-  - **Non-preemptive SJF:** Once a process starts, it runs to completion.
-  - **Preemptive SJF (Shortest Remaining Time First, SRTF):** If a new process arrives with a shorter burst, it preempts the current process.
-- **Advantages:** Optimal for minimum average waiting time.
-- **Disadvantages:** Requires knowledge of future burst times, risk of starvation for long jobs.
-- **Example:**
-  - Processes: P1 (6ms), P2 (8ms), P3 (7ms), P4 (3ms)
-  - Order: P4 → P1 → P3 → P2
-  - Gantt Chart: | P4 | P1 | P3 | P2 |
-  - Waiting times: P4=0, P1=3, P3=9, P2=16
-  - Average waiting time: (0+3+9+16)/4 = 7ms
-
-### Priority Scheduling
-- **Description:** Each process is assigned a priority; highest priority runs first.
-- **Types:** Preemptive and non-preemptive.
-- **Advantages:** Important tasks can be prioritized.
-- **Disadvantages:** Starvation of low-priority processes (can be solved by aging).
-- **Example:**
-  - Priorities: P1 (2), P2 (1), P3 (3)
-  - Order: P2 → P1 → P3
-  - Gantt Chart: | P2 | P1 | P3 |
-
-### Round Robin (RR)
-- **Description:** Each process gets a fixed time quantum (e.g., 4ms) in turn.
-- **Advantages:** Good for time-sharing systems, fair allocation.
-- **Disadvantages:** Context switching overhead, performance depends on quantum size.
-- **Example:**
-  - Time quantum = 4ms
-  - Processes: P1 (10ms), P2 (4ms), P3 (5ms)
-  - Gantt Chart: | P1(4) | P2(4) | P3(4) | P1(6) | P3(1) |
-
-### Multilevel Queue Scheduling
-- **Description:** Processes are divided into queues (e.g., foreground, background), each with its own scheduling algorithm.
-- **Advantages:** Separates processes by type or priority.
-- **Disadvantages:** Rigid, processes cannot move between queues.
-
-### Multilevel Feedback Queue
-- **Description:** Like multilevel queue, but processes can move between queues based on behavior and age.
-- **Advantages:** More flexible, reduces starvation.
-- **Parameters:** Number of queues, scheduling algorithms for each, method for promotion/demotion.
-
-## 4. Algorithm Evaluation
-
-### Gantt Charts
-- Visual tool to represent the order and duration of process execution.
-- Useful for calculating waiting and turnaround times.
-
-### Performance Metrics
-- **Average Waiting Time:** Mean of waiting times for all processes.
-- **Average Turnaround Time:** Mean of turnaround times for all processes.
-- **CPU Utilization and Throughput:** Used to compare algorithms.
-
-### Example Calculation
-Given processes with burst times: P1=10, P2=5, P3=8 (FCFS order: P1, P2, P3)
-- Waiting times: P1=0, P2=10, P3=15
-- Turnaround times: P1=10, P2=15, P3=23
-- Average waiting time: (0+10+15)/3 = 8.33ms
-- Average turnaround time: (10+15+23)/3 = 16ms
-
-## 5. Multiple-Processor Scheduling
-- **Symmetric Multiprocessing (SMP):** All processors are peers; processes can run on any processor. Load balancing is important.
-- **Asymmetric Multiprocessing:** One processor is master, others execute only assigned tasks.
-- **Processor Affinity:** Process tends to run on the same processor to improve cache performance.
-- **Load Balancing:** Distributes processes evenly across processors.
-
-## 6. Real-Time Scheduling
-- **Hard Real-Time Systems:** Tasks must be completed within strict deadlines (e.g., medical systems, flight control).
-- **Soft Real-Time Systems:** Deadlines are important but not absolute (e.g., multimedia, video streaming).
-- **Algorithms:**
-  - **Rate-Monotonic Scheduling (RMS):** Static priority based on task period. Shorter period = higher priority.
-  - **Earliest Deadline First (EDF):** Dynamic priority based on earliest deadline.
-  - **Least Laxity First (LLF):** Priority based on least slack time.
-
-## 7. Starvation and Aging
-- **Starvation:** A process waits indefinitely due to scheduling policy (e.g., low-priority process in priority scheduling).
-- **Aging:** Gradually increases the priority of waiting processes to prevent starvation.
-
-## 8. Advanced Topics
-- **Context Switching:** The act of saving the state of a process and loading the state of another. Too frequent context switches can degrade performance.
-- **Dispatcher:** The component that gives control of the CPU to the process selected by the scheduler.
-- **Preemptive vs Non-Preemptive Scheduling:**
-  - **Preemptive:** OS can suspend a running process to start another.
-  - **Non-Preemptive:** Once a process starts, it runs to completion or blocks.
+| Type | Description |
+|---|---|
+| **Non-preemptive** | Process keeps CPU until it finishes or blocks |
+| **Preemptive** | OS can forcibly remove process from CPU (time slice, priority) |
 
 ---
-## Advanced Topics
-- **CFS Details:** RB-tree keyed by vruntime; fairness via proportional CPU shares.
-- **Affinity & NUMA:** Scheduler considers CPU affinity, locality; load balancing across cores/sockets.
-- **RT Scheduling:** RM vs EDF, priority inversion handling, latency tuning for SCHED_FIFO/RR.
-- **Multi-Level Feedback Queues:** Adaptive quanta, demotion/promotion based on behavior.
-- **Work-Conserving vs Non-Conserving:** Throughput vs latency trade-offs.
-- **Latency-Sensitive Workloads:** Isolation via cgroups, priority boosting, CPU shielding.
-- **Energy-Aware Scheduling:** Frequency scaling, idle states impacting scheduling decisions.
+
+## Scheduling Algorithms
+
+### FCFS (First-Come, First-Served)
+
+Non-preemptive. Processes served in arrival order.
+
+**Example:**
+
+| Process | Arrival | Burst |
+|---|---|---|
+| P1 | 0 | 24 |
+| P2 | 0 | 3 |
+| P3 | 0 | 3 |
+
+```
+Gantt: |──── P1 ────|─ P2 ─|─ P3 ─|
+       0          24     27     30
+
+Waiting: P1=0, P2=24, P3=27 → Average = 17
+```
+
+**Convoy effect:** Short processes stuck behind long process.
+
+### SJF (Shortest Job First)
+
+Non-preemptive. Select process with smallest burst time.
+
+| Process | Arrival | Burst |
+|---|---|---|
+| P1 | 0 | 6 |
+| P2 | 0 | 8 |
+| P3 | 0 | 7 |
+| P4 | 0 | 3 |
+
+```
+Gantt: |─ P4 ─|── P1 ──|── P3 ──|── P2 ──|
+       0     3       9       16       24
+
+Waiting: P4=0, P1=3, P3=9, P2=16 → Average = 7
+```
+
+Optimal for minimizing average waiting time (among non-preemptive). Problem: starvation of long processes.
+
+### SRTF (Shortest Remaining Time First)
+
+Preemptive version of SJF. If new process arrives with shorter remaining time, preempt current.
+
+| Process | Arrival | Burst |
+|---|---|---|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+
+```
+Gantt: |P1|── P2 ──|── P4 ──|─── P1 ────|───── P3 ─────|
+       0  1       5       10         17            26
+
+Waiting: P1=(0-0)+(10-1)=9, P2=0, P3=17-2=15, P4=5-3=2
+Average = (9+0+15+2)/4 = 6.5
+```
+
+### Priority Scheduling
+
+Each process has a priority. Select highest priority process. Can be preemptive or non-preemptive.
+
+**Starvation:** Low-priority processes may never execute.
+**Solution: Aging** — gradually increase priority of waiting processes.
+
+### Round Robin (RR)
+
+Preemptive. Each process gets a fixed **time quantum** $q$. After $q$, process is moved to end of ready queue.
+
+| Process | Burst |
+|---|---|
+| P1 | 24 |
+| P2 | 3 |
+| P3 | 3 |
+
+Time quantum $q = 4$:
+
+```
+Gantt: |P1|P2|P3|P1|P1|P1|P1|P1|
+       0  4  7 10 14 18 22 26 30
+
+Waiting: P1=(10-4)=6+...=6, P2=4, P3=7
+```
+
+| q too small | q too large |
+|---|---|
+| Too many context switches (overhead) | Degenerates to FCFS |
+
+Typical $q$: 10–100 ms.
+
+### Multilevel Queue Scheduling
+
+Ready queue partitioned into separate queues by process type:
+
+```
+┌─────────────────────────┐ Highest priority
+│ System processes         │
+├─────────────────────────┤
+│ Interactive processes    │
+├─────────────────────────┤
+│ Batch processes          │
+└─────────────────────────┘ Lowest priority
+```
+
+Each queue can have its own scheduling algorithm. Fixed priority between queues or time-slice between queues.
+
+### Multilevel Feedback Queue
+
+Processes can **move between queues** based on behavior:
+- CPU-bound processes move to lower-priority queues
+- I/O-bound processes move to higher-priority queues
+
+```
+Queue 0 (RR, q=8)   ← new processes enter here
+   │ (if not done)
+   ↓
+Queue 1 (RR, q=16)
+   │ (if not done)
+   ↓
+Queue 2 (FCFS)       ← long CPU-bound processes end here
+```
+
+---
+
+## Algorithm Comparison
+
+| Algorithm | Preemptive | Starvation | Optimal | Key Feature |
+|---|---|---|---|---|
+| **FCFS** | No | No | No | Simple, convoy effect |
+| **SJF** | No | Yes (long jobs) | Yes (avg wait) | Needs burst prediction |
+| **SRTF** | Yes | Yes | Yes (avg wait) | Preemptive SJF |
+| **Priority** | Either | Yes (low priority) | No | Needs aging |
+| **Round Robin** | Yes | No | No | Fair, time-shared |
+| **MLQ** | Either | Yes (lower queues) | No | Process classification |
+| **MLFQ** | Yes | No (with aging) | No | Adaptive, practical |

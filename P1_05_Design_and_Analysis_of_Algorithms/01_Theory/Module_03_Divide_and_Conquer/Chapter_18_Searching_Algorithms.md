@@ -1,4 +1,4 @@
-# Chapter 18: Searching Algorithms
+﻿# Chapter 18: Searching Algorithms
 
 ## 1. Chapter Objective
 Study key searching techniques on arrays and matrices: binary search and its variants, interpolation and exponential search, rotated sorted arrays, and 2D matrix search; with correctness invariants and complexity analysis.
@@ -61,7 +61,6 @@ Binary on rows + binary on columns: select candidate row via binary search on fi
 * Unimodal: sequence increases then decreases (or vice versa).  
 * Rotated array: sorted array shifted circularly.
 
-## 6. Visual Learning (Descriptions)
 * Binary search recursion tree: halves range each level.  
 * Rotated array case diagram: identify sorted half and target containment.  
 * Staircase search path: monotonic moves across matrix.
@@ -76,11 +75,6 @@ Binary on rows + binary on columns: select candidate row via binary search on fi
 * First occurrence via binary search: maintain `ans` and move `high = mid - 1` after a match.  
 * Rotated array search: trace decisions selecting sorted half and narrowing range.  
 * Staircase search: demonstrate O(n + m) movement count.
-
-## 9. Lecturer Notes
-* Emphasize the invariant for binary search; common off-by-one errors at boundaries.  
-* Discuss when to choose interpolation vs binary; show adversarial worst-case.  
-* Use diagrams for rotated array decision-making.
 
 ## 10. Exam-Oriented Highlights
 * Prove correctness of boundary variants (lower/upper bound).  
@@ -123,16 +117,6 @@ More complex scenario requiring deep understanding.
 
 **Solution:**
 Detailed step-by-step solution with analysis.
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
 
 ## 10. Exam-Oriented Highlights
 

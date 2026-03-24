@@ -1,4 +1,4 @@
-# Chapter 13: Searching and Sorting
+﻿# Chapter 13: Searching and Sorting
 
 ## 1. Chapter Objective
 To understand fundamental searching and sorting algorithms, their time complexities, and applications in organizing and retrieving data efficiently.
@@ -362,7 +362,6 @@ void heapSort(int arr[], int n) {
 | **Pivot** | Element used to partition the array in quicksort. |
 | **Time Complexity** | Measure of algorithm's running time as input size grows. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Binary Search Visualization
 
@@ -554,35 +553,6 @@ int main() {
    - Pathfinding algorithms
    - AI decision making
 
-## 9. Lecturer Notes 💡
-
-### Teaching Tips:
-
-**1. Visual Demonstrations:**
-- Use colored cards or blocks for sorting
-- Physically demonstrate swaps
-- Show binary search by dividing students
-
-**2. Build Intuition:**
-- Start with real-world examples
-- Relate to everyday sorting tasks
-- Use analogies (library, deck of cards)
-
-**3. Common Mistakes:**
-- Off-by-one errors in binary search
-- Forgetting base case in recursion
-- Not considering edge cases
-
-**4. Teaching Progression:**
-- Linear search → Binary search
-- Bubble sort → Selection → Insertion
-- Then advanced: Merge, Quick, Heap
-
-**5. Emphasis Points:**
-- Why sorting helps searching (O(n log n) + O(log n) < O(n) for multiple searches)
-- Trade-offs: time vs. space, stable vs. fast
-- When to use which algorithm
-
 ## 10. Exam-Oriented Highlights ⭐
 
 ### Most Important Topics for Exams:
@@ -610,25 +580,6 @@ int main() {
 5. **Applications** ⭐⭐
    - Real-world use cases
    - When to use which algorithm
-
-### Expected Question Patterns:
-
-**Theoretical:**
-- Explain binary search algorithm
-- Compare sorting algorithms
-- Define stability in sorting
-- Advantages of merge sort over quick sort
-
-**Numerical:**
-- Trace binary search steps
-- Show bubble sort passes
-- Count comparisons/swaps
-- Determine time complexity
-
-**Coding:**
-- Implement binary search
-- Write merge sort
-- Modify quick sort for descending order
 
 ## 11. Common Problems and Solutions
 

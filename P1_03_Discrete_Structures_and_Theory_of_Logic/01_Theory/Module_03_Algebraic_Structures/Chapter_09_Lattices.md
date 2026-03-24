@@ -1,4 +1,4 @@
-# Chapter 09: Lattices
+﻿# Chapter 09: Lattices
 
 ## 1. Chapter Objective
 To understand lattice theory, partial orders, and Boolean algebra as foundational structures for logic circuits and formal reasoning.
@@ -127,7 +127,6 @@ A lattice is a partially ordered set where every pair of elements has a unique l
 | **Distributive Lattice** | Distributive laws hold | (ℕ, |) |
 | **Boolean Algebra** | Complemented + Distributive + Bounded | {0, 1}, P(S) |
 
-## 6. Visual Learning
 
 **DIAGRAM DESCRIPTION: Diamond Lattice**
 ```

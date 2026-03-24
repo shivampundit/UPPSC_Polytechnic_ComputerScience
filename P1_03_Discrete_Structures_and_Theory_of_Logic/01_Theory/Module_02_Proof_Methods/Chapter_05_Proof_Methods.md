@@ -1,4 +1,4 @@
-# Chapter 05: Proof Methods
+﻿# Chapter 05: Proof Methods
 
 ## 1. Chapter Objective
 To understand various techniques for constructing mathematical proofs and develop rigorous logical reasoning skills essential for mathematics and computer science.
@@ -127,7 +127,6 @@ Therefore, by contrapositive, if n² is odd, then n is odd. ∎
 | Natural numbers | Induction | Σᵢ₌₁ⁿ i = n(n+1)/2 |
 | Several distinct cases | Proof by cases | Properties depend on sign of n |
 
-## 6. Visual Learning
 
 **FLOWCHART: Choosing Proof Method**
 ```
@@ -208,18 +207,6 @@ By contrapositive, if 3n + 2 is odd, then n is odd. ∎
 4. **Cryptography:** Proving security properties
 5. **Compiler Correctness:** Proving code transformations preserve meaning
 6. **Type Safety:** Proving type systems prevent errors
-
-## 10. Lecturer Notes
-
-* **Analogy:**
-  - **Direct Proof:** Like following a map from A to B
-  - **Contrapositive:** Taking the reverse route
-  - **Proof by Cases:** Checking all possible roads
-  - **Induction:** Climbing stairs, one at a time
-
-* **Common Mistake:** Students jump steps without justification. Emphasize that every step must be explicitly justified.
-
-* **Teaching Tip:** Start with simple examples and gradually increase complexity. Always label proof technique being used.
 
 ## 11. Exam-Oriented Highlights
 

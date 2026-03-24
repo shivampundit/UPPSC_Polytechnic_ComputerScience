@@ -1,4 +1,4 @@
-# Chapter 15: Interfaces and Ports
+﻿# Chapter 15: Interfaces and Ports
 
 ## Conceptual Introduction
 Once connected, how is data actually moved? Does the CPU stare at the printer waiting for it to finish (Polling), or does it do other work?
@@ -36,7 +36,6 @@ Once connected, how is data actually moved? Does the CPU stare at the printer wa
 | **Handshake** | A 2-way protocol: Request $\rightarrow$ Acknowledge. |
 | **Cycle Stealing** | DMA "steals" a bus cycle from the CPU to transfer one word of data. |
 
-## Visual Learning 🎨
 
 ### 🔄 Flowchart: Programmed I/O vs DMA
 

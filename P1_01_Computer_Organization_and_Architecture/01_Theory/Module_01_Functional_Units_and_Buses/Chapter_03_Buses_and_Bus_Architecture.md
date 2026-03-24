@@ -1,4 +1,4 @@
-# Chapter 03: Buses and Bus Architecture
+﻿# Chapter 03: Buses and Bus Architecture
 
 ## Introduction
 A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires. To organize traffic, these wires are grouped by function.
@@ -40,7 +40,6 @@ A "System Bus" is not just one wire; it is a ribbon of 50 to 100+ parallel wires
 | **Bandwidth** | The data transfer rate of the bus (Bytes/second). |
 | **Multiplexed Bus** | Using the same lines for Address and Data at different times (saves space, slower speed). |
 
-## Visual Learning
 
 ### Comparison: Single Bus vs. Multiple Bus — Imp
 

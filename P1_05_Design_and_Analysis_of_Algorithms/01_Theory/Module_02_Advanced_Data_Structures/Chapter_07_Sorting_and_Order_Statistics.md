@@ -1,4 +1,4 @@
-# Chapter 07: Sorting and Order Statistics
+﻿# Chapter 07: Sorting and Order Statistics
 
 ## 1. Chapter Objective
 To understand sorting and order statistics and their applications in algorithm design and analysis.
@@ -47,7 +47,6 @@ Sorting and Order Statistics represents a critical concept in the design and ana
 | **Term 1** | Definition of term 1 |
 | **Term 2** | Definition of term 2 |
 
-## 6. Visual Learning
 
 **TABLE: Key Comparisons**
 | Aspect | Value 1 | Value 2 |
@@ -66,12 +65,6 @@ Sorting and Order Statistics represents a critical concept in the design and ana
 
 **Solution:**
 Step-by-step solution
-
-## 9. Lecturer Notes
-
-* **Analogy:** Real-world analogy
-* **Common Mistakes:** List of common mistakes
-* **Teaching Tip:** How to teach this effectively
 
 ## 10. Exam-Oriented Highlights
 

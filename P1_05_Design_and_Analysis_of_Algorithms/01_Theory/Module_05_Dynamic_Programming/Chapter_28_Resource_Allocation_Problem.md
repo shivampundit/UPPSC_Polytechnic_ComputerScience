@@ -1,4 +1,4 @@
-# Chapter 28: Resource Allocation Problem
+﻿# Chapter 28: Resource Allocation Problem
 
 ## 1. Chapter Objective
 Understand the resource allocation problem formulation, develop DP solutions for distributing n units among m entities to maximize/minimize a separable objective, prove optimality, and analyze complexity.
@@ -53,7 +53,6 @@ Space: O(m·n); can reduce to O(n) with rolling arrays.
 * Stage: Entity index i in sequential decision process.  
 * State: Remaining resource after allocating to stages 1..i-1.
 
-## 6. Visual Learning (Descriptions)
 * Table DP[i][r]: rows for entities, columns for resource amounts; arrows show recurrence dependencies.  
 * Decision tree: Branches represent allocations to each entity; DP prunes and caches.
 
@@ -77,11 +76,6 @@ DP table (abbreviated):
 Reconstruction: Backtrack stored choices to list (x₁,x₂,x₃).
 
 Complexity: O(3·5·6) ≈ O(90).
-
-## 9. Lecturer Notes
-* Emphasize the separability assumption—if objectives interact, DP state must expand.  
-* Show how to reconstruct the allocation from stored decisions.  
-* Discuss extensions: stochastic returns (expected value DP), constraints (knapsack-like penalties).
 
 ## 10. Exam-Oriented Highlights
 * Define state, recurrence, and base case clearly.  

@@ -1,4 +1,4 @@
-# Chapter 01: Set Theory
+﻿# Chapter 01: Set Theory
 
 ## 1. Chapter Objective
 To understand the fundamental concept of sets, set operations, set relationships, and their applications in mathematics and computer science.
@@ -135,7 +135,6 @@ A × B = {(1, x), (1, y), (2, x), (2, y)}
 | **Complement Laws** | A ∪ A' = U, A ∩ A' = ∅, (A')' = A |
 | **Absorption Laws** | A ∪ (A ∩ B) = A, A ∩ (A ∪ B) = A |
 
-## 6. Visual Learning
 
 **DIAGRAM DESCRIPTION: Venn Diagram for Union**
 ```
@@ -206,18 +205,6 @@ Therefore, (A ∪ B)' = A' ∩ B'
 4. **Compilers:** Set of tokens, set of grammar rules
 5. **Operating Systems:** Set of processes, set of resources
 6. **Algorithms:** Graph vertices as sets, state spaces in search
-
-## 9. Lecturer Notes
-
-* **Analogy:** 
-  - **Set:** Like a bag of marbles (each marble is unique)
-  - **Union:** Combining two bags of marbles
-  - **Intersection:** Finding marbles common to both bags
-  - **Complement:** All marbles not in your bag
-
-* **Common Mistake:** Students write {1, 1, 2, 3} thinking it's valid. Remind them sets contain distinct elements, so it's actually {1, 2, 3}.
-
-* **Teaching Tip:** Always use Venn diagrams to visualize operations. Draw them on the board for every example.
 
 ## 10. Exam-Oriented Highlights
 

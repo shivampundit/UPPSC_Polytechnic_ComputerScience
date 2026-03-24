@@ -1,4 +1,4 @@
-# Chapter 23: Dijkstra's Algorithm
+﻿# Chapter 23: Dijkstra's Algorithm
 
 ## 1. Chapter Objective
 To master Dijkstra's algorithm for finding single-source shortest paths in weighted graphs with non-negative edge weights, understand its correctness proof, analyze its complexity with different data structures, and apply it to solve routing and optimization problems.
@@ -186,7 +186,6 @@ Where B→C has weight -5
 | **Greedy Choice** | Always pick closest unvisited vertex |
 | **Optimal Substructure** | Shortest path contains shortest subpaths |
 
-## 6. Visual Learning
 
 **TABLE: Dijkstra vs Other Shortest Path Algorithms**
 | Algorithm | Edge Weights | Time | Space | Notes |
@@ -236,22 +235,6 @@ Consider: A→B(5), A→C(10), B→C(-8)
 
 Dijkstra picks B first (d[B]=5), finalizes it, then C (d[C]=10).
 Correct answer: A→B→C = 5+(-8) = -3, not 10.
-
-## 9. Lecturer Notes
-
-* **Analogy:** Finding cheapest flights from home city to all others:
-  - Start from home (source)
-  - Always book the cheapest available flight to a new city (greedy)
-  - Once you've found the cheapest way to a city, you're done with it
-  - Won't work if airline credits exist (negative weights)
-
-* **Common Mistakes:**
-  - Using Dijkstra with negative weights
-  - Forgetting to use priority queue (using set makes it O(V²))
-  - Not implementing Decrease-Key properly
-  - Confusing with BFS (Dijkstra for weighted, BFS for unweighted)
-
-* **Teaching Tip:** Animate on graph, show how distances decrease and vertices get finalized
 
 ## 10. Exam-Oriented Highlights
 

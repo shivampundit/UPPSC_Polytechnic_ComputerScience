@@ -1,4 +1,4 @@
-# Chapter 20: Case Studies of Commercial DBMS
+﻿# Chapter 20: Case Studies of Commercial DBMS
 
 ## 1. Chapter Objective
 Compare popular DBMSs by architecture, features, SQL dialects, indexing, concurrency, replication, and ecosystem to inform platform selection for OLTP, analytics, and specialized workloads.
@@ -122,23 +122,11 @@ CREATE TABLE orders (
 ) ENGINE=InnoDB;
 ```
 
-## 8. Practice Questions
-- Pick a stack for: high-write OLTP with simple queries and strong tooling
-- Design a geo-enabled app with PostGIS and draw index strategy
-- Plan sharding for a multi-tenant SaaS on MongoDB or Cassandra; discuss partition keys
-- Compare SERIALIZABLE behavior in Postgres vs SQL Server snapshot
-
 ## 9. Common Misconceptions
 - “MySQL can’t do advanced SQL” → InnoDB + recent versions support CTEs, window functions
 - “Postgres is always slower than commercial DBs” → Often competitive with proper indexes
 - “Columnstore is always better” → Great for analytics, not for many OLTP patterns
 - “MongoDB is schema-less so schema design is irrelevant” → Document design is critical
-
-## 10. Quick Revision
-- Choose DBMS by workload: OLTP vs analytics vs graph
-- Check concurrency model defaults; tune isolation accordingly
-- Use the ecosystem: extensions (PostGIS), columnstore, partitioning
-- Replication options affect RPO/RTO and topology choices
 
 ## 11. Resources
 - Vendor docs: MySQL/MariaDB, PostgreSQL, Oracle, SQL Server

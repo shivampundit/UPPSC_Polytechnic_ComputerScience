@@ -1,4 +1,4 @@
-# Chapter 07: Processor Organization
+﻿# Chapter 07: Processor Organization
 
 ## Conceptual Introduction
 The Processor (CPU) is the "brain." But a brain isn't just a blob; it has regions for memory, logic, and coordination. **Processor Organization** defines how these internal parts—registers, ALU, buses—are arranged.
@@ -32,7 +32,6 @@ There are three main categories of processor organization based on how they hand
 | **Datapath** | The route that data takes (Registers → ALU → Registers). |
 | **Program Status Word (PSW)** | A register containing status flags (Zero, Carry, Overflow) and control bits. |
 
-## Visual Learning 🎨
 
 ### 📊 Diagram: General Register Organization Architecture
 

@@ -1,4 +1,4 @@
-# Chapter 15: Trees
+﻿# Chapter 15: Trees
 
 ## 1. Chapter Objective
 To understand tree data structures, their properties, types, traversal methods, and applications in hierarchical data organization.
@@ -345,7 +345,6 @@ int countLeaves(TreeNode* root) {
 | **Binary Tree** | Tree where each node has at most 2 children. |
 | **Traversal** | Process of visiting all nodes in a specific order. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Binary Tree Structure
 
@@ -600,37 +599,6 @@ int main() {
    - Company hierarchy
    - Reporting structure
 
-## 9. Lecturer Notes 💡
-
-### Teaching Tips:
-
-**1. Start Visual:**
-- Draw family tree analogy
-- Use physical examples (organizational chart)
-- Show root, branches, leaves clearly
-
-**2. Build Intuition:**
-- Recursive nature of trees
-- Each subtree is also a tree
-- Base case: empty tree or leaf
-
-**3. Common Mistakes:**
-- Confusing height and depth
-- Off-by-one errors in height calculation
-- Forgetting NULL checks in recursion
-
-**4. Teaching Progression:**
-- Basic terminology first
-- Simple tree operations
-- Traversals with examples
-- Applications and advanced concepts
-
-**5. Practice Exercises:**
-- Draw trees from descriptions
-- Trace traversals on paper
-- Calculate height and depth
-- Convert between representations
-
 ## 10. Exam-Oriented Highlights ⭐
 
 ### Most Important Topics for Exams:
@@ -654,26 +622,6 @@ int main() {
 5. **Applications** ⭐⭐
    - Real-world uses
    - When to use trees
-
-### Expected Question Patterns:
-
-**Theoretical:**
-- Define tree and its types
-- Explain traversal methods
-- Difference between height and depth
-- Properties of binary trees
-
-**Numerical:**
-- Trace traversals on given tree
-- Calculate height, depth, nodes
-- Draw tree from traversal
-- Find leaves and internal nodes
-
-**Coding:**
-- Implement tree traversals
-- Calculate height/depth
-- Count nodes/leaves
-- Insert nodes
 
 ## 11. Common Problems and Solutions
 

@@ -1,80 +1,173 @@
-# Chapter 03: Image Restoration (In‑Depth)
+# Chapter 3: Image Restoration
 
-## Objectives
-- Model common degradations (blur + noise) and estimate PSF
-- Select noise models and design appropriate spatial/frequency restoration filters
-- Derive inverse and Wiener filters; understand stability and parameter estimation
-- Handle periodic interference via notch/band‑reject filters
+## Degradation Model
 
-## 1. Degradation and Noise Models
+Image degradation can be modeled as:
 
-### 1.1 Imaging Degradation Model
-g = f * h + n  ⇒  G = H F + N in frequency domain.
-- h: point spread function (PSF) (e.g., motion blur, out‑of‑focus blur)
-- n: noise (additive or multiplicative)
+$$g(x,y) = h(x,y) * f(x,y) + \eta(x,y)$$
 
-### 1.2 Blur Examples
-- Motion blur (linear): h length L, angle θ; frequency response has zeros along directions; deconvolution sensitive at H≈0.
-- Out‑of‑focus (defocus) blur: circular PSF (pillbox); frequency response J1‑based (Bessel) with nulls.
+In the frequency domain:
 
-### 1.3 Noise Models
-- Additive Gaussian: n ~ N(0, σ²)
-- Impulse (salt‑pepper): spikes at 0 and L−1 with probabilities p/2 each
-- Speckle (multiplicative): common in ultrasound/SAR; often modeled as g = f · n, log‑transform to additive approx
+$$G(u,v) = H(u,v) \cdot F(u,v) + N(u,v)$$
 
-## 2. Spatial Restoration Filters
+Where:
+- $f(x,y)$ = original undegraded image
+- $h(x,y)$ = degradation function (PSF — Point Spread Function)
+- $\eta(x,y)$ = additive noise
+- $g(x,y)$ = observed degraded image
 
-### 2.1 Mean/Adaptive Mean
-- Removes Gaussian noise; blurs edges. Adaptive mean reduces smoothing where local variance is high.
+```
+Original f(x,y) ──→ [Degradation h] ──→ (+) ──→ Degraded g(x,y)
+                                          ↑
+                                     Noise η(x,y)
+```
 
-### 2.2 Median/Adaptive Median
-- Very effective for impulsive noise; adaptive version increases window size until conditions met.
+**Goal of restoration:** Estimate $\hat{f}(x,y)$ given $g(x,y)$ and knowledge (or estimates) of $h$ and $\eta$.
 
-### 2.3 Wiener (Local) Filter in Spatial Domain
-- Estimate local mean μ and variance σ², noise variance ν²: 
-	ĝ = μ + max(0, σ² − ν²)/σ² · (g − μ)
-- Reduces noise stronger in flat regions; preserves edges relatively better.
+---
 
-## 3. Frequency‑Domain Methods
+## Noise Models
 
-### 3.1 Inverse Filtering
-- F̂ = G/H. Problematic when |H|→0; noise gets amplified. Use only when H has no zeros and SNR is high.
+| Noise Type | PDF | Characteristics | Sources |
+|---|---|---|---|
+| **Gaussian** | $p(z) = \frac{1}{\sigma\sqrt{2\pi}}e^{-(z-\mu)^2/2\sigma^2}$ | Bell curve; most common model | Electronic circuits, sensors |
+| **Rayleigh** | $p(z) = \frac{2}{b}(z-a)e^{-(z-a)^2/b}$ for $z \geq a$ | Skewed right | Range imaging |
+| **Erlang (Gamma)** | $p(z) = \frac{a^bz^{b-1}}{(b-1)!}e^{-az}$ | Skewed right, parameterized | Laser imaging |
+| **Exponential** | $p(z) = ae^{-az}$ for $z \geq 0$ | Special case of Erlang (b=1) | — |
+| **Uniform** | $p(z) = \frac{1}{b-a}$ for $a \leq z \leq b$ | Flat distribution | Quantization noise |
+| **Salt-and-pepper** (Impulse) | $p(z) = P_s$ at max, $P_p$ at min | Random black and white pixels | Bit errors, faulty pixels |
 
-### 3.2 Wiener Filtering (MMSE)
-- Minimize E{|F − F̂|²}; solution in frequency:
-	F̂ = (H* / (|H|² + Snn/Sff)) G
-- Requires estimates of signal spectrum Sff and noise spectrum Snn; often approximate Snn/Sff = K (constant).
+### Visual Noise Appearance
 
-### 3.3 Constrained Least Squares (CLS)
-- F̂ = argmin ||H F − G||² + γ ||C F||², with C a high‑pass operator (smoothness prior)
-- Frequency solution: F̂ = (H* / (|H|² + γ |C|²)) G
+```
+Gaussian:            Salt-and-Pepper:       Periodic:
+┌─────────────┐     ┌─────────────┐        ┌─────────────┐
+│ ░▒░░▒░░▒░░▒ │     │ ██ ░    ██  │        │ ═══   ═══   │
+│ ▒░░░▒░▒░░▒░ │     │    ██ ░ ░   │        │    ═══   ═══│
+│ ░▒░▒░░░▒░░░ │     │ ░ ░   ██ ██ │        │ ═══   ═══   │
+│ ░░▒░░▒░▒░▒░ │     │ ██ ░ ░    ░ │        │    ═══   ═══│
+└─────────────┘     └─────────────┘        └─────────────┘
+ (random grain)      (random B&W dots)      (regular pattern)
+```
 
-### 3.4 Periodic Noise Removal
-- Use DFT magnitude to locate spikes; design notch reject filters at those (u,v) and symmetric counterparts.
-- Band‑reject for broader periodic patterns; careful to minimize signal loss.
+---
 
-## 4. PSF Estimation
+## Spatial Domain Filters for Restoration
 
-### 4.1 Motion Blur Parameters
-- Estimate length and angle via spectrum (directional zeros) or via edge spread function (ESF) analysis.
+### Mean Filters
 
-### 4.2 Blind Deconvolution (Brief)
-- When H unknown, jointly estimate F and H under priors (e.g., sparsity of image gradients). Iterative methods (e.g., Richardson‑Lucy for Poisson‑like noise).
+| Filter | Formula | Effect |
+|---|---|---|
+| **Arithmetic mean** | $\hat{f}(x,y) = \frac{1}{mn}\sum_{(s,t) \in S_{xy}} g(s,t)$ | Smooths Gaussian noise; blurs |
+| **Geometric mean** | $\hat{f}(x,y) = \left[\prod_{(s,t)} g(s,t)\right]^{1/mn}$ | Better at preserving detail than arithmetic |
+| **Harmonic mean** | $\hat{f}(x,y) = \frac{mn}{\sum_{(s,t)} 1/g(s,t)}$ | Good for salt noise; fails for pepper |
+| **Contra-harmonic mean** | $\hat{f}(x,y) = \frac{\sum g(s,t)^{Q+1}}{\sum g(s,t)^Q}$ | Q > 0: eliminates pepper; Q < 0: eliminates salt |
 
-## Key Terms
-PSF, Motion blur, Defocus blur, Inverse filter, Wiener filter, CLS, Notch filter, Blind deconvolution, Local Wiener.
+### Order-Statistics Filters
 
-## Quick Revision
-- Inverse filtering fails near H≈0; Wiener adds noise regularization via Snn/Sff.
-- Median: impulse noise; mean: Gaussian noise; local Wiener: adaptive to local variance.
-- Periodic interference → design symmetric notch filters in DFT.
+| Filter | Description | Best For |
+|---|---|---|
+| **Median** | Middle value of sorted neighborhood | Salt-and-pepper noise |
+| **Max** | Maximum value in neighborhood | Pepper noise (dark spots) |
+| **Min** | Minimum value in neighborhood | Salt noise (bright spots) |
+| **Midpoint** | $\frac{\max + \min}{2}$ | Gaussian and uniform noise |
+| **Alpha-trimmed mean** | Trim $d$ highest and $d$ lowest, average rest | Combined Gaussian + salt-and-pepper |
 
-## Exam Tips
-- Draw G = H F + N and explain each term; show instability of 1/H at zeros.
-- Write Wiener solution and interpret Snn/Sff. Explain constant‑K approximation.
-- Show notch placement for a sample interference frequency pair.
+### Adaptive Filters
 
-## Practice Questions
-1. Given a motion blur PSF (length, angle) and AWGN variance, design a Wiener filter and discuss expected artifacts.
-2. Implement adaptive median filtering with increasing window size and stopping criteria; compare to fixed median.
-3. For visible periodic stripes, construct notch reject filters and evaluate trade‑offs in bandwidth selection.
+#### Adaptive Local Noise Reduction
+
+Adjusts filtering based on local statistics:
+
+$$\hat{f}(x,y) = g(x,y) - \frac{\sigma_\eta^2}{\sigma_L^2}[g(x,y) - m_L]$$
+
+Where $\sigma_\eta^2$ = noise variance, $\sigma_L^2$ = local variance, $m_L$ = local mean.
+
+- If $\sigma_L^2 \gg \sigma_\eta^2$: edge region → minimal filtering (preserve detail)
+- If $\sigma_L^2 \approx \sigma_\eta^2$: flat region → maximum filtering (smooth noise)
+
+#### Adaptive Median Filter
+
+Increases window size until median is not an extreme value, preventing impulse noise from being the output.
+
+```
+Algorithm:
+1. Start with window size S_min (e.g., 3×3)
+2. Compute z_min, z_med, z_max in window
+3. If z_min < z_med < z_max:
+     If z_min < z_xy < z_max: output z_xy
+     Else: output z_med
+4. Else: increase window size
+5. If window > S_max: output z_med
+```
+
+---
+
+## Frequency Domain Restoration
+
+### Band-Reject Filters
+
+Remove frequency components in a band (useful for periodic noise):
+
+**Ideal Band-Reject:** $H(u,v) = 0$ for $D_0 - W/2 \leq D \leq D_0 + W/2$; 1 otherwise.
+
+**Butterworth Band-Reject:**
+$$H(u,v) = \frac{1}{1 + \left[\frac{D \cdot W}{D^2 - D_0^2}\right]^{2n}}$$
+
+### Band-Pass Filters
+
+$$H_{BP}(u,v) = 1 - H_{BR}(u,v)$$
+
+Passes only the frequency band — useful for isolating periodic noise for analysis.
+
+### Notch Filters
+
+Reject frequencies at specific points (not entire bands). Each notch must appear in conjugate pairs due to DFT symmetry.
+
+**Notch Reject:**
+$$H(u,v) = \prod_{k=1}^{Q} \frac{1}{1 + [D_{0k}/D_k(u,v)]^{2n}} \cdot \frac{1}{1 + [D_{0k}/D_{-k}(u,v)]^{2n}}$$
+
+**Optimum Notch Filter:** Extract noise pattern using band-pass, then subtract weighted noise from degraded image.
+
+---
+
+## Inverse Filtering
+
+Simplest frequency domain restoration:
+
+$$\hat{F}(u,v) = \frac{G(u,v)}{H(u,v)} = F(u,v) + \frac{N(u,v)}{H(u,v)}$$
+
+**Problem:** Where $H(u,v) \approx 0$, the noise term $N/H$ is amplified enormously.
+
+**Practical fix:** Limit restoration to frequencies where $|H|$ is above a threshold (radially limited inverse filter).
+
+---
+
+## Wiener Filtering (Minimum Mean Square Error)
+
+Balances deconvolution with noise suppression:
+
+$$\hat{F}(u,v) = \left[\frac{H^*(u,v)}{|H(u,v)|^2 + S_\eta(u,v)/S_f(u,v)}\right] G(u,v)$$
+
+Where:
+- $H^*$ = complex conjugate of $H$
+- $S_\eta$ = power spectrum of noise
+- $S_f$ = power spectrum of undegraded image
+
+**Simplified (constant K):**
+$$\hat{F}(u,v) = \frac{H^*(u,v)}{|H(u,v)|^2 + K} G(u,v)$$
+
+| SNR | Effect |
+|---|---|
+| High SNR (K small) | Approaches inverse filter — more sharpening |
+| Low SNR (K large) | More smoothing — suppresses noise |
+| K = 0 | Pure inverse filter |
+
+### Comparison of Restoration Methods
+
+| Method | Requires | Handles Noise | Quality |
+|---|---|---|---|
+| Inverse filter | $H(u,v)$ | Poorly — amplifies noise | Poor if noisy |
+| Wiener filter | $H$, noise/signal power spectra | Well — balances restoration and noise | Good — optimal in MSE sense |
+| Constrained LS | $H$, noise variance and mean | Well | Good |
+| Spatial filters | Nothing (non-parametric) | Well for specific noise types | Moderate |

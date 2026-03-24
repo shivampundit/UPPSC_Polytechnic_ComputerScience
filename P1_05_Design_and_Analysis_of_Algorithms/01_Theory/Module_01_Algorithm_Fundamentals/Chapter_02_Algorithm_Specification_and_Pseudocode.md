@@ -1,4 +1,4 @@
-# Chapter 02: Algorithm Specification & Pseudocode
+﻿# Chapter 02: Algorithm Specification & Pseudocode
 
 ## 1. Chapter Objective
 Provide a clear framework to specify algorithms using inputs/outputs, pre/postconditions, invariants, and readable pseudocode conventions.
@@ -66,11 +66,6 @@ return -1
 - Explicit specs and readable pseudocode are essential for correctness.  
 - Invariants and termination arguments provide formal assurance.  
 - Complexity notes guide practical usage.
-
-## 8. Quick Revision
-- Inputs/Outputs, Preconditions/Postconditions, Invariants, Termination.  
-- Pseudocode best practices and clarity.  
-- Complexity annotations.
 
 ## 9. Practice Prompts
 1. Write pseudocode for selection sort and state an invariant.  

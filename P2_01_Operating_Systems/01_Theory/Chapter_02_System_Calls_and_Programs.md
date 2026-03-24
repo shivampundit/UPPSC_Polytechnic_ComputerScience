@@ -1,48 +1,94 @@
-# Chapter 02: System Calls and Programs
+# Chapter 2: System Calls and System Programs
 
-## System Calls: Definition and Purpose
-System calls are the primary way for user programs to interact with the operating system. They provide an interface for requesting services from the OS, such as file operations, process management, and device control. System calls act as a controlled entry point into kernel mode, ensuring security and stability.
+## System Calls
 
-## Types of System Calls
-1. **Process Control:**
-   - Create, terminate, and manage processes (e.g., fork, exec, exit, wait in UNIX).
-2. **File Management:**
-   - Create, open, read, write, close, delete files (e.g., open, read, write, close).
-3. **Device Management:**
-   - Request and release devices, read/write device data (e.g., ioctl, read, write).
-4. **Information Maintenance:**
-   - Get/set system data, time, attributes (e.g., getpid, alarm, sleep).
-5. **Communication:**
-   - Send/receive messages, establish connections (e.g., pipe, shmget, mmap, socket).
+A system call is the programmatic interface through which a user-mode process requests a service from the kernel.
 
-## System Call Implementation
-- **User Mode vs Kernel Mode:** System calls switch the CPU from user mode to kernel mode to execute privileged instructions.
-- **API (Application Programming Interface):** Most OSes provide a high-level API (like POSIX) that wraps system calls for easier use.
-- **Trap Instruction:** A special instruction (trap) is used to switch to kernel mode and invoke the system call handler.
-- **Return to User Mode:** After the system call is serviced, control returns to user mode.
+### System Call Mechanism
 
-## Example System Calls in UNIX/Linux
-- `fork()`: Creates a new process.
-- `exec()`: Loads a new program into a process.
-- `exit()`: Terminates a process.
-- `wait()`: Waits for a child process to finish.
-- `open()`, `read()`, `write()`, `close()`: File operations.
-- `kill()`: Sends a signal to a process.
-- `pipe()`, `dup()`, `mmap()`: IPC and memory management.
+```
+User Program          │          Kernel
+                      │
+  read(fd, buf, n)    │
+       │              │
+  ┌────↓──────┐       │
+  │ Library   │       │
+  │ wrapper   │       │      ┌──────────────────┐
+  │ (libc)    │──trap──────→│  System Call      │
+  └───────────┘   INT 0x80  │  Handler (kernel) │
+                  / sysenter │  → do_read()      │
+                      │      └──────────────────┘
+                      │              │
+                      │         return result
+```
 
-## OS Programs and Utilities
-- **System Programs:** Provide a convenient environment for program development and execution (e.g., compilers, assemblers, editors, debuggers).
-- **Utility Programs:** Perform common tasks like file manipulation, status information, and system monitoring (e.g., cp, mv, top, ps).
+### Types of System Calls
+
+| Category | Examples | Description |
+|---|---|---|
+| **Process control** | fork(), exec(), wait(), exit(), kill() | Create, execute, terminate processes |
+| **File management** | open(), close(), read(), write(), lseek() | File operations |
+| **Device management** | ioctl(), read(), write() | Device I/O |
+| **Information maintenance** | getpid(), alarm(), time(), uname() | System/process info |
+| **Communication** | pipe(), shmget(), msgget(), socket() | IPC and networking |
+| **Protection** | chmod(), chown(), umask(), setuid() | Access control |
+
+### System Call Parameter Passing
+
+| Method | Description |
+|---|---|
+| **Registers** | Parameters passed in CPU registers (fast, limited) |
+| **Memory table** | Address of parameter block passed in register (Linux: struct on stack) |
+| **Stack** | Parameters pushed onto stack; kernel pops them |
 
 ---
-## Advanced Topics
-- **ABI vs API:** The binary interface (calling convention, registers) vs source-level API; syscall numbers and stubs.
-- **Syscall Overhead:** Mode switches, TLB/branch predictor impacts; mitigations via VDSO and batching.
-- **Seccomp:** Filter syscalls with BPF to reduce attack surface; per-process sandboxing.
-- **Capabilities:** Fine-grained privileges replacing full root; `CAP_NET_ADMIN`, `CAP_SYS_ADMIN`, etc.
-- **eBPF Hooks:** Tracepoints/kprobes for syscall analysis and performance tuning.
-- **Async I/O (AIO/io_uring):** Low-overhead submission/completion queues for high-performance IO.
-- **Signals & Reentrancy:** Async signals, sigaction, SA_RESTART; writing reentrant handlers safely.
-- **FUSE:** Filesystems in user space via `/dev/fuse`; implementing custom FS without kernel code.
-- **Memory-Mapped I/O:** Shared mappings, copy-on-write semantics, page cache interactions.
-- **Namespace Isolation:** `clone()` flags for PID, mount, net namespaces; foundation of containers.
+
+## System Programs
+
+System programs provide a convenient environment for program development and execution. They are above system calls but below user applications.
+
+### Categories
+
+| Category | Programs | Function |
+|---|---|---|
+| **File management** | ls, cp, mv, rm, mkdir, find | Create, delete, rename, list files |
+| **Status information** | ps, top, df, du, who, date | System and process status |
+| **File modification** | vi, nano, sed, awk | Text editing and processing |
+| **Programming support** | gcc, gdb, make, ld | Compilers, debuggers, linkers |
+| **Program loading** | ld.so, loader | Load executables into memory |
+| **Communication** | ssh, ftp, mail, ping | Network and inter-user communication |
+| **Background services** | cron, syslogd, httpd, sshd | Daemons providing system services |
+
+---
+
+## Modes of Operation
+
+| Mode | Privilege | Code Running |
+|---|---|---|
+| **User mode** | Restricted — cannot access hardware directly | Application programs |
+| **Kernel mode** | Full access to hardware and all instructions | OS kernel, drivers, interrupt handlers |
+
+**Mode bit:** Hardware flag (0 = kernel, 1 = user). System call triggers trap → switch to kernel mode → execute → return to user mode.
+
+### Privileged vs. Non-Privileged Instructions
+
+| Privileged (kernel only) | Non-privileged (user mode) |
+|---|---|
+| I/O instructions | Arithmetic, logic operations |
+| Interrupt management | Memory access (within allocated) |
+| Timer manipulation | Branch instructions |
+| Modify mode bit | System call invocation |
+| Access hardware registers | User-space memory operations |
+
+---
+
+## System Boot Process
+
+```
+1. Power on → BIOS/UEFI firmware runs POST (Power-On Self Test)
+2. BIOS finds boot device → loads bootloader (GRUB, Windows Boot Manager)
+3. Bootloader loads kernel into memory
+4. Kernel initializes hardware, mounts root file system
+5. Kernel starts init process (PID 1): systemd (Linux), init (Unix)
+6. Init starts system services → reaches login prompt or GUI
+```

@@ -1,4 +1,4 @@
-# Chapter 29: Backtracking Introduction
+﻿# Chapter 29: Backtracking Introduction
 
 ## 1. Chapter Objective
 Understand the backtracking paradigm, state-space trees, pruning strategies, prove correctness and analyze exponential worst-case complexities; apply to constraint satisfaction and exhaustive enumeration problems.
@@ -48,7 +48,6 @@ Complexity: O(branching_factor^depth) in worst case; pruning can drastically red
 * Pruning: Skipping subtrees that can't yield valid/optimal solutions.  
 * Depth-first traversal: Explore one branch fully before others; natural for recursion.
 
-## 6. Visual Learning (Descriptions)
 * N-Queens tree: Root = empty board; level i = placement of queen in row i; branches = column choices; prune attacking positions.  
 * Subset-sum tree: Binary choices (include/exclude); leaves = complete subsets; prune when sum exceeds target.
 
@@ -67,11 +66,6 @@ Tree sketch:
   - Eventually find solution: Q at (0,1), (1,3), (2,0), (3,2).
 
 Complexity: O(n!) branches with aggressive pruning.
-
-## 9. Lecturer Notes
-* Emphasize the difference from brute-force: backtracking prunes early.  
-* Show live trace (e.g., Sudoku solver) to illustrate recursion and undo steps.  
-* Discuss heuristics: variable ordering, value ordering, forward checking.
 
 ## 10. Exam-Oriented Highlights
 * Define state-space tree and explain how backtracking traverses it.  

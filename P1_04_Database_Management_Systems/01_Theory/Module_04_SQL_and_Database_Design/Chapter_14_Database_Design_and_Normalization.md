@@ -1,4 +1,4 @@
-# Chapter 14: Database Design and Normalization
+﻿# Chapter 14: Database Design and Normalization
 
 ## 1. Chapter Objective
 To master database normalization—the process of organizing database schema to minimize redundancy and dependency anomalies. Understand functional dependencies, normal forms (1NF through BCNF), decomposition strategies, and when to denormalize for performance.
@@ -914,7 +914,6 @@ STUDENT_2024, STUDENT_2023, STUDENT_2022, ...
 | **Dependency Preservation** | All FDs can be checked without joins |
 | **Minimal Cover** | Minimal set of FDs equivalent to original |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Normal Form Hierarchy
 
@@ -1207,42 +1206,6 @@ Result: Dependency Preserving ✓
 All FDs can be enforced without joins.
 ```
 
-## 8. Practice Questions
-
-### Basic Level
-
-1. Define functional dependency with an example.
-2. What is the difference between a superkey and a candidate key?
-3. Explain Armstrong's Axioms (reflexivity, augmentation, transitivity).
-4. What is 1NF? Give an example of a relation not in 1NF.
-5. Define partial dependency and give an example.
-6. What is transitive dependency?
-7. State the requirements for 2NF.
-8. State the requirements for 3NF.
-9. What is BCNF? How does it differ from 3NF?
-10. What is attribute closure? How is it computed?
-
-### Intermediate Level
-
-11. R(A, B, C), F = {A → B, B → C}. Find A⁺.
-12. R(A, B, C, D), F = {AB → C, C → D}. Find all candidate keys.
-13. Determine the highest normal form: R(StudentID, Name, Major, Building) with StudentID → Name, Major; Major → Building.
-14. Normalize to 3NF: R(EmpID, ProjectID, EmpName, ProjectName) with EmpID → EmpName, ProjectID → ProjectName.
-15. Given FDs {A → BC, B → C, AB → D}, find minimal cover.
-16. R(A, B, C), decompose to {R1(A, B), R2(B, C)}. Is it lossless if FD: B → C?
-17. Find all candidate keys for R(A, B, C, D) with FDs: A → B, BC → D, D → A.
-18. Is R(CourseID, Instructor, Room) with {CourseID, Instructor} → Room, Instructor → Room in BCNF?
-19. Decompose R(A, B, C) with FDs A → B, B → C to BCNF.
-20. Check if decomposition {R1(A, B, C), R2(C, D, E)} of R(A, B, C, D, E) with A → BC, C → DE preserves dependencies.
-
-### Advanced Level
-
-21. Prove using Armstrong's Axioms: If X → Y and Y → Z, then X → Z.
-22. Design a 3NF decomposition algorithm and apply it to R(A, B, C, D) with FDs: A → B, B → CD.
-23. Compare lossless join vs dependency preservation. Can we always achieve both?
-24. Given R(A, B, C, D, E) with FDs: A → B, BC → D, D → E. Decompose to BCNF and check properties.
-25. When would you deliberately denormalize a database? Discuss trade-offs with examples.
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "BCNF is always better than 3NF"
@@ -1265,64 +1228,6 @@ All FDs can be enforced without joins.
 
 ### ❌ Misconception 7: "All relations in 3NF are in BCNF"
 **✅ Reality:** False. A relation can be in 3NF but not BCNF (e.g., when determinant is not a superkey but dependent is a prime attribute).
-
-## 10. Quick Revision Notes
-
-### Normal Form Requirements
-
-**1NF:**
-- ✓ Atomic values
-- ✗ No multi-valued attributes
-- ✗ No repeating groups
-
-**2NF:**
-- ✓ Must be in 1NF
-- ✗ No partial dependency (for non-prime attributes)
-
-**3NF:**
-- ✓ Must be in 2NF
-- ✗ No transitive dependency
-- ✓ OR dependent is prime attribute
-
-**BCNF:**
-- ✓ For every FD X → A, X must be a superkey
-- ✗ No exceptions
-
-### Key Algorithms
-
-**Attribute Closure (X⁺):**
-```
-1. X⁺ = X
-2. Repeat: For each FD Y → Z, if Y ⊆ X⁺, add Z to X⁺
-3. Stop when no change
-```
-
-**Finding Candidate Keys:**
-```
-1. Identify left-only attributes (must be in key)
-2. Compute closure of combinations
-3. Minimal set with full closure = candidate key
-```
-
-**Lossless Join Test:**
-```
-Decomposition R → {R1, R2} is lossless if:
-(R1 ∩ R2) → R1 OR (R1 ∩ R2) → R2
-```
-
-### Quick Decision Tree
-
-```
-Is relation in 1NF? (atomic values)
-  ↓ YES
-Is relation in 2NF? (no partial dependency)
-  ↓ YES
-Is relation in 3NF? (no transitive dependency for non-prime)
-  ↓ YES
-Is relation in BCNF? (all determinants are superkeys)
-  ↓ YES
-Optimal normalization achieved!
-```
 
 ## 11. Further Reading
 

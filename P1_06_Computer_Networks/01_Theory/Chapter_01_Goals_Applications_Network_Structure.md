@@ -1,122 +1,139 @@
-# Chapter 01: Goals, Applications & Network Structure
+# Chapter 1: Goals, Applications, and Network Structure
 
-## 1. Chapter Objective
-Build a strong foundation on why computer networks exist, what problems they solve, where they are used, and how they are structured (layers, components, and topologies) for reliable communication.
+## Goals of Computer Networks
 
-## 2. Why Networking Matters
-- **Resource sharing:** Share printers, storage, GPUs, and specialized devices across users.
-- **Communication:** Email, messaging, collaboration platforms, video conferencing.
-- **Scalability:** Add users and services without redesigning systems.
-- **Reliability:** Redundant paths and protocols keep services alive during failures.
-- **Economic efficiency:** Centralized infrastructure reduces cost per user.
+| Goal | Description |
+|---|---|
+| **Resource sharing** | Hardware (printers, storage), software, and data accessible to all users |
+| **Communication** | Email, messaging, video conferencing, VoIP |
+| **Reliability** | Redundant paths and data replication for fault tolerance |
+| **Cost reduction** | Shared resources reduce per-user infrastructure costs |
+| **Scalability** | Accommodate growth in users and services |
 
-## 3. Real-World Applications
-- **Enterprise IT:** LANs in offices, Active Directory, shared storage (NAS/SAN), VoIP.
-- **Data Centers & Cloud:** East–west traffic, microservices, load balancers, VPNs.
-- **Internet services:** Web, DNS, CDN delivery, streaming media.
-- **IoT & Edge:** Sensor networks, smart homes, industrial control (SCADA).
-- **Mobile & Wireless:** Wi‑Fi, 4G/5G, handover, roaming, mobile backhaul.
-- **High-performance computing:** Cluster interconnects (InfiniBand), MPI, RDMA.
+---
 
-## 4. Network Performance Goals
-- **Throughput (goodput):** Useful bits delivered per unit time.
-- **Latency:** Time from send to receive (propagation + transmission + queueing + processing).
-- **Jitter:** Variability in latency; critical for voice/video.
-- **Packet loss:** Due to congestion or errors; impacts TCP retransmissions and QoS.
-- **Availability:** Uptime and resilience via redundancy and fast reroute.
+## Applications
 
-## 5. Fundamental Building Blocks
-- **Hosts:** End systems (clients, servers, phones, sensors).
-- **Switches/Bridges:** Layer‑2 devices forwarding frames based on MAC addresses.
-- **Routers:** Layer‑3 forwarding based on IP prefixes; run routing protocols (OSPF, BGP).
-- **Access points:** Wireless connectivity, authentication, roaming.
-- **Firewalls/NAT:** Policy enforcement, address translation, segmentation.
-- **Load balancers:** Distribute traffic across redundant servers (L4/L7).
-- **Links & media:** Copper (UTP), fiber (SMF/MMF), wireless (802.11, 5G), satellite.
+| Category | Examples |
+|---|---|
+| **Business** | Client-server systems, VPN, cloud computing, email, ERP |
+| **Home** | Internet access, streaming, social media, e-commerce, IoT |
+| **Mobile** | Cellular networks, mobile banking, location services, 5G |
+| **Social** | Social networks, collaborative platforms, wikis |
+| **Government** | E-governance, digital ID, surveillance, defense |
 
-## 6. Layered Architecture Overview
-Networking stacks organize functionality into layers to separate concerns and enable interoperability.
+---
 
-### OSI Model (7 layers)
-1. **Physical:** Bits on wire/air; signaling, connectors, modulation.
-2. **Data Link:** Framing, MAC addressing, error detection (Ethernet, 802.11).
-3. **Network:** Logical addressing, routing (IP, ICMP).
-4. **Transport:** End‑to‑end reliability and multiplexing (TCP, UDP, QUIC).
-5. **Session:** Dialog control, checkpoints (rarely separate in TCP/IP).
-6. **Presentation:** Syntax/semantics, compression/encryption (TLS, codecs).
-7. **Application:** Protocols used by apps (HTTP, SMTP, DNS, FTP, SSH).
+## Network Classification
 
-### TCP/IP Stack (4–5 layers)
-- **Link** (Physical + Data Link), **Internet** (IP), **Transport** (TCP/UDP/QUIC), **Application** (HTTP/DNS/etc).
+### By Scale
 
-## 7. Addressing & Naming
-- **MAC addresses:** Layer‑2 hardware identifiers; used in local networks.
-- **IP addresses:** Layer‑3 logical identifiers; IPv4 (32‑bit), IPv6 (128‑bit).
-- **Subnets/CIDR:** Prefix‑length routing; e.g., 10.1.0.0/16.
-- **DNS:** Hierarchical naming translating hostnames to IP addresses.
+| Type | Span | Example |
+|---|---|---|
+| **PAN** | ~1 m | Bluetooth, USB |
+| **LAN** | Building / campus | Ethernet, Wi-Fi |
+| **MAN** | City | Cable TV network, metro Ethernet |
+| **WAN** | Country / continent | Internet backbone, leased lines |
 
-## 8. Switching & Routing Basics
-- **Layer‑2 switching:** Builds CAM tables; forwards frames within a broadcast domain; uses STP/RSTP to avoid loops.
-- **Layer‑3 routing:** Forwards packets across networks; uses dynamic routing (OSPF for intra‑domain, BGP for inter‑domain) and static routes for simplicity.
-- **NAT & PAT:** Map private addresses to public; conserves IPv4 space and adds a policy boundary.
+### By Architecture
 
-## 9. Topologies & Design Patterns
-- **Bus:** Simple shared medium; legacy LANs; poor scalability.
-- **Ring:** Deterministic access (Token Ring); resilient with dual rings.
-- **Star:** Central switch; common in Ethernet LANs.
-- **Mesh:** Multiple redundant paths; typical in data centers and ISPs.
-- **Leaf‑Spine:** Modern data center fabric; equal‑cost multipath (ECMP) provides uniform latency.
-- **WAN designs:** Hub‑and‑spoke, full/partial mesh via MPLS/SD‑WAN.
+| Model | Description |
+|---|---|
+| **Client-Server** | Dedicated server provides services; clients request |
+| **Peer-to-Peer (P2P)** | All nodes are equal; each can be client and server (BitTorrent, IPFS) |
+| **Hybrid** | Combines both (Skype: central login, P2P calls) |
 
-## 10. Reliability & QoS
-- **Redundancy:** Dual power, dual links, HSRP/VRRP, ECMP, link aggregation (LACP).
-- **QoS:** Classification, marking (DSCP), queuing (WFQ/CBWFQ), shaping/policing to prioritize voice/video and critical apps.
-- **Congestion control:** TCP (AIMD), Active Queue Management (RED/CoDel), flow control.
+---
 
-## 11. Security Foundations
-- **Segmentation:** VLANs, VRFs, subnets to isolate traffic.
-- **Access control:** ACLs, firewalls, zero‑trust principles.
-- **Encryption:** TLS/IPsec/WPA3 safeguard data in transit.
-- **Monitoring:** IDS/IPS, logs, NetFlow, SIEM for detection and response.
+## Network Topology
 
-## 12. Example: Small Enterprise LAN
+| Topology | Diagram | Advantages | Disadvantages |
+|---|---|---|---|
+| **Bus** | `──[A]──[B]──[C]──[D]──` | Simple, low cable | Single point of failure (backbone), limited scalability |
+| **Star** | All nodes connect to central hub/switch | Easy to add nodes, isolate faults | Hub failure = total failure |
+| **Ring** | `[A]→[B]→[C]→[D]→[A]` | Equal access, predictable | Single break disrupts ring (unless dual) |
+| **Mesh** | Every node connects to every other | High redundancy, fault tolerant | Expensive: $\frac{n(n-1)}{2}$ links for full mesh |
+| **Tree** | Hierarchical star-of-stars | Scalable, structured | Root failure affects all |
+| **Hybrid** | Combination of topologies | Flexible | Complex design |
+
+### Star Topology
+
 ```
-Internet ──[ISP]── FW/NAT ── Core L3 Switch ── Access L2 Switches ── Users/Printers/APs
-								 │
-							 Servers (DNS/DHCP, Web, Files) in DMZ/Internal VLANs
+        [B]
+         |
+  [A]──[Hub]──[C]
+         |
+        [D]
 ```
-- Separate VLANs: `Users (10.10.10.0/24)`, `Servers (10.10.20.0/24)`, `Voice (10.10.30.0/24)`
-- Inter‑VLAN routing at core; ACLs control east‑west access; APs bridge wireless to VLANs.
 
-## 13. Key Terms
-- **Bandwidth, latency, jitter, MTU, MSS, duplex, collision domain, broadcast domain, ARP, ICMP, DHCP, DNS, VLAN, STP, OSPF, BGP, NAT, ACL**
+### Full Mesh Topology
 
-## 14. Quick Revision
-- Goals: sharing, communication, scalability, reliability, efficiency.
-- Layers: OSI vs TCP/IP; who does what.
-- Devices: switch vs router; L2 vs L3.
-- Topologies: star, mesh, leaf‑spine; pros/cons.
-- QoS and security basics: why and how.
+```
+  [A]────[B]
+  |\ \  / /|
+  | \ \/ / |
+  | / /\ \ |
+  |/ /  \ \|
+  [C]────[D]
 
-## 15. Advanced Notes: Latency, Throughput, and BDP
-- Total one‑way latency ≈ processing + queuing + transmission + propagation.
-- Transmission delay (s) = size (bits) / bandwidth (bits/s). Propagation ≈ distance / (2×10^8 m/s in fiber).
-- Bandwidth–Delay Product (BDP) = bandwidth × RTT quantifies in‑flight data needed for full utilization.
-- Goodput < throughput when headers, handshakes, retransmissions, or encryption overheads dominate; structure apps to minimize round trips and batch small objects.
+  Links = n(n-1)/2 = 4(3)/2 = 6
+```
 
-### 15.1 Queueing Behavior (Intuition)
-- As utilization ρ approaches 1, average queuing delay increases rapidly (e.g., M/M/1). Keep headroom and use active queue management (AQM) to curb bufferbloat.
-- Latency‑sensitive apps prefer shallow buffers + AQMs; bulk transfers prefer larger BDP‑matching windows.
+---
 
-### 15.2 Topologies for Scale
-- Leaf–spine/Clos provides predictable bisection bandwidth; ECMP hashes flows across equal‑cost paths; beware of polarization with few elephant flows.
-- Multi‑homing and anycast improve resilience and latency for public services (e.g., DNS, CDN POPs).
+## Network Architecture and Protocol Layers
 
-## 16. Advanced Notes: Naming, Addressing, and Resolution
-- Names (DNS) map to addresses (IP); ARP/ND bind IP→MAC; routing maps prefix→next hop.
-- Caches at each step (resolver/host ARP cache/router FIB) reduce latency and chatter; stale entries affect reachability and performance.
+### Layered Architecture Principles
 
-## 17. Measurement & Observability Essentials
-- Measure DNS, TCP connect, TLS handshake, TTFB, download, render; correlate client and server traces.
-- RED/USE: Rate/Errors/Duration and Utilization/Saturation/Errors guide capacity planning and bottleneck triage.
+- Each layer provides services to the layer above
+- Each layer uses services of the layer below
+- Changes in one layer do not affect other layers (encapsulation)
 
+### Protocol Stack Overview
+
+```
+┌───────────────────┐
+│ Application Layer  │  End-user services (HTTP, FTP, SMTP)
+├───────────────────┤
+│ Transport Layer    │  End-to-end delivery (TCP, UDP)
+├───────────────────┤
+│ Network Layer      │  Routing, addressing (IP)
+├───────────────────┤
+│ Data Link Layer    │  Framing, error detection (Ethernet, PPP)
+├───────────────────┤
+│ Physical Layer     │  Bits on the wire (cables, signals)
+└───────────────────┘
+```
+
+### Key Terminology
+
+| Term | Definition |
+|---|---|
+| **Protocol** | Set of rules governing communication between entities at the same layer |
+| **Service** | Set of operations a layer provides to the layer above |
+| **Interface** | Defines how the layer above accesses layer below's services |
+| **PDU** | Protocol Data Unit — data unit at each layer (segment, packet, frame, bits) |
+| **SAP** | Service Access Point — address identifying the interface between layers |
+
+### Encapsulation
+
+```
+Data                           → Application layer
+[H_T | Data]                   → Transport: segment
+[H_N | H_T | Data]            → Network: packet
+[H_DL | H_N | H_T | Data | T_DL] → Data Link: frame
+[01101...]                     → Physical: bit stream
+```
+
+---
+
+## Network Devices
+
+| Device | OSI Layer | Function |
+|---|---|---|
+| **Repeater** | Physical (1) | Amplifies/regenerates signal |
+| **Hub** | Physical (1) | Multi-port repeater; broadcasts to all ports |
+| **Bridge** | Data Link (2) | Filters frames by MAC address; connects LAN segments |
+| **Switch** | Data Link (2) | Multi-port bridge; learns MAC addresses; forwards intelligently |
+| **Router** | Network (3) | Routes packets between networks using IP addresses |
+| **Gateway** | Application (7) | Protocol conversion between different network architectures |

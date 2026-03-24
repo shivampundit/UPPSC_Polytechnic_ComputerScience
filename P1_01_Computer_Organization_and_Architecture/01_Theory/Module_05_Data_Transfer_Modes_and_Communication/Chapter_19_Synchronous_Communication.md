@@ -1,4 +1,4 @@
-# Chapter 19: Synchronous Communication
+﻿# Chapter 19: Synchronous Communication
 
 ## Conceptual Introduction
 In synchronous communication, the Sender and Receiver move to the same beat.
@@ -25,7 +25,6 @@ In synchronous communication, the Sender and Receiver move to the same beat.
 | **Rising Edge** | The instant a signal changes from 0 to 1. |
 | **Overhead** | Extra bits (Start/Stop/Parity) that are not part of the actual message. |
 
-## Visual Learning 🎨
 
 ### ⏱️ Synchronous Communication Timing Diagram
 

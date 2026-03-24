@@ -1,4 +1,4 @@
-# Chapter 08: Algebraic Structures
+﻿# Chapter 08: Algebraic Structures
 
 ## 1. Chapter Objective
 To understand abstract algebraic systems (groups, rings, fields) and their properties, which form the mathematical foundation for modern cryptography and coding theory.
@@ -134,7 +134,6 @@ Algebraic structures are sets equipped with one or more operations that satisfy 
 | **Ring** | 2 | ✓ | ✓(×) | ✓(+) | ✓(+) | ✓(+) | ✓ |
 | **Field** | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-## 6. Visual Learning
 
 **DIAGRAM DESCRIPTION: Hierarchy of Structures**
 ```
@@ -202,15 +201,6 @@ Therefore, 2ℤ is a subgroup of ℤ.
 4. **Coding Theory:** Linear codes are vector spaces over finite fields
 5. **Database Optimization:** Relational algebra operations
 6. **Abstract Data Types:** Algebraic specifications
-
-## 9. Lecturer Notes
-
-* **Analogy:**
-  - **Group:** Like a well-organized team with clear rules
-  - **Ring:** Like a number system with addition and multiplication
-  - **Field:** Like complete number system where division (except by 0) works
-
-* **Teaching Tip:** Start with familiar examples (integers, real numbers) then abstract to general definitions.
 
 ## 10. Exam-Oriented Highlights
 

@@ -1,4 +1,4 @@
-# Chapter 08: Arrays and Applications
+﻿# Chapter 08: Arrays and Applications
 
 ## 1. Chapter Objective
 To understand arrays as fundamental data structures, their implementation, operations, and various real-world applications in computer science.
@@ -99,7 +99,6 @@ Address(arr[i][j]) = Base + ((i × Cols) + j) × Size
 | **Array Overflow** | Accessing index beyond array size. |
 | **Traversal** | Visiting each element once sequentially. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Array Structure
 
@@ -288,18 +287,6 @@ jagged[0] = new int[2];
 jagged[1] = new int[4];
 jagged[2] = new int[3];
 ```
-
-## 10. Lecturer Notes
-
-* **Analogy:** Array is like parking slots in a parking lot:
-  - Each slot numbered (index)
-  - All slots identical size (same type)
-  - Contiguous arrangement
-  - Can directly go to slot 25 (O(1) access)
-
-* **Common Mistake:** Students forget arrays are 0-indexed, leading to off-by-one errors.
-
-* **Teaching Tip:** Draw memory layout on board showing addresses to make contiguous storage concrete.
 
 ## 11. Exam-Oriented Highlights
 

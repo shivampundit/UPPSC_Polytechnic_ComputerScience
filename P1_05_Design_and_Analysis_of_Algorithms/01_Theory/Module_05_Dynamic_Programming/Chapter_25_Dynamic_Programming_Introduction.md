@@ -1,4 +1,4 @@
-# Chapter 25: Dynamic Programming Introduction
+﻿# Chapter 25: Dynamic Programming Introduction
 
 ## 1. Chapter Objective
 Learn the DP paradigm: when and why to use it, how to define states and transitions, choose memoization vs tabulation, prove correctness with invariants, and analyze time/space.
@@ -40,7 +40,6 @@ States form nodes in a directed acyclic graph; edges represent transitions. A va
 * Complexity: Sum over states × transitions per state.  
 * Space optimization: Rolling arrays, in-place updates when dependencies allow.
 
-## 6. Visual Learning (Descriptions)
 * Table filling: 2D grid for edit distance; arrows show dependencies.  
 * DAG perspective: Nodes (states) with edges indicating valid transitions.
 
@@ -64,11 +63,6 @@ Recurrence: DP[i] = 1 + max{DP[j] : j<i and A[j]<A[i]} (or patience sorting O(n 
 State: DP[i][W] = max value using first i items within capacity W.  
 Recurrence: DP[i][W] = max(DP[i-1][W], vᵢ + DP[i-1][W-wᵢ]) if wᵢ≤W; else DP[i-1][W].  
 Order: i from 1..n, W from 0..capacity. Complexity: O(nW); space O(W) with rolling array.
-
-## 9. Lecturer Notes
-* Encourage writing recurrence before any code.  
-* Emphasize dependency order and initialization.  
-* Teach space optimization patterns (1D rolling, two rows) where possible.
 
 ## 10. Exam-Oriented Highlights
 * State, recurrence, base cases, and order—define clearly.  

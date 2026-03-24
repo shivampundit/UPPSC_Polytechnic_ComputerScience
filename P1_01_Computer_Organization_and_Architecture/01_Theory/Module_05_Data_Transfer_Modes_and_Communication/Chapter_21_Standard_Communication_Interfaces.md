@@ -1,4 +1,4 @@
-# Chapter 21: Standard Communication Interfaces
+﻿# Chapter 21: Standard Communication Interfaces
 
 ## Conceptual Introduction
 Standards ensure that a mouse from Company A works with a computer from Company B.
@@ -37,7 +37,6 @@ Standards ensure that a mouse from Company A works with a computer from Company 
 | **Hot-Swappable** | Ability to connect/disconnect devices without turning off the computer. |
 | **Master/Slave** | Control hierarchy. Master initiates; Slave responds. |
 
-## Visual Learning 🎨
 
 ### 📊 Standard Interface Comparison Matrix
 

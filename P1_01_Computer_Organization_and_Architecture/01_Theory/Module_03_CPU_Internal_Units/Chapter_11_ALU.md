@@ -1,4 +1,4 @@
-# Chapter 11: Arithmetic and Logic Unit (ALU)
+﻿# Chapter 11: Arithmetic and Logic Unit (ALU)
 
 ## Conceptual Introduction
 The ALU is the digital circuit responsible for performing all integer arithmetic and bitwise logic operations.
@@ -34,7 +34,6 @@ The ALU is typically a **Combinational Circuit** (outputs depend only on current
 | **Status Register (PSW)** | A register that stores "flags" indicating the outcome of the last ALU operation (e.g., did the result equal zero?). |
 | **Ripple Carry Adder** | A simple adder where the carry "ripples" from LSB to MSB (slow). |
 
-## Visual Learning 🎨
 
 ### 📊 Diagram 1: 1-Bit ALU Slice Architecture
 

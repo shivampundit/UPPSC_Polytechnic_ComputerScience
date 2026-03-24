@@ -1,4 +1,4 @@
-# Chapter 13: Memory Organization
+﻿# Chapter 13: Memory Organization
 
 ## Conceptual Introduction
 Ideally, we want memory that is **infinitely large**, **instantly fast**, and **free**. Physically, this is impossible.
@@ -35,7 +35,6 @@ How do we find a data block in the Cache?
 | **Tag** | The high-order address bits stored in cache to identify the data block. |
 | **Locality of Reference** | The tendency of a processor to access the same set of memory locations repetitively. |
 
-## Visual Learning 🎨
 
 ### 📊 Diagram: Direct Mapping Address Structure
 

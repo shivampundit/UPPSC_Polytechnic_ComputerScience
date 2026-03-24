@@ -1,4 +1,4 @@
-# Chapter 09: Sparse Matrices and Representations
+﻿# Chapter 09: Sparse Matrices and Representations
 
 ## 1. Chapter Objective
 To understand sparse matrices, their efficient representation techniques, and operations to save memory when dealing with matrices containing mostly zero elements.
@@ -143,7 +143,6 @@ Variations:
 | **CSR** | Compressed Sparse Row format for efficient row access. |
 | **CSC** | Compressed Sparse Column format for efficient column access. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram: Memory Comparison
 
@@ -346,16 +345,6 @@ SparseMatrix transpose(SparseMatrix &A) {
 ### 5. **Database Systems**
 - Sparse data tables
 - Indexing structures
-
-## 9. Lecturer Notes
-
-* **Analogy:** Like a classroom attendance sheet:
-  - Dense: Record everyone every day (lots of redundancy)
-  - Sparse: Only record who was absent (saves space)
-
-* **Teaching Tip:** Show memory calculations comparing dense vs. sparse for large matrix (e.g., 1000×1000 with 0.1% non-zero).
-
-* **Common Mistake:** Students forget to handle the case where sum becomes zero in addition.
 
 ## 10. Exam-Oriented Highlights
 

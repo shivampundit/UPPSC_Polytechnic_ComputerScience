@@ -1,4 +1,4 @@
-# Chapter 11: Stacks
+﻿# Chapter 11: Stacks
 
 ## 1. Chapter Objective
 To understand the stack data structure, its LIFO principle, implementation methods, and applications in solving computational problems.
@@ -320,7 +320,6 @@ int evaluatePostfix(string postfix) {
 | **Stack Underflow** | Error condition when attempting to pop from an empty stack. |
 | **LIFO** | Last-In-First-Out: the last element added is the first to be removed. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Stack Operations
 
@@ -534,36 +533,6 @@ int main() {
    - Stack memory allocation for local variables
    - Function call frames
 
-## 9. Lecturer Notes 💡
-
-### Teaching Tips:
-
-**1. Physical Demonstration:**
-- Use a stack of books or plates
-- Students physically push/pop items
-- Emphasize LIFO visually
-
-**2. Relate to Real Life:**
-- Cafeteria plate dispenser
-- Stack of papers on a desk
-- Browser back button
-
-**3. Common Student Mistakes:**
-- Confusing top with bottom
-- Not checking for underflow/overflow
-- Misunderstanding pointer manipulation in linked implementation
-
-**4. Practice Progression:**
-- Start with basic push/pop
-- Move to balanced parentheses
-- Then tackle infix-to-postfix
-- Finally, complex applications
-
-**5. Debugging Tips:**
-- Draw stack state after each operation
-- Trace through code step-by-step
-- Use visualization tools
-
 ## 10. Exam-Oriented Highlights ⭐
 
 ### Most Important Topics for Exams:
@@ -588,23 +557,6 @@ int main() {
 5. **Applications of Stack** ⭐⭐
    - Function calls, recursion
    - Undo mechanisms, backtracking
-
-### Expected Question Patterns:
-
-**Theoretical:**
-- Define stack and its operations
-- Advantages of stack data structure
-- Difference between array and linked list implementation
-
-**Numerical:**
-- Convert infix to postfix: A+B*(C-D)
-- Evaluate postfix: 562+*
-- Trace stack operations step-by-step
-
-**Coding:**
-- Implement stack using array
-- Check balanced parentheses
-- Infix to postfix conversion
 
 ## 11. Common Problems and Solutions
 

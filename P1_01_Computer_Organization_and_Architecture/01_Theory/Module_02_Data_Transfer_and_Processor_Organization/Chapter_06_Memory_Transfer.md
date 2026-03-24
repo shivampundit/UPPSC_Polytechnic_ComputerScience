@@ -1,4 +1,4 @@
-# Chapter 06: Memory Transfer
+﻿# Chapter 06: Memory Transfer
 
 ## Conceptual Introduction
 Memory Transfer is the process of moving data between the **Memory Unit** and the **CPU Registers**.
@@ -36,7 +36,6 @@ Two main registers facilitate memory access:
 | **Volatile** | Data is lost when power is cut (RAM). |
 | **Access Time** | Time taken to complete a Read/Write operation. |
 
-## Visual Learning 🎨
 
 ### 🔄 Flowchart 1: Memory Read Cycle
 

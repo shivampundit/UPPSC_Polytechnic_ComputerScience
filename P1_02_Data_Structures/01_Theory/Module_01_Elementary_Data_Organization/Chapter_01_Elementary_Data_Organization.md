@@ -1,4 +1,4 @@
-# Chapter 01: Elementary Data Organization
+﻿# Chapter 01: Elementary Data Organization
 
 ## 1. Chapter Objective
 To understand how data is organized in computer memory at the most fundamental level and the basic principles that govern data storage and retrieval.
@@ -80,7 +80,6 @@ Computer memory is organized in a hierarchy based on speed and cost:
 | **Fragmentation** | Wasted memory space that occurs when memory is allocated and deallocated. |
 | **Byte Alignment** | Arranging data in memory at addresses that are multiples of the data size. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Memory Organization
 
@@ -174,19 +173,6 @@ Each student record contains:
    - CD tracks = Sequential access
    - Digital playlist = Random access
    - Shuffle mode = Random access pattern
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare memory to an apartment building:
-  - **Address:** Apartment number (unique identifier)
-  - **Contiguous:** Apartments 501-505 all on same floor (array)
-  - **Non-Contiguous:** Friends living in apartments 201, 405, 703 (linked list)
-  - **Direct Access:** Taking elevator directly to floor 7 (array indexing)
-  - **Sequential Access:** Walking up stairs floor by floor (traversing list)
-
-* **Common Misconception:** Students often think "computer memory" only means RAM. Clarify that it includes all storage levels in the hierarchy.
-
-* **Teaching Tip:** Draw a physical memory layout on the board showing actual addresses and values to make the concept concrete.
 
 ## 10. Exam-Oriented Highlights
 

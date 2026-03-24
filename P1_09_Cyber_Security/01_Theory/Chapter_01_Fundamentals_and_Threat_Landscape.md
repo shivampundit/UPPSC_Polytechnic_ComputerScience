@@ -1,87 +1,144 @@
-# Chapter 01: Fundamentals & Threat Landscape
+# Chapter 1: Information Systems, Security Fundamentals, and Threat Landscape
 
-## Objectives
-- Understand core security principles (CIA triad, AAA) and defense-in-depth
-- Identify common threats, vulnerabilities, and risks
-- Recognize frameworks and modern approaches (Zero Trust)
+## Information Systems
 
-## Theory
-### Principles & Goals
-- CIA Triad: Confidentiality, Integrity, Availability
-- AAA: Authentication, Authorization, Accounting (auditing)
-- Defense-in-Depth: multiple layers of controls across people, process, technology
-- Least Privilege, Need-to-Know, Separation of Duties
+### Definition and Components
 
-### Threats, Vulnerabilities, Risk
-- Threat: potential cause of unwanted incident (malware, phishing, DoS)
-- Vulnerability: weakness exploitable by a threat (unpatched software, misconfigurations)
-- Risk: likelihood × impact; manage via avoidance, mitigation, transfer, acceptance
+An information system (IS) collects, processes, stores, and distributes information to support decision-making, coordination, and control.
 
-### Attack Surface & Vectors
-- Network (scanning, exploitation), Application (injection, XSS), Human (social engineering), Physical
-- Supply chain risks; third-party dependencies; shadow IT
+| Component | Description |
+|---|---|
+| **Hardware** | Physical devices — servers, computers, network equipment |
+| **Software** | Applications and OS |
+| **Data** | Raw facts stored in databases |
+| **People** | Users, administrators, developers |
+| **Processes** | Business procedures and workflows |
+| **Network** | Communication infrastructure |
 
-### Frameworks & Approaches
-- NIST CSF, ISO/IEC 27001: controls and management systems
-- Zero Trust: verify explicitly, least privilege, assume breach; continuous monitoring
-- Security Architecture: segmentation, hardened baselines, secure defaults
+### Types of Information Systems
 
-## Key Terms
-- CIA, AAA, Defense-in-Depth, Least Privilege
-- Threat, Vulnerability, Risk, Attack surface
-- NIST CSF, ISO 27001, Zero Trust
+| Type | Purpose | Users |
+|---|---|---|
+| **TPS** (Transaction Processing) | Record daily transactions | Operational staff |
+| **MIS** (Management Information) | Summarize and report data | Middle management |
+| **DSS** (Decision Support) | Model and analyze data for decisions | Managers |
+| **EIS** (Executive Information) | Strategic dashboards | Senior executives |
+| **KMS** (Knowledge Management) | Capture and share organizational knowledge | All levels |
+| **ERP** (Enterprise Resource Planning) | Integrate all business functions | Organization-wide |
 
-## Quick Revision
-- CIA and AAA are foundational
-- Risk = likelihood × impact; pick appropriate response strategy
-- Zero Trust reduces lateral movement by verifying each access
+---
 
-## Advanced Topics
+## Information Security
 
-### MITRE ATT&CK Framework
-- **Structure**: Tactics (Why? e.g., Initial Access, Execution, Persistence) → Techniques (How? e.g., Phishing, PowerShell) → Procedures (specific implementations)
-- **Usage**: Threat modeling; gap analysis; adversary emulation (red team); detection engineering
-- **Matrix**: Enterprise (Windows, Linux, macOS, Cloud), Mobile, ICS
-- **Example**: Tactic = Credential Access; Technique = T1003 OS Credential Dumping (LSASS, SAM)
+### CIA Triad
 
-### Threat Intelligence & Cyber Kill Chain
-- **Kill Chain (Lockheed Martin)**: Recon → Weaponization → Delivery → Exploitation → Installation → C2 → Actions on Objectives
-- **Threat Intel Types**: Strategic (long-term trends), Tactical (TTPs), Operational (campaigns), Technical (IoCs)
-- **Threat Feeds**: STIX/TAXII protocols; sharing indicators (IPs, hashes, domains)
-- **APT (Advanced Persistent Threat)**: state-sponsored; long dwell time; multi-stage attacks
+```
+          Confidentiality
+              /\
+             /  \
+            /    \
+           /  CIA \
+          /________\
+   Integrity     Availability
+```
 
-### Zero Trust Architecture Deep Dive
-- **Core Principles**: Never trust, always verify; assume breach; least privilege access
-- **Pillars**: Identity (MFA, IAM), Devices (EDR, posture checks), Network (micro-segmentation), Applications (ZTNA), Data (DLP, encryption)
-- **SDP (Software Defined Perimeter)**: hide infrastructure; authenticate before network access
-- **BeyondCorp (Google)**: context-aware access; device inventory; continuous verification
+| Principle | Goal | Threat Example |
+|---|---|---|
+| **Confidentiality** | Only authorized access to information | Data breach, eavesdropping |
+| **Integrity** | Data is accurate and unaltered | Tampering, man-in-the-middle |
+| **Availability** | Systems accessible when needed | DDoS attack, hardware failure |
 
-### Defense Models
-- **Defense-in-Depth**: Perimeter (firewall) → Network (IDS/IPS) → Host (antivirus, HIDS) → Application (WAF) → Data (encryption) → Policies (awareness)
-- **Assume Breach Model**: focus on detection & response vs prevention; lateral movement detection; honeypots
-- **Security by Design**: threat modeling in SDLC; secure coding; security gates in CI/CD
+### Extended Security Properties
 
-### Risk Management Deep Dive
-- **Quantitative Risk**: ALE (Annual Loss Expectancy) = SLE (Single Loss Expectancy) × ARO (Annual Rate of Occurrence)
-- **Qualitative**: Risk matrix (5×5 grid); heat maps; prioritization
-- **Risk Treatment**: Avoid (eliminate activity), Reduce (controls), Transfer (insurance/outsource), Accept (document)
-- **Residual Risk**: risk remaining after controls; must be accepted by management
+| Property | Description |
+|---|---|
+| **Authentication** | Verify identity of users/systems |
+| **Authorization** | Grant appropriate access levels |
+| **Non-repudiation** | Prevent denial of actions (digital signatures) |
+| **Accountability** | Actions traceable to responsible entity (audit trails) |
 
-### Security Frameworks Comparison
-- **NIST CSF**: Identify → Protect → Detect → Respond → Recover; outcome-driven
-- **ISO 27001**: ISMS certification; Annex A controls; PDCA cycle; audits
-- **CIS Controls**: 18 prioritized actions (v8); implementation groups (IG1/IG2/IG3)
-- **NIST 800-53**: federal controls; categorize systems by impact; 20 control families
+---
 
-### Compliance & Regulations
-- **GDPR**: EU data protection; consent, right to erasure, breach notification (72h)
-- **HIPAA**: US healthcare; PHI protection; encryption, access controls
-- **PCI-DSS**: payment card data; 12 requirements (firewalls, encryption, monitoring)
-- **SOC 2**: trust principles (security, availability, confidentiality); Type I (design) vs Type II (effectiveness)
+## Threats to Information Systems
 
-### Attack Vectors Advanced
-- **Supply Chain Attacks**: SolarWinds (malicious update); compromised dependencies (npm/PyPI); hardware implants
-- **Shadow IT**: unauthorized SaaS/cloud usage; bypasses security controls; CASB solutions
-- **Insider Threats**: malicious (sabotage, data theft) vs negligent (phishing victim); UEBA (User Behavior Analytics) for detection
-- **Social Engineering**: Pretexting (fake identity), Baiting (malicious USB), Quid Pro Quo (fake tech support), Tailgating (physical)
+### Threat Classification
 
+| Category | Examples |
+|---|---|
+| **Natural** | Floods, earthquakes, fire, power failure |
+| **Human (intentional)** | Hacking, malware, social engineering, insider threats |
+| **Human (unintentional)** | Misconfiguration, accidental deletion, weak passwords |
+| **Technical** | Hardware failure, software bugs, network outages |
+
+### Attack Types
+
+| Attack | Description | Layer |
+|---|---|---|
+| **Passive** | Eavesdropping, traffic analysis (no modification) | Network |
+| **Active** | Modification, fabrication, interruption, replay | Network |
+| **Social engineering** | Phishing, pretexting, baiting, tailgating | Human |
+| **Insider threat** | Malicious or negligent employee | Organizational |
+| **APT** | Advanced Persistent Threat — long-term targeted attack | All |
+
+---
+
+## Information Assurance
+
+Measures to protect and defend information systems by ensuring confidentiality, integrity, availability, authentication, and non-repudiation.
+
+### Defense in Depth
+
+```
+┌──────────────────────────────────────┐
+│ Layer 1: Physical Security           │ (guards, locks, CCTV)
+│  ┌──────────────────────────────┐    │
+│  │ Layer 2: Perimeter Security  │    │ (firewalls, DMZ)
+│  │  ┌──────────────────────┐    │    │
+│  │  │ Layer 3: Network     │    │    │ (IDS/IPS, segmentation)
+│  │  │  ┌──────────────┐    │    │    │
+│  │  │  │ Layer 4: Host│    │    │    │ (antivirus, patching)
+│  │  │  │ ┌──────────┐ │    │    │    │
+│  │  │  │ │Layer 5:  │ │    │    │    │
+│  │  │  │ │Application│ │    │    │    │ (input validation, auth)
+│  │  │  │ │┌────────┐│ │    │    │    │
+│  │  │  │ ││Layer 6:││ │    │    │    │
+│  │  │  │ ││  Data  ││ │    │    │    │ (encryption, backup)
+```
+
+---
+
+## Security Risk Analysis
+
+### Risk Terminology
+
+| Term | Definition |
+|---|---|
+| **Asset** | Anything of value (data, hardware, reputation) |
+| **Threat** | Potential cause of harm |
+| **Vulnerability** | Weakness that can be exploited |
+| **Risk** | Probability of threat exploiting vulnerability × impact |
+| **Control/Countermeasure** | Safeguard to reduce risk |
+
+### Risk Formula
+
+$$Risk = Threat \times Vulnerability \times Impact$$
+
+### Risk Assessment Process
+
+```
+1. Asset identification → What needs protection?
+2. Threat identification → What can go wrong?
+3. Vulnerability assessment → What weaknesses exist?
+4. Impact analysis → What is the damage if exploited?
+5. Risk evaluation → Prioritize by likelihood × impact
+6. Risk treatment → Accept, mitigate, transfer, or avoid
+```
+
+### Risk Treatment Strategies
+
+| Strategy | Description | Example |
+|---|---|---|
+| **Avoid** | Eliminate the risk | Don't store sensitive data |
+| **Mitigate** | Reduce likelihood or impact | Install firewall, encrypt data |
+| **Transfer** | Shift risk to third party | Cyber insurance, outsource |
+| **Accept** | Acknowledge and monitor | Low-impact, low-probability risks |

@@ -1,4 +1,4 @@
-# Chapter 20: Asynchronous Communication
+﻿# Chapter 20: Asynchronous Communication
 
 ## Conceptual Introduction
 In Asynchronous communication, the Sender and Receiver have *independent* clocks. They don't know when the other will speak.
@@ -27,7 +27,6 @@ Since there is no clock wire, the data line must carry synchronization info.
 | **Start Bit** | Always 0 (Space). Signals the beginning of a byte. |
 | **Stop Bit** | Always 1 (Mark). Signals the end of a byte. |
 
-## Visual Learning 🎨
 
 ### 📊 Asynchronous Data Frame Structure
 

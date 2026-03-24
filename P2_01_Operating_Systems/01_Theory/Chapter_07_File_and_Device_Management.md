@@ -1,100 +1,154 @@
-# Chapter 07: File and Device Management
+# Chapter 7: File and Device Management
 
-## 1. Introduction to File and Device Management
-File and device management are essential OS functions that provide users and applications with a way to store, retrieve, and manipulate data, as well as interact with hardware devices in a safe and efficient manner.
-
-## 2. File System Concepts
-A **file system** is the method and data structure the OS uses to control how data is stored and retrieved. Without a file system, information placed in storage would be one large body of data with no way to tell where one piece of information stops and the next begins.
+## File System
 
 ### File Attributes
-- **Name:** Human-readable identifier.
-- **Type:** Indicates file format (e.g., .txt, .exe).
-- **Location:** Pointer to file’s physical location on disk.
-- **Size:** Current file size in bytes.
-- **Protection:** Access control information (read, write, execute permissions).
-- **Time/Date/ID:** Creation, last access, last modification times, and user ID.
+
+| Attribute | Description |
+|---|---|
+| Name | Human-readable identifier |
+| Type | Extension or magic number (e.g., .txt, .exe) |
+| Size | Current file size in bytes |
+| Location | Pointer to file data on disk |
+| Protection | Access permissions (read, write, execute) |
+| Timestamps | Creation, modification, last access times |
+| Owner | User who owns the file |
 
 ### File Operations
-- **Create:** Make a new file.
-- **Open/Close:** Prepare a file for use and release it when done.
-- **Read/Write:** Retrieve or modify file contents.
-- **Delete/Rename:** Remove or change file name.
-- **Append, Seek, Truncate:** Add data, move file pointer, or shorten file.
 
-### File Types
-- **Text, Binary, Executable, Directory, Special (device files, pipes, sockets).**
+Create, Open, Read, Write, Seek (reposition), Close, Delete, Truncate, Append, Rename.
 
-## 3. File Access Methods
-- **Sequential Access:** Data is processed in order, one record after another. Most common (e.g., text files).
-- **Direct (Random) Access:** Data can be read/written in any order using an address or key (e.g., databases).
-- **Indexed Access:** Uses an index to locate data blocks, combining benefits of sequential and direct access.
+### File Access Methods
 
-## 4. Directory Structure
-- **Single-Level Directory:** All files in one directory. Simple but not scalable.
-- **Two-Level Directory:** Separate directory for each user. Improves organization and security.
-- **Tree-Structured Directory:** Hierarchical, allows subdirectories. Most common in modern OS.
-- **Acyclic Graph Directory:** Allows shared files/directories (links), avoids cycles.
-- **General Graph Directory:** Allows cycles, but can complicate traversal and deletion.
-
-### Directory Operations
-- **Create/Delete Directory, List Contents, Rename, Traverse, Search.**
-
-## 5. File System Implementation
-
-### Allocation Methods
-- **Contiguous Allocation:** Each file occupies a set of contiguous blocks. Fast access but suffers from external fragmentation and file size inflexibility.
-- **Linked Allocation:** Each file is a linked list of disk blocks. No external fragmentation, but slow direct access.
-- **Indexed Allocation:** Uses an index block to keep track of all file blocks. Supports direct access, but index block can be large for big files.
-
-### Free Space Management
-- **Bitmaps:** Each bit represents a block; 0 = free, 1 = allocated.
-- **Free Lists:** Linked list of free blocks.
-- **Grouping and Counting:** Store addresses of free blocks in groups or as counts.
-
-### File System Consistency
-- **Journaling:** Log changes before applying them to prevent corruption.
-- **Consistency Checking:** Scan file system for errors after crashes.
-
-## 6. Disk Scheduling Algorithms
-
-### Why Disk Scheduling?
-- Disk I/O is slow compared to CPU and memory. Efficient scheduling reduces seek time and improves throughput.
-
-### Algorithms
-- **FCFS (First-Come, First-Served):** Simple, fair, but not optimal for seek time.
-- **SSTF (Shortest Seek Time First):** Selects request closest to current head position. Reduces seek time but can cause starvation.
-- **SCAN (Elevator):** Disk arm moves in one direction, servicing requests, then reverses. Fair and efficient.
-- **C-SCAN (Circular SCAN):** Like SCAN, but only services requests in one direction, then returns to start. Provides more uniform wait time.
-- **LOOK and C-LOOK:** Like SCAN/C-SCAN but only goes as far as the last request in each direction.
-
-### Example Calculation
-Given requests at tracks: 98, 183, 37, 122, 14, 124, 65, 67 (head at 53)
-- Calculate total head movement for each algorithm.
-
-## 7. Device Management and Drivers
-
-### Device Drivers
-- Software modules that allow the OS to communicate with hardware devices.
-- Provide abstraction, error handling, and device-specific operations.
-
-### Buffering, Caching, Spooling
-- **Buffering:** Temporary storage to smooth out speed differences between devices and processes.
-- **Caching:** Store frequently accessed data in fast memory.
-- **Spooling:** Overlap I/O of one job with computation of another (e.g., print spooling).
-
-### I/O Scheduling
-- Determines the order in which I/O requests are serviced to optimize performance.
-- May use priorities, deadlines, or fairness policies.
-
-### Error Handling and Recovery
-- Device drivers and OS must handle errors (e.g., bad sectors, device failures) gracefully.
+| Method | Description | Use |
+|---|---|---|
+| **Sequential** | Read/write in order from beginning | Tape, log files |
+| **Direct (Random)** | Access any record/block directly by position | Database files |
+| **Indexed** | Index structure maps keys to record positions | Large databases |
 
 ---
-## Advanced Topics
-- **Journaling Modes:** Writeback vs ordered vs data journaling; crash consistency trade-offs.
-- **Checksums & Integrity:** End-to-end checksumming (Btrfs/ZFS); scrubbing, self-healing.
-- **Snapshots & Clones:** Copy-on-write snapshots for backups and testing; reflinks.
-- **I/O Schedulers:** deadline, noop, BFQ; tuning for HDD vs SSD; NVMe characteristics.
-- **Direct I/O vs Buffered I/O:** Bypass page cache for specific workloads; alignment concerns.
-- **DMA & Zero-Copy:** Reduce CPU overhead via scatter-gather, `sendfile`, `splice`.
-- **Device Drivers:** Char vs block vs network; kernel interfaces, udev; hotplug and power management.
+
+## Directory Structure
+
+| Structure | Description | Pros | Cons |
+|---|---|---|---|
+| **Single-level** | All files in one directory | Simple | Name conflicts, no grouping |
+| **Two-level** | One directory per user | Isolates users | No sub-grouping |
+| **Tree** | Hierarchical directories | Organized, scalable | No sharing |
+| **Acyclic graph** | Tree + shared files (links) | Sharing via hard/soft links | Dangling references |
+| **General graph** | Allows cycles | Maximum flexibility | Cycle detection needed for GC |
+
+### Path Names
+
+| Type | Example |
+|---|---|
+| **Absolute** | /home/user/docs/file.txt |
+| **Relative** | docs/file.txt (from /home/user) |
+
+---
+
+## File Allocation Methods
+
+| Method | Description | Pros | Cons |
+|---|---|---|---|
+| **Contiguous** | File occupies consecutive blocks | Fast sequential and direct access | External fragmentation, need file size at creation |
+| **Linked** | Each block has pointer to next | No external fragmentation | Slow random access, pointer overhead |
+| **Indexed** | Index block holds pointers to all data blocks | Fast direct access | Index block overhead |
+
+### Indexed Allocation (Unix i-node)
+
+```
+i-node
+┌────────────────┐
+│ Direct block 0  │──→ data block
+│ Direct block 1  │──→ data block
+│ ... (12 direct) │
+│ Single indirect │──→ [index block] ──→ data blocks
+│ Double indirect │──→ [index block] ──→ [index blocks] ──→ data blocks
+│ Triple indirect │──→ ...
+└────────────────┘
+```
+
+### Free Space Management
+
+| Method | Description |
+|---|---|
+| **Bit vector (bitmap)** | One bit per block (1=free, 0=allocated); fast but needs memory |
+| **Linked list** | Free blocks linked together; slow traversal |
+| **Grouping** | First free block stores addresses of n free blocks |
+| **Counting** | Store (start, count) for contiguous free regions |
+
+---
+
+## Device Management
+
+### I/O Software Layers
+
+```
+┌──────────────────────────┐
+│  User-level I/O software  │  (library calls: printf, scanf)
+├──────────────────────────┤
+│  Device-independent SW    │  (naming, buffering, caching, spooling)
+├──────────────────────────┤
+│  Device drivers           │  (translate commands for specific hardware)
+├──────────────────────────┤
+│  Interrupt handlers       │  (respond to device interrupts)
+├──────────────────────────┤
+│  Hardware                 │  (physical devices + controllers)
+└──────────────────────────┘
+```
+
+### I/O Techniques
+
+| Technique | Description | CPU Involvement |
+|---|---|---|
+| **Programmed I/O** | CPU actively waits for device | Full (polling/busy wait) |
+| **Interrupt-driven** | Device interrupts CPU when ready | Less (handles interrupt) |
+| **DMA** | DMA controller transfers data directly to memory | Minimal (setup + interrupt at end) |
+
+### Buffering Strategies
+
+| Type | Description |
+|---|---|
+| **Single buffer** | OS assigns one buffer; device fills while process reads |
+| **Double buffer** | Two buffers alternated; one fills while other empties |
+| **Circular buffer** | Multiple buffers in ring; producer-consumer pattern |
+
+---
+
+## Disk Scheduling
+
+Goal: minimize seek time (movement of disk arm to correct track).
+
+### Disk Scheduling Algorithms
+
+Given: Current head position = 53, request queue = {98, 183, 37, 122, 14, 124, 65, 67}
+
+| Algorithm | Description | Seek sequence (from 53) | Total Movement |
+|---|---|---|---|
+| **FCFS** | Serve in arrival order | 98, 183, 37, 122, 14, 124, 65, 67 | 640 |
+| **SSTF** | Nearest request first | 65, 67, 37, 14, 98, 122, 124, 183 | 236 |
+| **SCAN (Elevator)** | Move in one direction, serve all, reverse | 65, 67, 98, 122, 124, 183, 37, 14 | 332 |
+| **C-SCAN** | Like SCAN but only serves in one direction, then jumps back | 65, 67, 98, 122, 124, 183, 14, 37 | 382 |
+| **LOOK** | Like SCAN but reverses at last request (doesn't go to end) | 65, 67, 98, 122, 124, 183, 37, 14 | 322 |
+| **C-LOOK** | Like C-SCAN but reverses at last request | 65, 67, 98, 122, 124, 183, 14, 37 | 322 |
+
+### SCAN (Elevator) Visualization (moving toward 0 first):
+
+```
+  0    14  37  53  65 67  98  122 124  183  199
+  |     |   |   ↓   |  |   |    |   |     |    |
+  |  ←──|←──|←──|   |  |   |    |   |     |    |  (go to 0 end)
+  |     |   |       |  |   |    |   |     |    |
+  |     |   |   →→──|──|───|────|───|─────|    |  (reverse toward 199)
+```
+
+### Algorithm Comparison
+
+| Algorithm | Starvation | Variance | Best For |
+|---|---|---|---|
+| FCFS | No | High | Light load |
+| SSTF | Yes (far requests) | Low | General use |
+| SCAN | No | Medium | Heavy load |
+| C-SCAN | No | Low (uniform wait) | Heavy load, fair |
+| LOOK/C-LOOK | No | Low | Practical default |

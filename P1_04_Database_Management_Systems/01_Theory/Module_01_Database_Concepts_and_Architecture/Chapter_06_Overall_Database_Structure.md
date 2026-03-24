@@ -1,4 +1,4 @@
-# Chapter 06: Overall Database Structure
+﻿# Chapter 06: Overall Database Structure
 
 ## 1. Chapter Objective
 To understand the complete internal structure of database systems including physical storage, buffer management, indexing strategies, and transaction logging mechanisms that ensure data reliability and performance.
@@ -758,7 +758,6 @@ Recovery:
 | **LSN** | Log Sequence Number - unique log record identifier |
 | **Fanout** | Number of children per node in tree |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Storage Hierarchy
 
@@ -872,29 +871,6 @@ Final State:
 A = 150, B = 250, C = 300
 ```
 
-## 8. Practice Questions
-
-### Conceptual Questions
-1. Why is a page/block used as the unit of I/O instead of individual records?
-2. Explain the difference between clustered and non-clustered indexes with examples.
-3. Why is Write-Ahead Logging essential for transaction recovery?
-4. Compare LRU and Clock buffer replacement policies.
-5. Why do B+ trees have such high fanout compared to binary trees?
-
-### Analytical Questions
-6. Calculate the number of I/Os required to search a B+ tree with 1 billion records and fanout 500.
-7. A table has 1 million rows of 200 bytes each. Pages are 8KB. How many pages are needed?
-8. Given a buffer pool of size 100 pages and access pattern: A, B, C, D, A, E, F, G, A (buffer size 4). Trace LRU replacement.
-9. Explain why hash indexes cannot support range queries.
-10. Design a recovery scenario showing REDO and UNDO operations.
-
-### Application Questions
-11. Choose appropriate file organization for: (a) Customer lookup by ID (b) Sales report by date range (c) Log file with sequential writes
-12. Design an index strategy for a table queried by: (a) Primary key (b) Date range (c) Category + Price range
-13. Calculate optimal checkpoint frequency given: transaction rate, log size, recovery time requirements.
-14. Analyze the trade-offs of increasing buffer pool size from 1GB to 10GB.
-15. Design physical storage layout for a high-write vs high-read workload.
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "More indexes always improve performance"
@@ -911,37 +887,6 @@ A = 150, B = 250, C = 300
 
 ### ❌ Misconception 5: "Checkpoints slow down the system"
 **✅ Reality:** Checkpoints cause brief slowdown but dramatically reduce recovery time. Net benefit is huge.
-
-## 10. Quick Revision Notes
-
-### Key Storage Concepts:
-- **Page:** 4KB-16KB unit of I/O
-- **Extent:** Group of pages (1MB typical)
-- **Buffer Pool:** Memory cache for pages
-- **Dirty Page:** Modified, not yet on disk
-
-### File Organizations:
-- **Heap:** Fast insert, slow search O(n)
-- **Sorted:** Slow insert O(n), fast search O(log n)
-- **Hash:** O(1) exact match, no range
-- **Clustered:** Data in index order
-
-### Indexes:
-- **B+ Tree:** Balanced, range-friendly, high fanout
-- **Hash:** Fast exact match only
-- **Clustered:** One per table, data in order
-- **Non-Clustered:** Multiple, separate from data
-
-### Buffer Management:
-- **LRU:** Evict least recently used
-- **Clock:** Circular scan with second chance
-- **Hit Ratio:** % requests served from buffer
-
-### Recovery:
-- **WAL:** Log before data write
-- **REDO:** Apply committed changes
-- **UNDO:** Reverse uncommitted changes
-- **Checkpoint:** Consistent state marker
 
 ## 11. Further Reading
 

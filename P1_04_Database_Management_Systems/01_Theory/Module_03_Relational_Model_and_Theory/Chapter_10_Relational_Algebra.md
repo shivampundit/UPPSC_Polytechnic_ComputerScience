@@ -1,4 +1,4 @@
-# Chapter 10: Relational Algebra
+﻿# Chapter 10: Relational Algebra
 
 ## 1. Chapter Objective
 To master relational algebra—the formal query language for relational databases that provides the theoretical foundation for SQL and query optimization. Understand all operators, their semantics, and how to express complex queries algebraically.
@@ -806,7 +806,6 @@ Output:
 | **Union Compatible** | - | Same schema (arity and domains) |
 | **Closure Property** | - | Result of operation is a relation |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Operator Classification
 
@@ -1171,42 +1170,6 @@ Optimized:
   - Original: 1000 × 500 = 500,000 tuples
   - Optimized: 1000 tuples (500× reduction!)
 
-## 8. Practice Questions
-
-### Basic Level
-
-1. What is relational algebra? How is it different from SQL?
-2. Define selection and projection operations. Give examples.
-3. What is union compatibility? Why is it required for set operations?
-4. Explain Cartesian product with an example.
-5. What is the difference between Theta join and Equi-join?
-6. Define natural join. How is it different from equi-join?
-7. What is the closure property in relational algebra?
-8. Explain the rename operation and its use cases.
-9. What is a left outer join? When is it useful?
-10. Define the division operation and provide a real-world scenario.
-
-### Intermediate Level
-
-11. Express: "Find students enrolled in CS101" using relational algebra.
-12. Write a relational algebra query for: "Find courses with no enrollments."
-13. Using division: "Find students enrolled in all courses offered by CS department."
-14. Express: "Find students who enrolled in CS101 but not CS201."
-15. Write: "Find pairs of students with the same major" (self-join).
-16. Optimize: π Name (σ Dept='CS' (STUDENT × ENROLLMENT))
-17. Express: "Find students with GPA higher than the average GPA."
-18. Write: "Find courses taken by both Alice and Bob."
-19. Using relational algebra: "Find students enrolled in exactly 2 courses."
-20. Express: "Find departments with more than 5 students."
-
-### Advanced Level
-
-21. Prove: σ<sub>c1</sub>(σ<sub>c2</sub>(R)) = σ<sub>c1 ∧ c2</sub>(R) using formal semantics.
-22. Show that: R ⨝ S = π<sub>R.* , S.*</sub>(σ<sub>R.common=S.common</sub>(R × S))
-23. Design query: "Find students enrolled in all courses required for CS major."
-24. Optimize multi-join query: STUDENT ⨝ ENROLLMENT ⨝ COURSE ⨝ DEPARTMENT
-25. Express: "Find students who took courses from at least 3 different departments."
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "Selection and Projection are the same"
@@ -1229,55 +1192,6 @@ Optimized:
 
 ### ❌ Misconception 7: "Pushing selections always improves performance"
 **✅ Reality:** While generally true, pushing selections past expensive joins is most beneficial. Context matters.
-
-## 10. Quick Revision Notes
-
-### Operator Cheat Sheet
-
-**UNARY:**
-- **σ** (sigma): SELECT rows → σ<sub>GPA>3.5</sub>(STUDENT)
-- **π** (pi): PROJECT columns → π<sub>Name,Major</sub>(STUDENT)
-- **ρ** (rho): RENAME → ρ<sub>S</sub>(STUDENT)
-
-**SET OPS (Union Compatible Required):**
-- **∪**: UNION → R ∪ S
-- **∩**: INTERSECTION → R ∩ S
-- **−**: DIFFERENCE → R − S
-
-**JOINS:**
-- **×**: Cartesian Product → R × S
-- **⋈<sub>θ</sub>**: Theta Join → R ⋈<sub>A<B</sub> S
-- **⨝**: Natural Join → R ⨝ S
-- **⟕, ⟖, ⟗**: Outer Joins → R ⟕ S
-- **⋉**: Semi-Join → R ⋉ S
-- **▷**: Anti-Join → R ▷ S
-
-**SPECIAL:**
-- **÷**: DIVISION → R ÷ S ("for all")
-
-### Optimization Rules
-
-1. **Push selections down**: Apply early to reduce intermediate size
-2. **Push projections down**: Eliminate unneeded columns early
-3. **Replace Cartesian + Selection with Join**
-4. **Use indexes for selections**
-5. **Join smaller relations first**
-6. **Combine cascaded selections**: σ<sub>c1</sub>(σ<sub>c2</sub>(R)) = σ<sub>c1∧c2</sub>(R)
-
-### When to Use What
-
-| Query Requirement | Operation |
-| :--- | :--- |
-| Filter rows | Selection (σ) |
-| Select specific columns | Projection (π) |
-| Combine two queries (OR) | Union (∪) |
-| Common to both (AND) | Intersection (∩) |
-| In first but not second | Difference (−) |
-| Combine related data | Join (⨝) |
-| Include unmatched | Outer Join (⟕, ⟖, ⟗) |
-| Check existence | Semi-Join (⋉) |
-| Check non-existence | Anti-Join (▷) |
-| "For all" queries | Division (÷) |
 
 ## 11. Further Reading
 

@@ -1,4 +1,4 @@
-# Chapter 12: Tries
+﻿# Chapter 12: Tries
 
 ## 1. Chapter Objective
 Understand trie (prefix tree) structure, implement insert/search/delete/prefix-match operations, analyze time (O(m) for key length m) and space (O(ALPHABET_SIZE × N × M)), and apply to autocomplete, spell-check, and IP routing.
@@ -41,7 +41,6 @@ Merge chains of single-child nodes into one edge labeled with substring. Reduces
 * Radix tree / Patricia trie: Variants with edge-label compression.  
 * Autocomplete: Prefix query returning all matching completions.
 
-## 6. Visual Learning (Descriptions)
 * Trie diagram for {"cat","car","dog"}: root → c → a → {t[end], r[end]}; root → d → o → g[end].  
 * Compressed trie: Merge single-child chains (e.g., "cat" and "catastrophe" share "cat" edge).
 
@@ -58,11 +57,6 @@ Insert {"the", "there", "answer", "any"}:
 - 'a' → 'n' → {'s' → 'w' → 'e' → 'r'[end], 'y'[end]}.  
 Search "an": reach 'n' but not end-marked → false.  
 Prefix "an": DFS subtree → {"answer", "any"}.
-
-## 9. Lecturer Notes
-* Emphasize prefix sharing as memory advantage.  
-* Discuss storage strategies: array (fast, memory-heavy), hash map (flexible), compressed (complex).  
-* Compare to hash tables (O(1) average but no prefix ops) and BSTs (O(log n) but more comparisons).
 
 ## 10. Exam-Oriented Highlights
 * Prove insert/search are O(m) where m is key length.  

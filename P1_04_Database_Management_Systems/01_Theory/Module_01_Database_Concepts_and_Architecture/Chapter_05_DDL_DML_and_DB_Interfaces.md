@@ -1,4 +1,4 @@
-# Chapter 05: DDL, DML, and Database Interfaces
+﻿# Chapter 05: DDL, DML, and Database Interfaces
 
 ## 1. Chapter Objective
 To gain comprehensive understanding of Data Definition Language (DDL) and Data Manipulation Language (DML) syntax and semantics, and to master various database interfaces including JDBC, ODBC, and ORM frameworks for application-database connectivity.
@@ -1311,7 +1311,6 @@ session.close()
 | **Transaction** | Logical unit of work (all or nothing) |
 | **Connection Pool** | Reusable database connections for performance |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: DDL vs DML
 
@@ -1538,29 +1537,6 @@ DELIMITER ;
 CALL EnrollStudent(1001, 'CS301', 'Fall', 2025);
 ```
 
-## 8. Practice Questions
-
-### Conceptual Questions
-1. Explain the difference between TRUNCATE and DELETE. When would you use each?
-2. Why are prepared statements important for preventing SQL injection?
-3. What is the purpose of indexing? What are the trade-offs?
-4. Compare JDBC and ORM approaches. What are the pros and cons of each?
-5. Explain the CASCADE vs RESTRICT options for foreign keys.
-
-### Analytical Questions
-6. Design a database schema for an e-commerce system (products, orders, customers, payments).
-7. Write a query to find students who are enrolled in more than 5 courses in the current semester.
-8. Explain how you would optimize a slow query on a large table.
-9. What's the difference between HAVING and WHERE? Provide examples.
-10. How do you handle concurrency in database transactions?
-
-### Application Questions
-11. Write DDL to create a library management system (books, members, checkouts).
-12. Write DML to find the top 10 best-selling products in the last month.
-13. Implement a JDBC program to perform CRUD operations on a Student table.
-14. Create a view that shows each department's enrollment statistics.
-15. Write a transaction to transfer inventory between warehouses with error handling.
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "TRUNCATE is the same as DELETE"
@@ -1577,43 +1553,6 @@ CALL EnrollStudent(1001, 'CS301', 'Fall', 2025);
 
 ### ❌ Misconception 5: "Views store data"
 **✅ Reality:** Regular views are virtual (stored query definition only). Materialized views store physical data.
-
-## 10. Quick Revision Notes
-
-### Key DDL Commands:
-```sql
-CREATE TABLE/DATABASE/INDEX
-ALTER TABLE (ADD/MODIFY/DROP column)
-DROP TABLE/DATABASE/INDEX
-TRUNCATE TABLE
-```
-
-### Key DML Commands:
-```sql
-SELECT (FROM, WHERE, GROUP BY, HAVING, ORDER BY)
-INSERT INTO ... VALUES
-UPDATE ... SET ... WHERE
-DELETE FROM ... WHERE
-```
-
-### Key Constraints:
-- PRIMARY KEY, FOREIGN KEY, UNIQUE
-- CHECK, NOT NULL, DEFAULT
-- CASCADE, RESTRICT, SET NULL
-
-### JDBC Steps:
-1. Load driver
-2. Get connection
-3. Create statement/prepared statement
-4. Execute query
-5. Process results
-6. Close resources
-
-### ORM Benefits:
-- Less boilerplate code
-- Type safety
-- Database independence
-- Automatic query generation
 
 ## 11. Further Reading
 

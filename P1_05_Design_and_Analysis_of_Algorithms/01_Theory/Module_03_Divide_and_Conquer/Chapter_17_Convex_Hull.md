@@ -1,4 +1,4 @@
-# Chapter 17: Convex Hull
+﻿# Chapter 17: Convex Hull
 
 ## 1. Chapter Objective
 Learn convex hull definitions, core algorithms (Graham scan, Jarvis march, divide-and-conquer, Andrew’s monotone chain), and analyze correctness and complexity.
@@ -47,7 +47,6 @@ Complexity: recurrence T(n) = 2T(n/2) + O(n) → O(n log n).
 ## 5. Definitions & Key Terminology
 * Extreme point, tangent, left/right turn, hull size `h`, orientation test, collinearity handling.
 
-## 6. Visual Learning (Descriptions)
 * Monotone chain diagram: sorted points, building lower then upper boundary using pops on right turns.  
 * Jarvis march: angular sweep selecting next hull vertex.  
 * Divide-and-conquer merge: finding tangents and stitching hulls.
@@ -59,11 +58,6 @@ Complexity: recurrence T(n) = 2T(n/2) + O(n) → O(n log n).
 
 ## 8. Worked Example
 Given a small set of points, run monotone chain: sort, build lower/upper by orientation tests; show stack operations and final hull ordering.
-
-## 9. Lecturer Notes
-* Emphasize orientation test and stack invariants.  
-* Compare O(nh) vs O(n log n) algorithms depending on hull size.  
-* Visual demos help intuit tangents and sweeping.
 
 ## 10. Exam-Oriented Highlights
 * Derive and argue correctness of Graham scan’s popping rule.  
@@ -105,16 +99,6 @@ More complex scenario requiring deep understanding.
 
 **Solution:**
 Detailed step-by-step solution with analysis.
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare this concept to real-world scenarios (e.g., "Think of this algorithm like organizing books on shelves...")
-* **Common Mistakes:** 
-  - Mistake 1: Misunderstanding the core concept
-  - Mistake 2: Incorrect complexity analysis
-  - Mistake 3: Edge case handling
-* **Teaching Tip:** Use visual demonstrations and interactive examples
-* **Practical Application:** Real-world use cases and industry applications
 
 ## 10. Exam-Oriented Highlights
 

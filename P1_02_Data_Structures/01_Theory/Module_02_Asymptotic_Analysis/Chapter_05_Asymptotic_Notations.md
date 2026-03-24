@@ -1,4 +1,4 @@
-# Chapter 05: Asymptotic Notations (Big Oh, Theta, Omega)
+﻿# Chapter 05: Asymptotic Notations (Big Oh, Theta, Omega)
 
 ## 1. Chapter Objective
 To understand the mathematical notations used to describe algorithm complexity and learn how to use Big O, Big Theta, and Big Omega notations for algorithm analysis.
@@ -65,7 +65,6 @@ f(n) = Θ(g(n)) if there exist positive constants c₁, c₂, and n₀ such that
 | **Growth Rate** | How quickly a function's value increases as input size increases. |
 | **Dominant Term** | The term with the fastest growth rate in a polynomial. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Visual Representation of Notations
 
@@ -211,17 +210,6 @@ CORRECT: O(n) + O(n) = O(n)  [constants dropped]
 WRONG: 3n² + 5n = O(3n² + 5n)
 CORRECT: 3n² + 5n = O(n²)  [keep only dominant term]
 ```
-
-## 10. Lecturer Notes
-
-* **Analogy for Three Notations:**
-  - **Big O:** Like a speed limit sign—"don't go faster than this"
-  - **Big Omega:** Like minimum wage—"not less than this"
-  - **Big Theta:** Like a thermostat setting—"exactly this temperature"
-
-* **Teaching Tip:** Use graphs to show how functions grow. Plot n, n², n log n on same axes to visualize growth rates.
-
-* **Emphasis:** Big O is pessimistic (worst case), Big Omega is optimistic (best case), Big Theta is realistic (average case).
 
 ## 11. Exam-Oriented Highlights
 

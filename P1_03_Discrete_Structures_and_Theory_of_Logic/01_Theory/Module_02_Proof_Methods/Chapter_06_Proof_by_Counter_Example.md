@@ -1,4 +1,4 @@
-# Chapter 06: Proof by Counter-example
+﻿# Chapter 06: Proof by Counter-example
 
 ## 1. Chapter Objective
 To understand how to disprove universal statements by finding counterexamples, an essential skill for testing conjectures and understanding limitations of mathematical statements.
@@ -69,7 +69,6 @@ Use counterexamples to:
    - Think about what could go wrong
    - Consider vacuous truth cases
 
-## 5. Visual Learning
 
 **FLOWCHART: Disproving with Counterexample**
 ```
@@ -199,17 +198,6 @@ Therefore, statement is false. n = 1, 2, or 3 are counterexamples. ✓
 | x² ≥ x for all real x | x = 0.5 (0.25 ≱ 0.5) |
 | If a\|bc then a\|b or a\|c | a=6, b=2, c=3: 6\|6 but 6∤2 and 6∤3 |
 | (a+b)² = a² + b² | a=1, b=1: 4 ≠ 2 |
-
-## 10. Lecturer Notes
-
-* **Analogy:**
-  - **Universal Statement:** "All swans are white"
-  - **Counterexample:** One black swan proves statement false
-  - **Lesson:** One exception disproves the rule
-
-* **Common Mistake:** Students think multiple examples prove a statement. Emphasize: examples support but don't prove; one counterexample disproves.
-
-* **Teaching Tip:** Have students propose conjectures and challenge class to find counterexamples. Makes learning interactive and fun.
 
 ## 11. Exam-Oriented Highlights
 

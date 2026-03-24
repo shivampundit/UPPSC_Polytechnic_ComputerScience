@@ -1,84 +1,152 @@
-
-# Chapter 03: Computer Vision and NLP
+# Chapter 3: Computer Vision and Natural Language Processing
 
 ## Computer Vision
-Computer Vision is a multidisciplinary field of Artificial Intelligence that enables machines to interpret, analyze, and understand visual information from the world, such as images, videos, and real-time camera feeds. The ultimate goal is to automate tasks that the human visual system can perform, often with greater speed and accuracy.
 
-### Fundamental Concepts
-- **Pixels and Images:** Digital images are composed of pixels, each representing color or intensity. Understanding pixel data is foundational for all computer vision tasks.
-- **Color Spaces:** Images can be represented in various color spaces (RGB, HSV, grayscale), each useful for different applications.
-- **Image Preprocessing:** Techniques like noise reduction, normalization, resizing, and contrast enhancement prepare images for further analysis.
+Computer vision enables machines to interpret and understand visual information from images and video.
 
-### Key Techniques in Computer Vision
-- **Image Classification:** Assigning a single label to an entire image (e.g., identifying if an image contains a cat or a dog). Deep learning models like Convolutional Neural Networks (CNNs) are widely used for this task.
-- **Object Detection:** Identifying and localizing multiple objects within an image, often by drawing bounding boxes. Algorithms include YOLO (You Only Look Once), SSD (Single Shot Detector), and R-CNN.
-- **Image Segmentation:** Dividing an image into meaningful regions or segments, such as separating foreground objects from the background. Semantic segmentation assigns a class to each pixel, while instance segmentation distinguishes between different objects of the same class.
-- **Feature Extraction:** Detecting and describing key points or patterns in images (e.g., edges, corners, textures) using algorithms like SIFT, SURF, and ORB. These features are used for matching, recognition, and tracking.
-- **Optical Character Recognition (OCR):** Converting images of printed or handwritten text into machine-encoded text. Used in document digitization, license plate recognition, and more.
-- **Facial Recognition:** Identifying or verifying individuals based on facial features. Used in security, authentication, and social media tagging.
-- **Motion Analysis:** Tracking movement in video sequences, used in surveillance, sports analytics, and gesture recognition.
+### Vision Pipeline
 
-### Advanced Topics
-- **3D Vision:** Reconstructing three-dimensional models from multiple images or video streams (e.g., stereo vision, depth estimation).
-- **Generative Models:** Using GANs (Generative Adversarial Networks) to create realistic images, perform style transfer, or generate synthetic data.
-- **Augmented Reality (AR):** Overlaying digital information on real-world scenes using computer vision for object tracking and alignment.
+```
+Image Acquisition → Preprocessing → Feature Extraction → Object Recognition → Interpretation
+      ↓                  ↓                ↓                    ↓                  ↓
+  Camera/sensor    Noise removal,    Edges, corners,     Classification,     Scene
+  captures image   enhancement       textures, shapes    detection            understanding
+```
 
-### Applications of Computer Vision
-- **Facial recognition in security systems and smartphones**
-- **Medical image analysis:** Tumor detection, X-ray and MRI interpretation
-- **Autonomous vehicles:** Lane detection, pedestrian and obstacle avoidance, traffic sign recognition
-- **Industrial inspection:** Detecting defects in manufacturing lines
-- **Agriculture:** Crop monitoring, disease detection
-- **Retail:** Automated checkout, inventory management
-- **Augmented and virtual reality**
+### Low-Level Vision (Image Processing)
 
-### Real-World Example
-In self-driving cars, computer vision systems process camera feeds to detect lanes, traffic signs, pedestrians, and other vehicles in real time, enabling safe navigation and decision-making.
+| Task | Description | Techniques |
+|---|---|---|
+| **Edge detection** | Find boundaries in images | Sobel, Canny, Laplacian of Gaussian |
+| **Noise removal** | Reduce image noise | Gaussian filter, median filter |
+| **Segmentation** | Partition image into regions | Thresholding, watershed, region growing |
+| **Feature extraction** | Detect distinctive points | SIFT, SURF, ORB, Harris corners |
+
+### Mid-Level Vision
+
+| Task | Description |
+|---|---|
+| **Stereo vision** | Depth from two camera views (disparity map) |
+| **Optical flow** | Motion estimation from consecutive frames |
+| **Structure from motion** | 3D reconstruction from 2D image sequences |
+| **Texture analysis** | Classification based on surface patterns |
+
+### High-Level Vision (Understanding)
+
+| Task | Techniques | Application |
+|---|---|---|
+| **Image classification** | CNN (ResNet, VGG, Inception) | "This is a cat" |
+| **Object detection** | YOLO, Faster R-CNN, SSD | Bounding boxes around objects |
+| **Semantic segmentation** | U-Net, DeepLab | Pixel-level classification |
+| **Instance segmentation** | Mask R-CNN | Separate each object instance |
+| **Face recognition** | FaceNet, ArcFace | Identity verification |
+| **Scene understanding** | Graph neural networks, transformers | "A person riding a bicycle on a street" |
+
+### CNN Architecture for Vision
+
+```
+Input Image → [Conv → ReLU → Pool] × N → Flatten → [FC] × M → Output
+              ~~~~~~~~~~~~~~~~~~~~         ~~~~~~~~~~~~~~~~
+              Feature extraction            Classification
+
+Conv layer: Applies learnable filters (kernels) to detect features
+Pool layer: Downsamples (max pooling, average pooling)
+FC layer:   Fully connected for final classification
+```
 
 ---
 
 ## Natural Language Processing (NLP)
-Natural Language Processing (NLP) is a branch of AI that focuses on enabling computers to understand, interpret, generate, and interact using human language. NLP combines computational linguistics, machine learning, and deep learning to process and analyze large amounts of natural language data.
 
-### Fundamental Concepts
-- **Syntax and Semantics:** Syntax refers to the grammatical structure of sentences, while semantics deals with meaning.
-- **Corpus:** A large collection of text used for training and evaluating NLP models.
-- **Tokenization:** Splitting text into words, phrases, or symbols (tokens) for analysis.
+NLP enables computers to understand, interpret, and generate human language.
 
-### Key Techniques in NLP
-- **Tokenization:** Breaking text into smaller units (words, subwords, or characters).
-- **Part-of-Speech (POS) Tagging:** Assigning grammatical categories (noun, verb, adjective, etc.) to each token.
-- **Named Entity Recognition (NER):** Identifying entities such as names, dates, locations, and organizations in text.
-- **Parsing:** Analyzing the grammatical structure of sentences (dependency and constituency parsing).
-- **Sentiment Analysis:** Determining the emotional tone (positive, negative, neutral) of text, widely used in social media monitoring and customer feedback.
-- **Machine Translation:** Automatically translating text from one language to another using models like Google Translate or neural machine translation systems.
-- **Text Summarization:** Creating concise summaries of longer texts using extractive or abstractive methods.
-- **Question Answering:** Building systems that can answer questions posed in natural language, such as chatbots and virtual assistants.
-- **Speech Recognition and Generation:** Converting spoken language to text and vice versa.
+### NLP Pipeline
 
-### Advanced Topics
-- **Word Embeddings:** Representing words as dense vectors (e.g., Word2Vec, GloVe) to capture semantic relationships.
-- **Transformers and Attention Mechanisms:** Modern NLP models like BERT, GPT, and T5 use attention mechanisms to understand context and relationships in text.
-- **Conversational AI:** Building dialogue systems that can hold multi-turn conversations, such as customer support bots.
-- **Language Generation:** Generating coherent and contextually relevant text, as seen in AI writing assistants.
+```
+Raw Text → Tokenization → POS Tagging → Parsing → Semantic Analysis → Pragmatics
+              ↓              ↓            ↓              ↓                ↓
+         Split into     Assign word    Build parse   Meaning          Context,
+         tokens         categories     tree          extraction       intent
+```
 
-### Applications of NLP
-- **Chatbots and virtual assistants (Siri, Alexa, Google Assistant)**
-- **Language translation services (Google Translate, DeepL)**
-- **Spam detection in emails and messaging apps**
-- **Sentiment analysis for social media and product reviews**
-- **Voice recognition and transcription services**
-- **Document classification and information extraction**
+### Levels of Language Analysis
 
-### Real-World Example
-In customer service, NLP-powered chatbots can understand user queries, provide instant responses, and escalate complex issues to human agents, improving efficiency and user satisfaction.
+| Level | Concern | Example |
+|---|---|---|
+| **Phonological** | Speech sounds | Speech recognition, text-to-speech |
+| **Morphological** | Word structure (prefixes, suffixes, stems) | "unhappiness" → un + happy + ness |
+| **Lexical** | Word meaning, vocabulary | Word embeddings, dictionary lookup |
+| **Syntactic** | Grammar, sentence structure | Parse trees, dependency parsing |
+| **Semantic** | Meaning of sentences | Predicate logic, semantic roles |
+| **Discourse** | Multi-sentence meaning | Coreference resolution, coherence |
+| **Pragmatic** | Context, intent, world knowledge | "Can you pass the salt?" = request |
+
+### Key NLP Tasks
+
+| Task | Description | Approach |
+|---|---|---|
+| **Tokenization** | Split text into words/subwords | Whitespace, BPE, WordPiece |
+| **POS tagging** | Assign part of speech | HMM, CRF, BiLSTM |
+| **Named Entity Recognition** | Identify names, places, dates | CRF, BiLSTM-CRF, Transformers |
+| **Parsing** | Analyse grammatical structure | CFG, dependency parser |
+| **Machine translation** | Translate between languages | Seq2seq, Transformers, attention |
+| **Sentiment analysis** | Determine opinion/emotion | Classification (SVM, BERT) |
+| **Question answering** | Answer questions from text | Reading comprehension models |
+| **Text generation** | Produce coherent text | Language models (GPT, T5) |
+| **Summarization** | Condense text | Extractive or abstractive methods |
+| **Speech recognition** | Audio → text | CTC, attention-based, Whisper |
+
+### Parsing in NLP
+
+| Parser Type | Description |
+|---|---|
+| **Constituency parsing** | Builds phrase-structure tree (NP, VP, S) |
+| **Dependency parsing** | Links words by grammatical relations (subject, object) |
+
+**Constituency parse tree** for "The cat sat on the mat":
+
+```
+              S
+           /     \
+         NP       VP
+        / \      / \
+      Det  N    V    PP
+      The cat  sat  / \
+                   Prep NP
+                   on  / \
+                     Det  N
+                     the  mat
+```
+
+### Word Representations
+
+| Method | Description | Properties |
+|---|---|---|
+| **One-hot encoding** | Binary vector, single 1 | Sparse, no similarity |
+| **TF-IDF** | Term frequency × inverse doc frequency | Captures word importance |
+| **Word2Vec** | Dense vector from context prediction (CBOW / Skip-gram) | Captures semantic similarity |
+| **GloVe** | Matrix factorization on co-occurrence statistics | Global context |
+| **ELMo** | Contextualized embeddings from BiLSTM | Different meaning per context |
+| **BERT** | Bidirectional transformer embeddings | State-of-art contextual representations |
+
+### Language Models
+
+| Model | Architecture | Training Objective |
+|---|---|---|
+| **N-gram** | Count-based | $P(w_n | w_1 ... w_{n-1}) \approx P(w_n | w_{n-k} ... w_{n-1})$ |
+| **RNN / LSTM** | Recurrent neural network | Next word prediction |
+| **Transformer** | Self-attention mechanism | Masked language model / next token |
+| **GPT** | Decoder-only transformer | Left-to-right next token prediction |
+| **BERT** | Encoder-only transformer | Masked token prediction + next sentence |
+| **T5** | Encoder-decoder transformer | Text-to-text framework |
 
 ---
 
-Both computer vision and NLP are rapidly evolving fields, driving innovation in AI and enabling smarter, more interactive, and context-aware systems across industries.
+## Vision + NLP Integration
 
-## Advanced Topics
-- **Vision:** Self-supervised learning (SimCLR, BYOL), transformers (ViT), multi-modal models (CLIP).
-- **NLP:** Large language models, instruction tuning, retrieval-augmented generation; evaluation beyond accuracy (toxicity, bias).
-- **Efficiency:** Quantization, pruning, distillation; edge deployment constraints.
-- **Datasets & Evaluation:** Benchmarks (ImageNet, GLUE, SuperGLUE); robust evaluation under domain shifts.
+| Task | Input → Output | Example Model |
+|---|---|---|
+| **Image captioning** | Image → text description | Show-and-Tell, Vision-Transformer + GPT |
+| **Visual QA** | Image + question → answer | VQA models, CLIP |
+| **Text-to-image** | Text prompt → image | DALL-E, Stable Diffusion |
+| **Video understanding** | Video → description/analysis | Video transformers |

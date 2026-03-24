@@ -1,4 +1,4 @@
-# Chapter 01: Database System vs File System
+﻿# Chapter 01: Database System vs File System
 
 ## 1. Chapter Objective
 To understand the fundamental differences between file-based systems and database management systems, recognizing when to use each approach and the advantages of database systems.
@@ -203,7 +203,6 @@ DBMS is necessary when:
 | **Concurrency Control** | Mechanism to handle simultaneous data access by multiple users |
 | **Integrity Constraints** | Rules that ensure data accuracy and validity |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Comparison Diagram
 
@@ -289,24 +288,6 @@ COMMIT;
 - Atomicity ensures all-or-nothing execution
 - Money preserved!
 
-## 8. Practice Questions
-
-### Conceptual Questions
-1. Explain data redundancy with an example and how DBMS addresses it.
-2. What is the difference between data inconsistency and data redundancy?
-3. Why can't file systems provide ACID properties?
-4. List three scenarios where file systems are preferable to DBMS.
-
-### Analytical Questions
-5. A company has 10 applications using separate files. They want to integrate. Propose a migration strategy.
-6. Compare the cost of maintaining a file-based system vs DBMS for 100 concurrent users.
-7. Design a simple file structure for student records. Identify its limitations.
-
-### Application Questions
-8. Convert a file-based enrollment system to DBMS schema with proper constraints.
-9. Explain how DBMS handles concurrent updates to the same record by two users.
-10. Demonstrate a scenario where file system is faster than DBMS. Explain why.
-
 ## 9. Common Misconceptions
 
 ❌ **Myth 1:** "DBMS is always better than file systems"  
@@ -317,24 +298,6 @@ COMMIT;
 
 ❌ **Myth 3:** "All data redundancy is bad"  
 ✅ **Reality:** Controlled redundancy (denormalization) can improve performance in read-heavy systems.
-
-## 10. Quick Revision Notes
-
-✅ **Key Differences:**
-- Files: Unstructured, OS-managed, application-dependent
-- DBMS: Structured, DBMS-managed, data-independent
-
-✅ **DBMS Advantages:**
-- Data independence, integrity, security, concurrency, recovery
-
-✅ **When to Use Files:**
-- Simple apps, single user, temporary data, config files
-
-✅ **When to Use DBMS:**
-- Multiple users, complex queries, data integrity critical, large scale
-
-✅ **Problems Files Can't Solve:**
-- Data redundancy, inconsistency, concurrent access, ACID transactions
 
 ## 11. Further Reading & Resources
 

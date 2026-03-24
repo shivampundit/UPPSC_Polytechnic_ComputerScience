@@ -1,4 +1,4 @@
-# Chapter 01: Introduction to Algorithms
+﻿# Chapter 01: Introduction to Algorithms
 
 ## 1. Chapter Objective
 Establish a clear understanding of what algorithms are, their properties, why they matter, and how we analyze and specify them at a high level.
@@ -71,11 +71,6 @@ return sum
 - Algorithms define the “how”.  
 - Properties ensure clarity and termination.  
 - Analysis (theoretical and empirical) guides choice and optimization.
-
-## 8. Quick Revision
-- Definition & properties: Input, Output, Definiteness, Finiteness, Effectiveness.  
-- A Priori vs A Posteriori.  
-- RAM model basics.
 
 ## 9. Practice Prompts
 1. State and explain the five properties of algorithms.  

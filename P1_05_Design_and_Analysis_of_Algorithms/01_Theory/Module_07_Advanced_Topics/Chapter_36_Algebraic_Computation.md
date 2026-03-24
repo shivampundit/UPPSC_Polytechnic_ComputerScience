@@ -1,4 +1,4 @@
-# Chapter 36: Algebraic Computation
+﻿# Chapter 36: Algebraic Computation
 
 ## 1. Chapter Objective
 Understand polynomial arithmetic (add, multiply, divide), efficient evaluation (Horner's), interpolation (Lagrange, Newton), and fast multiplication via FFT; analyze complexities and apply to symbolic computation and signal processing.
@@ -46,7 +46,6 @@ Convert coefficient → point-value form via DFT at n-th roots of unity (O(n log
 * Divided differences: Recursive coefficients for Newton interpolation.  
 * Roots of unity: Complex numbers ωₙᵏ = e^{2πik/n} used in FFT.
 
-## 6. Visual Learning (Descriptions)
 * Horner's method: Nested parentheses diagram showing iterative accumulation.  
 * Lagrange basis: Each Lᵢ(x) is 1 at xᵢ and 0 at other sample points.  
 * FFT butterfly: Divide-and-conquer structure recursively combining even/odd coefficients.
@@ -64,11 +63,6 @@ Polynomial P(x) = 2x² + 3x + 1; evaluate at x=5 using Horner:
 Start with 2; multiply by 5 → 10, add 3 → 13; multiply by 5 → 65, add 1 → 66. Result: P(5)=66. Steps: 2 multiplications, 2 additions (O(n)).
 
 Interpolation: Given (1,1), (2,4), (3,9); Lagrange form yields P(x) = (unique quadratic through these points).
-
-## 9. Lecturer Notes
-* Emphasize duality: coefficient ↔ point-value via evaluation/interpolation.  
-* Show FFT intuition: exploit symmetry of roots of unity; defer full FFT details to dedicated chapter.  
-* Discuss numerical stability: Horner is stable; Lagrange can suffer from rounding in floating-point.
 
 ## 10. Exam-Oriented Highlights
 * Prove Horner's method evaluates in O(n) operations.  

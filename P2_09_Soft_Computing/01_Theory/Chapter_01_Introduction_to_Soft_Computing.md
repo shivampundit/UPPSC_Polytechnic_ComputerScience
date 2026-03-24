@@ -1,4 +1,4 @@
-# Chapter 01: Introduction to Soft Computing
+﻿# Chapter 01: Introduction to Soft Computing
 
 ## Objectives
 - Contrast hard vs soft computing and motivate approximate solutions
@@ -382,16 +382,6 @@ Individual soft computing techniques have limitations:
 
 Soft computing represents a paradigm shift from traditional hard computing, embracing uncertainty and approximation to solve complex real-world problems. Its main components—fuzzy logic, neural networks, and evolutionary algorithms—complement each other and can be hybridized for enhanced performance. Applications span diverse domains from consumer electronics to advanced robotics, demonstrating the versatility and practical utility of soft computing approaches.
 
-## Quick Revision Points
-
-- **Soft computing** = Tolerance for imprecision + Biological inspiration
-- **Three main pillars**: Fuzzy Logic (reasoning), Neural Networks (learning), Evolutionary Algorithms (optimization)
-- **Hard vs Soft**: Exact vs Approximate, Deterministic vs Adaptive, Sequential vs Parallel
-- **Hybrid systems** combine strengths: Neuro-fuzzy, Fuzzy-genetic, Neuro-genetic
-- **Applications**: Control, recognition, optimization, data mining, medical diagnosis
-- **Key advantage**: Handles uncertainty, incomplete data, complex nonlinear problems
-- **Challenge**: Approximate solutions, parameter tuning, interpretability
-
 ## Exam-Focused Tips
 
 1. **Comparison Questions**: Prepare detailed hard vs soft computing comparison table
@@ -403,28 +393,3 @@ Soft computing represents a paradigm shift from traditional hard computing, embr
 7. **Definitions**: Master precise definitions of key terms
 8. **Diagrams**: Be able to draw basic architectures (neuron, fuzzy system, GA flow)
 
-## Practice Questions
-
-### Conceptual Questions
-1. Define soft computing and explain its guiding principle.
-2. Compare and contrast hard computing and soft computing with examples.
-3. Explain why soft computing is suitable for real-world problems involving uncertainty.
-4. List the main components of soft computing and their roles.
-
-### Application Questions
-5. Design a soft computing solution for a medical diagnosis system. Justify your choice of techniques.
-6. Explain how a fuzzy washing machine controller works.
-7. Describe how neural networks can be used for handwritten digit recognition.
-8. How would you use genetic algorithms for scheduling optimization?
-
-### Analysis Questions
-9. Discuss the advantages and limitations of soft computing approaches.
-10. Explain the concept of hybrid soft computing systems with examples.
-11. Compare fuzzy logic, neural networks, and genetic algorithms in terms of their strengths and weaknesses.
-12. Analyze why soft computing has become popular in consumer electronics.
-
-### Advanced Questions
-13. Explain the relationship between soft computing, artificial intelligence, and machine learning.
-14. Discuss future trends in soft computing research and applications.
-15. How does soft computing handle the trade-off between accuracy and computational efficiency?
-16. Critically evaluate when hard computing is more appropriate than soft computing.

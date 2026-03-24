@@ -1,4 +1,4 @@
-# Chapter 16: Binary Trees and Applications
+﻿# Chapter 16: Binary Trees and Applications
 
 ## 1. Chapter Objective
 To understand Binary Search Trees (BST), their properties, operations, and applications in efficient searching and data organization.
@@ -347,7 +347,6 @@ BST: O(n) worst     AVL: O(log n) guaranteed
 | **Skewed Tree** | Degenerate tree resembling linked list (worst case for BST). |
 | **Height-Balanced** | Difference in heights of left and right subtrees ≤ 1. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: BST Operations
 
@@ -578,36 +577,6 @@ int main() {
    - Scene graphs
    - Collision detection
 
-## 9. Lecturer Notes 💡
-
-### Teaching Tips:
-
-**1. Visual Demonstration:**
-- Always draw BST during insertion/deletion
-- Show BST property at each step
-- Use colors to highlight paths
-
-**2. Build Understanding:**
-- Start with simple search in array
-- Show how BST improves search
-- Explain why it's called "binary search" tree
-
-**3. Common Mistakes:**
-- Forgetting BST property during insertion
-- Incorrect deletion of node with two children
-- Not handling NULL cases
-
-**4. Emphasis:**
-- Inorder gives sorted output
-- Average vs. worst case scenarios
-- Importance of balanced trees
-
-**5. Practice Problems:**
-- Convert sorted array to BST
-- Find kth smallest/largest
-- Validate BST
-- Find lowest common ancestor
-
 ## 10. Exam-Oriented Highlights ⭐
 
 ### Most Important Topics for Exams:
@@ -635,26 +604,6 @@ int main() {
    - Average: O(log n)
    - Worst: O(n) for skewed
    - Balanced vs. unbalanced
-
-### Expected Question Patterns:
-
-**Theoretical:**
-- Define BST and its properties
-- Explain deletion algorithm
-- Advantages over binary tree
-- Why inorder gives sorted order
-
-**Numerical:**
-- Construct BST from sequence
-- Delete specific nodes
-- Find inorder successor
-- Trace search operation
-
-**Coding:**
-- Implement BST operations
-- Validate BST
-- Find kth smallest element
-- Convert sorted array to BST
 
 ## 11. Common Problems and Solutions
 

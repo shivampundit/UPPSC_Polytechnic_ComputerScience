@@ -1,4 +1,4 @@
-# Chapter 21: Knapsack Problem Greedy
+﻿# Chapter 21: Knapsack Problem Greedy
 
 ## 1. Chapter Objective
 Master the fractional knapsack greedy algorithm and its proof of optimality; understand why greedy fails for the 0/1 knapsack and what alternatives (DP/branch-and-bound) are appropriate.
@@ -45,7 +45,6 @@ Solutions: Dynamic programming over weight (O(nW)) or value (pseudo-polynomial),
 * Optimal substructure: subproblem after the greedy choice remains a fractional knapsack instance.  
 * Exchange argument: swap operations that strictly improve value respecting the greedy rule.
 
-## 6. Visual Learning (Descriptions)
 * Ratio bar chart: items sorted by ρᵢ; cumulative fill of capacity with optional partial last bar.  
 * Counterexample timeline: show 0/1 selection sets vs greedy outcome.
 
@@ -58,11 +57,6 @@ Solutions: Dynamic programming over weight (O(nW)) or value (pseudo-polynomial),
 Items: (v,w) = (60,10), (100,20), (120,30); W=50.  
 * Fractional: take ρ order A(6), B(5) fully (w=30), then take 20/30 of C ⇒ value = 60+100+120*(20/30)=240.  
 * 0/1: optimal is B+C = 220; greedy by ρ choosing A+B = 160 (suboptimal).
-
-## 9. Lecturer Notes
-* Emphasize distinguishing fractional vs 0/1 early.  
-* For proofs, prefer exchange argument; optionally mention LP relaxation.  
-* Discuss ties (equal ρᵢ): any tie-breaking is fine for fractional.
 
 ## 10. Exam-Oriented Highlights
 * Prove fractional knapsack greedy optimality via exchange.  

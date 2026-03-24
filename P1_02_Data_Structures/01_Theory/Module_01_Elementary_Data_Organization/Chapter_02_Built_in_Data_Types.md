@@ -1,4 +1,4 @@
-# Chapter 02: Built-in Data Types in C/C++/Java
+﻿# Chapter 02: Built-in Data Types in C/C++/Java
 
 ## 1. Chapter Objective
 To understand the fundamental data types provided by C, C++, and Java programming languages, their characteristics, memory requirements, and appropriate usage scenarios.
@@ -109,7 +109,6 @@ long int b = 1000000000;    // Larger range
 | **Type Casting** | Converting a value from one data type to another. |
 | **Literal** | A constant value written directly in code (e.g., 42, 3.14, 'A'). |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Memory Representation
 
@@ -265,18 +264,6 @@ byte b = 50;
 b = b * 2;  // Error: result is int
 b = (byte)(b * 2);  // OK: explicit cast
 ```
-
-## 9. Lecturer Notes
-
-* **Analogy:** Data types are like containers:
-  - `char`: Small box for single item (letter)
-  - `int`: Medium box for numbers
-  - `double`: Larger box for precise decimal numbers
-  - `boolean`: Tiny box with only YES/NO
-
-* **Common Mistake:** Using `float` when `double` is needed. Most C/C++ math functions return `double`.
-
-* **Teaching Tip:** Show actual memory dumps to visualize how different types are stored.
 
 ## 10. Exam-Oriented Highlights
 

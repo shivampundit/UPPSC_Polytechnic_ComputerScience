@@ -1,4 +1,4 @@
-# Chapter 02: Fuzzy Logic and Systems
+﻿# Chapter 02: Fuzzy Logic and Systems
 
 ## Objectives
 - Define fuzzy sets, membership functions, and perform fuzzy set operations
@@ -796,18 +796,6 @@ VH: (75, 100, 100)
 
 Fuzzy logic extends classical binary logic to handle vagueness and imprecision inherent in real-world problems. Fuzzy sets allow gradual membership, and membership functions mathematically define linguistic terms. Fuzzy inference systems combine rules, fuzzification, inference, and defuzzification to map inputs to outputs. Mamdani systems emphasize interpretability with linguistic outputs, while Sugeno systems prioritize computational efficiency with functional outputs. Fuzzy controllers are widely used in consumer products and industrial applications, offering robust performance without requiring precise mathematical models.
 
-## Quick Revision Points
-
-- **Fuzzy set**: μA(x) ∈ [0, 1] vs crisp set: χA(x) ∈ {0, 1}
-- **MF types**: Triangular (simple), Trapezoidal (plateau), Gaussian (smooth), Sigmoid (monotonic)
-- **Operations**: Complement (1-μ), AND (min/product), OR (max/sum)
-- **FIS components**: Fuzzification → Inference → Defuzzification
-- **Mamdani**: Fuzzy outputs, intuitive, needs defuzzification
-- **Sugeno**: Functional outputs, efficient, weighted average
-- **Defuzzification**: Centroid (most common), MOM (fast), Bisector (robust)
-- **Controller design**: Define variables → MFs → Rules → Tune
-- **Rule structure**: IF antecedent(s) THEN consequent(s)
-
 ## Exam-Focused Tips
 
 1. **Calculation Practice**: Memorize formulas for triangular/trapezoidal MFs, practice computing μ(x) for given parameters
@@ -819,38 +807,3 @@ Fuzzy logic extends classical binary logic to handle vagueness and imprecision i
 7. **Diagrams**: Draw FIS block diagram, MF plots, rule evaluation process
 8. **Numerical Examples**: Practice with specific numbers for fuzzification, rule firing, aggregation, defuzzification
 
-## Practice Questions
-
-### Conceptual Questions
-1. Define fuzzy sets and explain how they differ from crisp sets with examples.
-2. What are linguistic variables? Give three examples with term sets.
-3. Explain the motivation for fuzzy logic in control systems.
-4. Compare and contrast Mamdani and Sugeno fuzzy inference systems.
-5. What are the main components of a fuzzy inference system?
-
-### Computational Questions
-6. Given triangular MF with parameters (10, 20, 30), calculate μ(15), μ(20), μ(25).
-7. For two fuzzy sets A and B with μA(x)=0.7 and μB(x)=0.5, compute:
-   - Complement of A
-   - A AND B (using min and product)
-   - A OR B (using max and algebraic sum)
-8. Perform centroid defuzzification for output: {(20,0.4), (30,0.8), (40,0.8), (50,0.3)}.
-
-### Design Questions
-9. Design a fuzzy controller for a fan speed system with inputs (Temperature, Humidity) and output (Speed). Provide:
-   - Universe of discourse for each variable
-   - 3 linguistic terms per variable with triangular MFs
-   - 9-rule rule base
-10. For the above controller, given Temp=28°C and Humidity=65%, compute the output using Mamdani inference (provide numerical details).
-
-### Analysis Questions
-11. Explain why the centroid method is preferred over mean of maximum in most control applications.
-12. Discuss the trade-off between number of membership functions and system complexity.
-13. How does overlap between membership functions affect fuzzy controller behavior?
-14. Analyze when Sugeno FIS is more appropriate than Mamdani FIS.
-
-### Advanced Questions
-15. Explain Type-2 fuzzy systems and their advantage over Type-1 systems.
-16. How can ANFIS be used to automatically tune fuzzy system parameters?
-17. Discuss the curse of dimensionality in fuzzy systems and how hierarchical approaches address it.
-18. Compare fuzzy control with PID control in terms of model requirements, tuning, and performance.

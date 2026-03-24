@@ -1,4 +1,4 @@
-# Chapter 07: Entity-Relationship (ER) Modeling
+﻿# Chapter 07: Entity-Relationship (ER) Modeling
 
 ## 1. Chapter Objective
 To master the Entity-Relationship (ER) model for conceptual database design, including entities, attributes, relationships, cardinality constraints, participation, and weak entities—the foundation for designing real-world database schemas.
@@ -729,7 +729,6 @@ Primary Key: (EmployeeID, DependentName)
 | **Partial Key** | Attribute that partially identifies a weak entity |
 | **Identifying Relationship** | Relationship connecting weak entity to owner |
 
-## 6. Visual Learning 🎨
 
 ### 📊 ER Notation Summary
 
@@ -1239,42 +1238,6 @@ Every employee must work in one department (total).
 Department may have 0 employees (partial).
 ```
 
-## 8. Practice Questions
-
-### Basic Level
-
-1. What is the difference between an entity and an entity set?
-2. Draw ER notation for: simple attribute, composite attribute, multi-valued attribute, derived attribute.
-3. What is a weak entity? Give two real-world examples.
-4. Define cardinality constraints. List all four types.
-5. What does total participation mean? How is it represented in ER diagrams?
-6. Can a relationship have attributes? When should you use relationship attributes?
-7. What is the difference between a strong entity and a weak entity?
-8. Explain the concept of partial key with an example.
-9. What is the degree of a relationship? Give examples of unary, binary, and ternary relationships.
-10. How do you represent a primary key in an ER diagram?
-
-### Intermediate Level
-
-11. Design an ER model for a University System with: Students, Professors, Courses, Departments. Include appropriate cardinalities and participation constraints.
-12. Model a Car Rental System: Cars, Customers, Rentals (with rental dates), Branches. Show weak entities if any.
-13. For the relationship "Employee supervises Employee", draw the ER diagram and explain the roles.
-14. Convert the following to ER: "A doctor treats many patients. A patient can be treated by multiple doctors. Track treatment start date and end date."
-15. Design an ER model for an E-commerce system: Products, Customers, Orders, Order Items (weak entity).
-16. When would you use a ternary relationship instead of three binary relationships? Provide an example.
-17. Model a Banking System: Customers, Accounts, Transactions, Branches. A customer can have multiple accounts.
-18. Design an ER diagram for a Movie Database: Movies, Actors, Directors, Studios. An actor can act in multiple movies; a movie can have multiple actors.
-19. For a Conference Management System, model: Papers, Authors, Reviewers, Conferences. A paper has multiple authors, and a reviewer reviews multiple papers.
-20. Create an ER model for a Social Media Platform: Users, Posts, Comments (weak), Likes. Show recursive relationship (User follows User).
-
-### Advanced Level
-
-21. Compare and contrast when to use relationship attributes vs entity attributes. Provide three scenarios.
-22. Design a complete ER model for a Hospital Management System including: Patients, Doctors, Nurses, Appointments, Medications, Departments, Admissions.
-23. Model an Airline Reservation System: Flights, Passengers, Reservations, Airports, Aircraft, Crew. Include all constraints.
-24. For a Manufacturing System: Suppliers supply Parts to Projects. Model using a ternary relationship. Can this be decomposed into binary relationships? Why or why not?
-25. Design an ER model for a University Course Registration System with constraints: students can register for at most 6 courses, a course can have at most 40 students, prerequisites for courses.
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "Every entity must have a primary key"
@@ -1297,56 +1260,6 @@ Department may have 0 employees (partial).
 
 ### ❌ Misconception 7: "Weak entities always have M:N relationships with owner"
 **✅ Reality:** Weak entities have 1:N identifying relationships with their owner (strong entity).
-
-## 10. Quick Revision Notes
-
-### Key Points to Remember
-
-1. **Entity Types:**
-   - Strong: Independent existence, has PK (rectangle)
-   - Weak: Dependent, partial key (double rectangle)
-
-2. **Attribute Types:**
-   - Simple vs Composite
-   - Single-valued vs Multi-valued
-   - Stored vs Derived
-
-3. **Cardinality:**
-   - 1:1 (one-to-one)
-   - 1:N (one-to-many)
-   - M:N (many-to-many)
-
-4. **Participation:**
-   - Total: Must participate (double line)
-   - Partial: Optional participation (single line)
-
-5. **Weak Entity:**
-   - Depends on strong entity
-   - Partial key + Owner's key = Full key
-   - Identifying relationship (double diamond)
-
-6. **Relationship Degrees:**
-   - Unary: Employee supervises Employee
-   - Binary: Student enrolls Course
-   - Ternary: Supplier supplies Part to Project
-
-7. **Notation Cheat Sheet:**
-   - Rectangle: Entity
-   - Double Rectangle: Weak Entity
-   - Diamond: Relationship
-   - Double Diamond: Identifying Relationship
-   - Oval: Attribute
-   - Double Oval: Multi-valued Attribute
-   - Dashed Oval: Derived Attribute
-   - Underline: Primary Key
-   - Dashed Underline: Partial Key
-
-8. **When to Use What:**
-   - M:N relationship → Relationship attributes common
-   - 1:N relationship → FK in N side
-   - Weak entity → When existence depends on another entity
-   - Composite attribute → When need to access parts separately
-   - Derived attribute → When value computable from others
 
 ## 11. Further Reading
 

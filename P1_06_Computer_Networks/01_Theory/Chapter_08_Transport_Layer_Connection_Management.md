@@ -1,93 +1,180 @@
-# Chapter 08: Transport Layer & Connection Management
+# Chapter 8: Transport Layer and Connection Management
 
-## 1. Chapter Objective
-Understand transport services and mechanisms with a practical focus on TCP: segment format, connection setup/teardown, reliability and ordering, flow vs congestion control, retransmission logic, performance tuning (MSS/MTU, window scaling, Nagle, delayed ACKs). Contrast UDP and QUIC.
+## Transport Layer Functions
 
-## 2. Transport Services
-- **Multiplexing/demultiplexing:** Ports identify application endpoints.
-- **Reliability:** Ordering, loss recovery, duplication suppression.
-- **Flow control:** Prevent sender from overwhelming receiver buffers.
-- **Congestion control:** Adapt sending rate to network capacity.
+| Function | Description |
+|---|---|
+| **Process-to-process delivery** | Using port numbers to identify applications |
+| **Segmentation and reassembly** | Break messages into segments; reassemble at destination |
+| **Connection management** | Establish and terminate connections (TCP) |
+| **Flow control** | Prevent sender from overwhelming receiver |
+| **Error control** | Detect and recover from errors |
+| **Congestion control** | Prevent network overload (TCP) |
 
-## 3. TCP Segment Format (Key Fields)
-- **Src/Dst Ports (16‑bit):** Identify endpoints.
-- **Sequence Number:** Byte offset of first data byte in segment.
-- **ACK Number:** Next expected byte (cumulative ACK).
-- **Data Offset:** Header length.
-- **Flags:** `SYN`, `ACK`, `FIN`, `RST`, `PSH`, `URG`.
-- **Window Size:** Receiver’s advertised buffer space (flow control).
-- **Checksum:** Covers header + data (with pseudo‑header).
-- **Options:** MSS, Window Scaling, SACK Permitted/Blocks, Timestamps.
+### Port Numbers
 
-## 4. Connection Management
+| Range | Name | Examples |
+|---|---|---|
+| 0–1023 | Well-known | HTTP (80), HTTPS (443), FTP (21), SSH (22), SMTP (25), DNS (53) |
+| 1024–49151 | Registered | MySQL (3306), PostgreSQL (5432) |
+| 49152–65535 | Dynamic/Private | Assigned by OS to client applications |
 
-### 4.1 Three‑Way Handshake
-1. **SYN:** Client proposes ISN (Initial Sequence Number), MSS, options.
-2. **SYN‑ACK:** Server acknowledges client ISN, proposes its ISN/options.
-3. **ACK:** Client acknowledges server ISN; connection established.
+**Socket** = IP address + Port number (identifies a process uniquely on the Internet).
 
-### 4.2 Teardown
-- **FIN/ACK exchange:** Each side closes direction independently (half‑close) → `FIN` → `ACK` → peer `FIN` → `ACK`.
-- **RST:** Abrupt termination on errors.
-- **TIME_WAIT:** Client remains to ensure late segments do not corrupt new connections.
+---
 
-### 4.3 State Machine (Glance)
-- `CLOSED → SYN_SENT → ESTABLISHED → FIN_WAIT → TIME_WAIT` (client typical).
-- `LISTEN → SYN_RECEIVED → ESTABLISHED → CLOSE_WAIT → LAST_ACK` (server typical).
+## UDP (User Datagram Protocol)
 
-## 5. Reliability & Ordering
-- **Cumulative ACKs:** Receiver ACKs highest in‑order byte; gaps cause same ACK to repeat.
-- **Retransmission triggers:** Timeout (RTO) and **fast retransmit** (on 3 duplicate ACKs).
-- **Selective ACK (SACK):** Receiver informs which blocks arrived; sender retransmits only missing ranges.
+| Feature | Value |
+|---|---|
+| Connection | Connectionless |
+| Reliability | Unreliable (best effort) |
+| Ordering | No guarantee |
+| Header size | 8 bytes |
+| Overhead | Low |
+| Use cases | DNS, DHCP, streaming, VoIP, gaming |
 
-## 6. Flow Control (Receiver‑Driven)
-- **Advertised Window (rwnd):** Limits sender’s in‑flight unACKed data.
-- **Window scaling:** Option to expand 16‑bit window for high BDP paths.
+### UDP Header
 
-## 7. Congestion Control (Network‑Driven)
-- **Classic TCP (AIMD):**
-	- **Slow Start:** `cwnd` begins small, grows exponentially via ACKs until threshold.
-	- **Congestion Avoidance:** Linear growth after threshold.
-	- **On loss:** Reduce `cwnd` (multiplicative decrease), enter fast recovery where applicable.
-- **Fast Retransmit/Recovery:** Triggered by duplicate ACKs; retransmit lost segment, adjust `cwnd` without full slow start.
-- **Modern variants:** CUBIC, BBR (model‑based), adapt growth based on RTT/throughput.
+```
+┌─────────────────┬─────────────────┐
+│ Source Port (16) │ Dest Port (16)  │
+├─────────────────┼─────────────────┤
+│ Length (16)      │ Checksum (16)   │
+└─────────────────┴─────────────────┘
+     8 bytes total
+```
 
-### 7.1 ECN and AQM Interaction
-- **Explicit Congestion Notification (ECN):** Routers using AQM (e.g., RED/CoDel/PIE) can mark packets instead of dropping.
-- **Endpoint behavior:** On ECN‑Echo feedback, the sender reduces `cwnd` similarly to loss response, avoiding drops and reducing latency.
+---
 
-### 7.2 Reno/CUBIC/BBR at a Glance
-- **Reno:** Linear increase by roughly 1 MSS per RTT; halve `cwnd` on loss.
-- **CUBIC:** `cwnd` follows a cubic function of time since last loss, improving performance on high‑BDP paths and reducing RTT bias.
-- **BBR:** Builds a model of bottleneck bandwidth and RTT; paces at estimated bandwidth and maintains small queues; sensitive to accurate measurements.
+## TCP (Transmission Control Protocol)
 
-### 7.3 Head‑of‑Line (HoL) Blocking and QUIC
-- TCP delivers a single ordered bytestream per connection; loss stalls subsequent data (HoL) even across independent app messages.
-- **QUIC streams** provide independent flow control/ordering atop UDP, reducing HoL at the application layer while still applying congestion control per connection.
+| Feature | Value |
+|---|---|
+| Connection | Connection-oriented |
+| Reliability | Reliable (ACKs, retransmissions) |
+| Ordering | In-order delivery via sequence numbers |
+| Flow control | Sliding window (receiver's advertised window) |
+| Congestion control | Slow start, congestion avoidance, fast retransmit/recovery |
+| Header size | 20–60 bytes |
+| Full duplex | Yes |
 
-## 8. Timers & RTT Estimation
-- **RTO calculation:** Smoothed RTT (SRTT) and RTT variance (RTTVAR) per Jacobson/Karels.
-- **Timestamps option:** Improve RTT measurement and PAWS protection.
+### TCP Header
 
-## 9. Performance Tuning
-- **MSS & MTU:** Choose MSS to avoid IP fragmentation; rely on PMTUD/PLPMTUD.
-- **Nagle’s Algorithm:** Coalesce small writes into larger segments to reduce overhead; may be disabled for latency‑sensitive apps.
-- **Delayed ACKs:** Receiver waits briefly to ACK, enabling piggyback; balance with sender’s Nagle settings.
-- **Window Scaling:** Enable for high BDP links to maintain throughput.
-- **Receive/Send buffer sizing:** Match `BDP = R · RTT` for sustained throughput.
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+├─────────────────┼─────────────────┤
+│  Source Port     │  Dest Port      │
+├──────────────────────────────────────┤
+│            Sequence Number           │
+├──────────────────────────────────────┤
+│        Acknowledgment Number         │
+├────────┼───────┼──────┼──────────────┤
+│Data Off│ Rsrvd │Flags │   Window     │
+├────────┴───────┴──────┼──────────────┤
+│     Checksum          │Urgent Pointer│
+├───────────────────────┴──────────────┤
+│           Options (variable)         │
+└──────────────────────────────────────┘
+```
 
-## 10. UDP & QUIC
-- **UDP:** Minimal transport; no reliability, ordering, or congestion control; used for DNS, streaming, real‑time apps with app‑level control.
-- **QUIC:** Runs over UDP; integrates TLS, streams with independent flow control, faster handshakes, connection migration; mitigates TCP head‑of‑line blocking at application layer.
+**Flags:** SYN, ACK, FIN, RST, PSH, URG
 
-## 11. Practical Debugging
-- **SYN backlog issues:** Tune server accept queues; use SYN cookies under SYN flood.
-- **Retransmissions & duplicate ACKs:** Check path MTU, loss sources, AQM/ECN.
-- **Throughput limits:** Inspect `cwnd`, `rwnd`, window scaling, and buffer sizes.
+---
 
-## 12. Quick Revision
-- Segment fields: ports, seq/ack, window, flags, options.
-- Handshake and teardown; why TIME_WAIT matters.
-- Flow (rwnd) vs congestion (`cwnd`) control; fast retransmit/recovery.
-- Tuning knobs: MSS, Nagle, delayed ACKs, scaling.
+## TCP Connection Management
 
+### Three-Way Handshake (Connection Establishment)
+
+```
+  Client                          Server
+    |                               |
+    |──── SYN (seq=x) ────────────→|
+    |                               |
+    |←── SYN+ACK (seq=y, ack=x+1)─│
+    |                               |
+    |──── ACK (seq=x+1, ack=y+1)─→|
+    |                               |
+    |    CONNECTION ESTABLISHED      |
+```
+
+### Connection Termination (Four-Way)
+
+```
+  Client                          Server
+    |                               |
+    |──── FIN (seq=u) ────────────→|
+    |                               |
+    |←── ACK (ack=u+1) ───────────│  (Server can still send data)
+    |                               |
+    |←── FIN (seq=v) ─────────────│
+    |                               |
+    |──── ACK (ack=v+1) ─────────→|
+    |                               |
+    |       CONNECTION CLOSED        |
+```
+
+### TCP State Diagram
+
+| State | Description |
+|---|---|
+| CLOSED | No connection |
+| LISTEN | Server waiting for SYN |
+| SYN-SENT | Client sent SYN, waiting |
+| SYN-RECEIVED | Server received SYN, sent SYN+ACK |
+| ESTABLISHED | Connection active, data transfer |
+| FIN-WAIT-1 | Sent FIN, waiting for ACK |
+| FIN-WAIT-2 | FIN ACK'd, waiting for peer's FIN |
+| CLOSE-WAIT | Received FIN, waiting for app to close |
+| LAST-ACK | Sent FIN after receiving FIN |
+| TIME-WAIT | Wait 2×MSL before fully closing |
+
+---
+
+## TCP Flow Control — Window Management
+
+### Sliding Window
+
+```
+Receiver advertises window size (rwnd) in ACK:
+  "I can accept rwnd more bytes"
+
+Sender's effective window = min(cwnd, rwnd)
+  cwnd = congestion window (sender-side)
+  rwnd = receive window (receiver-side)
+```
+
+**Example:**
+```
+Receiver rwnd = 4000 bytes, MSS = 1000 bytes
+
+Sender sends: Seg1(1-1000), Seg2(1001-2000), Seg3(2001-3000), Seg4(3001-4000)
+                          (4 segments fill window)
+ACK received: ack=2001, rwnd=3000
+  → Sender window slides: can now send Seg5(4001-5000), Seg6(5001-6000), Seg7(6001-7000)
+```
+
+### Silly Window Syndrome
+
+Problem: Receiver advertises very small window → sender sends tiny segments → high overhead.
+
+**Solutions:**
+- **Nagle's algorithm** (sender): accumulate small data; send when MSS worth or ACK received
+- **Clark's solution** (receiver): don't advertise small windows; wait until MSS or half-buffer available
+- **Delayed ACK** (receiver): wait briefly before ACKing to allow piggybacking
+
+---
+
+## TCP vs. UDP
+
+| Feature | TCP | UDP |
+|---|---|---|
+| Connection | Connection-oriented | Connectionless |
+| Reliability | Reliable | Unreliable |
+| Ordering | In-order | No ordering |
+| Flow control | Yes (window) | No |
+| Congestion control | Yes | No |
+| Header | 20–60 bytes | 8 bytes |
+| Speed | Slower (overhead) | Faster |
+| Applications | Web, email, file transfer | DNS, streaming, VoIP, gaming |

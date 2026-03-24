@@ -1,4 +1,4 @@
-# Chapter 17: Transaction Processing
+﻿# Chapter 17: Transaction Processing
 
 ## 1. Chapter Objective
 To master transaction processing concepts including ACID properties, transaction states, scheduling algorithms, serializability theory, and recovery mechanisms that ensure database reliability and consistency in multi-user environments.
@@ -798,7 +798,6 @@ Most modern databases use WAL.
 | **Checkpoint** | Point in log for faster recovery |
 | **ARIES** | Analysis, Redo, Undo recovery algorithm |
 
-## 6. Visual Learning 🎨
 
 ### 📊 ACID Properties
 
@@ -1175,42 +1174,6 @@ Undo uncommitted (backward):
 
 **Answer:** A=10, B=40, C=50, D=70
 
-## 8. Practice Questions
-
-### Basic Level
-
-1. Define a transaction and list its operations.
-2. What are the ACID properties? Explain each briefly.
-3. Draw the transaction state transition diagram.
-4. What is the difference between COMMIT and ROLLBACK?
-5. Define a serial schedule. Why are they always correct?
-6. What is a serializable schedule?
-7. When do two operations conflict?
-8. What is Write-Ahead Logging (WAL)?
-9. What is the purpose of checkpoints in recovery?
-10. List three types of database failures.
-
-### Intermediate Level
-
-11. Given schedule S: R1(A), W2(A), R1(B), W2(B). Draw the precedence graph and determine if conflict serializable.
-12. Explain how atomicity is achieved using WAL.
-13. A transaction T1 updates A and B, then crashes before commit. Describe recovery steps.
-14. Compare conflict serializability and view serializability.
-15. Given log: [BEGIN T1], [T1, X, 10, 20], [COMMIT T1], [BEGIN T2], [T2, Y, 30, 40], [CRASH]. What's the final state?
-16. Why is durability important? Give a real-world scenario where it's critical.
-17. Explain shadow paging technique. What are its advantages and disadvantages?
-18. Draw precedence graph for: R1(A), W2(A), W1(B), R2(B), W1(A), W2(B). Is it serializable?
-19. How does a checkpoint reduce recovery time?
-20. Describe the three phases of ARIES recovery.
-
-### Advanced Level
-
-21. Prove that every conflict serializable schedule is also view serializable.
-22. Design a recovery algorithm using WAL for a system with three concurrent transactions.
-23. Compare WAL and shadow paging in terms of performance, concurrency, and recovery speed.
-24. Given a schedule, convert it to an equivalent serial schedule if possible.
-25. Explain how ARIES handles nested transactions and partial rollbacks.
-
 ## 9. Common Misconceptions
 
 ### ❌ Misconception 1: "COMMIT makes changes visible immediately"
@@ -1233,43 +1196,6 @@ Undo uncommitted (backward):
 
 ### ❌ Misconception 7: "Durability means data never lost"
 **✅ Reality:** Durability guarantees committed transactions survive crashes, but not disk failures (need backups/replication).
-
-## 10. Quick Revision Notes
-
-### ACID Quick Reference
-
-**A**tomicity: All or nothing
-**C**onsistency: Valid state to valid state
-**I**solation: No interference
-**D**urability: Committed = permanent
-
-### Conflict Serializability Steps
-
-1. List all operations from all transactions
-2. Identify conflicting operation pairs
-3. Draw precedence graph (edges for conflicts)
-4. If acyclic → serializable ✓
-5. If cyclic → not serializable ✗
-
-### WAL Recovery Steps
-
-1. **Redo:** Reapply committed transactions
-2. **Undo:** Rollback uncommitted transactions
-3. Result: Consistent state
-
-### ARIES Phases
-
-1. **Analysis:** Determine active/committed transactions
-2. **Redo:** Reapply all changes
-3. **Undo:** Rollback uncommitted
-
-### Transaction States
-
-```
-BEGIN → ACTIVE → PARTIALLY COMMITTED → COMMITTED
-                      ↓
-                   FAILED → ABORTED
-```
 
 ## 11. Further Reading
 

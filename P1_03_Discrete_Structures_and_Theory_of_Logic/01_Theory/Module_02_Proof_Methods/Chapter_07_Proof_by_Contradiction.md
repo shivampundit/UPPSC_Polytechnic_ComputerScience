@@ -1,4 +1,4 @@
-# Chapter 07: Proof by Contradiction
+﻿# Chapter 07: Proof by Contradiction
 
 ## 1. Chapter Objective
 To master the technique of proof by contradiction (reductio ad absurdum), one of the most powerful and elegant proof methods in mathematics.
@@ -63,7 +63,6 @@ Derive 0 = 1, or even number = odd number, etc.
 
 **Key difference:** Contrapositive is logically equivalent to original; contradiction is more general technique.
 
-## 5. Visual Learning
 
 **FLOWCHART: Proof by Contradiction**
 ```
@@ -213,16 +212,6 @@ Therefore, √3 + √5 is irrational. ∎
 3. **Cryptography:** Proving security (assuming break leads to contradiction with known hard problems)
 4. **Complexity Theory:** Showing problems are NP-complete
 5. **Logic:** Automated theorem proving uses contradiction
-
-## 9. Lecturer Notes
-
-* **Analogy:**
-  - **Contradiction:** Like detective work—assume suspect is innocent, find evidence that makes this impossible, conclude guilt
-  - **Another analogy:** Trying to fit a square peg in a round hole—keep trying shows it's impossible
-
-* **Common Mistake:** Students assume what they want to prove instead of its negation. Emphasize: assume the OPPOSITE!
-
-* **Teaching Tip:** Start with √2 irrationality—it's the classic example that students remember forever.
 
 ## 10. Exam-Oriented Highlights
 

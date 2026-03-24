@@ -1,4 +1,4 @@
-# Chapter 02: System Interconnections
+﻿# Chapter 02: System Interconnections
 
 ## Introduction — Imp
 Having functional units is useless if they cannot talk to each other. **System Interconnection** refers to the mechanism that allows data, addresses, and control signals to travel between the CPU, Memory, and I/O devices.
@@ -29,7 +29,6 @@ The interconnection must support three types of transfers:
 | **Source** | The unit sending data (e.g., CPU writing to memory). |
 | **Destination** | The unit receiving data (e.g., Memory reading from CPU). |
 
-## Visual Learning
 
 ### 📊 Diagram: Single Bus Structure
 

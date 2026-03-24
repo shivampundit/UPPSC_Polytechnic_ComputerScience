@@ -1,4 +1,4 @@
-# Chapter 12: Queues
+﻿# Chapter 12: Queues
 
 ## 1. Chapter Objective
 To understand the queue data structure, its FIFO principle, types of queues, implementation methods, and applications in scheduling and resource management.
@@ -391,7 +391,6 @@ public:
 | **Priority Queue** | Queue where elements are dequeued based on priority, not arrival order. |
 | **Deque** | Double-ended queue allowing insertion/deletion at both ends. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Queue Operations
 
@@ -700,37 +699,6 @@ int main() {
 }
 ```
 
-## 9. Lecturer Notes 💡
-
-### Teaching Tips:
-
-**1. Physical Demonstration:**
-- Line up students to represent a queue
-- First student in is first to leave
-- Emphasize FIFO visually
-
-**2. Real-Life Examples:**
-- Cafeteria line
-- Ticket counter
-- Bank queues
-- Print spooler
-
-**3. Common Mistakes:**
-- Confusing FIFO (queue) with LIFO (stack)
-- Incorrect circular queue indexing
-- Forgetting to check overflow/underflow
-
-**4. Teaching Progression:**
-- Start with simple queue concept
-- Introduce space wastage problem
-- Show circular queue as solution
-- Explore priority queue and deque
-
-**5. Visualization:**
-- Draw before/after diagrams for each operation
-- Use colored markers for front/rear pointers
-- Animate circular queue wrapping
-
 ## 10. Exam-Oriented Highlights ⭐
 
 ### Most Important Topics for Exams:
@@ -758,24 +726,6 @@ int main() {
    - BFS algorithm
    - CPU scheduling
    - Real-world examples
-
-### Expected Question Patterns:
-
-**Theoretical:**
-- Define queue and explain FIFO
-- Difference between queue and stack
-- Types of queues with examples
-- Applications in operating systems
-
-**Numerical:**
-- Trace enqueue/dequeue operations
-- Calculate positions in circular queue
-- Determine queue state after operations
-
-**Coding:**
-- Implement circular queue
-- Implement queue using stacks
-- BFS using queue
 
 ## 11. Common Problems and Solutions
 

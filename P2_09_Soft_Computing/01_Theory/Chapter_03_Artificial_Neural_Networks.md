@@ -1,4 +1,4 @@
-# Chapter 03: Artificial Neural Networks
+﻿# Chapter 03: Artificial Neural Networks
 
 ## Objectives
 - Understand biological inspiration and artificial neuron models in detail
@@ -1281,57 +1281,3 @@ All samples classified correctly → Converged!
 
 ---
 
-## Quick Revision
-
-### Critical Concepts
-1. **Activation Functions**: Sigmoid (0,1), tanh (-1,1), ReLU [0,∞), use ReLU for hidden layers
-2. **Perceptron**: Linear classifier, fails on XOR, converges if linearly separable
-3. **MLP**: Universal approximator with hidden layers, solves non-linear problems
-4. **Backpropagation**: Chain rule to compute gradients, δ^[l] = (W^[l+1])^T δ^[l+1] ⊙ φ'(z^[l])
-5. **Optimizers**: Adam is default choice, combines momentum + adaptive learning rates
-6. **Regularization**: L2, dropout, early stopping, batch normalization
-7. **Overfitting**: High variance, use regularization, more data, or simpler model
-8. **Underfitting**: High bias, use complex model, more features, train longer
-
-### Key Formulas
-- Neuron output: y = φ(w^T x + b)
-- MSE loss: L = (1/m)Σ(y - ŷ)²
-- Cross-entropy: L = -Σy log(ŷ)
-- Gradient descent: W ← W - η∇L
-- L2 regularization: L_total = L_data + (λ/2m)||W||²
-- Adam: Uses moving averages m (momentum) and v (variance)
-
----
-
-## Exam Tips
-1. **For derivations**: Show chain rule steps clearly in backpropagation
-2. **For numerical examples**: Track values through forward and backward passes
-3. **Perceptron**: Explain linear separability and XOR problem
-4. **Activation function choice**: Match to problem type and layer position
-5. **Optimizer comparison**: Know when to use SGD vs Adam
-6. **Regularization**: Explain multiple techniques and when to apply
-7. **Architecture design**: Justify layer sizes, activations, and regularization choices
-
----
-
-## Practice Questions
-
-1. **Derive backpropagation equations** for a 3-layer MLP with sigmoid activations and MSE loss.
-
-2. **Train a perceptron** on OR function starting with w=[0,0], b=0, η=0.5. Show first 3 updates.
-
-3. **Compare ReLU, sigmoid, and tanh** activations. When would you use each?
-
-4. **Design an MLP** for MNIST digit classification. Specify architecture, activations, loss, and optimizer with justification.
-
-5. **Explain overfitting** and propose three techniques to mitigate it in a deep network.
-
-6. **Compute gradients manually** for a 2-input, 2-hidden, 1-output network given specific weights and input.
-
-7. **Why does perceptron fail on XOR?** Prove mathematically and show how MLP solves it.
-
-8. **Compare Adam vs SGD** optimizers. When might you prefer SGD with momentum?
-
-9. **Explain dropout mechanism**. Why does it help prevent overfitting?
-
-10. **Design a neural architecture** for time series prediction. Justify your choice of RNN/LSTM and architecture details.

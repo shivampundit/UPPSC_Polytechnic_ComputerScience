@@ -1,4 +1,4 @@
-# Chapter 06: Time-Space Trade-off
+﻿# Chapter 06: Time-Space Trade-off
 
 ## 1. Chapter Objective
 To understand the fundamental trade-off between time and space complexity in algorithm design and learn when to prioritize one over the other.
@@ -48,7 +48,6 @@ In algorithm design, we often face a dilemma: should we use more memory to make 
 | **Memoization** | Storing results of expensive function calls. |
 | **Dynamic Programming** | Technique that trades space for time via memoization. |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram: The Trade-off Spectrum
 
@@ -197,16 +196,6 @@ bool contains(string text, string pattern) {
 ✅ Processing large datasets
 ✅ Infrequent operations
 ✅ Memory cost is high
-
-## 10. Lecturer Notes
-
-* **Analogy:** Like choosing between:
-  - **Writing notes (more space, less time):** Quick reference, but more paper
-  - **Remembering everything (less space, more time):** No paper needed, but slower recall
-  
-* **Teaching Tip:** Use real examples like GPS navigation (precomputed routes vs. compute on-the-fly) to illustrate the trade-off.
-
-* **Common Misconception:** Students think "more space always means less time." Clarify that the relationship isn't always linear—sometimes more space doesn't help.
 
 ## 11. Exam-Oriented Highlights
 

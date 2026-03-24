@@ -1,92 +1,205 @@
+# Chapter 5: Syntax-Directed Translation
 
-# Chapter 05: Syntax-Directed Translation
+## Syntax-Directed Definitions (SDDs)
 
-## Introduction
+An SDD associates **attributes** with grammar symbols and **semantic rules** with productions. Attributes are computed during parsing.
 
-Syntax-directed translation (SDT) is a method of specifying the translation of programming languages by attaching semantic rules to the grammar productions. These rules describe how to compute values (attributes) associated with the symbols in the grammar.
+### Attribute Types
 
-## Attributes
+| Type | Computed From | Flow | Example |
+|---|---|---|---|
+| **Synthesized** | Children's attributes | Bottom-up (leaves → root) | Type of expression, computed value |
+| **Inherited** | Parent's and siblings' attributes | Top-down (root → leaves) | Type information passed to children |
 
-Attributes are values associated with grammar symbols. There are two types:
-- **Synthesized Attributes:** Computed from the attributes of the children nodes in the parse tree.
-- **Inherited Attributes:** Computed from the attributes of parent and/or sibling nodes.
+### S-Attributed vs. L-Attributed SDDs
 
-## Syntax-Directed Definitions (SDD)
+| Class | Attributes | Evaluation Order | Parser |
+|---|---|---|---|
+| **S-attributed** | Only synthesized | Any bottom-up traversal | LR parsers |
+| **L-attributed** | Synthesized + inherited (from left siblings/parent only) | Left-to-right depth-first | LL parsers, translation schemes |
 
-An SDD is a context-free grammar with attributes and rules for computing the values of those attributes.
-
-### Example:
-```
-E → E1 + T   { E.val = E1.val + T.val }
-E → T        { E.val = T.val }
-T → num      { T.val = num.lexval }
-```
-
-## S-Attributed and L-Attributed Definitions
-
-- **S-Attributed Definition:** Uses only synthesized attributes. Can be evaluated in a single bottom-up traversal.
-- **L-Attributed Definition:** Allows both synthesized and inherited attributes, but inherited attributes are restricted to certain forms. Can be evaluated in a single left-to-right traversal.
-
-## Translation Schemes
-
-A translation scheme embeds program fragments (actions) within the right side of productions. These actions are executed when the corresponding production is used during parsing.
-
-### Example:
-```
-E → E1 + T   { print("+") }
-E → T
-T → num      { print(num.lexval) }
-```
-
-## Applications
-- Expression evaluation
-- Code generation
-- Type checking
-
-## Summary Table
-
-| Concept         | Description                                      |
-|-----------------|--------------------------------------------------|
-| SDT             | Attaching semantic rules to grammar productions  |
-| S-Attributed    | Only synthesized attributes                      |
-| L-Attributed    | Synthesized and restricted inherited attributes  |
-| Translation Scheme | Grammar with embedded semantic actions         |
+Every S-attributed SDD is also L-attributed.
 
 ---
-**Key Points:**
-- SDT enables translation and semantic analysis during parsing.
-- SDDs and translation schemes are essential for compiler implementation.
 
-## Advanced Topics
+## Annotated Parse Tree Example
 
-### Attribute Grammar Evaluation
-- **Dependency Graphs:** Represent dependencies between attributes; enable parallel evaluation.
-- **Evaluation Orders:** Topological sort of dependency graph determines evaluation sequence.
-- **Circular Attributes:** Some attributes may have circular dependencies; require iterative evaluation (e.g., type inference with recursive types).
+Grammar with synthesized attribute `val`:
 
-### Type Checking and Inference
-- **Type Systems:** Static (compile-time) vs. dynamic (runtime) typing.
-- **Type Inference:** Automatically deduce types without explicit annotations (Hindley-Milner algorithm in ML/Haskell).
-- **Polymorphism:** Generic types, parametric polymorphism, ad-hoc polymorphism (overloading).
-- **Subtyping:** Inheritance hierarchies and subtype relations.
+| Production | Semantic Rule |
+|---|---|
+| $E \to E_1 + T$ | $E.val = E_1.val + T.val$ |
+| $E \to T$ | $E.val = T.val$ |
+| $T \to T_1 * F$ | $T.val = T_1.val \times F.val$ |
+| $T \to F$ | $T.val = F.val$ |
+| $F \to (E)$ | $F.val = E.val$ |
+| $F \to num$ | $F.val = num.lexval$ |
 
-### Intermediate Code Generation
-- **Three-Address Code (TAC):** Statements like `t1 = a + b`, `t2 = t1 * c`; at most three operands.
-- **Quadruples:** Four-field records (operator, arg1, arg2, result); compact representation.
-- **Triples:** Three-field records omit result; use implicit positions.
-- **SSA Form:** Each variable assigned exactly once; facilitates optimization.
+For input `3 + 5 * 2`:
 
-### Code Generation for Expressions
-- **Postfix Notation:** Evaluate expressions using a stack.
-- **Register Allocation:** Assign temporary variables to registers; minimize memory access.
-- **Instruction Selection:** Choose efficient instruction sequences for target architecture.
+```
+           E {val=13}
+         / | \
+    E{3}  +  T{10}
+     |      / | \
+    T{3}  T{5} * F{2}
+     |     |      |
+    F{3}  F{5}   num{2}
+     |     |
+   num{3} num{5}
+```
 
-### Semantic Actions and Side Effects
-- **Symbol Table Management:** Insert/lookup identifiers during semantic analysis.
-- **Error Reporting:** Generate meaningful error messages for semantic violations.
-- **Code Emission:** Generate IR or target code incrementally during parsing.
+---
 
-### Advanced SDT Applications
-- **Just-In-Time (JIT) Compilation:** Emit machine code directly during parsing/interpretation.
-- **Incremental Compilation:** Update only affected parts when code changes.
-- **Language-Integrated Queries (LINQ):** Translate embedded queries into database or data structure operations.
+## Syntax-Directed Translation Schemes (SDTs)
+
+SDTs embed **semantic actions** (C code fragments) within productions.
+
+### Postfix Translation Schemes (S-attributed)
+
+Actions placed at the end of productions — naturally evaluated during bottom-up parsing.
+
+```
+E → E₁ + T    { print('+') }
+E → T
+T → T₁ * F    { print('*') }
+T → F
+F → num        { print(num.val) }
+```
+
+For `3 + 5 * 2`: output = `3 5 2 * +` (postfix notation)
+
+### Translation During Parsing
+
+| Parser Type | SDT Evaluation |
+|---|---|
+| Bottom-up (LR) | Execute actions when reducing (at end of production) |
+| Top-down (LL) | Can execute actions at any point in production |
+
+---
+
+## Three-Address Code (TAC)
+
+Intermediate representation where each instruction has at most three addresses (operands + result).
+
+### TAC Forms
+
+| Form | Example | Description |
+|---|---|---|
+| Assignment | `x = y op z` | Binary operation |
+| Copy | `x = y` | Simple assignment |
+| Unary | `x = op y` | Unary operation |
+| Unconditional jump | `goto L` | Jump to label |
+| Conditional jump | `if x relop y goto L` | Conditional branch |
+| Indexed access | `x = y[i]` | Array element access |
+| Address/Pointer | `x = &y`, `x = *y`, `*x = y` | Address operations |
+| Procedure call | `param x`, `call p, n` | Function call with n params |
+
+### Translation Example
+
+Source: `a = b * -c + b * -c`
+
+```
+t1 = minus c
+t2 = b * t1
+t3 = minus c
+t4 = b * t3
+t5 = t2 + t4
+a  = t5
+```
+
+### TAC Representations
+
+| Representation | Description |
+|---|---|
+| **Quadruple** | (operator, arg1, arg2, result) — four fields |
+| **Triple** | (operator, arg1, arg2) — result is the triple's index |
+| **Indirect triple** | Array of pointers to triples — allows reordering |
+
+### Quadruples vs. Triples
+
+| | Quadruples | Triples |
+|---|---|---|
+| For `a = b * -c + b * -c` | | |
+| (0) | (uminus, c, -, t1) | (0) (uminus, c, -) |
+| (1) | (*, b, t1, t2) | (1) (*, b, (0)) |
+| (2) | (uminus, c, -, t3) | (2) (uminus, c, -) |
+| (3) | (*, b, t3, t4) | (3) (*, b, (2)) |
+| (4) | (+, t2, t4, t5) | (4) (+, (1), (3)) |
+| (5) | (=, t5, -, a) | (5) (=, a, (4)) |
+
+---
+
+## Type Checking
+
+### Type Expressions
+
+| Constructor | Meaning | Example |
+|---|---|---|
+| Basic types | `int`, `float`, `char`, `bool` | — |
+| Array | `array(size, type)` | `array(10, int)` |
+| Product | `type₁ × type₂` | Parameter list |
+| Function | `domain → range` | `int × int → int` |
+| Pointer | `pointer(type)` | `pointer(int)` |
+| Record | `record((field₁, type₁), ...)` | Struct type |
+
+### Type Checking Rules
+
+| Expression | Type Rule |
+|---|---|
+| `x + y` | If type(x) = type(y) = int, then type(x+y) = int; if either is float, result is float |
+| `a[i]` | If type(a) = array(n, T) and type(i) = int, then type(a[i]) = T |
+| `f(x)` | If type(f) = S → T and type(x) = S, then type(f(x)) = T |
+| `*p` | If type(p) = pointer(T), then type(*p) = T |
+
+### Coercion (Widening) Rules
+
+```
+Hierarchy: char → int → float → double
+
+Widening: automatic (safe)
+Narrowing: requires explicit cast (potential data loss)
+```
+
+---
+
+## Translation of Control Flow
+
+### Boolean Expressions (Short-Circuit)
+
+Using jumps instead of computing boolean values:
+
+For `if (a < b && c > d) S1 else S2`:
+
+```
+    if a < b goto L1
+    goto L_false
+L1: if c > d goto L_true
+    goto L_false
+L_true:
+    <code for S1>
+    goto L_next
+L_false:
+    <code for S2>
+L_next:
+```
+
+### While Loop Translation
+
+For `while (E) S`:
+
+```
+L_begin:
+    <evaluate E>
+    if E is false goto L_after
+    <code for S>
+    goto L_begin
+L_after:
+```
+
+### Backpatching
+
+Technique for generating jump instructions without knowing target addresses yet:
+1. Generate jump with empty target
+2. Keep list of such incomplete jumps
+3. When target address is known, fill in (backpatch) all jumps in the list

@@ -1,53 +1,136 @@
-# Chapter 01: Introduction and Structure
+# Chapter 1: Introduction and OS Structure
 
-## What is an Operating System (OS)?
-An Operating System (OS) is system software that manages computer hardware, software resources, and provides common services for computer programs. It acts as an intermediary between users and the computer hardware.
+## Operating System Definition
 
-## Functions and Objectives of OS
-- **Process Management:** Handles creation, scheduling, and termination of processes.
-- **Memory Management:** Allocates and deallocates memory space as needed by programs.
-- **File System Management:** Manages files on storage devices, including creation, deletion, and access control.
-- **Device Management:** Controls and coordinates use of hardware devices.
-- **Security and Protection:** Ensures authorized access and protects data.
-- **User Interface:** Provides interfaces like CLI (Command Line Interface) and GUI (Graphical User Interface).
+An operating system is system software that manages hardware and software resources, provides common services for applications, and acts as an intermediary between users and hardware.
 
-## Types of Operating Systems
-- **Batch OS:** Executes batches of jobs with minimal user interaction.
-- **Time-Sharing OS:** Allows multiple users to use the system interactively at the same time.
-- **Real-Time OS:** Provides immediate processing and response for critical tasks.
-- **Distributed OS:** Manages a group of independent computers and makes them appear as a single computer.
-- **Embedded OS:** Designed for embedded systems like appliances, cars, etc.
+### OS Functions
 
-## OS Structure
-- **Monolithic Kernel:** All OS services run in kernel space (e.g., UNIX).
-- **Layered Structure:** OS is divided into layers, each built on top of lower ones (e.g., THE OS).
-- **Microkernel:** Only essential services run in kernel mode; others run in user mode (e.g., QNX, Minix).
-- **Modular:** OS is divided into separate modules that can be loaded/unloaded as needed (e.g., Linux modules).
+| Function | Description |
+|---|---|
+| **Process management** | Create, schedule, terminate processes; synchronization |
+| **Memory management** | Allocate/deallocate memory; virtual memory |
+| **File management** | Create, delete, read, write files; directory management |
+| **Device management** | Manage I/O devices via drivers |
+| **Security** | User authentication, access control, protection |
+| **User interface** | CLI, GUI, batch interface |
 
-## System Components and Services
-- **Process Management**
-- **Main Memory Management**
-- **File Management**
-- **I/O System Management**
-- **Secondary Storage Management**
-- **Networking**
-- **Protection System**
-- **Command Interpreter System**
+### OS Services
 
-## System Calls and OS Interface
-System calls provide the interface between a process and the OS. They allow user-level processes to request services from the OS, such as file operations, process control, and device management.
+| Service | Example |
+|---|---|
+| Program execution | Load and run programs |
+| I/O operations | Read/write to devices |
+| File system manipulation | Create, delete, search files |
+| Communication | IPC between processes (shared memory, message passing) |
+| Error detection | Hardware/software error handling |
+| Resource allocation | CPU, memory, I/O scheduling |
+| Accounting | Track resource usage |
+| Protection and security | Control access to resources |
 
 ---
-## Advanced Topics
-- **Kernel Designs:** Monolithic vs Microkernel vs Hybrid; trade-offs in performance, reliability, and extensibility.
-- **Modularity:** Loadable kernel modules (LKMs) enable hot-plug features and drivers without reboot.
-- **Virtualization:** Type-1 vs Type-2 hypervisors; CPU virtualization, IOMMU, paravirtualized drivers; VT-x/AMD-V.
-- **Containers:** OS-level virtualization (namespaces, cgroups) provides isolation and resource control (Docker, LXC).
-- **NUMA Awareness:** Memory locality and CPU affinity matter for multi-socket scalability; scheduler and allocator policies.
-- **Interrupt Handling:** Top-half (ISR) vs bottom-half (tasklets/workqueues); latency management, real-time constraints.
-- **System Initialization:** Bootloader → kernel → init/systemd; device discovery and driver binding (udev).
-- **Security Architecture:** Mandatory Access Control (SELinux/AppArmor), capabilities (drop root privileges), seccomp-BPF.
-- **Observability:** eBPF for tracing/profiling; metrics, logs, and distributed tracing integration.
-- **Power Management:** CPU frequency scaling (cpufreq), idle states (C-states), performance governors.
-- **Reliability:** Watchdogs, kernel panic handling, kdump/crash analysis.
-- **Resource Control:** cgroups v1/v2 for CPU, memory, I/O throttling; priority and fairness across workloads.
+
+## Types of Operating Systems
+
+| Type | Description | Example |
+|---|---|---|
+| **Batch** | Jobs collected and processed sequentially without interaction | Early mainframes |
+| **Multiprogramming** | Multiple jobs in memory; CPU switches when one waits for I/O | IBM OS/360 |
+| **Multitasking (Time-sharing)** | CPU time shared among users/processes via time slices | Unix, Linux |
+| **Real-time (RTOS)** | Strict timing deadlines; hard (must meet) vs. soft (should meet) | VxWorks, FreeRTOS |
+| **Distributed** | Multiple machines appear as single system | LOCUS, Amoeba |
+| **Network** | Each machine independent; shares resources over network | Windows Server, NFS |
+| **Embedded** | Specialized for specific devices | Android, iOS, embedded Linux |
+| **Mobile** | Designed for smartphones/tablets | Android, iOS |
+
+---
+
+## Operating System Structure
+
+### Simple (Monolithic) Structure
+
+All OS services run in a single large kernel in kernel mode.
+
+```
+┌────────────────────────────────┐
+│         User Programs          │  User mode
+├────────────────────────────────┤
+│                                │
+│     Monolithic Kernel          │  Kernel mode
+│  (process, memory, file,       │
+│   device, network management)  │
+│                                │
+├────────────────────────────────┤
+│         Hardware               │
+└────────────────────────────────┘
+```
+
+| Pros | Cons |
+|---|---|
+| Fast (no context switching between components) | Difficult to maintain and extend |
+| Efficient communication between components | One bug can crash entire system |
+
+### Layered Structure
+
+OS organized as a hierarchy of layers; each layer uses only the layer below it.
+
+```
+Layer N:   User programs
+Layer N-1: User interface
+  ...
+Layer 2:   Memory management
+Layer 1:   Process scheduling
+Layer 0:   Hardware
+```
+
+| Pros | Cons |
+|---|---|
+| Modularity, easier debugging | Difficult to define layers properly |
+| Each layer independently testable | Performance overhead from layer traversal |
+
+### Microkernel
+
+Minimal kernel handles only: IPC, basic scheduling, memory management. All other services run as user-space processes.
+
+```
+┌───────────┬───────────┬───────────┐
+│ File      │ Network   │ Device    │  User mode
+│ Server    │ Server    │ Driver    │  (servers)
+├───────────┴───────────┴───────────┤
+│        Microkernel                 │  Kernel mode
+│  (IPC, scheduling, basic memory)   │
+├────────────────────────────────────┤
+│           Hardware                 │
+└────────────────────────────────────┘
+```
+
+| Pros | Cons |
+|---|---|
+| Reliable (crash of server doesn't crash kernel) | Performance overhead from IPC |
+| Extensible, portable | More complex design |
+| Example: Minix, QNX, L4 | |
+
+### Monolithic vs. Microkernel
+
+| Feature | Monolithic | Microkernel |
+|---|---|---|
+| Kernel size | Large | Small |
+| Services in kernel | All | Only IPC, scheduling, memory |
+| Performance | Faster (direct calls) | Slower (IPC overhead) |
+| Reliability | One bug crashes all | Isolated failures |
+| Examples | Linux, Windows NT (hybrid) | Minix, QNX, L4 |
+
+### Reentrant Kernels
+
+A reentrant kernel allows multiple processes to execute kernel code simultaneously (different paths). Critical sections are protected by locking. Linux kernel is reentrant — multiple system calls can be in progress concurrently.
+
+### System Components
+
+| Component | Function |
+|---|---|
+| **Process manager** | Create, terminate, schedule, synchronize processes |
+| **Memory manager** | Allocate/deallocate, virtual memory, paging |
+| **File system** | Organize, store, retrieve files |
+| **I/O system** | Buffer management, device drivers, interrupt handling |
+| **Network manager** | Protocol stack, socket management |
+| **Protection system** | Access control, user authentication |

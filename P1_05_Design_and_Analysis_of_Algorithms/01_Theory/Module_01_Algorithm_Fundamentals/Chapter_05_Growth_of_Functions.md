@@ -1,4 +1,4 @@
-# Chapter 05: Growth of Functions
+﻿# Chapter 05: Growth of Functions
 
 ## 1. Chapter Objective
 To understand how functions grow with input size and learn asymptotic notations (Big O, Omega, Theta) to describe algorithm efficiency mathematically.
@@ -195,7 +195,6 @@ log_a(n) = Θ(log_b(n)) for any constants a, b > 1
 | **Order of Growth** | Rate at which function increases |
 | **Dominant Term** | Fastest-growing term in expression |
 
-## 6. Visual Learning
 
 **TABLE: Asymptotic Notation Comparison**
 | Notation | Meaning | Example | Analogy |
@@ -271,20 +270,6 @@ Therefore, 3n + 2 = Θ(n) ✓
 For large n, n² grows faster than n log n
 - n log n = o(n²)
 - n² = ω(n log n)
-
-## 8. Lecturer Notes
-
-* **Analogy:** Think of asymptotic notation like describing heights:
-  - O (upper bound): "John is at most 6 feet tall"
-  - Ω (lower bound): "John is at least 5 feet tall"
-  - Θ (tight bound): "John is exactly 5'10" tall"
-
-* **Common Student Mistakes:**
-  - Using O when they mean Θ (saying "O(n)" when the tight bound is known)
-  - Forgetting to drop constants and lower-order terms
-  - Confusing little-o with Big-O
-
-* **Teaching Tip:** Use graphs to show how functions grow for different n values
 
 ## 9. Exam-Oriented Highlights
 

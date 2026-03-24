@@ -1,4 +1,4 @@
-# Chapter 03: Algorithms and Efficiency
+﻿# Chapter 03: Algorithms and Efficiency
 
 ## 1. Chapter Objective
 To understand what constitutes an algorithm, how to measure its efficiency, and why algorithm analysis is crucial for software development.
@@ -76,7 +76,6 @@ An algorithm is the heart of computer science—it's the step-by-step procedure 
 | **Average Case** | Expected time/space for random input. |
 | **Primitive Operation** | Basic operation that takes constant time (e.g., +, -, *, /, comparison). |
 
-## 6. Visual Learning 🎨
 
 ### 📊 Diagram 1: Algorithm Analysis Process
 
@@ -217,18 +216,6 @@ Space: O(1)
 ```
 
 **Result:** Algorithm 2 is more efficient—constant time vs. linear time!
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare algorithms to routes from home to school:
-  - **Algorithm A:** Walk (slow but uses no resources)
-  - **Algorithm B:** Drive car (faster but uses fuel/money)
-  - **Algorithm C:** Shortcut through park (fastest and efficient)
-  - Different algorithms, same destination, different efficiency!
-
-* **Teaching Tip:** Start with simple examples (finding max, sum) before moving to complex algorithms.
-
-* **Common Confusion:** Students often confuse "execution time" with "time complexity". Emphasize that complexity is about growth rate, not actual seconds.
 
 ## 10. Exam-Oriented Highlights
 

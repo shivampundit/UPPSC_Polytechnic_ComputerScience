@@ -1,96 +1,158 @@
+# Chapter 1: Introduction — Phases and Passes
 
-# Chapter 01: Introduction, Phases, Passes
+## What Is a Compiler?
 
-## Introduction to Compilers
+A compiler translates a program written in a **source language** into an equivalent program in a **target language**, reporting errors detected during translation.
 
-A compiler is a special program that translates source code written in one programming language (the source language) into another language (the target language), typically machine code that a computer's processor can execute. The main goal of a compiler is to bridge the gap between human-readable code and machine-executable instructions.
+```
+Source Program → [Compiler] → Target Program
+                     │
+                Error Messages
+```
+
+### Compiler vs. Interpreter
+
+| Feature | Compiler | Interpreter |
+|---|---|---|
+| Translation | Entire program before execution | Statement by statement |
+| Output | Executable program | Immediate execution results |
+| Speed of execution | Fast (pre-compiled) | Slow (runtime translation overhead) |
+| Error reporting | All errors at compile time | Stops at first runtime error |
+| Memory | Requires separate target program | No separate target program |
+| Examples | GCC, javac | CPython, Ruby MRI |
+
+---
 
 ## Phases of a Compiler
 
-The compilation process is divided into several phases, each responsible for a specific aspect of translation. The main phases are:
+```
+Source Program
+     │
+     ▼
+┌─────────────────┐
+│ Lexical Analysis │ ──→ Token Stream
+│   (Scanner)      │
+└────────┬────────┘
+         ▼
+┌─────────────────┐
+│ Syntax Analysis  │ ──→ Parse Tree / AST
+│   (Parser)       │
+└────────┬────────┘
+         ▼
+┌─────────────────┐
+│Semantic Analysis │ ──→ Annotated AST
+│ (Type Checking)  │
+└────────┬────────┘
+         ▼
+┌─────────────────┐
+│ Intermediate Code│ ──→ Three-Address Code / IR
+│  Generation      │
+└────────┬────────┘
+         ▼
+┌─────────────────┐
+│ Code Optimization│ ──→ Optimized IR
+│                  │
+└────────┬────────┘
+         ▼
+┌─────────────────┐
+│ Code Generation  │ ──→ Target Machine Code
+│                  │
+└─────────────────┘
 
-1. **Lexical Analysis (Scanner):**
-	- Converts the sequence of characters in the source code into a sequence of tokens.
-	- Removes whitespace and comments.
-	- Example: Converts `int a = 5;` into tokens: `int`, `a`, `=`, `5`, `;`.
+Throughout all phases:
+├── Symbol Table Manager
+└── Error Handler
+```
 
-2. **Syntax Analysis (Parser):**
-	- Analyzes the token sequence to determine its grammatical structure according to the language's grammar.
-	- Produces a parse tree or syntax tree.
+### Phase Summary
 
-3. **Semantic Analysis:**
-	- Checks for semantic errors (e.g., type checking, variable declaration).
-	- Annotates the syntax tree with type and other information.
+| Phase | Input | Output | Key Task |
+|---|---|---|---|
+| **Lexical Analysis** | Character stream | Token stream | Group characters into tokens (keywords, identifiers, literals) |
+| **Syntax Analysis** | Token stream | Parse tree/AST | Check grammatical structure using CFG |
+| **Semantic Analysis** | Parse tree | Annotated tree | Type checking, scope resolution, semantic rules |
+| **Intermediate Code Gen** | Annotated tree | IR (three-address code) | Machine-independent representation |
+| **Code Optimization** | IR | Optimized IR | Improve speed/size without changing meaning |
+| **Code Generation** | Optimized IR | Target code | Register allocation, instruction selection |
 
-4. **Intermediate Code Generation:**
-	- Translates the syntax tree into an intermediate representation (IR) that is easier to optimize and translate into machine code.
+### Worked Example
 
-5. **Code Optimization:**
-	- Improves the intermediate code so that faster-running machine code will result.
-	- Example: Removing redundant calculations.
+Source: `position = initial + rate * 60`
 
-6. **Code Generation:**
-	- Converts the optimized IR into target machine code or assembly code.
+| Phase | Output |
+|---|---|
+| Lexer | `<id,1> <=> <id,2> <+> <id,3> <*> <num,60>` |
+| Parser | Parse tree with precedence: `*` before `+` |
+| Semantic | Type checking: `rate` is float → coerce `60` to `60.0` |
+| IR Gen | `t1 = inttofloat(60)` → `t2 = rate * t1` → `t3 = initial + t2` → `position = t3` |
+| Optimizer | `t1 = rate * 60.0` → `position = initial + t1` |
+| Code Gen | `LDF R1, rate` → `MULF R1, #60.0` → `LDF R2, initial` → `ADDF R1, R2` → `STF position, R1` |
 
-7. **Code Linking and Assembly:**
-	- Combines code from different program modules and libraries.
-	- Produces the final executable.
+---
 
-## Passes of a Compiler
+## Passes
 
-A **pass** is a traversal of the program, or its intermediate representation, by the compiler. Compilers can be classified as:
+A **pass** reads the source (or intermediate representation) completely once.
 
-- **Single-pass Compiler:** Processes the source code only once. Faster, but less powerful for complex languages.
-- **Multi-pass Compiler:** Processes the source code multiple times, allowing for more sophisticated analysis and optimization.
+| Aspect | Single-Pass | Multi-Pass |
+|---|---|---|
+| Speed | Faster (one read) | Slower (multiple reads) |
+| Memory | Lower | Higher (or uses temp files) |
+| Optimization | Limited | Better (more information available) |
+| Language constraint | Requires forward declarations | No forward-declaration requirement |
+| Examples | Pascal, C (mostly) | Java, modern optimizing compilers |
+
+Many compilers combine multiple phases into a single pass (e.g., lexer + parser + IR gen in one pass).
+
+---
 
 ## Bootstrapping
 
-**Bootstrapping** is the process of writing a compiler (or assembler) in the source programming language that it is intended to compile. For example, writing a C compiler in C itself. This technique is useful for self-hosting and porting compilers to new machines.
+Using a compiler to compile itself. Technique for porting compilers to new platforms.
 
-### Steps in Bootstrapping:
-1. Write a simple version of the compiler in another language (e.g., assembly).
-2. Use this compiler to write a more advanced version in the target language.
-3. Recompile the compiler using itself (self-hosting).
+### T-Diagram Representation
 
-## Summary Table: Phases and Passes
+```
+┌────────────────┐
+│    S → T       │    Compiler from source S to target T
+│      I         │    implemented in language I
+└────────────────┘
+```
 
-| Phase                | Description                                 | Output                |
-|----------------------|---------------------------------------------|-----------------------|
-| Lexical Analysis     | Tokenizes source code                       | Tokens                |
-| Syntax Analysis      | Parses tokens into syntax tree              | Parse/Syntax Tree     |
-| Semantic Analysis    | Checks for semantic errors                  | Annotated Syntax Tree |
-| Intermediate Code    | Generates intermediate representation       | IR Code               |
-| Optimization         | Improves IR code                            | Optimized IR          |
-| Code Generation      | Produces machine/assembly code              | Target Code           |
-| Linking & Assembly   | Combines modules, produces executable       | Executable            |
+### Bootstrapping Steps (new language L on machine M)
+
+1. Write a simple compiler for a subset of L in existing language (e.g., C)
+2. Write a full compiler for L **in L itself** (self-hosting)
+3. Compile the self-hosting compiler using the simple compiler
+4. The output is a full compiler for L running on M
+
+```
+Step 1: [L_subset → M in C] → compile with GCC → [L_subset → M in M]
+Step 2: Write [L → M in L]
+Step 3: Compile [L → M in L] using [L_subset → M in M] → [L → M in M]
+Step 4: Recompile [L → M in L] using [L → M in M] → Full [L → M in M]
+```
+
+### Cross-Compilation
+
+Compile for a target machine different from the host machine. Common in embedded systems development.
 
 ---
-**Key Points:**
-- Each phase has a specific role in the compilation process.
-- Passes refer to how many times the compiler processes the code.
-- Bootstrapping enables a compiler to be self-hosted.
 
-## Advanced Topics
+## Compiler Construction Tools
 
-### Modern Compiler Architectures
-- **LLVM:** Modular compiler infrastructure with reusable components; separates front-end, optimizer (middle-end), and back-end. Uses LLVM IR (Intermediate Representation) as a common format, enabling language-agnostic optimizations.
-- **GCC:** GNU Compiler Collection supporting multiple languages and targets; uses GIMPLE and RTL intermediate representations.
-- **Just-In-Time (JIT) Compilation:** Compiles code at runtime for dynamic languages (JavaScript V8, Java HotSpot); balances compilation speed with runtime performance.
+| Tool | Purpose | Example |
+|---|---|---|
+| **Scanner generator** | Generates lexer from regex specifications | Lex, Flex |
+| **Parser generator** | Generates parser from grammar | Yacc, Bison, ANTLR |
+| **Syntax-directed translation** | Attached semantic actions to grammar | Yacc actions, attribute grammars |
+| **Code generator** | Automatic instruction selection | BURG, IBURG |
+| **Data-flow analysis** | Optimization framework | Used internally in GCC, LLVM |
 
-### Intermediate Representations (IR)
-- **Three-Address Code (TAC):** At most three operands per instruction; simplifies analysis and optimization.
-- **Static Single Assignment (SSA):** Each variable is assigned exactly once; enables powerful data-flow analyses and optimizations (constant propagation, dead code elimination).
-- **Control Flow Graph (CFG):** Nodes are basic blocks; edges represent control flow; essential for optimization and analysis.
+### Lex and Yacc Workflow
 
-### Incremental and Interactive Compilation
-- **Incremental Compilation:** Recompile only changed parts; used in IDEs for fast feedback (language servers, live compilers).
-- **Interactive Tools:** REPLs, debuggers, and profilers integrated into compiler pipelines.
-
-### Cross-Compilation and Toolchains
-- **Cross-Compilers:** Generate code for different target platforms (e.g., compiling ARM code on x86).
-- **Toolchains:** Compiler, assembler, linker, and libraries packaged together (GNU Toolchain, Clang/LLVM).
-
-### Static Analysis and Verification
-- **Data Flow Analysis:** Tracks how data values propagate through the program (reaching definitions, live variable analysis).
-- **Type Systems:** Advanced type checking (generics, dependent types, effect systems) ensures correctness at compile time.
-- **Formal Verification:** Prove compiler correctness using tools like CompCert (verified C compiler).
+```
+Lex spec (.l) → [Lex] → lex.yy.c ─────────┐
+                                              ├──→ [C Compiler] → Executable
+Yacc spec (.y) → [Yacc] → y.tab.c ──────────┘
+```

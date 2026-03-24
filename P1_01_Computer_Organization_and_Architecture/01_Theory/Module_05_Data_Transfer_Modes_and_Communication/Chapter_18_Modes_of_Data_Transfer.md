@@ -1,4 +1,4 @@
-# Chapter 18: Modes of Data Transfer
+﻿# Chapter 18: Modes of Data Transfer
 
 ## Conceptual Introduction
 Data transfer is the digital conversation between two points.
@@ -40,7 +40,6 @@ Data transfer is the digital conversation between two points.
 | **Skew** | The time difference in arrival between parallel bits sent at the same time. |
 | **Bandwidth** | The data carrying capacity of the channel (Bits per second). |
 
-## Visual Learning 🎨
 
 ### 📊 Comparison Table: Parallel vs Serial Transmission
 

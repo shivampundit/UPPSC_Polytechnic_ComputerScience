@@ -1,4 +1,4 @@
-# Chapter 04: Bus Arbitration
+﻿# Chapter 04: Bus Arbitration
 
 ## Introduction — Imp
 In a shared bus system, only one device can transmit at a time. If the CPU and a DMA controller both want to use the bus at the exact same moment, chaos would ensue (data collision).
@@ -41,7 +41,6 @@ A single hardware circuit (Bus Arbiter) determines priority.
 | **Bus Grant (BG)** | The signal telling a device "You can use the bus now." |
 | **Starvation** | When a low-priority device never gets the bus because high-priority devices keep hogging it. |
 
-## Visual Learning
 
 ### 📊 Comparison Table: Bus Arbitration Methods
 

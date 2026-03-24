@@ -1,4 +1,4 @@
-# Chapter 02: Relations
+﻿# Chapter 02: Relations
 
 ## 1. Chapter Objective
 To understand binary relations, their types, properties, and applications in mathematics and computer science.
@@ -143,7 +143,6 @@ S ∘ R = {(1, 5), (3, 6)}
 | "is ancestor of" | ✗ | ✗ | ✓ | ✓ |
 | ⊆ (subset) | ✓ | ✗ | ✓ | ✓ |
 
-## 6. Visual Learning
 
 **DIAGRAM DESCRIPTION: Reflexive Relation**
 ```
@@ -202,17 +201,6 @@ S ∘ R = {(1,5), (2,6), (3,7)}
 4. **Operating Systems:** Process scheduling, resource allocation
 5. **Data Structures:** Tree parent-child relation, graph adjacency
 6. **Type Systems:** Subtype relations in OOP
-
-## 9. Lecturer Notes
-
-* **Analogy:**
-  - **Reflexive:** Everyone is their own friend (self-friendship)
-  - **Symmetric:** If A likes B, then B likes A (mutual liking)
-  - **Transitive:** If A trusts B and B trusts C, then A trusts C
-
-* **Common Mistake:** Students confuse antisymmetric with "not symmetric". Emphasize that a relation can be both symmetric and antisymmetric (only identity relation).
-
-* **Teaching Tip:** Draw directed graphs on the board for every relation example. Visual representation makes properties much clearer.
 
 ## 10. Exam-Oriented Highlights
 

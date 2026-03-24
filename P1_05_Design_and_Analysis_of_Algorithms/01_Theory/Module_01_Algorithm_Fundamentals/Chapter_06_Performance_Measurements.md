@@ -1,4 +1,4 @@
-# Chapter 06: Performance Measurements
+﻿# Chapter 06: Performance Measurements
 
 ## 1. Chapter Objective
 To understand empirical performance measurement techniques and how to evaluate algorithm efficiency in practice through profiling, benchmarking, and experimental analysis.
@@ -231,7 +231,6 @@ for i in range(n):
 | **Throughput** | Operations completed per unit time |
 | **Latency** | Time to complete one operation |
 
-## 6. Visual Learning
 
 **TABLE: Measurement Techniques Comparison**
 | Technique | Granularity | Overhead | Use Case |
@@ -310,12 +309,6 @@ for n in sizes:
 
 **Example 2: Cache Effects**
 Row-major access (cache-friendly) vs column-major (cache-unfriendly) on 4000×4000 matrix shows ~4x slowdown due to cache misses.
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare to medical diagnosis - symptoms (slow program), tests (profiling), diagnosis (bottleneck), treatment (optimization)
-* **Common Mistakes:** Measuring only once, not controlling environment, premature optimization, ignoring cache
-* **Teaching Tip:** Have students benchmark bubble sort vs quick sort to see theory in practice
 
 ## 10. Exam-Oriented Highlights
 

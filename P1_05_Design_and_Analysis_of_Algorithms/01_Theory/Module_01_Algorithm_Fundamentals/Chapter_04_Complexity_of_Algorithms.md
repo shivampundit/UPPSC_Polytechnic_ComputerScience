@@ -1,4 +1,4 @@
-# Chapter 04: Complexity of Algorithms
+﻿# Chapter 04: Complexity of Algorithms
 
 ## 1. Chapter Objective
 To understand how to measure and express the efficiency of algorithms in terms of time and space complexity.
@@ -191,7 +191,6 @@ For n = 20:
 | **Worst Case** | Maximum time/space for least favorable input |
 | **Amortized Complexity** | Average performance over sequence of operations |
 
-## 6. Visual Learning
 
 **TABLE: Time Complexity of Common Operations**
 | Data Structure | Access | Search | Insertion | Deletion |
@@ -292,21 +291,6 @@ def function3(n):
 - Array B: O(n)
 - Variables i, etc.: O(1)
 - **Total Space Complexity: O(n) + O(n) + O(1) = O(n)**
-
-## 9. Lecturer Notes
-
-* **Analogy:** Compare complexity to fuel efficiency:
-  - O(1): Electric scooter - constant energy per trip
-  - O(n): Bicycle - energy proportional to distance
-  - O(n²): Old truck - energy increases quadratically
-  - O(2ⁿ): Rocket - exponential fuel consumption
-
-* **Common Mistakes:**
-  - Counting every single operation instead of focusing on dominant term
-  - Forgetting to analyze space complexity
-  - Confusing worst case with average case
-
-* **Teaching Tip:** Use visual demonstrations showing how execution time grows with input size
 
 ## 10. Exam-Oriented Highlights
 

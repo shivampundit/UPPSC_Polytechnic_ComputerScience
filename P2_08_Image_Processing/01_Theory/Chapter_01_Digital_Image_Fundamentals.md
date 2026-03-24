@@ -1,117 +1,229 @@
-# Chapter 01: Digital Image Fundamentals (In‑Depth)
+# Chapter 1: Digital Image Fundamentals
 
-## Objectives
-- Explain the complete digital image pipeline and image formation model
-- Derive conditions for sampling/quantization and relate to aliasing and SNR
-- Analyze pixel relationships, distances, connectivity, and morphological neighborhoods
-- Compare color models and derive common conversions (RGB↔YCbCr, RGB↔HSV)
-- Apply core 2D math: convolution/correlation, gradients, Laplacian, DFT/DCT basics
+## Steps in Digital Image Processing
 
-## 1. Introduction and Pipeline
+```
+Image Acquisition → Enhancement → Restoration → Color Processing →
+Compression → Morphological Processing → Segmentation → Representation →
+Recognition/Interpretation
+```
 
-Digital Image Processing (DIP) manipulates discrete images to improve visual quality, extract information, or compress and transmit efficiently.
+| Step | Purpose | Example Technique |
+|---|---|---|
+| **Acquisition** | Capture image using sensor | Camera, scanner, satellite |
+| **Enhancement** | Improve visual quality | Contrast stretching, histogram equalization |
+| **Restoration** | Remove degradation (noise, blur) | Wiener filter, inverse filtering |
+| **Color processing** | Process color information | Color space conversion |
+| **Compression** | Reduce storage/bandwidth | JPEG, MPEG |
+| **Morphological** | Extract shape components | Erosion, dilation |
+| **Segmentation** | Partition into regions | Edge detection, thresholding |
+| **Representation** | Describe regions/boundaries | Chain codes, Fourier descriptors |
+| **Recognition** | Identify/classify objects | Pattern matching, neural networks |
 
-Typical pipeline:
-Acquisition → Preprocessing → Enhancement/Restoration → Segmentation → Representation/Description → Recognition/Interpretation
+---
 
-Use cases: medical imaging, remote sensing, industrial inspection, surveillance, document processing, and multimedia.
+## Components of an Image Processing System
 
-## 2. Image Formation and Sensing
+```
+┌──────────┐   ┌──────────┐   ┌──────────────┐   ┌───────────┐
+│ Imaging  │──→│ Digitizer│──→│  Processor   │──→│  Display  │
+│ Sensor   │   │ (ADC)    │   │  (CPU/GPU)   │   │  Device   │
+└──────────┘   └──────────┘   └──────────────┘   └───────────┘
+                                     │
+                              ┌──────┴──────┐
+                              │   Storage   │
+                              │  (Memory,   │
+                              │   Disk)     │
+                              └─────────────┘
+```
 
-### 2.1 Radiance to Irradiance to Image
-- Scene radiance L passes through optics → sensor plane irradiance E(x, y).
-- Exposure integrates irradiance with shutter time; sensor response is converted to voltage/charge.
-- Digitization: sample spatially and quantize intensity to form f(x, y) → f[m, n] with L levels.
+---
 
-### 2.2 Sensors and Noise
-- CCD/CMOS sensors; fixed pattern noise, shot noise (Poisson), read noise (Gaussian approx), quantization noise (uniform).
-- Simple noise models: additive white Gaussian noise (AWGN): g = f + n, n ~ N(0, σ²); multiplicative (speckle) g = f · n.
+## Elements of Visual Perception
 
-## 3. Sampling and Quantization
+### Human Visual System
 
-Let the continuous image be f(x, y). Sampling with periods (Δx, Δy) yields
-f[m, n] = f(m Δx, n Δy), 0 ≤ m < M, 0 ≤ n < N.
+| Component | Function |
+|---|---|
+| Cornea/Lens | Focus light onto retina |
+| **Cones** | Color vision — ~6–7 million; concentrated in fovea |
+| **Rods** | Low-light vision — ~75–150 million; sensitive, no color |
+| Fovea | High-resolution central area — densest cone concentration |
 
-### 3.1 Sampling Theorem
-- Spatial Nyquist: sampling frequency fs ≥ 2 fmax to avoid aliasing.
-- Anti‑alias prefiltering: low‑pass filter before sampling to limit bandwidth.
+### Key Perceptual Phenomena
 
-### 3.2 Quantization
-- Uniform mid‑rise quantizer: step Δ; quantization noise variance ≈ Δ²/12 (for high resolution).
-- Bits per pixel (bpp) and dynamic range: L = 2^b discrete levels; higher b → lower quantization error.
+| Phenomenon | Description |
+|---|---|
+| **Weber's law** | $\frac{\Delta I}{I} \approx$ constant — JND is proportional to background intensity |
+| **Mach bands** | Perceived bright/dark bands at intensity step edges (not physically present) |
+| **Simultaneous contrast** | Same gray appears lighter on dark background and darker on light background |
+| **Brightness adaptation** | Eye adapts to overall brightness level; can span ~$10^{10}$ range but only ~$10^2$ simultaneously |
 
-### 3.3 Resolution Trade‑offs
-- Spatial resolution (M×N), intensity resolution (b bits), and temporal resolution (fps) trade with bandwidth/storage.
+---
 
-## 4. Pixel Relationships and Connectivity
+## Image Sensing and Acquisition
 
-### 4.1 Neighborhoods
-- 4‑neighbors N4(p): up, down, left, right; 8‑neighbors N8(p): diagonals included; m‑connectivity avoids diagonal ambiguities.
+An image is created by combining an **illumination source** and scene **reflectance**:
 
-### 4.2 Distances
-- Euclidean: dE(p, q) = √((x1 − x2)² + (y1 − y2)²)
-- City‑block: d4 = |x1 − x2| + |y1 − y2|
-- Chessboard: d8 = max(|x1 − x2|, |y1 − y2|)
+$$f(x, y) = i(x, y) \times r(x, y)$$
 
-### 4.3 Intensity Relations
-- Gradient magnitude |∇f| ≈ √((∂f/∂x)² + (∂f/∂y)²) for edge strength.
-- Similarity/dissimilarity via local statistics (mean/variance) and correlation.
+Where:
+- $i(x, y)$ = illumination (0 < i < ∞)
+- $r(x, y)$ = reflectance (0 < r < 1)
+- $f(x, y)$ = resulting image intensity
 
-## 5. Color Fundamentals
+### Sensor Types
 
-### 5.1 Models and Use‑Cases
-- RGB (additive; displays), CMY/CMYK (subtractive; printing), HSV/HSI (perceptual; segmentation/UI), YCbCr/YCbCr (luma‑chroma; coding).
+| Sensor | Description | Application |
+|---|---|---|
+| Single sensor | One photodiode/phototransistor | Flatbed scanner (with motion) |
+| Line sensor | 1D array of sensors | Satellite, CT scanner |
+| Area sensor | 2D array (CCD/CMOS) | Digital camera, webcam |
 
-### 5.2 Conversions (common forms)
-- RGB→Grayscale (luma, ITU‑R BT.601): Y = 0.299R + 0.587G + 0.114B
-- RGB→YCbCr (digital): 
-  Y = 0.299R + 0.587G + 0.114B
-  Cb = 0.564(B − Y), Cr = 0.713(R − Y)
-- RGB→HSV (sketch): compute max, min, Δ = max − min; H based on channel of max, S = Δ/max (if max>0), V = max.
+---
 
-### 5.3 White Balance and Gamma
-- Gamma correction: Vout = Vin^(1/γ); displays commonly γ ≈ 2.2.
-- Gray‑world and reference‑card methods for white balance.
+## Image Sampling and Quantization
 
-## 6. Core 2D Mathematical Tools
+**Sampling:** Digitizing spatial coordinates → determines spatial resolution (M × N pixels).
+**Quantization:** Digitizing amplitude (intensity) → determines gray-level resolution (L levels, typically L = 2^k).
 
-### 6.1 Convolution and Correlation
-- Linear shift‑invariant (LSI) systems: g = f * h; correlation g = f ⊛ h.
-- Discrete 2D convolution: g[m, n] = Σi Σj f[i, j] h[m − i, n − j].
+```
+Continuous image f(x,y):          Digitized image f[m,n]:
+  ┌───────────────────┐           ┌─┬─┬─┬─┬─┐
+  │  smooth gradient   │   ──→    │3│4│5│6│7│  (sampled & quantized)
+  │                    │   Sample  ├─┼─┼─┼─┼─┤
+  │                    │   + Quant │2│3│4│5│6│
+  └───────────────────┘           └─┴─┴─┴─┴─┘
+```
 
-### 6.2 Spatial Filters (Kernels)
-- Smoothing: mean/box, Gaussian (σ controls blur radius).
-- Derivatives: Sobel/Prewitt (first order), Laplacian (second order) for sharpening: ∇²f ≈ f * [[0,1,0],[1,−4,1],[0,1,0]].
+### Storage Requirements
 
-### 6.3 Frequency‑Domain Basics
-- 2D DFT: F(u, v) = Σm Σn f[m, n] e^(−j2π(um/M + vn/N)).
-- Magnitude/phase interpretation; periodic extension; centered spectrum via (−1)^{m+n} pre‑multiplication.
+$$Storage = M \times N \times k \ \text{bits}$$
 
-### 6.4 DCT (Energy Compaction)
-- 2D DCT‑II widely used in JPEG; strong low‑frequency energy compaction enables quantization.
+| Resolution | Gray Levels | Bits/pixel | Storage |
+|---|---|---|---|
+| 256 × 256 | 256 (8-bit) | 8 | 64 KB |
+| 512 × 512 | 256 | 8 | 256 KB |
+| 1024 × 1024 | 256 | 8 | 1 MB |
+| 1920 × 1080 | 256 (per channel × 3) | 24 | ~6 MB |
 
-## 7. Quality Metrics and Bit Depth
+### Nyquist Sampling Theorem
 
-- MSE = (1/MN) Σ (f − g)²; PSNR = 10 log10 (Lmax² / MSE) dB; higher PSNR → better fidelity.
-- SSIM (sketch): compares luminance, contrast, and structure; correlates with human perception better than PSNR.
+To perfectly reconstruct a signal, sampling rate must be at least **twice the highest frequency**:
 
-## Key Terms
-Sampling, Quantization, Aliasing, Connectivity, Distances (d4, d8, Euclidean), RGB, HSV/HSI, YCbCr, Convolution, Correlation, DFT, DCT, Laplacian, PSNR, SSIM.
+$$f_s \geq 2 f_{max}$$
 
-## Quick Revision
-- Sampling → spatial grid; Quantization → intensity levels; Nyquist avoids aliasing.
-- Gradient for edges; Laplacian for sharpening.
-- RGB for display; operate on luma (Y) for enhancement.
-- DCT compacts energy; DFT shows frequency content.
+Under-sampling causes **aliasing** — high frequencies masquerade as low frequencies.
 
-## Exam Tips
-- State and apply Nyquist; mention anti‑aliasing prefilters.
-- Draw 4‑ vs 8‑neighborhoods and define m‑connectivity.
-- Show one RGB↔YCbCr conversion and explain why Y is used in compression.
-- Write MSE/PSNR formulas and interpret values.
+---
 
-## Practice Questions
-1. Show how aliasing arises when sampling a sinusoidal pattern below Nyquist. How would you mitigate it?
-2. Convert (R,G,B)=(120, 200, 80) to YCbCr and discuss which channel to equalize for enhancement.
-3. Derive discrete convolution and apply a 3×3 Laplacian to a small patch.
-4. Explain why DCT is preferred over DFT for JPEG regarding energy compaction and boundary artifacts.
+## Relationships Between Pixels
+
+### Pixel Neighborhoods
+
+```
+4-Neighborhood (N₄):        8-Neighborhood (N₈):
+      (x-1,y)                (x-1,y-1)(x-1,y)(x-1,y+1)
+ (x,y-1) P (x,y+1)          (x,y-1)    P    (x,y+1)
+      (x+1,y)                (x+1,y-1)(x+1,y)(x+1,y+1)
+```
+
+### Adjacency
+
+| Type | Condition |
+|---|---|
+| **4-adjacency** | Pixels p and q have values in set V and q is in N₄(p) |
+| **8-adjacency** | Pixels p and q have values in V and q is in N₈(p) |
+| **m-adjacency** (mixed) | q is in N₄(p), or q is in N_D(p) and N₄(p)∩N₄(q) ∩ V = ∅ — eliminates ambiguity of 8-adjacency |
+
+### Distance Measures
+
+| Distance | Formula | Unit Circle Shape |
+|---|---|---|
+| **Euclidean** | $D_e = \sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}$ | Circle |
+| **City-block (D₄)** | $D_4 = \|x_1-x_2\| + \|y_1-y_2\|$ | Diamond |
+| **Chessboard (D₈)** | $D_8 = \max(\|x_1-x_2\|, \|y_1-y_2\|)$ | Square |
+
+---
+
+## Color Image Fundamentals
+
+### Color Models
+
+| Model | Components | Use |
+|---|---|---|
+| **RGB** | Red, Green, Blue | Displays, cameras |
+| **CMYK** | Cyan, Magenta, Yellow, Key (black) | Printing |
+| **HSI/HSV** | Hue, Saturation, Intensity/Value | Human-intuitive, image processing |
+| **YCbCr** | Luminance (Y), Chrominance (Cb, Cr) | Video, JPEG |
+
+### RGB Model
+
+```
+         Green (0,1,0)
+            │ ╲
+            │   ╲
+            │     ╲  Yellow (1,1,0)
+            │       ╲
+   Cyan ────┤         ╲
+  (0,1,1)   │  White    Red (1,0,0)
+            │ (1,1,1) ╱
+            │       ╱
+            │     ╱  Magenta (1,0,1)
+            │   ╱
+            │ ╱
+         Blue (0,0,1)
+  Black = (0,0,0)     Diagonal = gray shades
+```
+
+### HSI Model
+
+- **Hue (H):** Color type — angle on the color wheel (0°–360°)
+- **Saturation (S):** Color purity — distance from gray axis (0–1)
+- **Intensity (I):** Brightness — vertical axis (0–1)
+
+**Advantage for image processing:** Can process intensity independently of color information. The H and S components carry color info; I carries illumination.
+
+### RGB → HSI Conversion
+
+$$I = \frac{R + G + B}{3}$$
+
+$$S = 1 - \frac{3 \times \min(R, G, B)}{R + G + B}$$
+
+$$H = \cos^{-1}\left(\frac{(R-G) + (R-B)}{2\sqrt{(R-G)^2 + (R-B)(G-B)}}\right)$$
+
+If $B > G$, then $H = 360° - H$.
+
+---
+
+## 2D Mathematical Preliminaries
+
+### 2D Discrete Fourier Transform (DFT)
+
+$$F(u,v) = \sum_{x=0}^{M-1} \sum_{y=0}^{N-1} f(x,y) \cdot e^{-j2\pi(ux/M + vy/N)}$$
+
+**Inverse DFT:**
+
+$$f(x,y) = \frac{1}{MN} \sum_{u=0}^{M-1} \sum_{v=0}^{N-1} F(u,v) \cdot e^{j2\pi(ux/M + vy/N)}$$
+
+**Frequency spectrum:** $|F(u,v)| = \sqrt{R^2(u,v) + I^2(u,v)}$
+**Phase angle:** $\phi(u,v) = \tan^{-1}\frac{I(u,v)}{R(u,v)}$
+
+### 2D Discrete Cosine Transform (DCT)
+
+$$F(u,v) = \alpha(u)\alpha(v) \sum_{x=0}^{M-1} \sum_{y=0}^{N-1} f(x,y) \cos\left[\frac{(2x+1)u\pi}{2M}\right] \cos\left[\frac{(2y+1)v\pi}{2N}\right]$$
+
+Where $\alpha(0) = \sqrt{1/N}$, $\alpha(k) = \sqrt{2/N}$ for $k > 0$.
+
+DCT concentrates energy in low-frequency coefficients — makes it ideal for compression (used in JPEG).
+
+### Properties of DFT
+
+| Property | Description |
+|---|---|
+| **Linearity** | $\mathcal{F}\{af + bg\} = a\mathcal{F}\{f\} + b\mathcal{F}\{g\}$ |
+| **Translation** | Shifting in spatial domain → phase change in frequency |
+| **Rotation** | Rotating image rotates spectrum by same angle |
+| **Convolution theorem** | Convolution in spatial domain = multiplication in frequency domain |
+| **Periodicity** | DFT is periodic with period M × N |
+| **Conjugate symmetry** | For real images: $F(u,v) = F^*(-u,-v)$ |

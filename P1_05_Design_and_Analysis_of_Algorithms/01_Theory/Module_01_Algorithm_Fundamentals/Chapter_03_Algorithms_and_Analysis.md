@@ -1,4 +1,4 @@
-# Chapter 03: Algorithms and Analysis
+﻿# Chapter 03: Algorithms and Analysis
 
 ## 1. Chapter Objective
 To understand what algorithms are, their fundamental characteristics, and the importance of algorithm analysis in computer science.
@@ -144,7 +144,6 @@ return -1
 | **Iterative Algorithm** | Uses loops for repetition |
 | **Recursive Algorithm** | Calls itself with smaller inputs |
 
-## 6. Visual Learning
 
 **TABLE: Algorithm Characteristics**
 | Characteristic | Description | Example |
@@ -184,22 +183,6 @@ An algorithm is correct if:
 3. **Simplicity:** Easy to understand and implement
 4. **Optimality:** Can we do better?
 5. **Generality:** Works for all valid inputs
-
-## 8. Lecturer Notes
-
-* **Analogy:** Compare an algorithm to a cooking recipe:
-  - **Input:** Ingredients (flour, eggs, sugar)
-  - **Process:** Step-by-step instructions (mix, bake, cool)
-  - **Output:** Final dish (cake)
-  - **Definiteness:** "Bake at 180°C" not "Bake at high temperature"
-  - **Finiteness:** "Bake for 30 minutes" not "Bake forever"
-
-* **Common Student Mistakes:**
-  - Confusing algorithm with program
-  - Analyzing only worst case in interviews (mention best/average too)
-  - Forgetting to prove termination
-
-* **Teaching Tip:** Always show students both correct and incorrect algorithms to highlight the importance of each characteristic.
 
 ## 9. Exam-Oriented Highlights
 
